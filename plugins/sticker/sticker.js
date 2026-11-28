@@ -1,10 +1,10 @@
-import fs from 'fs'
-import path from 'path'
-import { exec } from 'child_process'
-import { promisify } from 'util'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
-const execAsync = promisify(exec)
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _child_process = require('child_process');
+var _util = require('util');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+const execAsync = _util.promisify.call(void 0, _child_process.exec)
 
 const pluginConfig = {
     name: 'sticker',
@@ -81,7 +81,7 @@ async function processImage(inputPath, outputPath, options) {
     }
     
     if (filters.length === 0) {
-        fs.copyFileSync(inputPath, outputPath)
+        _fs2.default.copyFileSync(inputPath, outputPath)
         return
     }
     
@@ -104,7 +104,7 @@ async function processVideo(inputPath, outputPath, options) {
     }
     
     if (filters.length === 0) {
-        fs.copyFileSync(inputPath, outputPath)
+        _fs2.default.copyFileSync(inputPath, outputPath)
         return
     }
     
@@ -154,13 +154,13 @@ async function handler(m, { sock, config: botConfig }) {
         }
         
         if (isVideo) {
-            const tempDir = path.join(process.cwd(), 'temp')
-            if (!fs.existsSync(tempDir)) {
-                fs.mkdirSync(tempDir, { recursive: true })
+            const tempDir = _path2.default.join(process.cwd(), 'temp')
+            if (!_fs2.default.existsSync(tempDir)) {
+                _fs2.default.mkdirSync(tempDir, { recursive: true })
             }
             
-            const tempVideo = path.join(tempDir, `duration_check_${Date.now()}.mp4`)
-            fs.writeFileSync(tempVideo, buffer)
+            const tempVideo = _path2.default.join(tempDir, `duration_check_${Date.now()}.mp4`)
+            _fs2.default.writeFileSync(tempVideo, buffer)
             
             try {
                 const { stdout } = await execAsync(`ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${tempVideo}"`)
@@ -169,30 +169,30 @@ async function handler(m, { sock, config: botConfig }) {
                 if (duration > 10) {
                     await m.reply(`❌ Video terlalu panjang!\n\n> Durasi: ${duration.toFixed(1)} detik\n> Maksimal: 10 detik`)
                     await m.react('☢')
-                    if (fs.existsSync(tempVideo)) fs.unlinkSync(tempVideo)
+                    if (_fs2.default.existsSync(tempVideo)) _fs2.default.unlinkSync(tempVideo)
                     return
                 }
             } catch (e) {}
             
-            if (fs.existsSync(tempVideo)) fs.unlinkSync(tempVideo)
+            if (_fs2.default.existsSync(tempVideo)) _fs2.default.unlinkSync(tempVideo)
         }
         
-        const packname = options.packname || botConfig.sticker?.packname || botConfig.bot?.name || 'Ourin-AI'
-        const author = options.author || botConfig.sticker?.author || botConfig.owner?.name || 'Bot'
+        const packname = options.packname || _optionalChain([botConfig, 'access', _ => _.sticker, 'optionalAccess', _2 => _2.packname]) || _optionalChain([botConfig, 'access', _3 => _3.bot, 'optionalAccess', _4 => _4.name]) || 'Ourin-AI'
+        const author = options.author || _optionalChain([botConfig, 'access', _5 => _5.sticker, 'optionalAccess', _6 => _6.author]) || _optionalChain([botConfig, 'access', _7 => _7.owner, 'optionalAccess', _8 => _8.name]) || 'Bot'
         
         const hasProcessing = options.crop || options.resize || options.circle || options.rounded
         
         if (hasProcessing) {
-            const tempDir = path.join(process.cwd(), 'temp')
-            if (!fs.existsSync(tempDir)) {
-                fs.mkdirSync(tempDir, { recursive: true })
+            const tempDir = _path2.default.join(process.cwd(), 'temp')
+            if (!_fs2.default.existsSync(tempDir)) {
+                _fs2.default.mkdirSync(tempDir, { recursive: true })
             }
             
             const ext = isVideo ? 'mp4' : 'png'
-            const inputPath = path.join(tempDir, `sticker_in_${Date.now()}.${ext}`)
-            const outputPath = path.join(tempDir, `sticker_out_${Date.now()}.${ext}`)
+            const inputPath = _path2.default.join(tempDir, `sticker_in_${Date.now()}.${ext}`)
+            const outputPath = _path2.default.join(tempDir, `sticker_out_${Date.now()}.${ext}`)
             
-            fs.writeFileSync(inputPath, buffer)
+            _fs2.default.writeFileSync(inputPath, buffer)
             
             try {
                 if (isImage) {
@@ -200,11 +200,11 @@ async function handler(m, { sock, config: botConfig }) {
                 } else if (isVideo) {
                     await processVideo(inputPath, outputPath, options)
                 }
-                buffer = fs.readFileSync(outputPath)
+                buffer = _fs2.default.readFileSync(outputPath)
             } catch (e) {}
             
-            if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath)
-            if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath)
+            if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath)
+            if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath)
         }
         
         if (isImage) {
@@ -216,9 +216,13 @@ async function handler(m, { sock, config: botConfig }) {
         await m.react('✅')
         
     } catch (error) {
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
         await m.react('❌')
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

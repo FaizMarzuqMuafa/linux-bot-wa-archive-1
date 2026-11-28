@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "autobio",
@@ -18,7 +18,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock, db }) {
-  const arg = m.text?.trim();
+  const arg = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   
   if (!arg) {
     const status = db.setting("autobio_status") || false;
@@ -48,7 +48,7 @@ async function handler(m, { sock, db }) {
     db.setting("autobio_status", true);
     await m.react("✅");
     try {
-      const { startAutoBioChecker } = await import("../../src/lib/ourin-scheduler.js");
+      const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
       startAutoBioChecker(sock);
     } catch (e) {}
     return m.reply(`✅ *AUTO BIO DIAKTIFKAN*\n\nBio WhatsApp bot sekarang akan diperbarui secara otomatis setiap menit.`);
@@ -86,7 +86,7 @@ async function handler(m, { sock, db }) {
     
     // Restart scheduler
     try {
-      const { startAutoBioChecker } = await import("../../src/lib/ourin-scheduler.js");
+      const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
       startAutoBioChecker(sock);
     } catch (e) {}
 
@@ -98,7 +98,7 @@ async function handler(m, { sock, db }) {
   
   // Restart scheduler to apply new text immediately
   try {
-    const { startAutoBioChecker } = await import("../../src/lib/ourin-scheduler.js");
+    const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
     startAutoBioChecker(sock);
   } catch (e) {}
   
@@ -109,4 +109,9 @@ async function handler(m, { sock, db }) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

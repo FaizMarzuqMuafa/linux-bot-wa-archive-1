@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 
 const pluginConfig = {
   name: "breeding",
@@ -43,12 +43,12 @@ const PET_NAMES = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
 
-  const mentioned = m.mentionedJid?.[0] || m.quoted?.sender;
+  const mentioned = _optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]]) || _optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.sender]);
 
   if (!mentioned) {
     return m.reply(
@@ -72,7 +72,7 @@ async function handler(m, { sock }) {
   }
 
   const partner = db.getUser(mentioned);
-  if (!partner?.rpg?.pet) {
+  if (!_optionalChain([partner, 'optionalAccess', _5 => _5.rpg, 'optionalAccess', _6 => _6.pet])) {
     return m.reply(`Target yang kamu tag ternyata nggak punya peliharaan! Kasihan pet kamu dicuekin. 💔`);
   }
 
@@ -108,7 +108,7 @@ async function handler(m, { sock }) {
 
   const newPet = {
     type: resultPetType,
-    name: PET_NAMES[resultPetType]?.split(" ")[1] || "Baby",
+    name: _optionalChain([PET_NAMES, 'access', _7 => _7[resultPetType], 'optionalAccess', _8 => _8.split, 'call', _9 => _9(" "), 'access', _10 => _10[1]]) || "Baby",
     level: 1,
     exp: 0,
     hunger: 100,
@@ -119,7 +119,7 @@ async function handler(m, { sock }) {
   user.rpg.petStorage.push(newPet);
 
   const expReward = isRare ? 500 : 200;
-  await addExpWithLevelCheck(sock, m, db, user, expReward);
+  await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, expReward);
   db.save();
 
   await m.react(isRare ? "🎉" : "✅");
@@ -140,4 +140,9 @@ async function handler(m, { sock }) {
   return m.reply(txt, { mentions: [m.sender, mentioned] });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,11 +1,11 @@
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const dataPath = path.join(__dirname, '../data');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _url = require('url');
+// __filename provided by CJS
+// __dirname provided by CJS
+const dataPath = _path2.default.join(__dirname, '../data');
 
 const gameCache = new Map();
 const gameSessions = new Map();
@@ -15,13 +15,13 @@ function loadData(filename) {
         return gameCache.get(filename);
     }
     
-    const filePath = path.join(dataPath, filename);
-    if (!fs.existsSync(filePath)) {
+    const filePath = _path2.default.join(dataPath, filename);
+    if (!_fs2.default.existsSync(filePath)) {
         return [];
     }
     
     try {
-        const content = fs.readFileSync(filePath, 'utf-8');
+        const content = _fs2.default.readFileSync(filePath, 'utf-8');
         const data = JSON.parse(content);
         gameCache.set(filename, data);
         return data;
@@ -275,4 +275,12 @@ setInterval(() => {
     }
 }, 5 * 60 * 1000);
 
-export { loadData, getRandomItem, getItemByIndex, searchItem, getAllData, normalizeAnswer, checkAnswer, checkAnswerAdvanced, getSimilarity, getHint, isSurrender, createSession, setSessionTimer, getSession, endSession, hasActiveSession, getRemainingTime, formatRemainingTime, isReplyToGame, GAME_REWARD, getRandomReward, getProgressiveHint }
+exports.loadData = loadData; exports.getRandomItem = getRandomItem; exports.getItemByIndex = getItemByIndex; exports.searchItem = searchItem; exports.getAllData = getAllData; exports.normalizeAnswer = normalizeAnswer; exports.checkAnswer = checkAnswer; exports.checkAnswerAdvanced = checkAnswerAdvanced; exports.getSimilarity = getSimilarity; exports.getHint = getHint; exports.isSurrender = isSurrender; exports.createSession = createSession; exports.setSessionTimer = setSessionTimer; exports.getSession = getSession; exports.endSession = endSession; exports.hasActiveSession = hasActiveSession; exports.getRemainingTime = getRemainingTime; exports.formatRemainingTime = formatRemainingTime; exports.isReplyToGame = isReplyToGame; exports.GAME_REWARD = GAME_REWARD; exports.getRandomReward = getRandomReward; exports.getProgressiveHint = getProgressiveHint;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

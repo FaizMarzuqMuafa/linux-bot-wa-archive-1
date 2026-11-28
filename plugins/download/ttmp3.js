@@ -1,9 +1,9 @@
-import ttdown from "../../src/scraper/tiktok.js";
-import axios from "axios";
-import ffmpeg from "fluent-ffmpeg";
-import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _tiktokjs = require('../../src/scraper/tiktok.js'); var _tiktokjs2 = _interopRequireDefault(_tiktokjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+var _ffmpeg = require('@ffmpeg-installer/ffmpeg'); var _ffmpeg2 = _interopRequireDefault(_ffmpeg);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
+_fluentffmpeg2.default.setFfmpegPath(_ffmpeg2.default.path);
 
 const pluginConfig = {
   name: ["ttmp3"],
@@ -33,7 +33,7 @@ async function extractAudioFromVideo(videoUrl) {
   const inputFile = path.join(tmpDir, `ttmp3_${stamp}.mp4`);
   const outputFile = path.join(tmpDir, `ttmp3_${stamp}.mp3`);
 
-  const res = await axios.get(videoUrl, {
+  const res = await _axios2.default.get(videoUrl, {
     responseType: "arraybuffer",
     timeout: 60000,
     headers: {
@@ -46,7 +46,7 @@ async function extractAudioFromVideo(videoUrl) {
   fs.writeFileSync(inputFile, Buffer.from(res.data));
 
   await new Promise((resolve, reject) => {
-    ffmpeg(inputFile)
+    _fluentffmpeg2.default.call(void 0, inputFile)
       .noVideo()
       .audioCodec("libmp3lame")
       .format("mp3")
@@ -66,7 +66,7 @@ async function extractAudioFromVideo(videoUrl) {
 }
 
 async function handler(m, { sock }) {
-  const url = m.text?.trim();
+  const url = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   let cleanupFiles = [];
 
   const cleanupTempFiles = () => {
@@ -74,7 +74,7 @@ async function handler(m, { sock }) {
       if (!file) continue;
       try {
         if (fs.existsSync(file)) fs.unlinkSync(file);
-      } catch {}
+      } catch (e) {}
     }
     cleanupFiles = [];
   };
@@ -96,16 +96,16 @@ async function handler(m, { sock }) {
   m.react("🕕");
 
   try {
-    const result = await ttdown(url);
+    const result = await _tiktokjs2.default.call(void 0, url);
     const audioDownload = result.downloads.find((d) => d.type === "mp3");
-    let audioSource = audioDownload?.url || null;
+    let audioSource = _optionalChain([audioDownload, 'optionalAccess', _4 => _4.url]) || null;
 
     if (!audioSource) {
       const videoDownload =
         result.downloads.find((d) => d.type === "nowatermark_hd") ||
         result.downloads.find((d) => d.type === "nowatermark");
 
-      if (!videoDownload?.url) {
+      if (!_optionalChain([videoDownload, 'optionalAccess', _5 => _5.url])) {
         throw new Error("Audio TikTok tidak ditemukan.");
       }
 
@@ -132,4 +132,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

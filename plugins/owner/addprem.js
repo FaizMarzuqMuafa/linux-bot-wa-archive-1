@@ -1,10 +1,10 @@
-import config from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import {
-  addJadibotPremium,
-  removeJadibotPremium,
-  getJadibotPremiums,
-} from "../../src/lib/ourin-jadibot-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+
+
+
+
+var _ourinjadibotdatabasejs = require('../../src/lib/ourin-jadibot-database.js');
 const pluginConfig = {
   name: "addprem",
   alias: [
@@ -38,10 +38,10 @@ function formatDate(ts) {
 }
 
 function extractTarget(m) {
-  if (m.quoted) return m.quoted.sender?.replace(/[^0-9]/g, "") || "";
-  if (m.mentionedJid?.length)
-    return m.mentionedJid[0]?.replace(/[^0-9]/g, "") || "";
-  if (m.args?.length) return m.args[0].replace(/[^0-9]/g, "");
+  if (m.quoted) return _optionalChain([m, 'access', _ => _.quoted, 'access', _2 => _2.sender, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/[^0-9]/g, "")]) || "";
+  if (_optionalChain([m, 'access', _5 => _5.mentionedJid, 'optionalAccess', _6 => _6.length]))
+    return _optionalChain([m, 'access', _7 => _7.mentionedJid, 'access', _8 => _8[0], 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/[^0-9]/g, "")]) || "";
+  if (_optionalChain([m, 'access', _11 => _11.args, 'optionalAccess', _12 => _12.length])) return m.args[0].replace(/[^0-9]/g, "");
   return "";
 }
 
@@ -51,7 +51,7 @@ function toMentionJid(value) {
 }
 
 async function handler(m, { sock, jadibotId, isJadibot }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const cmd = m.command.toLowerCase();
 
   const isAdd = ["addprem", "addpremium", "setprem"].includes(cmd);
@@ -62,7 +62,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isList) {
     if (isJadibot && jadibotId) {
-      const jbPremiums = getJadibotPremiums(jadibotId);
+      const jbPremiums = _ourinjadibotdatabasejs.getJadibotPremiums.call(void 0, jadibotId);
       if (jbPremiums.length === 0) {
         return m.reply(
           `💎 Belum ada premium di jadibot ini\nGunakan \`${m.prefix}addprem\` untuk menambah`,
@@ -128,7 +128,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isJadibot && jadibotId) {
     if (isAdd) {
-      if (addJadibotPremium(jadibotId, targetNumber)) {
+      if (_ourinjadibotdatabasejs.addJadibotPremium.call(void 0, jadibotId, targetNumber)) {
         await m.react("💎");
         return m.reply(
           `✅ Berhasil menambahkan *${targetNumber}* sebagai premium jadibot`,
@@ -137,7 +137,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
         return m.reply(`❌ \`${targetNumber}\` sudah premium di Jadibot ini`);
       }
     } else if (isDel) {
-      if (removeJadibotPremium(jadibotId, targetNumber)) {
+      if (_ourinjadibotdatabasejs.removeJadibotPremium.call(void 0, jadibotId, targetNumber)) {
         await m.react("✅");
         return m.reply(
           `✅ Berhasil menghapus *${targetNumber}* dari premium jadibot`,
@@ -157,7 +157,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     let durationMs = 30 * 24 * 60 * 60 * 1000;
     let durationLabel = "30 hari";
     
-    const timeArg = m.args?.find((a) => /^\d+(h|hari|j|jam|m|menit|d|detik)?$/i.test(a));
+    const timeArg = _optionalChain([m, 'access', _13 => _13.args, 'optionalAccess', _14 => _14.find, 'call', _15 => _15((a) => /^\d+(h|hari|j|jam|m|menit|d|detik)?$/i.test(a))]);
     if (timeArg) {
       const match = timeArg.toLowerCase().match(/^(\d+)(h|hari|j|jam|m|menit|d|detik)?$/);
       if (match) {
@@ -179,7 +179,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
       }
     }
 
-    const pushName = m.quoted?.pushName || m.pushName || "Unknown";
+    const pushName = _optionalChain([m, 'access', _16 => _16.quoted, 'optionalAccess', _17 => _17.pushName]) || m.pushName || "Unknown";
     const now = Date.now();
 
     let newExpired;
@@ -216,7 +216,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     const user = db.getUser(jid) || db.setUser(jid);
 
     if (user.energi !== -1) {
-      user.energi = config.energi?.premium || 999999;
+      user.energi = _optionalChain([_configjs2.default, 'access', _18 => _18.energi, 'optionalAccess', _19 => _19.premium]) || 999999;
     }
     user.isPremium = true;
 
@@ -254,4 +254,9 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

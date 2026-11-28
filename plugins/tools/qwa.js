@@ -1,8 +1,8 @@
-import axios from 'axios'
-import { uploadImage } from '../../src/lib/ourin-uploader.js'
-import te from '../../src/lib/ourin-error.js'
-import { serialize } from '../../src/lib/ourin-serialize.js'
-import { parsePhoneNumber } from 'awesome-phonenumber'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinuploaderjs = require('../../src/lib/ourin-uploader.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinserializejs = require('../../src/lib/ourin-serialize.js');
+var _awesomephonenumber = require('awesome-phonenumber');
 
 const pluginConfig = {
     name: 'qwa',
@@ -24,7 +24,7 @@ async function getPp(sock, jid) {
     try {
         const url = await sock.profilePictureUrl(jid, 'image')
         return url
-    } catch {
+    } catch (e2) {
         return 'https://files.catbox.moe/ios0gb.jfif'
     }
 }
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
             if (sock.store && sock.store.loadMessage && mainMsg.id) {
                 const originalMainMsg = await sock.store.loadMessage(m.chat, mainMsg.id)
                 if (originalMainMsg) {
-                    const serializedOriginal = await serialize(sock, originalMainMsg)
+                    const serializedOriginal = await _ourinserializejs.serialize.call(void 0, sock, originalMainMsg)
                     if (serializedOriginal && serializedOriginal.quoted) {
                         quoteMsg = serializedOriginal.quoted
                     }
@@ -64,7 +64,7 @@ async function handler(m, { sock }) {
             try {
                 const buffer = await mainMsg.download()
                 if (buffer) {
-                    mainImage = await uploadImage(buffer)
+                    mainImage = await _ourinuploaderjs.uploadImage.call(void 0, buffer)
                 }
             } catch (err) {
                 console.error("Gagal download/upload media utama:", err)
@@ -76,7 +76,7 @@ async function handler(m, { sock }) {
             try {
                 const buffer = await quoteMsg.download()
                 if (buffer) {
-                    quotedImage = await uploadImage(buffer)
+                    quotedImage = await _ourinuploaderjs.uploadImage.call(void 0, buffer)
                 }
             } catch (err) {
                 console.error("Gagal download/upload media quoted:", err)
@@ -86,7 +86,7 @@ async function handler(m, { sock }) {
         const formatNumber = (numStr) => {
             try {
                 const cleanNum = numStr.split('@')[0]
-                const pn = parsePhoneNumber("+" + cleanNum)
+                const pn = _awesomephonenumber.parsePhoneNumber.call(void 0, "+" + cleanNum)
                 if (pn && pn.valid && pn.number && pn.number.international) {
                     return pn.number.international.replace(/-/g, ' ')
                 }
@@ -113,7 +113,7 @@ async function handler(m, { sock }) {
             }
             if (quotedImage) payload.quoted.image = quotedImage
         }
-        const res = await axios.post('https://qwa.eeq.my.id/api/generate', payload, {
+        const res = await _axios2.default.post('https://qwa.eeq.my.id/api/generate', payload, {
             headers: { 'Content-Type': 'application/json' },
             responseType: 'arraybuffer'
         })
@@ -130,4 +130,9 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

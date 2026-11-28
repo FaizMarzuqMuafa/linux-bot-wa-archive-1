@@ -1,8 +1,8 @@
-import instagramDownloader from "./ig.js";
-import scrapePinterest from "./pindl.js";
-import ytdl, { Youtube } from "./ytdl.js";
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _igjs = require('./ig.js'); var _igjs2 = _interopRequireDefault(_igjs);
+var _pindljs = require('./pindl.js'); var _pindljs2 = _interopRequireDefault(_pindljs);
+var _ytdljs = require('./ytdl.js'); var _ytdljs2 = _interopRequireDefault(_ytdljs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 const PLATFORM_DETECT = [
   { key: "instagram", patterns: ["instagram.com"] },
@@ -25,7 +25,7 @@ function detectPlatform(url) {
 }
 
 async function handleInstagram(url) {
-  const result = await instagramDownloader(url);
+  const result = await _igjs2.default.call(void 0, url);
   const media = (result.media || []).map((item) => ({
     type: item.type === "video" || item.type === "mp4" ? "video" : "image",
     url: item.url,
@@ -39,18 +39,18 @@ async function handleInstagram(url) {
 }
 
 async function handleYoutube(url) {
-  const yt = new Youtube();
+  const yt = new (0, _ytdljs.Youtube)();
   const videoResult = await yt.download(url, "mp4");
   const audioResult = await yt.download(url, "mp3");
   const media = [];
-  if (videoResult?.results?.download) {
+  if (_optionalChain([videoResult, 'optionalAccess', _2 => _2.results, 'optionalAccess', _3 => _3.download])) {
     media.push({
       type: "video",
       url: videoResult.results.download,
       quality: "mp4",
     });
   }
-  if (audioResult?.results?.download) {
+  if (_optionalChain([audioResult, 'optionalAccess', _4 => _4.results, 'optionalAccess', _5 => _5.download])) {
     media.push({
       type: "audio",
       url: audioResult.results.download,
@@ -60,7 +60,7 @@ async function handleYoutube(url) {
   return {
     platform: "youtube",
     title:
-      videoResult?.results?.title || audioResult?.results?.title || "YouTube",
+      _optionalChain([videoResult, 'optionalAccess', _6 => _6.results, 'optionalAccess', _7 => _7.title]) || _optionalChain([audioResult, 'optionalAccess', _8 => _8.results, 'optionalAccess', _9 => _9.title]) || "YouTube",
     thumbnail: null,
     media,
   };
@@ -69,7 +69,7 @@ async function handleYoutube(url) {
 async function handleTiktok(url) {
   const domain = "https://www.tikwm.com/api/";
   const res = (
-    await axios.post(
+    await _axios2.default.post(
       domain,
       {},
       {
@@ -88,16 +88,16 @@ async function handleTiktok(url) {
   ).data.data;
 
   const media = [];
-  if (res?.duration === 0) {
+  if (_optionalChain([res, 'optionalAccess', _10 => _10.duration]) === 0) {
     (res.images || []).forEach((v) => media.push({ type: "image", url: v }));
   } else {
-    if (res?.hdplay)
+    if (_optionalChain([res, 'optionalAccess', _11 => _11.hdplay]))
       media.push({
         type: "video",
         url: "https://www.tikwm.com" + res.hdplay,
         quality: "HD",
       });
-    if (res?.play)
+    if (_optionalChain([res, 'optionalAccess', _12 => _12.play]))
       media.push({
         type: "video",
         url: "https://www.tikwm.com" + res.play,
@@ -107,17 +107,17 @@ async function handleTiktok(url) {
 
   return {
     platform: "tiktok",
-    title: res?.title || "TikTok",
-    thumbnail: res?.cover ? "https://www.tikwm.com" + res.cover : null,
-    author: res?.author?.nickname || null,
+    title: _optionalChain([res, 'optionalAccess', _13 => _13.title]) || "TikTok",
+    thumbnail: _optionalChain([res, 'optionalAccess', _14 => _14.cover]) ? "https://www.tikwm.com" + res.cover : null,
+    author: _optionalChain([res, 'optionalAccess', _15 => _15.author, 'optionalAccess', _16 => _16.nickname]) || null,
     media,
   };
 }
 
 async function handleFacebook(url) {
-  const { fbdown } = await import("btch-downloader");
+  const { fbdown } = await Promise.resolve().then(() => _interopRequireWildcard(require("btch-downloader")));
   const data = await fbdown(url);
-  if (!data?.status) throw new Error("Facebook API returned no data");
+  if (!_optionalChain([data, 'optionalAccess', _17 => _17.status])) throw new Error("Facebook API returned no data");
   const videoUrl = data.HD || data.Normal_video;
   if (!videoUrl) throw new Error("No video URL");
   return {
@@ -129,8 +129,8 @@ async function handleFacebook(url) {
 }
 
 async function handlePinterest(url) {
-  const result = await scrapePinterest(url);
-  if (!result?.media?.length) throw new Error("No media found");
+  const result = await _pindljs2.default.call(void 0, url);
+  if (!_optionalChain([result, 'optionalAccess', _18 => _18.media, 'optionalAccess', _19 => _19.length])) throw new Error("No media found");
   return {
     platform: "pinterest",
     title: result.title || "Pinterest",
@@ -144,9 +144,9 @@ async function handlePinterest(url) {
 }
 
 async function handleCapcut(url) {
-  const { capcut } = await import("btch-downloader");
+  const { capcut } = await Promise.resolve().then(() => _interopRequireWildcard(require("btch-downloader")));
   const data = await capcut(url);
-  if (!data?.status || !data?.originalVideoUrl)
+  if (!_optionalChain([data, 'optionalAccess', _20 => _20.status]) || !_optionalChain([data, 'optionalAccess', _21 => _21.originalVideoUrl]))
     throw new Error("No CapCut video");
   return {
     platform: "capcut",
@@ -186,7 +186,7 @@ async function handleSavefbs(url) {
   const formats = [];
   $(".aio-format-btn").each((_, el) => {
     const onclick = $(el).attr("onclick");
-    const match = onclick?.match(/'([^']+)'/);
+    const match = _optionalChain([onclick, 'optionalAccess', _22 => _22.match, 'call', _23 => _23(/'([^']+)'/)]);
     if (match) formats.push(match[1]);
   });
 
@@ -204,7 +204,7 @@ async function handleSavefbs(url) {
     body: JSON.stringify({ token, format }),
   });
   const dlData = await dlRes.json();
-  const downloadUrl = dlData?.url || dlData?.download || dlData?.data?.url;
+  const downloadUrl = _optionalChain([dlData, 'optionalAccess', _24 => _24.url]) || _optionalChain([dlData, 'optionalAccess', _25 => _25.download]) || _optionalChain([dlData, 'optionalAccess', _26 => _26.data, 'optionalAccess', _27 => _27.url]);
   if (!downloadUrl) throw new Error("Savefbs no download URL");
 
   const isAudio = AUDIO_FORMATS.includes(format);
@@ -247,10 +247,19 @@ async function aiodl(url) {
     ) {
       try {
         return await handleSavefbs(url);
-      } catch {}
+      } catch (e) {}
     }
     throw err;
   }
 }
 
-export { aiodl, detectPlatform };
+exports.aiodl = aiodl; exports.detectPlatform = detectPlatform;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-import { getRandomItem } from '../../src/lib/ourin-game-data.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ouringamedatajs = require('../../src/lib/ourin-game-data.js');
 const pluginConfig = {
     name: 'truth',
     alias: ['truthq'],
@@ -16,7 +16,7 @@ const pluginConfig = {
 };
 
 async function handler(m) {
-    const question = getRandomItem('truth.json');
+    const question = _ouringamedatajs.getRandomItem.call(void 0, 'truth.json');
     if (!question) {
         await m.reply('❌ Data tidak tersedia!');
         return;
@@ -24,4 +24,8 @@ async function handler(m) {
     await m.reply(`\`\`\`${question}\`\`\``);
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,43 +1,43 @@
-import { getDatabase } from "./ourin-database.js";
-import { logger } from "./ourin-logger.js";
-import { delay } from "./ourin-utils.js";
-import config from "../../config.js";
-import fs from "fs";
-import { saluranCtx } from "./ourin-context.js";
-import path from "path";
-import { getAssetBuffer } from "./ourin-asset-manager.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('./ourin-database.js');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _ourinutilsjs = require('./ourin-utils.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _ourincontextjs = require('./ourin-context.js');
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinassetmanagerjs = require('./ourin-asset-manager.js');
 let autoJpmTimer = null;
 let sock = null;
 let isSending = false;
 let cachedThumb = null;
 
 try {
-  if (!!getAssetBuffer("ourin2")) {
-    cachedThumb = getAssetBuffer("ourin2");
+  if (!!_ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2")) {
+    cachedThumb = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2");
   }
 } catch (e) {}
 
 function getAutoJpmStorageDir() {
-  const dir = path.join(process.cwd(), "storage", "autojpm");
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  const dir = _path2.default.join(process.cwd(), "storage", "autojpm");
+  if (!_fs2.default.existsSync(dir)) {
+    _fs2.default.mkdirSync(dir, { recursive: true });
   }
   return dir;
 }
 
 function getAutoJpmConfig() {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   return db.setting("autoJpm") || {};
 }
 
 function setAutoJpmConfig(data) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   db.setting("autoJpm", data);
   return data;
 }
 
 function buildContextInfo() {
-  return saluranCtx();
+  return _ourincontextjs.saluranCtx.call(void 0, );
 }
 
 function clearAutoJpmTimer() {
@@ -70,12 +70,12 @@ function scheduleNextRun(sendImmediately = false) {
 }
 
 function buildPayload(message, contextInfo) {
-  const text = message?.text || "";
-  const media = message?.media;
-  if (!media || !media.path || !fs.existsSync(media.path)) {
+  const text = _optionalChain([message, 'optionalAccess', _ => _.text]) || "";
+  const media = _optionalChain([message, 'optionalAccess', _2 => _2.media]);
+  if (!media || !media.path || !_fs2.default.existsSync(media.path)) {
     return { payload: { text, contextInfo }, sendTextAfter: false };
   }
-  const buffer = fs.readFileSync(media.path);
+  const buffer = _fs2.default.readFileSync(media.path);
   if (media.type === "image") {
     return {
       payload: { image: buffer, caption: text || "", contextInfo },
@@ -114,7 +114,7 @@ function buildPayload(message, contextInfo) {
 }
 
 async function sendAutoJpm(cfg) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const message = cfg.message || {};
   if (!message.text && !message.media) return;
   const contextInfo = buildContextInfo();
@@ -145,9 +145,9 @@ async function sendAutoJpm(cfg) {
         await sock.sendMessage(groupId, { text: message.text, contextInfo });
       }
     } catch (error) {
-      logger.error("AutoJPM", `Failed ${groupId}: ${error.message}`);
+      _ourinloggerjs.logger.error("AutoJPM", `Failed ${groupId}: ${error.message}`);
     }
-    await delay(jedaJpm);
+    await _ourinutilsjs.delay.call(void 0, jedaJpm);
   }
 }
 
@@ -164,7 +164,7 @@ async function runAutoJpm() {
   try {
     await sendAutoJpm(cfg);
   } catch (error) {
-    logger.error("AutoJPM", error.message);
+    _ourinloggerjs.logger.error("AutoJPM", error.message);
   } finally {
     isSending = false;
     global.statusautojpm = false;
@@ -186,11 +186,20 @@ function stopAutoJpmScheduler() {
   clearAutoJpmTimer();
 }
 
-export {
-  initAutoJpmScheduler,
-  startAutoJpmScheduler,
-  stopAutoJpmScheduler,
-  getAutoJpmConfig,
-  setAutoJpmConfig,
-  getAutoJpmStorageDir,
-};
+
+
+
+
+
+
+
+exports.initAutoJpmScheduler = initAutoJpmScheduler; exports.startAutoJpmScheduler = startAutoJpmScheduler; exports.stopAutoJpmScheduler = stopAutoJpmScheduler; exports.getAutoJpmConfig = getAutoJpmConfig; exports.setAutoJpmConfig = setAutoJpmConfig; exports.getAutoJpmStorageDir = getAutoJpmStorageDir;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

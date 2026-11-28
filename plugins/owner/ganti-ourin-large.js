@@ -1,6 +1,6 @@
-import fs from 'fs'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'ourin-large',
     alias: ['setourinlarge', 'gantiourinlarge'],
@@ -45,14 +45,14 @@ async function handler(m, { sock }) {
             'ourin-v10.jpg'
         ]
         
-        const assetsDir = path.join(process.cwd(), 'assets', 'images')
-        if (!fs.existsSync(assetsDir)) {
-            fs.mkdirSync(assetsDir, { recursive: true })
+        const assetsDir = _path2.default.join(process.cwd(), 'assets', 'images')
+        if (!_fs2.default.existsSync(assetsDir)) {
+            _fs2.default.mkdirSync(assetsDir, { recursive: true })
         }
         
         for (const imgName of targetImages) {
-            const targetPath = path.join(assetsDir, imgName)
-            fs.writeFileSync(targetPath, buffer)
+            const targetPath = _path2.default.join(assetsDir, imgName)
+            _fs2.default.writeFileSync(targetPath, buffer)
         }
         
         await m.react('✅')
@@ -60,8 +60,12 @@ async function handler(m, { sock }) {
         
     } catch (error) {
         await m.react('☢')
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

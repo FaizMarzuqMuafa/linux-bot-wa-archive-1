@@ -1,30 +1,30 @@
-import QRCode from "qrcode";
-import path from "path";
-import fs from "fs";
-import { saluranCtx } from "./ourin-context.js";
-import {
-  delay,
-  DisconnectReason,
-  jidNormalizedUser,
-  useMultiFileAuthState,
-} from "ourin";
-import { logger } from "./ourin-logger.js";
-import { addJadibotOwner } from "./ourin-jadibot-database.js";
-import { extendSocket } from "./ourin-socket.js";
-import { getAssetBuffer } from "./ourin-asset-manager.js";
-const JADIBOT_AUTH_FOLDER = path.join(process.cwd(), "session", "jadibot");
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; } async function _asyncOptionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = await fn(value); } else if (op === 'call' || op === 'optionalCall') { value = await fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _qrcode = require('qrcode'); var _qrcode2 = _interopRequireDefault(_qrcode);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _ourincontextjs = require('./ourin-context.js');
+
+
+
+
+
+var _ourin = require('ourin');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _ourinjadibotdatabasejs = require('./ourin-jadibot-database.js');
+var _ourinsocketjs = require('./ourin-socket.js');
+var _ourinassetmanagerjs = require('./ourin-asset-manager.js');
+const JADIBOT_AUTH_FOLDER = _path2.default.join(process.cwd(), "session", "jadibot");
 const jadibotSessions = new Map();
 const reconnectAttempts = new Map();
 const MAX_RECONNECT_ATTEMPTS = 3;
 const RECONNECT_INTERVAL = 5000;
 
-if (!fs.existsSync(JADIBOT_AUTH_FOLDER)) {
-  fs.mkdirSync(JADIBOT_AUTH_FOLDER, { recursive: true });
+if (!_fs2.default.existsSync(JADIBOT_AUTH_FOLDER)) {
+  _fs2.default.mkdirSync(JADIBOT_AUTH_FOLDER, { recursive: true });
 }
 
 function getJadibotAuthPath(jid) {
   const id = jid.replace(/@.+/g, "");
-  return path.join(JADIBOT_AUTH_FOLDER, id);
+  return _path2.default.join(JADIBOT_AUTH_FOLDER, id);
 }
 
 function isJadibotActive(jid) {
@@ -42,12 +42,12 @@ function getActiveJadibots() {
 
 function getAllJadibotSessions() {
   const sessions = [];
-  if (!fs.existsSync(JADIBOT_AUTH_FOLDER)) return sessions;
+  if (!_fs2.default.existsSync(JADIBOT_AUTH_FOLDER)) return sessions;
 
-  const dirs = fs.readdirSync(JADIBOT_AUTH_FOLDER);
+  const dirs = _fs2.default.readdirSync(JADIBOT_AUTH_FOLDER);
   for (const dir of dirs) {
-    const credsPath = path.join(JADIBOT_AUTH_FOLDER, dir, "creds.json");
-    if (fs.existsSync(credsPath)) {
+    const credsPath = _path2.default.join(JADIBOT_AUTH_FOLDER, dir, "creds.json");
+    if (_fs2.default.existsSync(credsPath)) {
       sessions.push({
         id: dir,
         jid: dir + "@s.whatsapp.net",
@@ -67,11 +67,11 @@ function createJadibotStore() {
     bind(ev) {
       ev.on("messages.upsert", ({ messages }) => {
         for (const msg of messages || []) {
-          const jid = msg.key?.remoteJid;
+          const jid = _optionalChain([msg, 'access', _ => _.key, 'optionalAccess', _2 => _2.remoteJid]);
           if (!jid) continue;
           if (!this.messages.has(jid)) this.messages.set(jid, new Map());
           const chat = this.messages.get(jid);
-          if (msg.key?.id) {
+          if (_optionalChain([msg, 'access', _3 => _3.key, 'optionalAccess', _4 => _4.id])) {
             chat.set(msg.key.id, msg);
             if (chat.size > 200) {
               const keys = [...chat.keys()];
@@ -106,7 +106,7 @@ function createJadibotStore() {
       });
     },
     async loadMessage(jid, id) {
-      return this.messages.get(jid)?.get(id) || undefined;
+      return _optionalChain([this, 'access', _5 => _5.messages, 'access', _6 => _6.get, 'call', _7 => _7(jid), 'optionalAccess', _8 => _8.get, 'call', _9 => _9(id)]) || undefined;
     },
   };
 }
@@ -239,8 +239,8 @@ const CONNECTION_CLOSED_REASONS = [
 ];
 
 function parseDisconnectError(lastDisconnect) {
-  const statusCode = lastDisconnect?.error?.output?.statusCode;
-  const errorMessage = lastDisconnect?.error?.message || "Unknown error";
+  const statusCode = _optionalChain([lastDisconnect, 'optionalAccess', _10 => _10.error, 'optionalAccess', _11 => _11.output, 'optionalAccess', _12 => _12.statusCode]);
+  const errorMessage = _optionalChain([lastDisconnect, 'optionalAccess', _13 => _13.error, 'optionalAccess', _14 => _14.message]) || "Unknown error";
 
   if (statusCode && ERROR_MESSAGES[statusCode]) {
     return {
@@ -275,9 +275,9 @@ function isSocketAlive(sock) {
   try {
     if (!sock) return false;
     if (sock.ws && sock.ws.readyState === 1) return true;
-    if (sock.user?.id) return true;
+    if (_optionalChain([sock, 'access', _15 => _15.user, 'optionalAccess', _16 => _16.id])) return true;
     return false;
-  } catch {
+  } catch (e2) {
     return false;
   }
 }
@@ -287,7 +287,7 @@ async function safeSend(sock, jid, content, options = {}) {
     if (!jid) return null;
     if (!isSocketAlive(sock)) return null;
     return await sock.sendMessage(jid, content, options);
-  } catch {
+  } catch (e3) {
     return null;
   }
 }
@@ -317,19 +317,19 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     throw new Error("Jadibot sudah aktif untuk nomor ini!");
   }
 
-  if (!fs.existsSync(authPath)) {
-    fs.mkdirSync(authPath, { recursive: true });
+  if (!_fs2.default.existsSync(authPath)) {
+    _fs2.default.mkdirSync(authPath, { recursive: true });
   }
 
-  const { state, saveCreds } = await useMultiFileAuthState(authPath);
+  const { state, saveCreds } = await _ourin.useMultiFileAuthState.call(void 0, authPath);
 
   const {
     default: makeWASocket,
     fetchLatestBaileysVersion,
     makeCacheableSignalKeyStore,
-  } = await import("ourin");
+  } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
   const { version } = await fetchLatestBaileysVersion();
-  const pinoModule = await import("pino");
+  const pinoModule = await Promise.resolve().then(() => _interopRequireWildcard(require("pino")));
   const pinoLogger = pinoModule.default({ level: "silent" });
   const childStore = createJadibotStore();
   const groupMetadataCache = new Map();
@@ -351,7 +351,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     keepAliveIntervalMs: 10000,
     retryRequestDelayMs: 150,
     getMessage: async (key) => {
-      return (await childStore.loadMessage(key.remoteJid, key.id))?.message;
+      return await _asyncOptionalChain([(await childStore.loadMessage(key.remoteJid, key.id)), 'optionalAccess', async _17 => _17.message]);
     },
     cachedGroupMetadata: async (jid) => {
       const cached = groupMetadataCache.get(jid);
@@ -360,7 +360,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
         const fresh = await childSock.groupMetadata(jid);
         groupMetadataCache.set(jid, fresh);
         return fresh;
-      } catch {
+      } catch (e4) {
         return undefined;
       }
     },
@@ -372,7 +372,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
 
   childStore.bind(childSock.ev);
   childSock.store = childStore;
-  await extendSocket(childSock);
+  await _ourinsocketjs.extendSocket.call(void 0, childSock);
 
   let qrCount = 0;
   let lastQRMsg = null;
@@ -387,33 +387,33 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     if (qr && !usePairing) {
       qrCount++;
       if (qrCount > 3) {
-        await safeSend(sock, m?.chat, {
+        await safeSend(sock, _optionalChain([m, 'optionalAccess', _18 => _18.chat]), {
           text: "❌ QR Code expired! Silakan coba lagi.",
         });
-        if (lastQRMsg?.key) {
-          await safeSend(sock, m?.chat, { delete: lastQRMsg.key });
+        if (_optionalChain([lastQRMsg, 'optionalAccess', _19 => _19.key])) {
+          await safeSend(sock, _optionalChain([m, 'optionalAccess', _20 => _20.chat]), { delete: lastQRMsg.key });
         }
         jadibotSessions.delete(id);
         reconnectAttempts.delete(id);
         try {
           childSock.ws.close();
-        } catch { }
+        } catch (e5) { }
         return;
       }
 
       try {
-        const qrBuffer = await QRCode.toBuffer(qr, {
+        const qrBuffer = await _qrcode2.default.toBuffer(qr, {
           scale: 8,
           margin: 4,
           width: 256,
           color: { dark: "#000000ff", light: "#ffffffff" },
         });
 
-        if (lastQRMsg?.key) {
-          await safeSend(sock, m?.chat, { delete: lastQRMsg.key });
+        if (_optionalChain([lastQRMsg, 'optionalAccess', _21 => _21.key])) {
+          await safeSend(sock, _optionalChain([m, 'optionalAccess', _22 => _22.chat]), { delete: lastQRMsg.key });
         }
 
-        if (!m?.chat) return;
+        if (!_optionalChain([m, 'optionalAccess', _23 => _23.chat])) return;
         lastQRMsg = await sock.sendMessage(
           m.chat,
           {
@@ -427,20 +427,20 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
           { quoted: m },
         );
       } catch (e) {
-        logger.error("Jadibot", "Failed to send QR: " + e.message);
+        _ourinloggerjs.logger.error("Jadibot", "Failed to send QR: " + e.message);
       }
     }
 
     if (connection === "open") {
-      logger.info("Jadibot", `Connected: ${id}`);
+      _ourinloggerjs.logger.info("Jadibot", `Connected: ${id}`);
 
       reconnectAttempts.delete(id);
 
       jadibotSessions.set(id, {
         sock: childSock,
-        jid: childSock.user?.jid || userJid,
+        jid: _optionalChain([childSock, 'access', _24 => _24.user, 'optionalAccess', _25 => _25.jid]) || userJid,
         startedAt: Date.now(),
-        ownerJid: m?.sender || userJid,
+        ownerJid: _optionalChain([m, 'optionalAccess', _26 => _26.sender]) || userJid,
         status: "connected",
         connectionReady: true,
         pendingMessages: [],
@@ -451,7 +451,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
           if (!isSocketAlive(childSock)) {
             clearInterval(heartbeatInterval);
           }
-        } catch { }
+        } catch (e6) { }
       }, 30000);
 
       const session = jadibotSessions.get(id);
@@ -461,9 +461,9 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
 
       childSock.sendPresenceUpdate("available").catch(() => { });
 
-      addJadibotOwner(id, m?.sender || userJid);
+      _ourinjadibotdatabasejs.addJadibotOwner.call(void 0, id, _optionalChain([m, 'optionalAccess', _27 => _27.sender]) || userJid);
 
-      if (m?.chat) {
+      if (_optionalChain([m, 'optionalAccess', _28 => _28.chat])) {
         sock
           .sendMessage(m.chat, {
             text:
@@ -476,14 +476,14 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
             mentions: [userJid],
           })
           .catch((e) => {
-            logger.error(
+            _ourinloggerjs.logger.error(
               "Jadibot",
               `Failed to send connected notification: ${e.message}`,
             );
           });
       }
 
-      if (lastQRMsg?.key && m?.chat) {
+      if (_optionalChain([lastQRMsg, 'optionalAccess', _29 => _29.key]) && _optionalChain([m, 'optionalAccess', _30 => _30.chat])) {
         safeSend(sock, m.chat, { delete: lastQRMsg.key }).catch(() => { });
       }
     }
@@ -491,13 +491,13 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     if (connection === "close") {
       const errorInfo = parseDisconnectError(lastDisconnect);
 
-      logger.info(
+      _ourinloggerjs.logger.info(
         "Jadibot",
         `Disconnected: ${id}, code: ${errorInfo.code}, reason: ${errorInfo.reason}`,
       );
 
       const session = jadibotSessions.get(id);
-      if (session?.heartbeatInterval) {
+      if (_optionalChain([session, 'optionalAccess', _31 => _31.heartbeatInterval])) {
         clearInterval(session.heartbeatInterval);
       }
 
@@ -509,23 +509,23 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
 
         if (errorInfo.fatal) {
           try {
-            if (fs.existsSync(authPath)) {
-              fs.rmSync(authPath, { recursive: true, force: true });
+            if (_fs2.default.existsSync(authPath)) {
+              _fs2.default.rmSync(authPath, { recursive: true, force: true });
             }
-          } catch { }
+          } catch (e7) { }
         }
 
         let statusEmoji = "❌";
-        if (errorInfo.code === 403 || errorInfo.reason?.includes("banned")) {
+        if (errorInfo.code === 403 || _optionalChain([errorInfo, 'access', _32 => _32.reason, 'optionalAccess', _33 => _33.includes, 'call', _34 => _34("banned")])) {
           statusEmoji = "🚫";
         } else if (
           errorInfo.code === 406 ||
-          errorInfo.reason?.includes("dibatasi")
+          _optionalChain([errorInfo, 'access', _35 => _35.reason, 'optionalAccess', _36 => _36.includes, 'call', _37 => _37("dibatasi")])
         ) {
           statusEmoji = "⚠️";
         }
 
-        await safeSend(sock, m?.chat, {
+        await safeSend(sock, _optionalChain([m, 'optionalAccess', _38 => _38.chat]), {
           text:
             `${statusEmoji} *ᴊᴀᴅɪʙᴏᴛ ᴅɪsᴄᴏɴɴᴇᴄᴛᴇᴅ*\n\n` +
             `> 📱 Nomor: *@${id}*\n` +
@@ -540,7 +540,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
       } else {
         reconnectAttempts.set(id, attempts + 1);
 
-        await safeSend(sock, m?.chat, {
+        await safeSend(sock, _optionalChain([m, 'optionalAccess', _39 => _39.chat]), {
           text:
             `🔄 *ᴊᴀᴅɪʙᴏᴛ ʀᴇᴄᴏɴɴᴇᴄᴛɪɴɢ...*\n\n` +
             `> 📱 Nomor: *@${id}*\n` +
@@ -552,7 +552,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
 
         setTimeout(() => {
           startJadibot(sock, m, userJid, false).catch((e) => {
-            logger.error("Jadibot", `Reconnect failed for ${id}: ${e.message}`);
+            _ourinloggerjs.logger.error("Jadibot", `Reconnect failed for ${id}: ${e.message}`);
             jadibotSessions.delete(id);
             reconnectAttempts.delete(id);
           });
@@ -566,7 +566,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
   childSock.ev.on("messages.upsert", async ({ messages, type }) => {
     if (!childSock.user || !childSock.user.id) {
       childSock.user = {
-        id: jidNormalizedUser(id),
+        id: _ourin.jidNormalizedUser.call(void 0, id),
         name: "Jadibot",
       };
     }
@@ -576,7 +576,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     for (const msg of messages) {
       if (!msg.message) continue;
 
-      const msgId = msg.key?.id;
+      const msgId = _optionalChain([msg, 'access', _40 => _40.key, 'optionalAccess', _41 => _41.id]);
       if (msgId && processedMessages.has(msgId)) continue;
       if (msgId) processedMessages.set(msgId, Date.now());
 
@@ -622,23 +622,23 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
       }
 
       try {
-        const { messageHandler } = await import("../handler.js");
+        const { messageHandler } = await Promise.resolve().then(() => _interopRequireWildcard(require("../handler.js")));
         await messageHandler(msg, childSock, {
           isJadibot: true,
           jadibotId: id,
         });
       } catch (e) {
         if (
-          e.message?.includes("Connection Closed") ||
-          e.message?.includes("428")
+          _optionalChain([e, 'access', _42 => _42.message, 'optionalAccess', _43 => _43.includes, 'call', _44 => _44("Connection Closed")]) ||
+          _optionalChain([e, 'access', _45 => _45.message, 'optionalAccess', _46 => _46.includes, 'call', _47 => _47("428")])
         ) {
-          logger.info(
+          _ourinloggerjs.logger.info(
             "Jadibot",
             `${id} connection closed during handler, skipping`,
           );
           break;
         }
-        logger.error("Jadibot", `Handler error for ${id}: ${e.message}`);
+        _ourinloggerjs.logger.error("Jadibot", `Handler error for ${id}: ${e.message}`);
       }
     }
 
@@ -648,19 +648,19 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
     }
   });
 
-  if (usePairing && !state.creds?.registered) {
+  if (usePairing && !_optionalChain([state, 'access', _48 => _48.creds, 'optionalAccess', _49 => _49.registered])) {
     try {
-      await delay(3000);
+      await _ourin.delay.call(void 0, 3000);
       pairingCode = await childSock.requestPairingCode(id);
-      pairingCode = pairingCode.match(/.{1,4}/g)?.join("-") || pairingCode;
+      pairingCode = _optionalChain([pairingCode, 'access', _50 => _50.match, 'call', _51 => _51(/.{1,4}/g), 'optionalAccess', _52 => _52.join, 'call', _53 => _53("-")]) || pairingCode;
 
       if (m && m.chat) {
         let thumbnail = null;
         try {
-          if (!!getAssetBuffer("ourin2")) {
-            thumbnail = getAssetBuffer("ourin2");
+          if (!!_ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2")) {
+            thumbnail = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2");
           }
-        } catch { }
+        } catch (e8) { }
 
         await sock.sendMessage(
           m.chat,
@@ -672,7 +672,7 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
               `\`\`\`${pairingCode}\`\`\`\n\n` +
               `> 🕕 Kode berlaku beberapa menit\n` +
               `> ⚠️ Jangan bagikan kode ini ke siapapun`,
-            contextInfo: saluranCtx(),
+            contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
             interactiveButtons: [
               {
                 name: "cta_copy",
@@ -686,37 +686,37 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
           { quoted: m },
         );
       } else {
-        logger.info("Jadibot", `Pairing Code for ${id}: ${pairingCode}`);
+        _ourinloggerjs.logger.info("Jadibot", `Pairing Code for ${id}: ${pairingCode}`);
       }
     } catch (e) {
-      logger.error("Jadibot", "Failed to get pairing code: " + e.message);
+      _ourinloggerjs.logger.error("Jadibot", "Failed to get pairing code: " + e.message);
 
       let errorMsg = "Gagal mendapatkan pairing code";
       if (
-        e.message?.includes("rate") ||
-        e.message?.includes("limit") ||
-        e.message?.includes("428")
+        _optionalChain([e, 'access', _54 => _54.message, 'optionalAccess', _55 => _55.includes, 'call', _56 => _56("rate")]) ||
+        _optionalChain([e, 'access', _57 => _57.message, 'optionalAccess', _58 => _58.includes, 'call', _59 => _59("limit")]) ||
+        _optionalChain([e, 'access', _60 => _60.message, 'optionalAccess', _61 => _61.includes, 'call', _62 => _62("428")])
       ) {
         errorMsg = "Rate limited! Tunggu 5-10 menit.";
       } else if (
-        e.message?.includes("banned") ||
-        e.message?.includes("blocked")
+        _optionalChain([e, 'access', _63 => _63.message, 'optionalAccess', _64 => _64.includes, 'call', _65 => _65("banned")]) ||
+        _optionalChain([e, 'access', _66 => _66.message, 'optionalAccess', _67 => _67.includes, 'call', _68 => _68("blocked")])
       ) {
         errorMsg = "Nomor mungkin dibanned WhatsApp.";
       } else if (
-        e.message?.includes("Connection Closed") ||
-        e.message?.includes("closed")
+        _optionalChain([e, 'access', _69 => _69.message, 'optionalAccess', _70 => _70.includes, 'call', _71 => _71("Connection Closed")]) ||
+        _optionalChain([e, 'access', _72 => _72.message, 'optionalAccess', _73 => _73.includes, 'call', _74 => _74("closed")])
       ) {
         errorMsg = "Koneksi terputus. Coba lagi.";
       }
 
-      await safeSend(sock, m?.chat, {
+      await safeSend(sock, _optionalChain([m, 'optionalAccess', _75 => _75.chat]), {
         text: `❌ *ᴊᴀᴅɪʙᴏᴛ ɢᴀɢᴀʟ*\n\n> ${errorMsg}`,
       });
 
       try {
-        childSock.end?.();
-      } catch { }
+        _optionalChain([childSock, 'access', _76 => _76.end, 'optionalCall', _77 => _77()]);
+      } catch (e9) { }
       jadibotSessions.delete(id);
       reconnectAttempts.delete(id);
       throw new Error(errorMsg);
@@ -737,7 +737,7 @@ async function stopJadibot(jid, deleteSession = false) {
       }
       session.sock.ev.removeAllListeners();
       session.sock.ws.close();
-    } catch { }
+    } catch (e10) { }
     jadibotSessions.delete(id);
   }
 
@@ -745,8 +745,8 @@ async function stopJadibot(jid, deleteSession = false) {
 
   if (deleteSession) {
     const authPath = getJadibotAuthPath(jid);
-    if (fs.existsSync(authPath)) {
-      fs.rmSync(authPath, { recursive: true, force: true });
+    if (_fs2.default.existsSync(authPath)) {
+      _fs2.default.rmSync(authPath, { recursive: true, force: true });
     }
   }
 
@@ -762,7 +762,7 @@ async function stopAllJadibots() {
       }
       session.sock.ev.removeAllListeners();
       session.sock.ws.close();
-    } catch { }
+    } catch (e11) { }
     stopped.push(id);
   }
   jadibotSessions.clear();
@@ -773,16 +773,16 @@ async function stopAllJadibots() {
 async function restartJadibotSession(sock, sessionId) {
   const userJid = sessionId + "@s.whatsapp.net";
   try {
-    logger.info("Jadibot", `Restoring session: ${sessionId}`);
+    _ourinloggerjs.logger.info("Jadibot", `Restoring session: ${sessionId}`);
 
-    const dbPath = path.join(JADIBOT_AUTH_FOLDER, sessionId, "data.json");
+    const dbPath = _path2.default.join(JADIBOT_AUTH_FOLDER, sessionId, "data.json");
     let ownerJid = userJid;
     try {
-      if (fs.existsSync(dbPath)) {
-        const data = JSON.parse(fs.readFileSync(dbPath, "utf8"));
-        if (data.owners?.[0]) ownerJid = data.owners[0] + "@s.whatsapp.net";
+      if (_fs2.default.existsSync(dbPath)) {
+        const data = JSON.parse(_fs2.default.readFileSync(dbPath, "utf8"));
+        if (_optionalChain([data, 'access', _78 => _78.owners, 'optionalAccess', _79 => _79[0]])) ownerJid = data.owners[0] + "@s.whatsapp.net";
       }
-    } catch { }
+    } catch (e12) { }
 
     const mockM = {
       chat: ownerJid,
@@ -800,7 +800,7 @@ async function restartJadibotSession(sock, sessionId) {
     };
     await startJadibot(sock, mockM, userJid, false);
   } catch (e) {
-    logger.error("Jadibot", `Failed to restore ${sessionId}: ${e.message}`);
+    _ourinloggerjs.logger.error("Jadibot", `Failed to restore ${sessionId}: ${e.message}`);
   }
 }
 
@@ -819,18 +819,27 @@ function getJadibotStatus(jid) {
   };
 }
 
-export {
-  JADIBOT_AUTH_FOLDER,
-  jadibotSessions,
-  getJadibotAuthPath,
-  isJadibotActive,
-  getActiveJadibots,
-  getAllJadibotSessions,
-  startJadibot,
-  stopJadibot,
-  stopAllJadibots,
-  restartJadibotSession,
-  getJadibotStatus,
-  isSocketAlive,
-  safeSend,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.JADIBOT_AUTH_FOLDER = JADIBOT_AUTH_FOLDER; exports.jadibotSessions = jadibotSessions; exports.getJadibotAuthPath = getJadibotAuthPath; exports.isJadibotActive = isJadibotActive; exports.getActiveJadibots = getActiveJadibots; exports.getAllJadibotSessions = getAllJadibotSessions; exports.startJadibot = startJadibot; exports.stopJadibot = stopJadibot; exports.stopAllJadibots = stopAllJadibots; exports.restartJadibotSession = restartJadibotSession; exports.getJadibotStatus = getJadibotStatus; exports.isSocketAlive = isSocketAlive; exports.safeSend = safeSend;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,10 +1,10 @@
-import sharp from 'sharp'
-import fs from 'fs'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
-import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
-import ffmpeg from 'fluent-ffmpeg'
-ffmpeg.setFfmpegPath(ffmpegInstaller.path)
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ffmpeg = require('@ffmpeg-installer/ffmpeg'); var _ffmpeg2 = _interopRequireDefault(_ffmpeg);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+_fluentffmpeg2.default.setFfmpegPath(_ffmpeg2.default.path)
 
 const pluginConfig = {
     name: 'tovideo',
@@ -28,30 +28,30 @@ function isAnimatedWebp(buffer) {
 }
 
 function getTempDir() {
-    const tmpDir = path.join(process.cwd(), 'tmp')
-    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true })
+    const tmpDir = _path2.default.join(process.cwd(), 'tmp')
+    if (!_fs2.default.existsSync(tmpDir)) _fs2.default.mkdirSync(tmpDir, { recursive: true })
     return tmpDir
 }
 
 async function webpToGif(buffer) {
 
-    const meta = await sharp(buffer).metadata()
+    const meta = await _sharp2.default.call(void 0, buffer).metadata()
     if (!meta.pages || meta.pages <= 1) return null
-    return sharp(buffer, { animated: true, pages: -1 }).gif({ loop: 0 }).toBuffer()
+    return _sharp2.default.call(void 0, buffer, { animated: true, pages: -1 }).gif({ loop: 0 }).toBuffer()
 }
 
 function gifToMp4(gifBuffer) {
     return new Promise((resolve, reject) => {
         const tmpDir = getTempDir()
         const ts = Date.now()
-        const inputPath = path.join(tmpDir, `gif_${ts}.gif`)
-        const outputPath = path.join(tmpDir, `vid_${ts}.mp4`)
+        const inputPath = _path2.default.join(tmpDir, `gif_${ts}.gif`)
+        const outputPath = _path2.default.join(tmpDir, `vid_${ts}.mp4`)
 
-        fs.writeFileSync(inputPath, gifBuffer)
+        _fs2.default.writeFileSync(inputPath, gifBuffer)
 
         const cleanup = () => {
-            try { if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath) } catch {}
-            try { if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath) } catch {}
+            try { if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath) } catch (e) {}
+            try { if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath) } catch (e2) {}
         }
 
         const timeout = setTimeout(() => {
@@ -59,7 +59,7 @@ function gifToMp4(gifBuffer) {
             reject(new Error('Conversion timeout'))
         }, 60000)
 
-        ffmpeg(inputPath)
+        _fluentffmpeg2.default.call(void 0, inputPath)
             .inputOptions(['-y'])
             .outputOptions([
                 '-movflags', 'faststart',
@@ -74,11 +74,11 @@ function gifToMp4(gifBuffer) {
             .on('end', () => {
                 clearTimeout(timeout)
                 try {
-                    if (!fs.existsSync(outputPath) || fs.statSync(outputPath).size < 100) {
+                    if (!_fs2.default.existsSync(outputPath) || _fs2.default.statSync(outputPath).size < 100) {
                         cleanup()
                         return reject(new Error('Output file empty'))
                     }
-                    const mp4Buffer = fs.readFileSync(outputPath)
+                    const mp4Buffer = _fs2.default.readFileSync(outputPath)
                     cleanup()
                     resolve(mp4Buffer)
                 } catch (err) {
@@ -97,12 +97,12 @@ function gifToMp4(gifBuffer) {
 
 async function handler(m, { sock }) {
     let downloadFn = null
-    const selfIsSticker = m.isSticker || m.type === 'stickerMessage' || m.message?.stickerMessage
+    const selfIsSticker = m.isSticker || m.type === 'stickerMessage' || _optionalChain([m, 'access', _ => _.message, 'optionalAccess', _2 => _2.stickerMessage])
     const quotedIsSticker = m.quoted && (
         m.quoted.isSticker ||
         m.quoted.type === 'stickerMessage' ||
         m.quoted.mtype === 'stickerMessage' ||
-        m.quoted.message?.stickerMessage
+        _optionalChain([m, 'access', _3 => _3.quoted, 'access', _4 => _4.message, 'optionalAccess', _5 => _5.stickerMessage])
     )
 
     if (selfIsSticker) {
@@ -135,7 +135,7 @@ async function handler(m, { sock }) {
 
         if (!animated) {
 
-            const pngBuffer = await sharp(buffer).png().toBuffer()
+            const pngBuffer = await _sharp2.default.call(void 0, buffer).png().toBuffer()
             await sock.sendMessage(m.chat, {
                 image: pngBuffer,
                 caption: `✅ *ʙᴇʀʜᴀsɪʟ*\n\n> Sticker statis → gambar`
@@ -164,8 +164,12 @@ async function handler(m, { sock }) {
     } catch (error) {
         console.error('[ToVideo] Error:', error.message)
         await m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

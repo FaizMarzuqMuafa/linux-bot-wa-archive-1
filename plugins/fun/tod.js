@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: ["tod", "spin", "putarbotol"],
@@ -84,8 +84,13 @@ async function handler(m, { sock }) {
     }
   } catch (error) {
     console.error("[ToD Plugin Error]", error);
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

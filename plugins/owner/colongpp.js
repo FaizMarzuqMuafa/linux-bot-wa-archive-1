@@ -1,9 +1,9 @@
-import * as _canvas from '@napi-rs/canvas'
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _canvas2 = require('@napi-rs/canvas'); var _canvas = _interopRequireWildcard(_canvas2);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "colongpp",
   alias: ["stealpp", "malingpp", "ambilpp"],
@@ -30,7 +30,7 @@ async function resizeForPP(buffer) {
   return canvas.toBuffer("image/jpeg");
 }
 async function handler(m, { sock }) {
-  const targetJid = m.quoted?.sender || m.mentions?.[0];
+  const targetJid = _optionalChain([m, 'access', _ => _.quoted, 'optionalAccess', _2 => _2.sender]) || _optionalChain([m, 'access', _3 => _3.mentions, 'optionalAccess', _4 => _4[0]]);
   console.log(targetJid);
   if (!targetJid) {
     return m.reply(
@@ -46,13 +46,13 @@ async function handler(m, { sock }) {
     let source = "profil";
     try {
       const ppUrl = await sock.profilePictureUrl(targetJid, "image");
-      const res = await axios.get(ppUrl, {
+      const res = await _axios2.default.get(ppUrl, {
         responseType: "arraybuffer",
         timeout: 15000,
       });
       ppBuffer = Buffer.from(res.data);
-    } catch {
-      const res = await axios.get(FALLBACK_PP, {
+    } catch (e) {
+      const res = await _axios2.default.get(FALLBACK_PP, {
         responseType: "arraybuffer",
         timeout: 15000,
       });
@@ -60,7 +60,7 @@ async function handler(m, { sock }) {
       source = "default (target tidak punya PP)";
     }
     const processed = await resizeForPP(ppBuffer);
-    const botJid = sock.user?.id;
+    const botJid = _optionalChain([sock, 'access', _5 => _5.user, 'optionalAccess', _6 => _6.id]);
     await sock.updateProfilePicture(botJid, processed);
     const targetNumber = targetJid.split("@")[0];
     await m.react("✅");
@@ -73,7 +73,12 @@ async function handler(m, { sock }) {
   } catch (err) {
     console.error("[ColongPP] Error:", err.message);
     await m.react("☢");
-    return m.reply(te(m.prefix, m.command, m.pushName));
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

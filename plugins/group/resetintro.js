@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { DEFAULT_INTRO } from './intro.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _introjs = require('./intro.js');
 const pluginConfig = {
     name: 'resetintro',
     alias: ['introdel', 'delintro', 'deleteintro'],
@@ -18,7 +18,7 @@ const pluginConfig = {
 }
 
 async function handler(m) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const groupData = db.getGroup(m.chat) || db.setGroup(m.chat)
     
     if (!groupData.intro) {
@@ -36,4 +36,8 @@ async function handler(m) {
     )
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

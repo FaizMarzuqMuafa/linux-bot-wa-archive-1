@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { getTimeGreeting } from "../../src/lib/ourin-formatter.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinformatterjs = require('../../src/lib/ourin-formatter.js');
 const pluginConfig = {
   name: "daily",
   alias: ["claim", "harian", "bonus"],
@@ -19,7 +19,7 @@ const pluginConfig = {
 const DAILY_COOLDOWN = 24 * 60 * 60 * 1000;
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.cooldowns) user.cooldowns = {};
@@ -49,7 +49,7 @@ async function handler(m, { sock }) {
   user.cooldowns.daily = now;
   db.save();
 
-  const greeting = getTimeGreeting();
+  const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
 
   let txt = `🎉 *ᴅᴀɪʟʏ ᴄʟᴀɪᴍ sᴜᴋsᴇs*\n`;
   txt += `> ${greeting}, @${m.sender.split("@")[0]}\n\n`;
@@ -63,4 +63,9 @@ async function handler(m, { sock }) {
   await m.reply(txt, { mentions: [m.sender] });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

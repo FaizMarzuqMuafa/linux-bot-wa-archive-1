@@ -1,5 +1,5 @@
-import crypto from "crypto";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "videotranscribe",
@@ -25,7 +25,7 @@ const HEADERS = {
 };
 
 function makeTrackId() {
-  return `${crypto.randomUUID()}_${Date.now()}`;
+  return `${_crypto2.default.randomUUID()}_${Date.now()}`;
 }
 
 function msToTime(ms = 0) {
@@ -37,7 +37,7 @@ function msToTime(ms = 0) {
 
 function joinTranscript(items = []) {
   return items
-    .map((item) => item?.text || "")
+    .map((item) => _optionalChain([item, 'optionalAccess', _ => _.text]) || "")
     .filter(Boolean)
     .join(" ")
     .replace(/\s+/g, " ")
@@ -45,20 +45,20 @@ function joinTranscript(items = []) {
 }
 
 function cleanResult(input, json) {
-  const data = Array.isArray(json?.data) ? json.data : [];
-  if (json?.code !== 200 || data.length === 0) {
+  const data = Array.isArray(_optionalChain([json, 'optionalAccess', _2 => _2.data])) ? json.data : [];
+  if (_optionalChain([json, 'optionalAccess', _3 => _3.code]) !== 200 || data.length === 0) {
     return {
       status: false,
-      code: json?.code || 500,
-      message: json?.msg || json?.message || "Transcript tidak ditemukan",
+      code: _optionalChain([json, 'optionalAccess', _4 => _4.code]) || 500,
+      message: _optionalChain([json, 'optionalAccess', _5 => _5.msg]) || _optionalChain([json, 'optionalAccess', _6 => _6.message]) || "Transcript tidak ditemukan",
     };
   }
-  const title = data.find((item) => item?.videoTitle)?.videoTitle || "No title";
+  const title = _optionalChain([data, 'access', _7 => _7.find, 'call', _8 => _8((item) => _optionalChain([item, 'optionalAccess', _9 => _9.videoTitle])), 'optionalAccess', _10 => _10.videoTitle]) || "No title";
   const segments = data.map((item, index) => ({
     index: index + 1,
-    startMs: item?.duration ?? null,
-    start: msToTime(item?.duration || 0),
-    text: item?.text || "",
+    startMs: _nullishCoalesce(_optionalChain([item, 'optionalAccess', _11 => _11.duration]), () => ( null)),
+    start: msToTime(_optionalChain([item, 'optionalAccess', _12 => _12.duration]) || 0),
+    text: _optionalChain([item, 'optionalAccess', _13 => _13.text]) || "",
   }));
   return {
     status: true,
@@ -87,7 +87,7 @@ async function transcriber(url, language = DEFAULT_LANG) {
   let json;
   try {
     json = JSON.parse(text);
-  } catch {
+  } catch (e) {
     throw new Error("Response bukan JSON: " + text.slice(0, 200));
   }
   const result = cleanResult(url, json);
@@ -129,4 +129,9 @@ async function handler(m, { args }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

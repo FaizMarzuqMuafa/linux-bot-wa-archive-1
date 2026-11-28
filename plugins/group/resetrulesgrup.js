@@ -1,4 +1,4 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
     name: 'resetrulesgrup',
     alias: ['resetgrouprules'],
@@ -17,7 +17,7 @@ const pluginConfig = {
 }
 
 function handler(m) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     
     db.setGroup(m.chat, { groupRules: null })
     
@@ -28,4 +28,8 @@ function handler(m) {
     )
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

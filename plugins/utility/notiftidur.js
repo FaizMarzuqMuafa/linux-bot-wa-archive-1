@@ -1,4 +1,4 @@
-import { setNotifTidur, toggleNotif, getNotif, deleteNotif, parseJadwal } from '../../src/lib/ourin-notif-scheduler.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinnotifschedulerjs = require('../../src/lib/ourin-notif-scheduler.js');
 
 const pluginConfig = {
     name: 'notiftidur',
@@ -18,11 +18,11 @@ const pluginConfig = {
 
 function handler(m) {
     const args = m.args || []
-    const sub = args[0]?.toLowerCase()
+    const sub = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
     const chatJid = m.chat
     const sender = m.sender
 
-    const existing = getNotif('tidur', sender, chatJid)
+    const existing = _ourinnotifschedulerjs.getNotif.call(void 0, 'tidur', sender, chatJid)
 
     if (!sub || !['on', 'off', 'edit'].includes(sub)) {
         const status = existing
@@ -51,17 +51,17 @@ function handler(m) {
         if (!existing) {
             return m.reply(`❌ *Belum ada pengingat tidur* yang aktif di chat ini`)
         }
-        toggleNotif('tidur', sender, chatJid, false)
+        _ourinnotifschedulerjs.toggleNotif.call(void 0, 'tidur', sender, chatJid, false)
         return m.reply(`✅ *Pengingat tidur dinonaktifkan* 🔕\n\n> Ketik \`${m.prefix}notiftidur on\` untuk mengaktifkan kembali`)
     }
 
     if (sub === 'on') {
-        if (existing?.enabled && args.length === 1) {
+        if (_optionalChain([existing, 'optionalAccess', _4 => _4.enabled]) && args.length === 1) {
             return m.reply(`⚠️ *Pengingat tidur sudah aktif!*\n\n⏰ Jadwal: ${existing.jadwal.map(j => `*${j}*`).join(', ')} WIB\n\n> Gunakan \`${m.prefix}notiftidur edit\` untuk mengubah jadwal`)
         }
 
         if (existing && args.length === 1) {
-            toggleNotif('tidur', sender, chatJid, true)
+            _ourinnotifschedulerjs.toggleNotif.call(void 0, 'tidur', sender, chatJid, true)
             return m.reply(`✅ *Pengingat tidur diaktifkan kembali!* 🔔\n\n⏰ Jadwal: ${existing.jadwal.map(j => `*${j}*`).join(', ')} WIB`)
         }
 
@@ -70,12 +70,12 @@ function handler(m) {
             return m.reply(`❌ *Masukkan jadwal tidur!*\n\n> Contoh: \`${m.prefix}notiftidur on 22.00\``)
         }
 
-        const jadwal = parseJadwal(timeInput)
+        const jadwal = _ourinnotifschedulerjs.parseJadwal.call(void 0, timeInput)
         if (jadwal.length === 0) {
             return m.reply(`❌ *Format jam salah!*\n\n> Gunakan format *HH.MM* atau *HH:MM*\n> Contoh: \`22.00\` atau \`23.30\``)
         }
 
-        setNotifTidur(sender, chatJid, jadwal)
+        _ourinnotifschedulerjs.setNotifTidur.call(void 0, sender, chatJid, jadwal)
 
         let reply = `✅ *Pengingat tidur aktif!* 🔔\n\n`
         reply += `⏰ *Jadwal:*\n`
@@ -97,12 +97,12 @@ function handler(m) {
             return m.reply(`❌ *Masukkan jadwal baru!*\n\n> Contoh: \`${m.prefix}notiftidur edit 23.00\``)
         }
 
-        const jadwal = parseJadwal(timeInput)
+        const jadwal = _ourinnotifschedulerjs.parseJadwal.call(void 0, timeInput)
         if (jadwal.length === 0) {
             return m.reply(`❌ *Format jam salah!*\n\n> Gunakan format *HH.MM* atau *HH:MM*\n> Contoh: \`23.00\` atau \`22.30\``)
         }
 
-        setNotifTidur(sender, chatJid, jadwal)
+        _ourinnotifschedulerjs.setNotifTidur.call(void 0, sender, chatJid, jadwal)
 
         let reply = `✅ *Jadwal tidur diperbarui!* ✏️\n\n`
         reply += `⏰ *Jadwal baru:*\n`
@@ -114,4 +114,9 @@ function handler(m) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

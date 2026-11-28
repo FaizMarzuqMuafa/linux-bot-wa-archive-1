@@ -1,8 +1,8 @@
-import axios from "axios";
-import FormData from "form-data";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import _sharp from 'sharp';
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
 
 const pluginConfig = {
   name: "hd2",
@@ -48,12 +48,12 @@ async function handler(m, { sock }) {
       return m.reply(`Maaf, sistem gagal mengunduh gambar yang kamu berikan. Silakan coba kirim ulang gambarnya!`);
     }
 
-    const form = new FormData();
+    const form = new (0, _formdata2.default)();
     form.append("image", buffer, { filename: "image.jpg", contentType: "image/jpeg" });
     form.append("type", "upscale");
     form.append("scale", "2");
 
-    const response = await axios.post("https://my.izuka-api.xyz/api/tools/imglarger", form, {
+    const response = await _axios2.default.post("https://my.izuka-api.xyz/api/tools/imglarger", form, {
       headers: form.getHeaders(),
       timeout: 60000
     });
@@ -66,7 +66,7 @@ async function handler(m, { sock }) {
 
     await m.react("✅");
 
-    const thumbBuffer = await _sharp(buffer).resize(50, 50).jpeg({ quality: 30 }).toBuffer();
+    const thumbBuffer = await _sharp3.default.call(void 0, buffer).resize(50, 50).jpeg({ quality: 30 }).toBuffer();
 
     await sock.sendMessage(
       m.chat,
@@ -74,7 +74,7 @@ async function handler(m, { sock }) {
         document: { url: data.result },
         mimetype: "image/jpeg",
         jpegThumbnail: thumbBuffer,
-        fileName: `HD_BY_${config.bot.name}.jpg`,
+        fileName: `HD_BY_${_configjs2.default.bot.name}.jpg`,
       },
       { quoted: m },
     );
@@ -82,8 +82,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[HD2 Plugin Error]", error);
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

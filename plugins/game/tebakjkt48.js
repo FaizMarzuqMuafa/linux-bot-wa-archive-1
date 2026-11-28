@@ -1,6 +1,6 @@
-import { games } from '../../src/lib/ourin-games.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ouringamesjs = require('../../src/lib/ourin-games.js');
 
-games.register('tebakjkt48', {
+_ouringamesjs.games.register('tebakjkt48', {
     alias: ['jkt48', 'jkt'],
     emoji: '🎀',
     title: 'TEBAK JKT48',
@@ -8,5 +8,10 @@ games.register('tebakjkt48', {
     hasImage: true
 })
 
-const { config: pluginConfig, handler, answerHandler } = games.createPlugin('tebakjkt48')
-export { pluginConfig as config, handler, answerHandler }
+const { config: pluginConfig, handler, answerHandler } = _ouringamesjs.games.createPlugin('tebakjkt48')
+exports.config = pluginConfig; exports.handler = handler; exports.answerHandler = answerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

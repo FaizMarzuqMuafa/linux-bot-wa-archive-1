@@ -1,6 +1,6 @@
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { drawBrat } from "../../src/lib/ourin-brat.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinbratjs = require('../../src/lib/ourin-brat.js');
 
 const pluginConfig = {
   name: "bratgreen",
@@ -27,7 +27,7 @@ async function handler(m, { sock }) {
   m.react("🕕");
 
   try {
-    const buffer = await drawBrat({
+    const buffer = await _ourinbratjs.drawBrat.call(void 0, {
       text,
       bgColor: "#8ACE00",
       width: 512,
@@ -43,14 +43,18 @@ async function handler(m, { sock }) {
     });
 
     await sock.sendImageAsSticker(m.chat, buffer, m, {
-      packname: config.sticker.packname,
-      author: config.sticker.author,
+      packname: _configjs2.default.sticker.packname,
+      author: _configjs2.default.sticker.author,
     });
     m.react("✅");
   } catch (error) {
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

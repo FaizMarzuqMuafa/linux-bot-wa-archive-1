@@ -1,4 +1,4 @@
-import axios from 'axios';
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
     name: 'stalkdc',
@@ -22,7 +22,7 @@ const ACTION = 'lookup';
 const RECAPTCHA_BASE = 'https://www.google.com/recaptcha/';
 const UA = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36';
 
-const gc = axios.create({
+const gc = _axios2.default.create({
   timeout: 20000,
   headers: {
     'user-agent': UA,
@@ -133,7 +133,7 @@ async function solveRecaptchaV3({ sitekey, url, action, hl = 'id', retries = 2 }
 }
 
 async function lookupUser(discordId, recaptchaToken) {
-  const res = await axios.post(
+  const res = await _axios2.default.post(
     `${BASE}/api/user/lookup`,
     new URLSearchParams({ id: discordId }).toString(),
     {
@@ -220,4 +220,9 @@ async function handler(m, { text, sock }) {
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

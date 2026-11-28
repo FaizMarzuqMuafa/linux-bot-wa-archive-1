@@ -1,41 +1,41 @@
-import axios from 'axios'
-import FormData from 'form-data'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
 
 const termaiKey = 'AIzaBj7z2z3xBjsk'
 const termaiDomain = 'https://c.termai.cc'
 
 async function uploadToTermai(buffer, filename = 'image.jpg') {
-  const form = new FormData()
+  const form = new (0, _formdata2.default)()
   form.append('file', buffer, { filename })
 
-  const response = await axios.post(`${termaiDomain}/api/upload?key=${termaiKey}`, form, {
+  const response = await _axios2.default.post(`${termaiDomain}/api/upload?key=${termaiKey}`, form, {
     headers: { ...form.getHeaders(), 'User-Agent': 'Mozilla/5.0' },
     timeout: 60000
   })
 
-  if (response.data?.status && response.data?.path) {
+  if (_optionalChain([response, 'access', _ => _.data, 'optionalAccess', _2 => _2.status]) && _optionalChain([response, 'access', _3 => _3.data, 'optionalAccess', _4 => _4.path])) {
     return response.data.path
   }
 
   throw new Error('Termai upload failed')
 }
 
-export const uploadImage = uploadToTermai
-export const uploadToTelegraph = uploadToTermai
-export const uploadTo0x0 = uploadToTermai
-export const uploadToCatbox = uploadToTermai
-export const uploadToTmpfiles = uploadToTermai
-export const uploadToUguu = uploadToTermai
+ const uploadImage = uploadToTermai; exports.uploadImage = uploadImage
+ const uploadToTelegraph = uploadToTermai; exports.uploadToTelegraph = uploadToTelegraph
+ const uploadTo0x0 = uploadToTermai; exports.uploadTo0x0 = uploadTo0x0
+ const uploadToCatbox = uploadToTermai; exports.uploadToCatbox = uploadToCatbox
+ const uploadToTmpfiles = uploadToTermai; exports.uploadToTmpfiles = uploadToTmpfiles
+ const uploadToUguu = uploadToTermai; exports.uploadToUguu = uploadToUguu
 
-import fs from 'fs';
-import path from 'path';
-import { ImageUploadService } from 'node-upload-images';
-import config from '../../config.js';
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _nodeuploadimages = require('node-upload-images');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
-import { updateAssetAndSave } from './ourin-asset-manager.js';
+var _ourinassetmanagerjs = require('./ourin-asset-manager.js');
 
-export async function updateAssetUrl(assetKey, buffer, filename = 'image.jpg') {
-  let localPath = config.assets?.[assetKey];
+ async function updateAssetUrl(assetKey, buffer, filename = 'image.jpg') {
+  let localPath = _optionalChain([_configjs2.default, 'access', _5 => _5.assets, 'optionalAccess', _6 => _6[assetKey]]);
 
   if (!localPath || localPath.startsWith('http')) {
     let folder = 'image';
@@ -44,11 +44,11 @@ export async function updateAssetUrl(assetKey, buffer, filename = 'image.jpg') {
 
     localPath = `./assets/${folder}/${filename}`;
 
-    if (!config.assets) config.assets = {};
-    config.assets[assetKey] = localPath;
+    if (!_configjs2.default.assets) _configjs2.default.assets = {};
+    _configjs2.default.assets[assetKey] = localPath;
 
-    const configPath = path.join(process.cwd(), 'config.js');
-    let configContent = fs.readFileSync(configPath, 'utf8');
+    const configPath = _path2.default.join(process.cwd(), 'config.js');
+    let configContent = _fs2.default.readFileSync(configPath, 'utf8');
 
     const regex = new RegExp(`("${assetKey}"\\s*:\\s*)"([^"]+)"`);
     if (regex.test(configContent)) {
@@ -64,14 +64,22 @@ export async function updateAssetUrl(assetKey, buffer, filename = 'image.jpg') {
         });
       }
     }
-    fs.writeFileSync(configPath, configContent, 'utf8');
+    _fs2.default.writeFileSync(configPath, configContent, 'utf8');
   }
 
-  const fullPath = path.resolve(process.cwd(), localPath);
-  const dir = path.dirname(fullPath);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const fullPath = _path2.default.resolve(process.cwd(), localPath);
+  const dir = _path2.default.dirname(fullPath);
+  if (!_fs2.default.existsSync(dir)) _fs2.default.mkdirSync(dir, { recursive: true });
 
-  updateAssetAndSave(assetKey, buffer, localPath);
+  _ourinassetmanagerjs.updateAssetAndSave.call(void 0, assetKey, buffer, localPath);
 
   return localPath;
+} exports.updateAssetUrl = updateAssetUrl;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

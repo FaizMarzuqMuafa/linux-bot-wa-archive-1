@@ -1,16 +1,16 @@
-import fs from 'fs'
-import path from 'path'
-const DB_PATH = path.join(process.cwd(), 'src', 'database')
-const OWNER_FILE = path.join(DB_PATH, 'owner.json')
-const PREMIUM_FILE = path.join(DB_PATH, 'premium.json')
-const PARTNER_FILE = path.join(DB_PATH, 'partner.json')
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+const DB_PATH = _path2.default.join(process.cwd(), 'src', 'database')
+const OWNER_FILE = _path2.default.join(DB_PATH, 'owner.json')
+const PREMIUM_FILE = _path2.default.join(DB_PATH, 'premium.json')
+const PARTNER_FILE = _path2.default.join(DB_PATH, 'partner.json')
 
 const CACHE_TTL = 30000
 const cache = { owners: null, ownerTs: 0, premium: null, premiumTs: 0, partners: null, partnerTs: 0 }
 
 function ensureDbPath() {
-    if (!fs.existsSync(DB_PATH)) {
-        fs.mkdirSync(DB_PATH, { recursive: true })
+    if (!_fs2.default.existsSync(DB_PATH)) {
+        _fs2.default.mkdirSync(DB_PATH, { recursive: true })
     }
 }
 
@@ -18,22 +18,22 @@ function loadOwners() {
     const now = Date.now()
     if (cache.owners && (now - cache.ownerTs) < CACHE_TTL) return cache.owners
     ensureDbPath()
-    if (!fs.existsSync(OWNER_FILE)) {
-        fs.writeFileSync(OWNER_FILE, JSON.stringify({ owners: [] }, null, 2))
+    if (!_fs2.default.existsSync(OWNER_FILE)) {
+        _fs2.default.writeFileSync(OWNER_FILE, JSON.stringify({ owners: [] }, null, 2))
     }
     try {
-        const data = JSON.parse(fs.readFileSync(OWNER_FILE, 'utf-8'))
+        const data = JSON.parse(_fs2.default.readFileSync(OWNER_FILE, 'utf-8'))
         cache.owners = data.owners || []
         cache.ownerTs = now
         return cache.owners
-    } catch {
+    } catch (e) {
         return []
     }
 }
 
 function saveOwners(owners) {
     ensureDbPath()
-    fs.writeFileSync(OWNER_FILE, JSON.stringify({ owners, updatedAt: new Date().toISOString() }, null, 2))
+    _fs2.default.writeFileSync(OWNER_FILE, JSON.stringify({ owners, updatedAt: new Date().toISOString() }, null, 2))
     cache.owners = owners
     cache.ownerTs = Date.now()
 }
@@ -42,22 +42,22 @@ function loadPremium() {
     const now = Date.now()
     if (cache.premium && (now - cache.premiumTs) < CACHE_TTL) return cache.premium
     ensureDbPath()
-    if (!fs.existsSync(PREMIUM_FILE)) {
-        fs.writeFileSync(PREMIUM_FILE, JSON.stringify({ premium: [] }, null, 2))
+    if (!_fs2.default.existsSync(PREMIUM_FILE)) {
+        _fs2.default.writeFileSync(PREMIUM_FILE, JSON.stringify({ premium: [] }, null, 2))
     }
     try {
-        const data = JSON.parse(fs.readFileSync(PREMIUM_FILE, 'utf-8'))
+        const data = JSON.parse(_fs2.default.readFileSync(PREMIUM_FILE, 'utf-8'))
         cache.premium = data.premium || []
         cache.premiumTs = now
         return cache.premium
-    } catch {
+    } catch (e2) {
         return []
     }
 }
 
 function savePremium(premium) {
     ensureDbPath()
-    fs.writeFileSync(PREMIUM_FILE, JSON.stringify({ premium, updatedAt: new Date().toISOString() }, null, 2))
+    _fs2.default.writeFileSync(PREMIUM_FILE, JSON.stringify({ premium, updatedAt: new Date().toISOString() }, null, 2))
     cache.premium = premium
     cache.premiumTs = Date.now()
 }
@@ -66,22 +66,22 @@ function loadPartners() {
     const now = Date.now()
     if (cache.partners && (now - cache.partnerTs) < CACHE_TTL) return cache.partners
     ensureDbPath()
-    if (!fs.existsSync(PARTNER_FILE)) {
-        fs.writeFileSync(PARTNER_FILE, JSON.stringify({ partners: [] }, null, 2))
+    if (!_fs2.default.existsSync(PARTNER_FILE)) {
+        _fs2.default.writeFileSync(PARTNER_FILE, JSON.stringify({ partners: [] }, null, 2))
     }
     try {
-        const data = JSON.parse(fs.readFileSync(PARTNER_FILE, 'utf-8'))
+        const data = JSON.parse(_fs2.default.readFileSync(PARTNER_FILE, 'utf-8'))
         cache.partners = data.partners || []
         cache.partnerTs = now
         return cache.partners
-    } catch {
+    } catch (e3) {
         return []
     }
 }
 
 function savePartners(partners) {
     ensureDbPath()
-    fs.writeFileSync(PARTNER_FILE, JSON.stringify({ partners, updatedAt: new Date().toISOString() }, null, 2))
+    _fs2.default.writeFileSync(PARTNER_FILE, JSON.stringify({ partners, updatedAt: new Date().toISOString() }, null, 2))
     cache.partners = partners
     cache.partnerTs = Date.now()
 }
@@ -146,7 +146,7 @@ function isPartner(jid) {
 }
 
 function addOwner(jid, name = 'Unknown') {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _ => _.replace, 'call', _2 => _2(/@.+/g, '')]) || ''
     if (isOwner(cleanJid)) return { success: false, message: 'Sudah menjadi owner' }
 
     const owners = loadOwners()
@@ -161,7 +161,7 @@ function addOwner(jid, name = 'Unknown') {
 }
 
 function removeOwner(jid) {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/@.+/g, '')]) || ''
     const owners = loadOwners()
     const index = owners.findIndex(o => o.number === cleanJid || o.jid === cleanJid)
     if (index === -1) return { success: false, message: 'Tidak ditemukan di daftar owner' }
@@ -172,7 +172,7 @@ function removeOwner(jid) {
 }
 
 function addPremium(jid, days = 30, name = 'Unknown') {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _5 => _5.replace, 'call', _6 => _6(/@.+/g, '')]) || ''
     const premiumList = loadPremium()
 
     const existing = premiumList.findIndex(p => p.number === cleanJid || p.jid === cleanJid)
@@ -199,7 +199,7 @@ function addPremium(jid, days = 30, name = 'Unknown') {
 }
 
 function removePremium(jid) {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _7 => _7.replace, 'call', _8 => _8(/@.+/g, '')]) || ''
     const premiumList = loadPremium()
     const index = premiumList.findIndex(p => p.number === cleanJid || p.jid === cleanJid)
     if (index === -1) return { success: false, message: 'Tidak ditemukan di daftar premium' }
@@ -210,7 +210,7 @@ function removePremium(jid) {
 }
 
 function addPartner(jid, days = 30, name = 'Unknown') {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/@.+/g, '')]) || ''
     const partnerList = loadPartners()
 
     const existing = partnerList.findIndex(p => p.number === cleanJid || p.jid === cleanJid)
@@ -237,7 +237,7 @@ function addPartner(jid, days = 30, name = 'Unknown') {
 }
 
 function removePartner(jid) {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _11 => _11.replace, 'call', _12 => _12(/@.+/g, '')]) || ''
     const partnerList = loadPartners()
     const index = partnerList.findIndex(p => p.number === cleanJid || p.jid === cleanJid)
     if (index === -1) return { success: false, message: 'Tidak ditemukan di daftar partner' }
@@ -264,7 +264,7 @@ function getPremiumList() {
 }
 
 function getPremiumInfo(jid) {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _13 => _13.replace, 'call', _14 => _14(/@.+/g, '')]) || ''
     const premiumList = loadPremium()
     return premiumList.find(p => p.number === cleanJid || p.jid === cleanJid) || null
 }
@@ -282,9 +282,17 @@ function getPartnerList() {
 }
 
 function getPartnerInfo(jid) {
-    const cleanJid = jid?.replace(/@.+/g, '') || ''
+    const cleanJid = _optionalChain([jid, 'optionalAccess', _15 => _15.replace, 'call', _16 => _16(/@.+/g, '')]) || ''
     const partnerList = loadPartners()
     return partnerList.find(p => p.number === cleanJid || p.jid === cleanJid) || null
 }
 
-export { loadOwners, saveOwners, loadPremium, savePremium, loadPartners, savePartners, isOwner, isPremium, isPartner, addOwner, removeOwner, addPremium, removePremium, addPartner, removePartner, getOwnerList, getPremiumList, getPremiumInfo, getPartnerList, getPartnerInfo }
+exports.loadOwners = loadOwners; exports.saveOwners = saveOwners; exports.loadPremium = loadPremium; exports.savePremium = savePremium; exports.loadPartners = loadPartners; exports.savePartners = savePartners; exports.isOwner = isOwner; exports.isPremium = isPremium; exports.isPartner = isPartner; exports.addOwner = addOwner; exports.removeOwner = removeOwner; exports.addPremium = addPremium; exports.removePremium = removePremium; exports.addPartner = addPartner; exports.removePartner = removePartner; exports.getOwnerList = getOwnerList; exports.getPremiumList = getPremiumList; exports.getPremiumInfo = getPremiumInfo; exports.getPartnerList = getPartnerList; exports.getPartnerInfo = getPartnerInfo;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

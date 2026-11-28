@@ -1,10 +1,10 @@
-import FormData from 'form-data'
-import axios from 'axios'
-import fs from 'fs'
-import path from 'path'
-import { exec } from 'child_process'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _child_process = require('child_process');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'transkrip',
     alias: ['stt', 'speechtotext', 'transcribe'],
@@ -22,7 +22,7 @@ const pluginConfig = {
 };
 function convertToWav(inputPath, outputPath) {
     return new Promise((resolve, reject) => {
-        exec(
+        _child_process.exec.call(void 0, 
             `ffmpeg -y -i "${inputPath}" -ar 16000 -ac 1 -f wav "${outputPath}"`,
             { timeout: 30000 },
             (err) => err ? reject(err) : resolve()
@@ -30,12 +30,12 @@ function convertToWav(inputPath, outputPath) {
     });
 }
 async function transcribeWithGroq(audioBuffer, apiKey) {
-    const form = new FormData();
+    const form = new (0, _formdata2.default)();
     form.append('file', audioBuffer, { filename: 'audio.wav', contentType: 'audio/wav' });
     form.append('model', 'whisper-large-v3');
     form.append('language', 'id');
     form.append('response_format', 'json');
-    const { data } = await axios.post('https://api.groq.com/openai/v1/audio/transcriptions', form, {
+    const { data } = await _axios2.default.post('https://api.groq.com/openai/v1/audio/transcriptions', form, {
         headers: {
             ...form.getHeaders(),
             'Authorization': `Bearer ${apiKey}`
@@ -55,7 +55,7 @@ async function handler(m, { sock }) {
             `> Contoh: reply VN → ketik \`${m.prefix}transkrip\``
         );
     }
-    const groqKey = config.APIkey?.groq;
+    const groqKey = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.groq]);
     if (!groqKey) {
         return m.reply(
             `❌ *ɢᴀɢᴀʟ*\n\n` +
@@ -65,19 +65,19 @@ async function handler(m, { sock }) {
         );
     }
     m.react('🎤');
-    const tmpDir = path.join(process.cwd(), 'tmp');
-    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
-    const inputFile = path.join(tmpDir, `stt_${Date.now()}.ogg`);
-    const wavFile = path.join(tmpDir, `stt_${Date.now()}.wav`);
+    const tmpDir = _path2.default.join(process.cwd(), 'tmp');
+    if (!_fs2.default.existsSync(tmpDir)) _fs2.default.mkdirSync(tmpDir, { recursive: true });
+    const inputFile = _path2.default.join(tmpDir, `stt_${Date.now()}.ogg`);
+    const wavFile = _path2.default.join(tmpDir, `stt_${Date.now()}.wav`);
     try {
         const buffer = await quoted.download();
         if (!buffer || buffer.length < 1000) {
             m.react('❌');
             return m.reply('❌ Audio terlalu kecil atau gagal diunduh');
         }
-        fs.writeFileSync(inputFile, buffer);
+        _fs2.default.writeFileSync(inputFile, buffer);
         await convertToWav(inputFile, wavFile);
-        const wavBuffer = fs.readFileSync(wavFile);
+        const wavBuffer = _fs2.default.readFileSync(wavFile);
         const text = await transcribeWithGroq(wavBuffer, groqKey);
         if (!text || text.trim() === '') {
             m.react('❌');
@@ -98,15 +98,19 @@ async function handler(m, { sock }) {
         m.react('✅');
     } catch (error) {
         m.react('❌');
-        if (error.response?.status === 401) {
+        if (_optionalChain([error, 'access', _3 => _3.response, 'optionalAccess', _4 => _4.status]) === 401) {
             return m.reply('❌ API Key Groq invalid. Cek config.js → APIkey.groq');
         }
-        if (error.response?.status === 429) {
+        if (_optionalChain([error, 'access', _5 => _5.response, 'optionalAccess', _6 => _6.status]) === 429) {
             return m.reply('❌ Rate limit Groq tercapai. Coba lagi nanti.');
         }
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     } finally {
-        [inputFile, wavFile].forEach(f => { try { fs.unlinkSync(f); } catch {} });
+        [inputFile, wavFile].forEach(f => { try { _fs2.default.unlinkSync(f); } catch (e) {} });
     }
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

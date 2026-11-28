@@ -1,13 +1,13 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import {
-  drawBoard,
-  getRandomMap,
-  DICE_STICKERS,
-} from "../../src/lib/ourin-game-ulartangga.js";
-import config from "../../config.js";
-import fs from "fs";
-import path from "path";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+
+
+
+
+var _ouringameulartanggajs = require('../../src/lib/ourin-game-ulartangga.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "ulartangga",
   alias: ["ut", "snakeladder", "sl"],
@@ -37,20 +37,20 @@ function uniqueMentions(mentions = []) {
 
 let thumbUT = null;
 try {
-  const thumbPath = path.join(
+  const thumbPath = _path2.default.join(
     process.cwd(),
     "assets",
     "image",
     "ourin-games.jpg",
   );
-  if (fs.existsSync(thumbPath)) {
-    thumbUT = fs.readFileSync(thumbPath);
+  if (_fs2.default.existsSync(thumbPath)) {
+    thumbUT = _fs2.default.readFileSync(thumbPath);
   }
 } catch (e) { }
 
 function utCtx(mentions) {
-  const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-  const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
   const normalizedMentions = uniqueMentions(mentions);
   return {
     forwardingScore: 9999,
@@ -68,8 +68,8 @@ async function sendUT(sock, jid, text, title, body, mentions, options) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "🐍🎲 ULAR TANGGA",
       description: body || "Permainan klasik!",
       jpegThumbnail: thumbUT,
@@ -81,11 +81,11 @@ async function sendUT(sock, jid, text, title, body, mentions, options) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const args = m.args || [];
-  const action = args[0]?.toLowerCase();
+  const action = _optionalChain([args, 'access', _7 => _7[0], 'optionalAccess', _8 => _8.toLowerCase, 'call', _9 => _9()]);
   const ut = global.ulartanggaGames;
-  const prefix = m.prefix || config.command?.prefix || ".";
+  const prefix = m.prefix || _optionalChain([_configjs2.default, 'access', _10 => _10.command, 'optionalAccess', _11 => _11.prefix]) || ".";
 
   const commands = {
     create: async () => {
@@ -104,7 +104,7 @@ async function handler(m, { sock }) {
         );
       }
 
-      const mapConfig = getRandomMap();
+      const mapConfig = _ouringameulartanggajs.getRandomMap.call(void 0, );
 
       ut[m.chat] = {
         date: Date.now(),
@@ -204,7 +204,7 @@ async function handler(m, { sock }) {
         return m.reply(`❌ Permainan sudah berjalan!`);
       }
 
-      if (ut[m.chat].host !== m.sender && !config.isOwner?.(m.sender)) {
+      if (ut[m.chat].host !== m.sender && !_optionalChain([_configjs2.default, 'access', _12 => _12.isOwner, 'optionalCall', _13 => _13(m.sender)])) {
         return m.reply(`❌ Hanya host yang dapat memulai permainan!`);
       }
 
@@ -225,7 +225,7 @@ async function handler(m, { sock }) {
 
       // Draw initial board with all players at position 1
       const positions = players.map((p) => ut[m.chat].players[p].position);
-      const boardImage = await drawBoard(
+      const boardImage = await _ouringameulartanggajs.drawBoard.call(void 0, 
         ut[m.chat].map,
         positions[0] || null,
         positions[1] || null,
@@ -381,7 +381,7 @@ async function handler(m, { sock }) {
         return m.reply(`❌ Tidak ada sesi permainan!`);
       }
 
-      if (ut[m.chat].host !== m.sender && !config.isOwner?.(m.sender)) {
+      if (ut[m.chat].host !== m.sender && !_optionalChain([_configjs2.default, 'access', _14 => _14.isOwner, 'optionalCall', _15 => _15(m.sender)])) {
         return m.reply(`❌ Hanya host yang dapat menghapus room!`);
       }
 
@@ -423,7 +423,7 @@ async function handler(m, { sock }) {
     await commands[action]();
   } catch (error) {
     console.error("[ULARTANGGA ERROR]", error);
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
@@ -452,7 +452,7 @@ async function answerHandler(m, sock) {
     return true;
   }
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   // Roll dice
   const dadu = Math.floor(Math.random() * 6) + 1;
@@ -460,7 +460,7 @@ async function answerHandler(m, sock) {
 
   // Send dice sticker
   try {
-    const diceUrl = DICE_STICKERS[dadu - 1];
+    const diceUrl = _ouringameulartanggajs.DICE_STICKERS[dadu - 1];
     await sock.sendMessage(
       m.chat,
       {
@@ -516,9 +516,9 @@ async function answerHandler(m, sock) {
 
     // Draw final board
     const positions = players.map(
-      (p) => ut[m.chat].players[p]?.position || null,
+      (p) => _optionalChain([ut, 'access', _16 => _16[m.chat], 'access', _17 => _17.players, 'access', _18 => _18[p], 'optionalAccess', _19 => _19.position]) || null,
     );
-    const boardImage = await drawBoard(
+    const boardImage = await _ouringameulartanggajs.drawBoard.call(void 0, 
       ut[m.chat].map,
       positions[0] || null,
       positions[1] || null,
@@ -571,8 +571,8 @@ async function answerHandler(m, sock) {
   const nextPlayer = players[nextTurn];
 
   // Draw updated board
-  const positions = players.map((p) => ut[m.chat].players[p]?.position || null);
-  const boardImage = await drawBoard(
+  const positions = players.map((p) => _optionalChain([ut, 'access', _20 => _20[m.chat], 'access', _21 => _21.players, 'access', _22 => _22[p], 'optionalAccess', _23 => _23.position]) || null);
+  const boardImage = await _ouringameulartanggajs.drawBoard.call(void 0, 
     ut[m.chat].map,
     positions[0] || null,
     positions[1] || null,
@@ -609,4 +609,9 @@ async function answerHandler(m, sock) {
   return true;
 }
 
-export { pluginConfig as config, handler, answerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.answerHandler = answerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

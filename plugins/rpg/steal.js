@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 
 const pluginConfig = {
   name: "steal",
@@ -27,14 +27,14 @@ const TARGETS = [
 ];
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
   if (!user.inventory) user.inventory = {};
 
   const staminaCost = 15;
-  user.rpg.stamina = user.rpg.stamina ?? 100;
+  user.rpg.stamina = _nullishCoalesce(user.rpg.stamina, () => ( 100));
 
   if (user.rpg.stamina < staminaCost) {
     return m.reply(`Hadeh... mau jadi pencuri kok loyo? 😴\nButuh *${staminaCost} Stamina* buat nyusup, lu cuma punya *${user.rpg.stamina}*. Istirahat gih!`);
@@ -85,7 +85,7 @@ async function handler(m, { sock }) {
   const expReward = 50 + target.difficulty * 30;
 
   user.koin = (user.koin || 0) + goldStolen;
-  await addExpWithLevelCheck(sock, m, db, user, expReward);
+  await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, expReward);
 
   const bonusItem = Math.random() > 0.7;
   let bonusText = "";
@@ -110,4 +110,9 @@ async function handler(m, { sock }) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

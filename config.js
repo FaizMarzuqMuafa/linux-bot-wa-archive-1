@@ -1,21 +1,24 @@
-import { getDatabase } from "./src/lib/ourin-database.js";
-import * as ownerPremiumDb from "./src/lib/ourin-premium-db.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('./src/lib/ourin-database.js');
+var _ourinpremiumdbjs = require('./src/lib/ourin-premium-db.js'); var ownerPremiumDb = _interopRequireWildcard(_ourinpremiumdbjs);
 
 //  utamakan baca object config sampai bawah
 const config = {
   info: {
-    website: "https://firefly.maiku.my.id",
+    website: "https://store.roselynsound.my.id",
     grupwa: "https://chat.whatsapp.com/xxxx",
   },
 
   owner: {
-    name: "pais", // Nama owner
-    number: ["6288212949095"], // Format: 628xxx (tanpa + atau 0)
+    name: "FallZx Infinity", // Nama owner
+    number: ["62xxxxxxxxx"], // Format: 628xxx (tanpa + atau 0)
   },
 
   session: {
-    pairingNumber: "62881011965054", // Nomor WA yang akan di-pair, ini penting
+    dir: "./session", // Lokasi penyimpanan session WhatsApp
+    pairingNumber: "62xxxxxxxx", // Masukkan nomor WhatsApp aktif (contoh: 6281234567890 tanpa +)
     usePairingCode: true, // true = Pairing Code, false = QR Code
+    maxReconnectAttempts: 5,
+    reconnectInterval: 15000,
   },
 
   // fitur ini buat fitur kayak playcall, tapi nanti disuruh pairing lagi
@@ -26,9 +29,9 @@ const config = {
   },
 
   bot: {
-    name: "justfriend mania", // Nama bot
-    version: "3.4", // Versi bot
-    developer: "pais", // Nama developer
+    name: "ᴏᴜʀɪɴ ᴘʀᴇᴍɪᴇʀ", // Nama bot
+    version: "3.6 sᴜᴘᴇʀ ᴇɴɢɪɴᴇ", // Versi bot
+    developer: "ᴢᴀɴɴ", // Nama developer
   },
 
   assets: {
@@ -108,8 +111,8 @@ const config = {
   },
 
   sticker: {
-    packname: "paiz", // Nama pack sticker
-    author: "pais tamvan", // Author sticker
+    packname: "𝗢𝗨𝗥𝗜𝗡 𝗗𝗘𝗟𝗨𝗫𝗘", // Nama pack sticker
+    author: "ZANN", // Author sticker
   },
 
   saluran: {
@@ -308,7 +311,7 @@ function isOwner(number) {
   const cleanNumber = number.split(":")[0].replace(/[^0-9]/g, "");
   if (!cleanNumber) return false;
 
-  if (config.bot?.number) {
+  if (_optionalChain([config, 'access', _ => _.bot, 'optionalAccess', _2 => _2.number])) {
     const botNum = config.bot.number.replace(/[^0-9]/g, "");
     if (
       botNum &&
@@ -318,9 +321,9 @@ function isOwner(number) {
   }
 
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
-    if (config.owner?.number) {
+    if (_optionalChain([config, 'access', _3 => _3.owner, 'optionalAccess', _4 => _4.number])) {
       const match = config.owner.number.some((own) => {
         const c = own.replace(/[^0-9]/g, "");
         return (
@@ -333,7 +336,7 @@ function isOwner(number) {
       if (match) return true;
     }
 
-    if (db?.data && Array.isArray(db.data.owner)) {
+    if (_optionalChain([db, 'optionalAccess', _5 => _5.data]) && Array.isArray(db.data.owner)) {
       const match = db.data.owner.some((own) => {
         const c = String(own).replace(/[^0-9]/g, "");
         return (
@@ -362,7 +365,7 @@ function isOwner(number) {
     }
 
     return false;
-  } catch {
+  } catch (e) {
     return false;
   }
 }
@@ -395,10 +398,10 @@ function isPremium(number) {
 
   try {
     if (ownerPremiumDb && ownerPremiumDb.isPremium(cleanNumber)) return true;
-  } catch { }
+  } catch (e2) { }
 
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     if (db && db.data && Array.isArray(db.data.premium)) {
       const now = Date.now();
       const foundIndex = db.data.premium.findIndex((p) => {
@@ -444,7 +447,7 @@ function isPremium(number) {
       });
       if (inDb) return true;
     }
-  } catch { }
+  } catch (e3) { }
 
   return false;
 }
@@ -476,10 +479,10 @@ function isPartner(number) {
 
   try {
     if (ownerPremiumDb && ownerPremiumDb.isPartner(cleanNumber)) return true;
-  } catch { }
+  } catch (e4) { }
 
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     if (db && db.data && Array.isArray(db.data.partner)) {
       const now = Date.now();
       const foundIndex = db.data.partner.findIndex((p) => {
@@ -503,7 +506,7 @@ function isPartner(number) {
         return true;
       }
     }
-  } catch { }
+  } catch (e5) { }
 
   return false;
 }
@@ -519,12 +522,12 @@ function isBanned(number) {
 
   let bannedList = [];
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     if (db) {
       bannedList = db.setting("bannedUsers") || [];
       config.bannedUsers = bannedList;
     }
-  } catch { }
+  } catch (e6) { }
 
   return bannedList.some((banned) => {
     const cleanBanned = String(banned)
@@ -551,14 +554,14 @@ function isSelf(number) {
 }
 
 function getOwnerName(number) {
-  if (!number) return config.owner?.name || "Owner";
+  if (!number) return _optionalChain([config, 'access', _6 => _6.owner, 'optionalAccess', _7 => _7.name]) || "Owner";
   const cleanNumber = String(number).replace(/[^0-9]/g, "");
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const nameMap = db.setting("ownerNames") || {};
     if (nameMap[cleanNumber]) return nameMap[cleanNumber];
-  } catch { }
-  if (config.owner?.number) {
+  } catch (e7) { }
+  if (_optionalChain([config, 'access', _8 => _8.owner, 'optionalAccess', _9 => _9.number])) {
     const isMainOwner = config.owner.number.some((own) => {
       const c = own.replace(/[^0-9]/g, "");
       return (
@@ -568,7 +571,7 @@ function getOwnerName(number) {
           c.endsWith(cleanNumber))
       );
     });
-    if (isMainOwner) return config.owner?.name || "Owner";
+    if (isMainOwner) return _optionalChain([config, 'access', _10 => _10.owner, 'optionalAccess', _11 => _11.name]) || "Owner";
   }
   return "Owner";
 }
@@ -585,15 +588,24 @@ config.setBotNumber = setBotNumber;
 config.isSelf = isSelf;
 config.getOwnerName = getOwnerName;
 
-export default config;
-export {
-  config,
-  getConfig,
-  isOwner,
-  isPartner,
-  isPremium,
-  isBanned,
-  setBotNumber,
-  isSelf,
-  getOwnerName,
-};
+exports. default = config;
+
+
+
+
+
+
+
+
+
+
+exports.config = config; exports.getConfig = getConfig; exports.isOwner = isOwner; exports.isPartner = isPartner; exports.isPremium = isPremium; exports.isBanned = isBanned; exports.setBotNumber = setBotNumber; exports.isSelf = isSelf; exports.getOwnerName = getOwnerName;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

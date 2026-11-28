@@ -1,6 +1,6 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
-import { sendRpgPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "rob",
@@ -19,9 +19,9 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
-  const target = m.mentionedJid?.[0] || m.quoted?.sender;
+  const target = _optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]]) || _optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.sender]);
 
   if (!target) {
     return m.reply(`Hayo, mau malak siapa nih? 🦹‍♂️🔪\nTag target yang mau dirampok hartanya!\nContoh: \`.rob @user\``);
@@ -49,7 +49,7 @@ async function handler(m, { sock }) {
     return m.reply(`Woy bos, badan lu tinggal tulang gitu masih nekat ngerampok?! 🤒\nMinimal *30 HP*, darah lu cuma *${robber.rpg.health} HP*. Berobat sana!`);
   }
 
-  await sendRpgPreview(sock, m.chat, `*Sssstttt...* Bersembunyi di gang gelap nunggu target lewat... 🦹‍♂️🔪`, "🦹 BEGAL", "Beraksi!", { quoted: m });
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, `*Sssstttt...* Bersembunyi di gang gelap nunggu target lewat... 🦹‍♂️🔪`, "🦹 BEGAL", "Beraksi!", { quoted: m });
   await new Promise((r) => setTimeout(r, 2500));
 
   const successRate = 0.4;
@@ -63,7 +63,7 @@ async function handler(m, { sock }) {
     robber.koin = (robber.koin || 0) + stolen;
 
     const expGain = 300;
-    await addExpWithLevelCheck(sock, m, db, robber, expGain);
+    await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, robber, expGain);
 
     db.save();
 
@@ -94,4 +94,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

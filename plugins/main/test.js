@@ -1,5 +1,5 @@
-import config from "../../config.js";
-import { generateWAMessageFromContent } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourin = require('ourin');
 
 const pluginConfig = {
   name: "test",
@@ -20,7 +20,7 @@ const pluginConfig = {
 async function handler(m, { sock }) {
   try {
     await m.reply("test")
-    const msg = generateWAMessageFromContent(m.chat, {
+    const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
       pollCreationMessageV6: {
         name: "🔥 PILIH MENU INTERAKTIF 🔥",
         options: [
@@ -39,4 +39,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

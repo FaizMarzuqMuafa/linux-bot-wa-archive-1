@@ -1,6 +1,6 @@
-import axios from "axios";
-import yts from "yt-search";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ytsearch = require('yt-search'); var _ytsearch2 = _interopRequireDefault(_ytsearch);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "play",
@@ -22,18 +22,18 @@ function formatViews(n) {
 }
 
 async function handler(m, { sock, text }) {
-  const query = m.text?.trim();
+  const query = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   if (!query)
     return m.reply(`🎵 *ᴘʟᴀʏ*\n\n> Contoh:\n\`${m.prefix}play komang\``);
 
   m.react("🕐");
 
   try {
-    const search = await yts(query);
+    const search = await _ytsearch2.default.call(void 0, query);
     if (!search.videos.length) throw new Error("Video tidak ditemukan");
     const video = search.videos[0];
 
-    const res = await axios.get(`https://api.azbry.com/api/download/ytmp3?url=${encodeURIComponent(video.url)}`, { timeout: 60000 });
+    const res = await _axios2.default.get(`https://api.azbry.com/api/download/ytmp3?url=${encodeURIComponent(video.url)}`, { timeout: 60000 });
     const data = res.data;
     
     if (!data.status || !data.result || !data.result.download) {
@@ -70,7 +70,7 @@ async function handler(m, { sock, text }) {
       },
     );
 
-    const audioRes = await axios.get(data.result.download, { responseType: "arraybuffer", timeout: 60000 });
+    const audioRes = await _axios2.default.get(data.result.download, { responseType: "arraybuffer", timeout: 60000 });
     const audioBuffer = Buffer.from(audioRes.data);
 
     await sock.sendMessage(
@@ -94,4 +94,9 @@ async function handler(m, { sock, text }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

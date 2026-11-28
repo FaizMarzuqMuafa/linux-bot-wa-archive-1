@@ -1,9 +1,9 @@
-import { addExifToWebp } from '../../src/lib/ourin-exif.js'
-import axios from 'axios'
-import config from '../../config.js'
-import { f } from '../../src/lib/ourin-http.js'
-import te from '../../src/lib/ourin-error.js'
-const NEOXR_APIKEY = config.APIkey?.neoxr || 'Milik-Bot-OurinMD'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinexifjs = require('../../src/lib/ourin-exif.js');
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinhttpjs = require('../../src/lib/ourin-http.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+const NEOXR_APIKEY = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.neoxr]) || 'Milik-Bot-OurinMD'
 const pluginConfig = {
     name: 'attp',
     alias: ['attp2', 'attp3'],
@@ -24,8 +24,8 @@ function getRandomColor() {
     return colors[Math.floor(Math.random() * colors.length)]
 }
 async function handler(m, { sock }) {
-    let text = m.text?.trim()
-    if (!text && m.quoted?.text) {
+    let text = _optionalChain([m, 'access', _3 => _3.text, 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()])
+    if (!text && _optionalChain([m, 'access', _6 => _6.quoted, 'optionalAccess', _7 => _7.text])) {
         text = m.quoted.text.trim()
     }
     if (!text) {
@@ -42,18 +42,18 @@ async function handler(m, { sock }) {
     try {
         const color = getRandomColor()
         const url = `https://api.neoxr.eu/api/attp3?text=${encodeURIComponent(text)}&color=${color}&apikey=${NEOXR_APIKEY}`
-        const data = await f(url)
-        if (!data?.status || !data?.data?.url) {
+        const data = await _ourinhttpjs.f.call(void 0, url)
+        if (!_optionalChain([data, 'optionalAccess', _8 => _8.status]) || !_optionalChain([data, 'optionalAccess', _9 => _9.data, 'optionalAccess', _10 => _10.url])) {
             throw new Error('API tidak mengembalikan data yang valid')
         }
         const stickerUrl = data.data.url
-        const stickerRes = await f(stickerUrl, 'buffer')
+        const stickerRes = await _ourinhttpjs.f.call(void 0, stickerUrl, 'buffer')
         if (!stickerRes) throw new Error('Gagal mengunduh sticker dari server')
         let finalSticker = stickerRes
         try {
-            finalSticker = await addExifToWebp(stickerRes, {
-                packname: config.sticker.packname,
-                author: config.sticker.author
+            finalSticker = await _ourinexifjs.addExifToWebp.call(void 0, stickerRes, {
+                packname: _configjs2.default.sticker.packname,
+                author: _configjs2.default.sticker.author
             })
         } catch (e) {
             console.log('Exif error:', e)
@@ -62,7 +62,11 @@ async function handler(m, { sock }) {
         m.react('✅')
     } catch (err) {
         m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

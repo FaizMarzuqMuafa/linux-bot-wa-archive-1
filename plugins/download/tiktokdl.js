@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 async function tiktokDl(url) {
   function formatNumber(integer) {
@@ -22,7 +22,7 @@ async function tiktokDl(url) {
   let data = [];
   const domain = "https://www.tikwm.com/api/";
   const res = (
-    await axios.post(
+    await _axios2.default.post(
       domain,
       {},
       {
@@ -47,21 +47,21 @@ async function tiktokDl(url) {
     )
   ).data.data;
 
-  if (res?.duration == 0) {
+  if (_optionalChain([res, 'optionalAccess', _ => _.duration]) == 0) {
     res.images.forEach((v) => data.push({ type: "photo", url: v }));
   } else {
     data.push(
       {
         type: "watermark",
-        url: "https://www.tikwm.com" + res?.wmplay || "/undefined",
+        url: "https://www.tikwm.com" + _optionalChain([res, 'optionalAccess', _2 => _2.wmplay]) || "/undefined",
       },
       {
         type: "nowatermark",
-        url: "https://www.tikwm.com" + res?.play || "/undefined",
+        url: "https://www.tikwm.com" + _optionalChain([res, 'optionalAccess', _3 => _3.play]) || "/undefined",
       },
       {
         type: "nowatermark_hd",
-        url: "https://www.tikwm.com" + res?.hdplay || "/undefined",
+        url: "https://www.tikwm.com" + _optionalChain([res, 'optionalAccess', _4 => _4.hdplay]) || "/undefined",
       },
     );
   }
@@ -119,9 +119,9 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const text = m.text?.trim();
+  const text = _optionalChain([m, 'access', _5 => _5.text, 'optionalAccess', _6 => _6.trim, 'call', _7 => _7()]);
   const prefix = m.prefix;
-  const command = m?.command;
+  const command = _optionalChain([m, 'optionalAccess', _8 => _8.command]);
   if (!text) {
     m.react("❌");
     return m.reply(
@@ -179,10 +179,10 @@ async function handler(m, { sock }) {
         `- Shares: *${result.stats.share}*\n` +
         `- Downloads: *${result.stats.download}*`;
 
-      const slides = result.data?.map((zan, idx) => ({
+      const slides = _optionalChain([result, 'access', _9 => _9.data, 'optionalAccess', _10 => _10.map, 'call', _11 => _11((zan, idx) => ({
         image: { url: zan.url },
         caption: idx === 0 ? caption : "",
-      })) || [];
+      }))]) || [];
       await sock.sendMessage(
         m.chat,
         {
@@ -203,4 +203,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,7 +1,7 @@
-import axios from "axios";
-import FormData from "form-data";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: "animeapaini",
@@ -47,10 +47,10 @@ async function handler(m, { sock }) {
             return m.reply(`Maaf, sistem gagal mengunduh gambar yang kamu berikan. Silakan coba kirim ulang gambarnya!`);
         }
 
-        const form = new FormData();
+        const form = new (0, _formdata2.default)();
         form.append("image", buffer, { filename: "image.jpg", contentType: "image/jpeg" });
 
-        const response = await axios.post("https://my.izuka-api.xyz/api/anime/anime-checker", form, {
+        const response = await _axios2.default.post("https://my.izuka-api.xyz/api/anime/anime-checker", form, {
             headers: form.getHeaders(),
             timeout: 60000
         });
@@ -86,8 +86,12 @@ async function handler(m, { sock }) {
     } catch (error) {
         console.error("[ANIMECHECKER Plugin Error]", error);
         await m.react("☢");
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

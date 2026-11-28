@@ -1,7 +1,7 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
     name: "stickerly",
@@ -27,7 +27,7 @@ async function handler(m, { sock, text }) {
         }
 
         const searchUrl = `https://my.izuka-api.xyz/api/search/stickerly-search?query=${encodeURIComponent(text.trim())}`;
-        const response = await axios.get(searchUrl, { timeout: 30000 });
+        const response = await _axios2.default.get(searchUrl, { timeout: 30000 });
         const data = response.data;
 
         if (!data || !data.status || !data.result || data.result.length === 0) {
@@ -53,7 +53,7 @@ async function handler(m, { sock, text }) {
 
         listTxt += `\n> 💡 *Kirim angka (contoh: 1)* untuk mendownload pack, atau ketik \`batal\` untuk membatalkan pencarian.`;
         
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const user = db.getUser(m.sender);
 
         user.stickerly_session = {
@@ -67,14 +67,14 @@ async function handler(m, { sock, text }) {
     } catch (error) {
         console.error("[Stickerly Search Error]", error);
         await m.react("☢");
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
 async function stickerlyAnswerHandler(m, sock) {
     if (!m.body || m.isCommand) return false;
     
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const user = db.getUser(m.sender);
     
     if (!user || !user.stickerly_session) return false;
@@ -117,7 +117,7 @@ async function downloadStickerlyPack(sock, m, packUrl) {
 
     try {
         const url = `https://my.izuka-api.xyz/api/search/stickerly-pack?url=${encodeURIComponent(packUrl)}`;
-        const response = await axios.get(url, { timeout: 30000 });
+        const response = await _axios2.default.get(url, { timeout: 30000 });
         const data = response.data;
 
         if (!data || !data.status || !data.result || !data.result.stickers || data.result.stickers.length === 0) {
@@ -140,7 +140,7 @@ async function downloadStickerlyPack(sock, m, packUrl) {
         }
 
         const packname = packInfo.name || "Sticker.ly Pack";
-        const author = packInfo.authorName || config.sticker.author || "Bot";
+        const author = packInfo.authorName || _configjs2.default.sticker.author || "Bot";
         const urlsToProcess = stickerUrls.slice(0, 20);
         
         try {
@@ -166,7 +166,7 @@ async function downloadStickerlyPack(sock, m, packUrl) {
                     });
                     sent++;
                     await new Promise(r => setTimeout(r, 700));
-                } catch {
+                } catch (e) {
                     continue;
                 }
             }
@@ -181,8 +181,13 @@ async function downloadStickerlyPack(sock, m, packUrl) {
     } catch (error) {
         console.error("[Stickerly Pack Fetch Error]", error);
         await m.react("☢");
-        m.reply(te(m.prefix, "stickerly", m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, "stickerly", m.pushName));
     }
 }
 
-export { pluginConfig as config, handler, stickerlyAnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.stickerlyAnswerHandler = stickerlyAnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

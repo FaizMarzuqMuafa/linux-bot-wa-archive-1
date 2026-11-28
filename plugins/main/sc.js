@@ -1,5 +1,5 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import config from "../../config.js"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
     name: "sc",
@@ -20,7 +20,7 @@ const pluginConfig = {
 
 async function handler(m, { sock }) {
     return await sock.sendMessage(m.chat, {
-        image: getAssetBuffer("ourin"),
+        image: _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin"),
         caption: `🌾 Halo kak *${m.pushName}*
         
 Untuk asli dari bot ini, kamu bisa dapatkan melalui link, nanti kamu tinggal cari kata kunci *OURIN MD*`,
@@ -39,4 +39,8 @@ Untuk asli dari bot ini, kamu bisa dapatkan melalui link, nanti kamu tinggal car
     }, { quoted: m })
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

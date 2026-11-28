@@ -1,6 +1,6 @@
-import { queueFFmpeg } from '../../src/lib/ourin-ffmpeg.js'
-import fs from 'fs'
-import path from 'path'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinffmpegjs = require('../../src/lib/ourin-ffmpeg.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
 const pluginConfig = {
     name: 'tovn',
     alias: ['tovoicenote', 'toptt', 'audiotovn'],
@@ -22,20 +22,20 @@ async function handler(m, { sock }) {
     let downloadFn = null
     let isVideo = false
     
-    const selfIsVideo = m.isVideo || m.type === 'videoMessage' || m.message?.videoMessage
-    const selfIsAudio = m.isAudio || m.type === 'audioMessage' || m.message?.audioMessage
+    const selfIsVideo = m.isVideo || m.type === 'videoMessage' || _optionalChain([m, 'access', _ => _.message, 'optionalAccess', _2 => _2.videoMessage])
+    const selfIsAudio = m.isAudio || m.type === 'audioMessage' || _optionalChain([m, 'access', _3 => _3.message, 'optionalAccess', _4 => _4.audioMessage])
     
     const quotedIsVideo = m.quoted && (
         m.quoted.isVideo || 
         m.quoted.type === 'videoMessage' || 
         m.quoted.mtype === 'videoMessage' ||
-        m.quoted.message?.videoMessage
+        _optionalChain([m, 'access', _5 => _5.quoted, 'access', _6 => _6.message, 'optionalAccess', _7 => _7.videoMessage])
     )
     const quotedIsAudio = m.quoted && (
         m.quoted.isAudio || 
         m.quoted.type === 'audioMessage' || 
         m.quoted.mtype === 'audioMessage' ||
-        m.quoted.message?.audioMessage
+        _optionalChain([m, 'access', _8 => _8.quoted, 'access', _9 => _9.message, 'optionalAccess', _10 => _10.audioMessage])
     )
     
     if (selfIsVideo) {
@@ -66,13 +66,13 @@ async function handler(m, { sock }) {
     }
 
 
-    const tempDir = path.join(process.cwd(), 'temp')
-    if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true })
+    const tempDir = _path2.default.join(process.cwd(), 'temp')
+    if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true })
 
     const timestamp = Date.now()
     const ext = isVideo ? 'mp4' : 'mp3'
-    const inputPath = path.join(tempDir, `input_${timestamp}.${ext}`)
-    const outputPath = path.join(tempDir, `vn_${timestamp}.ogg`)
+    const inputPath = _path2.default.join(tempDir, `input_${timestamp}.${ext}`)
+    const outputPath = _path2.default.join(tempDir, `vn_${timestamp}.ogg`)
 
     await m.react('🕕')
     try {
@@ -88,7 +88,7 @@ async function handler(m, { sock }) {
             return
         }
 
-        fs.writeFileSync(inputPath, buffer)
+        _fs2.default.writeFileSync(inputPath, buffer)
 
         const ffmpegCmd = [
             'ffmpeg -y',
@@ -102,9 +102,9 @@ async function handler(m, { sock }) {
             `"${outputPath}"`
         ].join(' ')
 
-        await queueFFmpeg(ffmpegCmd)
+        await _ourinffmpegjs.queueFFmpeg.call(void 0, ffmpegCmd)
 
-        if (!fs.existsSync(outputPath)) {
+        if (!_fs2.default.existsSync(outputPath)) {
             await m.react('❌')
             await m.reply(
                 `❌ *ᴋᴏɴᴠᴇʀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -114,7 +114,7 @@ async function handler(m, { sock }) {
             return
         }
 
-        const vnBuffer = fs.readFileSync(outputPath)
+        const vnBuffer = _fs2.default.readFileSync(outputPath)
 
         await sock.sendMedia(m.chat, vnBuffer, null, m, {
             type: 'audio',
@@ -131,9 +131,13 @@ async function handler(m, { sock }) {
             `> _${error.message}_`
         )
     } finally {
-        if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath)
-        if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath)
+        if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath)
+        if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath)
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

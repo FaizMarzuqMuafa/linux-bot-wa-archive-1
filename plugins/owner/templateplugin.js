@@ -1,4 +1,4 @@
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'templateplugin',
     alias: ['tplplugin', 'plugin-template'],
@@ -43,4 +43,8 @@ export { pluginConfig as config, handler }
 `
     m.reply(`\`\`\`${template}\`\`\``)
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

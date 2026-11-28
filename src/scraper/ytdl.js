@@ -1,28 +1,28 @@
-import axios from "axios";
-import crypto from "crypto";
-import fs from "fs";
-import path from "path";
-import { exec } from "child_process";
-import { promisify } from "util";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _child_process = require('child_process');
+var _util = require('util');
 
 const YOUTUBE_ID_REGEX =
   /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-const run = promisify(exec);
+const run = _util.promisify.call(void 0, _child_process.exec);
 
 function extractVideoId(url) {
-  return String(url || "").match(YOUTUBE_ID_REGEX)?.[1] || null;
+  return _optionalChain([String, 'call', _2 => _2(url || ""), 'access', _3 => _3.match, 'call', _4 => _4(YOUTUBE_ID_REGEX), 'optionalAccess', _5 => _5[1]]) || null;
 }
 
 async function fallbackToMp3Buffer(url) {
-  const tempDir = path.join(process.cwd(), "temp");
-  if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+  const tempDir = _path2.default.join(process.cwd(), "temp");
+  if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true });
 
-  const id = crypto.randomBytes(6).toString("hex");
-  const inputPath = path.join(tempDir, `ytfb_${id}.bin`);
-  const outputPath = path.join(tempDir, `ytfb_${id}.mp3`);
+  const id = _crypto2.default.randomBytes(6).toString("hex");
+  const inputPath = _path2.default.join(tempDir, `ytfb_${id}.bin`);
+  const outputPath = _path2.default.join(tempDir, `ytfb_${id}.mp3`);
 
   try {
-    const { data } = await axios.get(url, {
+    const { data } = await _axios2.default.get(url, {
       responseType: "arraybuffer",
       timeout: 60000,
     });
@@ -32,14 +32,14 @@ async function fallbackToMp3Buffer(url) {
       throw new Error("Audio fallback kosong");
     }
 
-    fs.writeFileSync(inputPath, buffer);
+    _fs2.default.writeFileSync(inputPath, buffer);
 
     await run(
       `ffmpeg -y -i "${inputPath}" -vn -map_metadata -1 -ac 2 -ar 44100 -c:a libmp3lame -b:a 192k "${outputPath}"`,
       { timeout: 120000 },
     );
 
-    const mp3Buffer = fs.readFileSync(outputPath);
+    const mp3Buffer = _fs2.default.readFileSync(outputPath);
     if (!mp3Buffer.length) {
       throw new Error("Konversi fallback ke MP3 gagal");
     }
@@ -47,11 +47,11 @@ async function fallbackToMp3Buffer(url) {
     return mp3Buffer;
   } finally {
     try {
-      if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-    } catch {}
+      if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+    } catch (e2) {}
     try {
-      if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
-    } catch {}
+      if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
+    } catch (e3) {}
   }
 }
 
@@ -69,7 +69,7 @@ async function ytdl(url, format = "mp3") {
     const normalizedFormat =
       String(format || "mp3").toLowerCase() === "mp4" ? "mp4" : "mp3";
 
-    const client = axios.create({
+    const client = _axios2.default.create({
       timeout: 60000,
       headers: {
         "User-Agent":
@@ -86,7 +86,7 @@ async function ytdl(url, format = "mp3") {
       },
     });
 
-    if (!init?.convertURL) {
+    if (!_optionalChain([init, 'optionalAccess', _6 => _6.convertURL])) {
       return {
         status: false,
         mess: "Gagal menginisialisasi server (Init failed).",
@@ -101,7 +101,7 @@ async function ytdl(url, format = "mp3") {
       },
     });
 
-    if (!convert?.progressURL || !convert?.downloadURL) {
+    if (!_optionalChain([convert, 'optionalAccess', _7 => _7.progressURL]) || !_optionalChain([convert, 'optionalAccess', _8 => _8.downloadURL])) {
       return {
         status: false,
         mess: "Gagal mendapatkan data konversi.",
@@ -116,15 +116,15 @@ async function ytdl(url, format = "mp3") {
     while (progress < 3 && attempts < maxAttempts) {
       const { data } = await client.get(convert.progressURL);
 
-      if ((data?.error || 0) > 0) {
+      if ((_optionalChain([data, 'optionalAccess', _9 => _9.error]) || 0) > 0) {
         return {
           status: false,
           mess: `Error dari server: ${data.error}`,
         };
       }
 
-      progress = Number(data?.progress || 0);
-      title = data?.title || title;
+      progress = Number(_optionalChain([data, 'optionalAccess', _10 => _10.progress]) || 0);
+      title = _optionalChain([data, 'optionalAccess', _11 => _11.title]) || title;
 
       if (progress < 3) {
         attempts += 1;
@@ -167,8 +167,8 @@ class Youtube {
       : "mp3";
     const result = await ytdl(url, outputFormat);
 
-    if (!result?.status || !result?.dl) {
-      throw new Error(result?.mess || "Gagal mengunduh konten YouTube");
+    if (!_optionalChain([result, 'optionalAccess', _12 => _12.status]) || !_optionalChain([result, 'optionalAccess', _13 => _13.dl])) {
+      throw new Error(_optionalChain([result, 'optionalAccess', _14 => _14.mess]) || "Gagal mengunduh konten YouTube");
     }
 
     return this.wrapResponse({
@@ -180,5 +180,14 @@ class Youtube {
   }
 }
 
-export { ytdl, Youtube, fallbackToMp3Buffer };
-export default ytdl;
+exports.ytdl = ytdl; exports.Youtube = Youtube; exports.fallbackToMp3Buffer = fallbackToMp3Buffer;
+exports. default = ytdl;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

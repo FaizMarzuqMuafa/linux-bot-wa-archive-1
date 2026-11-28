@@ -1,5 +1,5 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "audioquran",
@@ -18,7 +18,7 @@ const API = "https://www.mp3quran.net/api/v3";
 async function mp3quranFetch(path, params = {}) {
   const qs = new URLSearchParams(params).toString();
   const url = qs ? `${API}${path}?${qs}` : `${API}${path}`;
-  const res = await axios.get(url, {
+  const res = await _axios2.default.get(url, {
     timeout: 20000,
     validateStatus: () => true,
     headers: {
@@ -41,12 +41,12 @@ function buildAudioUrl(serverBase, surahId) {
 
 async function mp3quran(input) {
   try {
-    const mode = (input?.mode ?? "reciters").toLowerCase();
-    const language = typeof input?.language === "string" ? input.language : "eng";
+    const mode = (_nullishCoalesce(_optionalChain([input, 'optionalAccess', _2 => _2.mode]), () => ( "reciters"))).toLowerCase();
+    const language = typeof _optionalChain([input, 'optionalAccess', _3 => _3.language]) === "string" ? input.language : "eng";
 
     if (mode === "reciters") {
       const data = await mp3quranFetch("/reciters", { language });
-      const list = Array.isArray(data?.reciters) ? data.reciters : [];
+      const list = Array.isArray(_optionalChain([data, 'optionalAccess', _4 => _4.reciters])) ? data.reciters : [];
       return {
         Status: true,
         Code: 200,
@@ -59,7 +59,7 @@ async function mp3quran(input) {
             name: r.name,
             letter: r.letter,
             moshafCount: Array.isArray(r.moshaf) ? r.moshaf.length : 0,
-            moshaf: (r.moshaf ?? []).map((m) => ({
+            moshaf: (_nullishCoalesce(r.moshaf, () => ( []))).map((m) => ({
               id: m.id,
               name: m.name,
               server: m.server,
@@ -73,7 +73,7 @@ async function mp3quran(input) {
 
     if (mode === "suwar") {
       const data = await mp3quranFetch("/suwar", { language });
-      const list = Array.isArray(data?.suwar) ? data.suwar : [];
+      const list = Array.isArray(_optionalChain([data, 'optionalAccess', _5 => _5.suwar])) ? data.suwar : [];
       return {
         Status: true,
         Code: 200,
@@ -83,7 +83,7 @@ async function mp3quran(input) {
           count: list.length,
           suwar: list.map((s) => ({
             id: s.id,
-            name: s.name?.trim(),
+            name: _optionalChain([s, 'access', _6 => _6.name, 'optionalAccess', _7 => _7.trim, 'call', _8 => _8()]),
             startPage: s.start_page,
             endPage: s.end_page,
             type: s.makkia === 1 ? "Makkiyah" : "Madaniyah",
@@ -94,7 +94,7 @@ async function mp3quran(input) {
 
     if (mode === "riwayat") {
       const data = await mp3quranFetch("/riwayat", { language });
-      const list = Array.isArray(data?.riwayat) ? data.riwayat : [];
+      const list = Array.isArray(_optionalChain([data, 'optionalAccess', _9 => _9.riwayat])) ? data.riwayat : [];
       return {
         Status: true,
         Code: 200,
@@ -109,7 +109,7 @@ async function mp3quran(input) {
 
     if (mode === "radios") {
       const data = await mp3quranFetch("/radios", { language });
-      const list = Array.isArray(data?.radios) ? data.radios : [];
+      const list = Array.isArray(_optionalChain([data, 'optionalAccess', _10 => _10.radios])) ? data.radios : [];
       return {
         Status: true,
         Code: 200,
@@ -123,8 +123,8 @@ async function mp3quran(input) {
     }
 
     if (mode === "audio") {
-      const reciterQuery = typeof input?.reciter === "string" ? input.reciter.trim().toLowerCase() : "";
-      const surahId = Number(input?.surah);
+      const reciterQuery = typeof _optionalChain([input, 'optionalAccess', _11 => _11.reciter]) === "string" ? input.reciter.trim().toLowerCase() : "";
+      const surahId = Number(_optionalChain([input, 'optionalAccess', _12 => _12.surah]));
       if (!reciterQuery) {
         return {
           Status: false, Code: 400, Input: input, Result: null,
@@ -184,20 +184,20 @@ async function mp3quran(input) {
       }
 
       const data = await mp3quranFetch("/reciters", { language });
-      const all = Array.isArray(data?.reciters) ? data.reciters : [];
+      const all = Array.isArray(_optionalChain([data, 'optionalAccess', _13 => _13.reciters])) ? data.reciters : [];
 
       let matches = all.filter((r) =>
-        (r.name ?? "").toLowerCase().includes(reciterQuery),
+        (_nullishCoalesce(r.name, () => ( ""))).toLowerCase().includes(reciterQuery),
       );
 
       if (matches.length === 0) {
-        const expanded = [reciterQuery, ...(ALIASES[reciterQuery] ?? [])];
+        const expanded = [reciterQuery, ...(_nullishCoalesce(ALIASES[reciterQuery], () => ( [])))];
         for (const word of reciterQuery.split(/\s+/)) {
           if (ALIASES[word]) expanded.push(...ALIASES[word]);
         }
         for (const variant of expanded) {
           const found = all.filter((r) =>
-            (r.name ?? "").toLowerCase().includes(variant),
+            (_nullishCoalesce(r.name, () => ( ""))).toLowerCase().includes(variant),
           );
           if (found.length > 0) {
             matches = found;
@@ -210,7 +210,7 @@ async function mp3quran(input) {
         const threshold = reciterQuery.length <= 4 ? 1 : 2;
         const fuzzyHits = [];
         for (const r of all) {
-          const tokens = (r.name ?? "").toLowerCase().split(/[\s\-']+/).filter(Boolean);
+          const tokens = (_nullishCoalesce(r.name, () => ( ""))).toLowerCase().split(/[\s\-']+/).filter(Boolean);
           for (const tok of tokens) {
             const d = lev(reciterQuery, tok);
             if (d <= threshold) {
@@ -225,7 +225,7 @@ async function mp3quran(input) {
 
       if (matches.length === 0) {
         const ranked = all.map((r) => {
-          const tokens = (r.name ?? "").toLowerCase().split(/[\s\-']+/).filter(Boolean);
+          const tokens = (_nullishCoalesce(r.name, () => ( ""))).toLowerCase().split(/[\s\-']+/).filter(Boolean);
           let best = Infinity;
           for (const tok of tokens) {
             const d = lev(reciterQuery, tok);
@@ -241,8 +241,8 @@ async function mp3quran(input) {
 
       const audios = [];
       for (const reciter of matches) {
-        for (const moshaf of reciter.moshaf ?? []) {
-          const surahList = String(moshaf.surah_list ?? "").split(",").map((n) => Number(n.trim()));
+        for (const moshaf of _nullishCoalesce(reciter.moshaf, () => ( []))) {
+          const surahList = String(_nullishCoalesce(moshaf.surah_list, () => ( ""))).split(",").map((n) => Number(n.trim()));
           if (!surahList.includes(surahId)) continue;
           audios.push({
             reciterId: reciter.id,
@@ -281,10 +281,10 @@ async function mp3quran(input) {
   } catch (e) {
     return {
       Status: false,
-      Code: e.response?.status ?? 500,
+      Code: _nullishCoalesce(_optionalChain([e, 'access', _14 => _14.response, 'optionalAccess', _15 => _15.status]), () => ( 500)),
       Input: input,
       Result: null,
-      Error: e.message ?? String(e),
+      Error: _nullishCoalesce(e.message, () => ( String(e))),
     };
   }
 }
@@ -385,8 +385,13 @@ async function handler(m, { sock, args }) {
   } catch (err) {
     console.error("[AudioQuran]", err.message);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import { scSearch } from "./soundcloud.js";
-import scdl from "../../src/scraper/soundclouddl.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _soundcloudjs = require('./soundcloud.js');
+var _soundclouddljs = require('../../src/scraper/soundclouddl.js'); var _soundclouddljs2 = _interopRequireDefault(_soundclouddljs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "playsoundcloud",
@@ -32,13 +32,13 @@ async function handler(m, { args, sock }) {
   await m.react("🕕");
 
   try {
-    const searchResults = await scSearch(args.join(" "));
+    const searchResults = await _soundcloudjs.scSearch.call(void 0, args.join(" "));
     if (!searchResults.length) {
       return m.reply(`❌ Yah kak, lagunya nggak ketemu! Coba cari dengan judul lain ya. 😭`);
     }
 
     const track = searchResults[0];
-    const downloadInfo = await scdl(track.url);
+    const downloadInfo = await _soundclouddljs2.default.call(void 0, track.url);
     let contentTxt = `🎵 *Judul :* ${downloadInfo.title}\n`;
     contentTxt += `👤 *Uploader :* ${downloadInfo.uploader}\n`;
     contentTxt += `⏱️ *Durasi :* ${downloadInfo.duration}\n`;
@@ -60,4 +60,9 @@ async function handler(m, { args, sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

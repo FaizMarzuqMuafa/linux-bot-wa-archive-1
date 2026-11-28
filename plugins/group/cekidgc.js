@@ -1,8 +1,8 @@
-import sharp from "sharp";
-import config from "../../config.js";
-import axios from "axios";
-import { generateWAMessageFromContent, proto } from "ourin";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourin = require('ourin');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "cekidgc",
@@ -36,14 +36,14 @@ async function handler(m, { sock }) {
   await m.react("⏳");
 
   try {
-    const input = m.text?.trim();
+    const input = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
     let groupJid = null;
     let groupMeta = null;
 
     if (input && input.includes("chat.whatsapp.com/")) {
-      const inviteCode = input
-        .split("chat.whatsapp.com/")[1]
-        ?.split(/[\s?]/)[0];
+      const inviteCode = _optionalChain([input
+, 'access', _4 => _4.split, 'call', _5 => _5("chat.whatsapp.com/"), 'access', _6 => _6[1]
+, 'optionalAccess', _7 => _7.split, 'call', _8 => _8(/[\s?]/), 'access', _9 => _9[0]]);
 
       if (!inviteCode) {
         m.react("✘");
@@ -52,8 +52,8 @@ async function handler(m, { sock }) {
 
       try {
         groupMeta = await sock.groupGetInviteInfo(inviteCode);
-        groupJid = groupMeta?.id;
-      } catch {
+        groupJid = _optionalChain([groupMeta, 'optionalAccess', _10 => _10.id]);
+      } catch (e) {
         m.react("✘");
         return m.reply(
           `── .✦ ──\n\n> Link grup tidak valid atau sudah expired .☘︎ ݁˖`,
@@ -63,7 +63,7 @@ async function handler(m, { sock }) {
       groupJid = input;
       try {
         groupMeta = await sock.groupMetadata(groupJid);
-      } catch {
+      } catch (e2) {
         m.react("✘");
         return m.reply(
           `── .✦ ──\n\n> Tidak bisa mengakses grup tersebut .☘︎ ݁˖`,
@@ -109,17 +109,17 @@ async function handler(m, { sock }) {
       if (ppUrl) {
         ppBuffer = Buffer.from(
           (
-            await axios.get(ppUrl, {
+            await _axios2.default.get(ppUrl, {
               responseType: "arraybuffer",
               timeout: 10000,
             })
           ).data,
         );
       }
-    } catch {}
+    } catch (e3) {}
 
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _11 => _11.saluran, 'optionalAccess', _12 => _12.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _13 => _13.saluran, 'optionalAccess', _14 => _14.name]) || _optionalChain([_configjs2.default, 'access', _15 => _15.bot, 'optionalAccess', _16 => _16.name]) || "Ourin-AI";
 
     const infoText =
       `── .✦ 𝗚𝗥𝗢𝗨𝗣 𝗜𝗡𝗙𝗢 ✦. ── 𝜗ৎ\n\n` +
@@ -136,7 +136,7 @@ async function handler(m, { sock }) {
       `│  ✦ ᴊᴏɪɴ ᴍᴏᴅᴇ  : *${joinMode}*\n` +
       `│  ✦ ᴅᴇsᴋʀɪᴘsɪ  : ${descPreview}\n` +
       `╰──────────────⬣\n\n` +
-      `.☘︎ ݁˖ © ${config.bot?.name || "Ourin-AI"}`;
+      `.☘︎ ݁˖ © ${_optionalChain([_configjs2.default, 'access', _17 => _17.bot, 'optionalAccess', _18 => _18.name]) || "Ourin-AI"}`;
 
     const buttons = [
       {
@@ -151,7 +151,7 @@ async function handler(m, { sock }) {
     if (ppBuffer) {
       let headerMedia = null;
       try {
-        const resized = await sharp(ppBuffer)
+        const resized = await _sharp2.default.call(void 0, ppBuffer)
           .resize(300, 300, { fit: "cover" })
           .jpeg({ quality: 80 })
           .toBuffer();
@@ -159,9 +159,9 @@ async function handler(m, { sock }) {
           { image: resized },
           { upload: sock.waUploadToServer },
         );
-      } catch {}
+      } catch (e4) {}
 
-      const msg = generateWAMessageFromContent(
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, 
         m.chat,
         {
           viewOnceMessage: {
@@ -170,19 +170,19 @@ async function handler(m, { sock }) {
                 deviceListMetadata: {},
                 deviceListMetadataVersion: 2,
               },
-              interactiveMessage: proto.Message.InteractiveMessage.fromObject({
-                body: proto.Message.InteractiveMessage.Body.fromObject({
+              interactiveMessage: _ourin.proto.Message.InteractiveMessage.fromObject({
+                body: _ourin.proto.Message.InteractiveMessage.Body.fromObject({
                   text: infoText,
                 }),
-                footer: proto.Message.InteractiveMessage.Footer.fromObject({
-                  text: `© ${config.bot?.name || "Ourin-AI"}`,
+                footer: _ourin.proto.Message.InteractiveMessage.Footer.fromObject({
+                  text: `© ${_optionalChain([_configjs2.default, 'access', _19 => _19.bot, 'optionalAccess', _20 => _20.name]) || "Ourin-AI"}`,
                 }),
-                header: proto.Message.InteractiveMessage.Header.fromObject({
+                header: _ourin.proto.Message.InteractiveMessage.Header.fromObject({
                   hasMediaAttachment: !!headerMedia,
                   ...(headerMedia || {}),
                 }),
                 nativeFlowMessage:
-                  proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
+                  _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
                     { buttons },
                   ),
                 contextInfo: {
@@ -204,7 +204,7 @@ async function handler(m, { sock }) {
 
       await sock.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
     } else {
-      const msg = generateWAMessageFromContent(
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, 
         m.chat,
         {
           viewOnceMessage: {
@@ -213,15 +213,15 @@ async function handler(m, { sock }) {
                 deviceListMetadata: {},
                 deviceListMetadataVersion: 2,
               },
-              interactiveMessage: proto.Message.InteractiveMessage.fromObject({
-                body: proto.Message.InteractiveMessage.Body.fromObject({
+              interactiveMessage: _ourin.proto.Message.InteractiveMessage.fromObject({
+                body: _ourin.proto.Message.InteractiveMessage.Body.fromObject({
                   text: infoText,
                 }),
-                footer: proto.Message.InteractiveMessage.Footer.fromObject({
-                  text: `© ${config.bot?.name || "Ourin-AI"}`,
+                footer: _ourin.proto.Message.InteractiveMessage.Footer.fromObject({
+                  text: `© ${_optionalChain([_configjs2.default, 'access', _21 => _21.bot, 'optionalAccess', _22 => _22.name]) || "Ourin-AI"}`,
                 }),
                 nativeFlowMessage:
-                  proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
+                  _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
                     { buttons },
                   ),
                 contextInfo: {
@@ -248,8 +248,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[CekIdGc] Error:", error.message);
     await m.react("✘");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

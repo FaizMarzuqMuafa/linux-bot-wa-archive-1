@@ -1,7 +1,7 @@
-import axios from "axios";
-import config from "../../config.js";
-import { f } from "../../src/lib/ourin-http.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinhttpjs = require('../../src/lib/ourin-http.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "asupantiktok",
   alias: ["tiktokasupan", "ttasupan"],
@@ -82,13 +82,13 @@ const usernames = [
 
 async function handler(m, { sock }) {
   const query =
-    m.text?.trim() || usernames[Math.floor(Math.random() * usernames.length)];
+    _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || usernames[Math.floor(Math.random() * usernames.length)];
 
   m.react("🕕");
 
   try {
-    const { data } = await f(
-      `https://api.neoxr.eu/api/asupan?username=${query}&apikey=${config.APIkey.neoxr}`,
+    const { data } = await _ourinhttpjs.f.call(void 0, 
+      `https://api.neoxr.eu/api/asupan?username=${query}&apikey=${_configjs2.default.APIkey.neoxr}`,
     );
 
     if (!data) {
@@ -104,7 +104,7 @@ async function handler(m, { sock }) {
 
     await sock.sendMedia(m.chat, videoUrl, `${video.caption}`, m, {
       type: "video",
-      contextInfo: saluranCtx(),
+      contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
     });
   } catch (error) {
     m.react("❌");
@@ -112,4 +112,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

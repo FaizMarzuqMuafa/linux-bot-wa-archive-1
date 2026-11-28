@@ -1,5 +1,5 @@
-import { load } from "cheerio";
-import fetch from "node-fetch";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _cheerio = require('cheerio');
+var _nodefetch = require('node-fetch'); var _nodefetch2 = _interopRequireDefault(_nodefetch);
 
 const pluginConfig = {
   name: "soundcloud",
@@ -19,13 +19,13 @@ const pluginConfig = {
 
 async function scSearch(q) {
   const url = "https://m.soundcloud.com/search?q=" + encodeURIComponent(q);
-  const res = await fetch(url, {
+  const res = await _nodefetch2.default.call(void 0, url, {
     headers: {
       "user-agent": "Mozilla/5.0",
     },
   });
   const html = await res.text();
-  const $ = load(html);
+  const $ = _cheerio.load.call(void 0, html);
   const jsonText = $("#__NEXT_DATA__").text();
   if (!jsonText) return [];
   const json = JSON.parse(jsonText);
@@ -73,7 +73,7 @@ async function handler(m, { args, sock }) {
     if (!data.length) {
       return m.reply(`❌ Aduh kak, lagunya nggak ketemu nih! Coba cari dengan judul yang beda ya. 😭`);
     }
-    let thumb = data.find((v) => v.artwork)?.artwork || null;
+    let thumb = _optionalChain([data, 'access', _ => _.find, 'call', _2 => _2((v) => v.artwork), 'optionalAccess', _3 => _3.artwork]) || null;
     let txt = `🎧 *HASIL PENCARIAN SOUNDCLOUD* 🎧\n\n`;
     let contentTxt = "";
     const limit = Math.min(data.length, 5);
@@ -100,4 +100,9 @@ async function handler(m, { args, sock }) {
   }
 }
 
-export { pluginConfig as config, handler, scSearch };
+exports.config = pluginConfig; exports.handler = handler; exports.scSearch = scSearch;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { calculateLevel, getRole, checkAndNotifyLevelUp } from './../../src/lib/ourin-level.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('./../../src/lib/ourin-level.js');
 
 const pluginConfig = {
     name: 'addlevel',
@@ -19,12 +19,12 @@ const pluginConfig = {
 
 function extractTarget(m) {
     if (m.quoted) return m.quoted.sender
-    if (m.mentionedJid?.length) return m.mentionedJid[0]
+    if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) return m.mentionedJid[0]
     return null
 }
 
 async function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const args = m.args
     
     const numArg = args.find(a => !isNaN(a) && !a.startsWith('@'))
@@ -61,23 +61,27 @@ async function handler(m, { sock }) {
     user.exp = newExp
     
     const mockM = { ...m, sender: targetJid, pushName: m.pushName }
-    const addResult = await checkAndNotifyLevelUp(sock, mockM, db, user, oldExp, newExp)
+    const addResult = await _ourinleveljs.checkAndNotifyLevelUp.call(void 0, sock, mockM, db, user, oldExp, newExp)
     
     db.setUser(targetJid, user)
     
     await m.react('✅')
     
-    const finalLevel = addResult.newLevel || calculateLevel(user.exp)
+    const finalLevel = addResult.newLevel || _ourinleveljs.calculateLevel.call(void 0, user.exp)
     
     await m.reply(
         `✅ *BERHASIL MENAMBAH LEVEL*\n\n` +
         `Level milik *@${targetJid.split('@')[0]}* telah sukses ditambahkan sebanyak *${levels} Level*.\n\n` +
         `*Statistik Terkini:*\n` +
         `- Level Sekarang: *${finalLevel}*\n` +
-        `- Role Saat Ini: *${getRole(finalLevel)}*\n` +
+        `- Role Saat Ini: *${_ourinleveljs.getRole.call(void 0, finalLevel)}*\n` +
         `- Total XP: *${user.exp.toLocaleString()}* XP`,
         { mentions: [targetJid] }
     )
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

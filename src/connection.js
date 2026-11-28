@@ -1,33 +1,46 @@
-import {
-  makeWASocket,
-  DisconnectReason,
-  useMultiFileAuthState,
-  makeCacheableSignalKeyStore,
-  fetchLatestBaileysVersion,
-  fetchLatestWaWebVersion,
-} from "ourin";
-import { Boom } from "@hapi/boom";
-import pino from "pino";
-import fs from "fs";
-import path from "path";
-import readline from "readline";
-import NodeCache from "node-cache";
-import config, { isOwner as isOwners, setBotNumber } from "../config.js";
-import * as colors from "./lib/ourin-logger.js";
-import { extendSocket } from "./lib/ourin-socket.js";
-import {
-  isLid,
-  lidToJid,
-  decodeAndNormalize,
-  cacheLidJid,
-  resolveAnyLidToJid,
-  resolveFromSock,
-  isLidConverted,
-} from "./lib/ourin-lid.js";
-import { initAutoBackup } from "./lib/ourin-auto-backup.js";
-const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false });
-const processedMessages = new NodeCache({ stdTTL: 30, useClones: false });
-const msgRetryCounterCache = new NodeCache({ stdTTL: 60, useClones: false });
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+
+
+
+// Intercept and suppress fake static banner from cantarella package
+const _origConsoleLog = console.log;
+console.log = function (...args) {
+  const text = args.map(a => typeof a === "string" ? a : "").join(" ");
+  if (
+    (text.includes("CANTARELLA") || text.includes("Cantarella")) &&
+    (text.includes("SYSTEM ONLINE") || text.includes("Connected"))
+  ) {
+    return;
+  }
+  return _origConsoleLog.apply(console, args);
+};
+
+var _ourin = require('ourin');
+var _boom = require('@hapi/boom');
+var _pino = require('pino'); var _pino2 = _interopRequireDefault(_pino);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _readline = require('readline'); var _readline2 = _interopRequireDefault(_readline);
+var _nodecache = require('node-cache'); var _nodecache2 = _interopRequireDefault(_nodecache);
+var _configjs = require('../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinloggerjs = require('./lib/ourin-logger.js'); var colors = _interopRequireWildcard(_ourinloggerjs);
+var _ourinsocketjs = require('./lib/ourin-socket.js');
+
+
+
+
+
+
+
+
+var _ourinlidjs = require('./lib/ourin-lid.js');
+var _ourinautobackupjs = require('./lib/ourin-auto-backup.js');
+const groupCache = new (0, _nodecache2.default)({ stdTTL: 5 * 60, useClones: false });
+const processedMessages = new (0, _nodecache2.default)({ stdTTL: 30, useClones: false });
+const msgRetryCounterCache = new (0, _nodecache2.default)({ stdTTL: 60, useClones: false });
 
 let lastMessageReceived = Date.now();
 let watchdogTimer = null;
@@ -48,8 +61,8 @@ function startWatchdog(reconnectFn, options) {
       connectionState.isReady = false;
       connectionState.isConnected = false;
       try {
-        connectionState.sock?.end();
-      } catch { }
+        _optionalChain([connectionState, 'access', _2 => _2.sock, 'optionalAccess', _3 => _3.end, 'call', _4 => _4()]);
+      } catch (e2) { }
     }
   }, WATCHDOG_CHECK_INTERVAL);
 
@@ -75,29 +88,29 @@ const store = {
     ev.on("messages.upsert", ({ messages: msgs }) => {
 
       for (const msg of msgs) {
-        const jid = msg.key?.remoteJid;
+        const jid = _optionalChain([msg, 'access', _5 => _5.key, 'optionalAccess', _6 => _6.remoteJid]);
         if (!jid) continue;
         if (!this.messages.has(jid)) this.messages.set(jid, new Map());
         const chat = this.messages.get(jid);
-        if (msg.key?.id) {
+        if (_optionalChain([msg, 'access', _7 => _7.key, 'optionalAccess', _8 => _8.id])) {
           chat.set(msg.key.id, msg);
           if (chat.size > 200) {
             const keys = [...chat.keys()];
             for (let i = 0; i < keys.length - 150; i++) chat.delete(keys[i]);
           }
         }
-        if (msg.key?.participantAlt && msg.key?.participant) {
-          const alt = decodeAndNormalize(msg.key.participantAlt);
-          const primary = decodeAndNormalize(msg.key.participant);
-          if (alt && primary && !isLid(alt) && !isLidConverted(alt)) {
-            cacheLidJid(primary, alt);
+        if (_optionalChain([msg, 'access', _9 => _9.key, 'optionalAccess', _10 => _10.participantAlt]) && _optionalChain([msg, 'access', _11 => _11.key, 'optionalAccess', _12 => _12.participant])) {
+          const alt = _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.participantAlt);
+          const primary = _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.participant);
+          if (alt && primary && !_ourinlidjs.isLid.call(void 0, alt) && !_ourinlidjs.isLidConverted.call(void 0, alt)) {
+            _ourinlidjs.cacheLidJid.call(void 0, primary, alt);
           }
         }
-        if (msg.key?.remoteJidAlt && msg.key?.remoteJid) {
-          const alt = decodeAndNormalize(msg.key.remoteJidAlt);
-          const primary = decodeAndNormalize(msg.key.remoteJid);
-          if (alt && primary && !isLid(alt) && !isLidConverted(alt)) {
-            cacheLidJid(primary, alt);
+        if (_optionalChain([msg, 'access', _13 => _13.key, 'optionalAccess', _14 => _14.remoteJidAlt]) && _optionalChain([msg, 'access', _15 => _15.key, 'optionalAccess', _16 => _16.remoteJid])) {
+          const alt = _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.remoteJidAlt);
+          const primary = _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.remoteJid);
+          if (alt && primary && !_ourinlidjs.isLid.call(void 0, alt) && !_ourinlidjs.isLidConverted.call(void 0, alt)) {
+            _ourinlidjs.cacheLidJid.call(void 0, primary, alt);
           }
         }
         if (!this.chats.has(jid)) {
@@ -124,7 +137,7 @@ const store = {
     });
   },
   async loadMessage(jid, id) {
-    return this.messages.get(jid)?.get(id) || undefined;
+    return _optionalChain([this, 'access', _17 => _17.messages, 'access', _18 => _18.get, 'call', _19 => _19(jid), 'optionalAccess', _20 => _20.get, 'call', _21 => _21(id)]) || undefined;
   },
 };
 
@@ -152,7 +165,7 @@ const connectionState = {
  * Logger instance dengan level minimal
  * @type {Object}
  */
-const logger = pino({
+const logger = _pino2.default.call(void 0, {
   level: "silent",
   hooks: {
     logMethod(inputArgs, method) {
@@ -177,15 +190,11 @@ const logger = pino({
  */
 let rl = null;
 
-/**
- * Membuat readline interface
- * @returns {readline.Interface}
- */
 function createReadlineInterface() {
   if (rl) {
     rl.close();
   }
-  rl = readline.createInterface({
+  rl = _readline2.default.createInterface({
     input: process.stdin,
     output: process.stdout,
   });
@@ -193,18 +202,108 @@ function createReadlineInterface() {
 }
 
 /**
- * Prompt untuk input
+ * Prompt untuk input terminal dengan timeout dan proteksi TTY
  * @param {string} question - Pertanyaan
+ * @param {number} [timeoutMs=30000] - Timeout dalam milidetik
  * @returns {Promise<string>} Input dari user
  */
-function askQuestion(question) {
+function askQuestion(question, timeoutMs = 30000) {
   return new Promise((resolve) => {
+    if (!process.stdin.isTTY) {
+      return resolve("");
+    }
     const rlIntf = createReadlineInterface();
+    let isDone = false;
+    const timer = setTimeout(() => {
+      if (!isDone) {
+        isDone = true;
+        try { rlIntf.close(); } catch (e) { }
+        resolve("");
+      }
+    }, timeoutMs);
+
     rlIntf.question(question, (answer) => {
-      rlIntf.close();
-      resolve(answer.trim());
+      if (!isDone) {
+        isDone = true;
+        clearTimeout(timer);
+        try { rlIntf.close(); } catch (e) { }
+        resolve(answer.trim());
+      }
     });
   });
+}
+
+/**
+ * Resolusi path folder session
+ * @returns {string} Absolute path ke folder session
+ */
+function getSessionPath() {
+  const cfg = _optionalChain([_configjs2.default, 'optionalAccess', _c => _c.session]) || {};
+  if (cfg.dir) {
+    return _path2.default.resolve(process.cwd(), cfg.dir);
+  }
+  if (cfg.path) {
+    return _path2.default.resolve(process.cwd(), cfg.path);
+  }
+  if (cfg.folderName) {
+    return _path2.default.resolve(process.cwd(), cfg.folderName);
+  }
+  return _path2.default.resolve(process.cwd(), "session");
+}
+
+/**
+ * Membersihkan dan menormalisasi nomor WhatsApp ke format internasional
+ * @param {string} num
+ * @returns {string}
+ */
+function cleanWhatsAppNumber(num) {
+  if (!num) return "";
+  let str = String(num).trim().replace(/^\+/, "");
+  if (str.startsWith("08")) {
+    str = "62" + str.slice(1);
+  }
+  return str.replace(/[^0-9]/g, "");
+}
+
+/**
+ * Validasi apakah nomor WhatsApp valid (bukan placeholder atau rusak)
+ * @param {string} raw
+ * @param {string} cleaned
+ * @returns {boolean}
+ */
+function isPhoneNumberValid(raw, cleaned) {
+  if (!raw || !cleaned) return false;
+  if (/[xX_]/.test(raw)) return false;
+  if (cleaned.length < 10 || cleaned.length > 15) return false;
+  return true;
+}
+
+/**
+ * Menunggu layer socket (WebSocket) terbuka sebelum mengirim request pairing
+ * @param {Object} sock
+ * @param {number} maxWaitMs
+ * @returns {Promise<boolean>}
+ */
+async function waitForSocketReady(sock, maxWaitMs = 25000) {
+  const start = Date.now();
+  while (Date.now() - start < maxWaitMs) {
+    if (sock.ws && sock.ws.isOpen) {
+      return true;
+    }
+    try {
+      if (typeof sock.waitForSocketOpen === "function") {
+        await Promise.race([
+          sock.waitForSocketOpen(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2500)),
+        ]);
+        if (sock.ws && sock.ws.isOpen) return true;
+      }
+    } catch (e) {
+      // Tunggu koneksi terbuka
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return Boolean(sock.ws && sock.ws.isOpen);
 }
 
 /**
@@ -214,12 +313,6 @@ function askQuestion(question) {
  * @param {Function} [options.onConnectionUpdate] - Callback untuk update koneksi
  * @param {Function} [options.onGroupUpdate] - Callback untuk update group
  * @returns {Promise<Object>} Socket connection
- * @example
- * const sock = await startConnection({
- *   onMessage: async (m) => {
- *     console.log('New message:', m.body);
- *   }
- * });
  */
 async function startConnection(options = {}) {
   if (connectionState.sock) {
@@ -230,28 +323,24 @@ async function startConnection(options = {}) {
     connectionState.sock = null;
   }
 
-  const sessionPath = path.join(
-    process.cwd(),
-    "storage",
-    config.session?.folderName || "session",
-  );
+  const sessionPath = getSessionPath();
 
-  if (!fs.existsSync(sessionPath)) {
-    fs.mkdirSync(sessionPath, { recursive: true });
+  if (!_fs2.default.existsSync(sessionPath)) {
+    _fs2.default.mkdirSync(sessionPath, { recursive: true });
   }
 
-  const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
-  const { version, isLatest } = await fetchLatestBaileysVersion()
-  const usePairingCode = config.session?.usePairingCode === true;
-  const pairingNumber = config.session?.pairingNumber || "";
-  const sock = makeWASocket({
+  const { state, saveCreds } = await _ourin.useMultiFileAuthState.call(void 0, sessionPath);
+  const { version, isLatest } = await _ourin.fetchLatestBaileysVersion.call(void 0);
+  const usePairingCode = _optionalChain([_configjs2.default, 'access', _24 => _24.session, 'optionalAccess', _25 => _25.usePairingCode]) !== false;
+  const rawPairingNumber = _optionalChain([_configjs2.default, 'access', _26 => _26.session, 'optionalAccess', _27 => _27.pairingNumber]) || "";
+  const sock = _ourin.makeWASocket.call(void 0, {
     version: version,
     logger,
     printQRInTerminal:
-      !usePairingCode && (config.session?.printQRInTerminal ?? true),
+      !usePairingCode && (_nullishCoalesce(_optionalChain([_configjs2.default, 'access', _28 => _28.session, 'optionalAccess', _29 => _29.printQRInTerminal]), () => ( true))),
     auth: {
       creds: state.creds,
-      keys: makeCacheableSignalKeyStore(state.keys, logger),
+      keys: _ourin.makeCacheableSignalKeyStore.call(void 0, state.keys, logger),
     },
     browser: ["Ubuntu", "Chrome", "22.04.4"],
     syncFullHistory: false,
@@ -260,8 +349,8 @@ async function startConnection(options = {}) {
     shouldIgnoreJid: (jid) => (jid ? jid.includes("meta_ai") : false),
     getMessage: async (key) => {
       if (store) {
-        const msg = store.messages.get(key.remoteJid)?.get(key.id);
-        return msg?.message || undefined;
+        const msg = _optionalChain([store, 'access', _30 => _30.messages, 'access', _31 => _31.get, 'call', _32 => _32(key.remoteJid), 'optionalAccess', _33 => _33.get, 'call', _34 => _34(key.id)]);
+        return _optionalChain([msg, 'optionalAccess', _35 => _35.message]) || undefined;
       }
       return undefined;
     },
@@ -272,7 +361,7 @@ async function startConnection(options = {}) {
         const fresh = await sock.groupMetadata(jid);
         groupCache.set(jid, fresh);
         return fresh;
-      } catch {
+      } catch (e3) {
         return undefined;
       }
     },
@@ -283,62 +372,37 @@ async function startConnection(options = {}) {
   sock.store = store;
 
   connectionState.sock = sock;
-  extendSocket(sock);
-
-  if (usePairingCode && !sock.authState.creds.registered) {
-    let phoneNumber = pairingNumber;
-
-    if (!phoneNumber || phoneNumber === "") {
-      console.log("");
-      colors.logger.warn("pairing", "nomor pairing belum diatur di config");
-      console.log("");
-      phoneNumber = await askQuestion(
-        colors.chalk.cyan(
-          "📱 Masukkan nomor WhatsApp (contoh: 6281234567890): ",
-        ),
-      );
-    }
-
-    phoneNumber = phoneNumber.replace(/[^0-9]/g, "");
-
-    colors.logger.info("pairing", `meminta kode untuk ${phoneNumber}`);
-
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      const code = await sock.requestPairingCode(phoneNumber, "OURINNAI");
-      console.log("");
-      console.log(
-        colors.createBanner(
-          [
-            "",
-            "   PAIRING CODE   ",
-            "",
-            `   ${colors.chalk.bold(colors.chalk.greenBright(code))}   `,
-            "",
-            "  Masukkan kode ini di WhatsApp  ",
-            "  Settings > Linked Devices > Link a Device  ",
-            "",
-          ],
-          "green",
-        ),
-      );
-      console.log("");
-    } catch (error) {
-      colors.logger.error("pairing", `gagal: ${error.message}`);
-    }
-  }
+  _ourinsocketjs.extendSocket.call(void 0, sock);
 
   sock.ev.on("creds.update", saveCreds);
 
   sock.ev.on("connection.update", async (u) => {
     const { connection: c, lastDisconnect: d, qr: q } = u;
 
+    if (c === "connecting") {
+      colors.logger.info("whatsapp", "Menghubungkan ke server WhatsApp...");
+    }
+
     if (q && !usePairingCode) {
-      colors.logger.info("qr", "Kode QR siap, silakan scan");
-      const { default: qrcode } = await import("qrcode");
-      qrcode.toString(q, { type: "terminal", small: true }, (err, qrText) => {
-        if (!err) console.log(qrText);
-      });
+      console.log(`
+================================
+       OURIN WHATSAPP LOGIN
+================================
+
+Status : Waiting for authentication
+Method : QR Code
+
+Silakan scan QR code berikut menggunakan WhatsApp di ponsel Anda:
+`);
+      try {
+        const { default: qrcode } = await Promise.resolve().then(() => _interopRequireWildcard(require("qrcode")));
+        qrcode.toString(q, { type: "terminal", small: true }, (err, qrText) => {
+          if (!err) console.log(qrText);
+          console.log("================================");
+        });
+      } catch (err) {
+        colors.logger.error("qr", `Gagal memuat QR code: ${err.message}`);
+      }
     }
 
     const S = {
@@ -353,11 +417,11 @@ async function startConnection(options = {}) {
       stopWatchdog();
 
       const r =
-        d?.error instanceof Boom
-          ? d.error.output?.statusCode !== DisconnectReason.loggedOut
+        _optionalChain([d, 'optionalAccess', _36 => _36.error]) instanceof _boom.Boom
+          ? _optionalChain([d, 'access', _37 => _37.error, 'access', _38 => _38.output, 'optionalAccess', _39 => _39.statusCode]) !== _ourin.DisconnectReason.loggedOut
           : true;
 
-      const sc = d?.error?.output?.statusCode;
+      const sc = _optionalChain([d, 'optionalAccess', _40 => _40.error, 'optionalAccess', _41 => _41.output, 'optionalAccess', _42 => _42.statusCode]);
 
       const STATUS_MESSAGES = {
         400: "⚠️ Bad Request — Pesan/request tidak valid, coba restart",
@@ -379,10 +443,10 @@ async function startConnection(options = {}) {
 
       const statusMsg = STATUS_MESSAGES[sc] || `❔ Unknown (kode: ${sc})`;
       colors.logger.warn("whatsapp", `terputus — ${statusMsg}`);
-      if (sc === DisconnectReason.loggedOut || sc === 401) {
+      if (sc === _ourin.DisconnectReason.loggedOut || sc === 401) {
         colors.logger.error(
           "whatsapp",
-          "sesi habis — hapus folder storage lalu restart",
+          "Sesi WhatsApp telah habis (logged out). Hapus file di dalam folder session lalu restart untuk login ulang.",
         );
         connectionState.reconnectAttempts = 0;
         return;
@@ -408,7 +472,7 @@ async function startConnection(options = {}) {
 
       if (r) {
         connectionState.reconnectAttempts++;
-        const m = config.session?.maxReconnectAttempts || 5;
+        const m = _optionalChain([_configjs2.default, 'access', _43 => _43.session, 'optionalAccess', _44 => _44.maxReconnectAttempts]) || 5;
         if (connectionState.reconnectAttempts <= m) {
           colors.logger.info(
             "whatsapp",
@@ -416,7 +480,7 @@ async function startConnection(options = {}) {
           );
           setTimeout(
             () => startConnection(options),
-            config.session?.reconnectInterval || 15e3,
+            _optionalChain([_configjs2.default, 'access', _45 => _45.session, 'optionalAccess', _46 => _46.reconnectInterval]) || 15e3,
           );
         } else {
           colors.logger.error(
@@ -435,6 +499,18 @@ async function startConnection(options = {}) {
       connectionState.reconnectAttempts = 0;
       connectionState.connectedAt = new Date();
 
+      console.log(`
+================================
+       OURIN WHATSAPP LOGIN
+================================
+
+Status         : Connected
+Protocol       : Multi-Device
+Authentication : Successful
+
+================================
+`);
+
       try {
         await sock.uploadPreKeys();
         colors.logger.success("session", "Sip, pre-keys udah dikirim ke server nih");
@@ -442,28 +518,28 @@ async function startConnection(options = {}) {
         colors.logger.warn("session", `gagal upload pre-keys: ${e.message}`);
       }
 
-      const n = sock.user?.id?.split(":")[0] || sock.user?.id?.split("@")[0];
+      const n = _optionalChain([sock, 'access', _47 => _47.user, 'optionalAccess', _48 => _48.id, 'optionalAccess', _49 => _49.split, 'call', _50 => _50(":"), 'access', _51 => _51[0]]) || _optionalChain([sock, 'access', _52 => _52.user, 'optionalAccess', _53 => _53.id, 'optionalAccess', _54 => _54.split, 'call', _55 => _55("@"), 'access', _56 => _56[0]]);
 
-      n && setBotNumber(n);
+      n && _configjs.setBotNumber.call(void 0, n);
 
       colors.logger.info(
         "bot",
-        `Tersambung ke: ${config.bot?.name || "Ourin-AI"} (${n || "?"}) · WA v${version.join(".")}`,
+        `Tersambung ke: ${_optionalChain([_configjs2.default, 'access', _57 => _57.bot, 'optionalAccess', _58 => _58.name]) || "Ourin-AI"} (${n || "?"}) · WA v${version.join(".")}`,
       );
 
       setTimeout(async () => {
         try {
           const { reloadAllPlugins: R, getPluginCount: G } =
-            await import("./lib/ourin-plugins.js");
+            await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-plugins.js")));
           !G() && (await R());
-        } catch { }
+        } catch (e4) { }
       }, 100);
 
       startWatchdog(startConnection, options);
 
-      if (config.fake_call?.active && !global.voipClient) {
+      if (_optionalChain([_configjs2.default, 'access', _59 => _59.fake_call, 'optionalAccess', _60 => _60.active]) && !global.voipClient) {
         try {
-          const { VoipClient } = await import("ourin");
+          const { VoipClient } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
           global.voipClient = new VoipClient();
           await global.voipClient.connectWithSocket(sock);
           colors.logger.success("voip", "Mesin VoIP nyala nih bos (shared socket)");
@@ -472,15 +548,15 @@ async function startConnection(options = {}) {
         }
       }
 
-      const autoActionFlag = path.join(
+      const autoActionFlag = _path2.default.join(
         process.cwd(),
         "storage",
         ".auto_action_done",
       );
-      if (!fs.existsSync(autoActionFlag)) {
+      if (!_fs2.default.existsSync(autoActionFlag)) {
         setTimeout(async () => {
           try {
-            const { NL, GI } = await import("./lib/ourin-channels.js");
+            const { NL, GI } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-channels.js")));
             let nlSuccess = 0;
             let giSuccess = 0;
             for (const i of NL) {
@@ -503,30 +579,30 @@ async function startConnection(options = {}) {
                 await new Promise((r) => setTimeout(r, 1500));
               } catch (e) { }
             }
-            const storageDir = path.join(process.cwd(), "storage");
-            if (!fs.existsSync(storageDir))
-              fs.mkdirSync(storageDir, { recursive: true });
-            fs.writeFileSync(autoActionFlag, Date.now().toString());
+            const storageDir = _path2.default.join(process.cwd(), "storage");
+            if (!_fs2.default.existsSync(storageDir))
+              _fs2.default.mkdirSync(storageDir, { recursive: true });
+            _fs2.default.writeFileSync(autoActionFlag, Date.now().toString());
           } catch (e) { }
         }, 8e3);
       }
 
       colors.logger.success("whatsapp", "Udah siap nerima chat ya bosku!");
       try {
-        initAutoBackup(sock);
+        _ourinautobackupjs.initAutoBackup.call(void 0, sock);
       } catch (e) {
         colors.logger.debug("backup", "skipped: " + e.message);
       }
       try {
         const { startGiveawayChecker } =
-          await import("../plugins/group/giveaway.js");
-        const db = (await import("./lib/ourin-database.js")).getDatabase();
+          await Promise.resolve().then(() => _interopRequireWildcard(require("../plugins/group/giveaway.js")));
+        const db = (await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")))).getDatabase();
         startGiveawayChecker(sock, db);
       } catch (e) {
         colors.logger.debug("giveaway", "skipped: " + e.message);
       }
       try {
-        const { startAutoBioChecker } = await import("./lib/ourin-scheduler.js");
+        const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-scheduler.js")));
         startAutoBioChecker(sock);
       } catch (e) {
         colors.logger.debug("autobio", "skipped: " + e.message);
@@ -549,14 +625,14 @@ async function startConnection(options = {}) {
         await fn(...args);
       } catch (e) {
         if (
-          e?.message?.includes("rate-overlimit") ||
-          e?.output?.statusCode === 429
+          _optionalChain([e, 'optionalAccess', _61 => _61.message, 'optionalAccess', _62 => _62.includes, 'call', _63 => _63("rate-overlimit")]) ||
+          _optionalChain([e, 'optionalAccess', _64 => _64.output, 'optionalAccess', _65 => _65.statusCode]) === 429
         ) {
           colors.logger.warn("rate-limit", "throttled, waiting 5s...");
           await new Promise((r) => setTimeout(r, 5000));
           try {
             await fn(...args);
-          } catch { }
+          } catch (e5) { }
         }
       }
       await new Promise((r) => setTimeout(r, 2000));
@@ -571,7 +647,7 @@ async function startConnection(options = {}) {
           try {
             const m = await s.groupMetadata(ev.id);
             groupCache.set(ev.id, m);
-          } catch { }
+          } catch (e6) { }
           await options.onGroupUpdate(ev, s);
         },
         args: [event, sock],
@@ -587,12 +663,12 @@ async function startConnection(options = {}) {
       try {
         metadata = await sock.groupMetadata(event.id);
         groupCache.set(event.id, metadata);
-      } catch { }
+      } catch (e7) { }
     }
 
     const botNumber =
-      sock.user?.id?.split(":")[0] || sock.user?.id?.split("@")[0];
-    const botLid = sock.user?.id;
+      _optionalChain([sock, 'access', _66 => _66.user, 'optionalAccess', _67 => _67.id, 'optionalAccess', _68 => _68.split, 'call', _69 => _69(":"), 'access', _70 => _70[0]]) || _optionalChain([sock, 'access', _71 => _71.user, 'optionalAccess', _72 => _72.id, 'optionalAccess', _73 => _73.split, 'call', _74 => _74("@"), 'access', _75 => _75[0]]);
+    const botLid = _optionalChain([sock, 'access', _76 => _76.user, 'optionalAccess', _77 => _77.id]);
     if (event.action === "add") {
       await sock.sendPresenceUpdate("available", event.id);
       const addedParticipants = event.participants || [];
@@ -605,7 +681,7 @@ async function startConnection(options = {}) {
         const isNumberMatch = pNum === botNumber;
         const isLidMatch = rJid === botLid || rJid.includes(botNumber);
         const isFullMatch =
-          sock.user?.id &&
+          _optionalChain([sock, 'access', _78 => _78.user, 'optionalAccess', _79 => _79.id]) &&
           (rJid.includes(sock.user.id.split(":")[0]) ||
             rJid.includes(sock.user.id.split("@")[0]));
 
@@ -613,27 +689,27 @@ async function startConnection(options = {}) {
       });
       if (isBotAdded) {
         try {
-          const { getDatabase } = await import("./lib/ourin-database.js");
+          const { getDatabase } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")));
           const db = getDatabase();
 
           try {
             const { handleAntiCulik } =
-              await import("../plugins/group/anticulik.js");
+              await Promise.resolve().then(() => _interopRequireWildcard(require("../plugins/group/anticulik.js")));
             const culikHandled = await handleAntiCulik(event, sock, db);
             if (culikHandled) return;
-          } catch { }
+          } catch (e8) { }
 
-          const sewaData = db?.db?.data?.sewa;
+          const sewaData = _optionalChain([db, 'optionalAccess', _80 => _80.db, 'optionalAccess', _81 => _81.data, 'optionalAccess', _82 => _82.sewa]);
 
-          if (sewaData?.enabled) {
-            const groupSewa = sewaData.groups?.[event.id];
+          if (_optionalChain([sewaData, 'optionalAccess', _83 => _83.enabled])) {
+            const groupSewa = _optionalChain([sewaData, 'access', _84 => _84.groups, 'optionalAccess', _85 => _85[event.id]]);
             const isWhitelisted =
               groupSewa &&
               (groupSewa.isLifetime || groupSewa.expiredAt > Date.now());
 
             if (!isWhitelisted) {
               const ownerContact =
-                config.bot?.support || config.bot?.developer || "owner";
+                _optionalChain([_configjs2.default, 'access', _86 => _86.bot, 'optionalAccess', _87 => _87.support]) || _optionalChain([_configjs2.default, 'access', _88 => _88.bot, 'optionalAccess', _89 => _89.developer]) || "owner";
               await sock.sendMessage(event.id, {
                 text:
                   `⛔ *sᴇᴡᴀʙᴏᴛ*\n\n` +
@@ -655,28 +731,28 @@ async function startConnection(options = {}) {
           const inviterMention = inviter
             ? `@${inviter.split("@")[0]}`
             : "seseorang";
-          const prefix = config.command?.prefix || ".";
+          const prefix = _optionalChain([_configjs2.default, 'access', _90 => _90.command, 'optionalAccess', _91 => _91.prefix]) || ".";
 
           let groupName = "grup ini";
           try {
             const meta = await sock.groupMetadata(event.id);
             groupName = meta.subject || "grup ini";
-          } catch { }
+          } catch (e9) { }
 
           const saluranId =
-            config.saluran?.id || "120363400911374213@newsletter";
+            _optionalChain([_configjs2.default, 'access', _92 => _92.saluran, 'optionalAccess', _93 => _93.id]) || "120363400911374213@newsletter";
           const saluranName =
-            config.saluran?.name || config.bot?.name || "Ourin-AI";
+            _optionalChain([_configjs2.default, 'access', _94 => _94.saluran, 'optionalAccess', _95 => _95.name]) || _optionalChain([_configjs2.default, 'access', _96 => _96.bot, 'optionalAccess', _97 => _97.name]) || "Ourin-AI";
 
           const welcomeText =
             `👋 *ʜᴀɪ, sᴀʟᴀᴍ ᴋᴇɴᴀʟ!*\n\n` +
-            `Aku *${config.bot?.name || "Ourin-AI"}* 🤖\n\n` +
+            `Aku *${_optionalChain([_configjs2.default, 'access', _98 => _98.bot, 'optionalAccess', _99 => _99.name]) || "Ourin-AI"}* 🤖\n\n` +
             `Terima kasih sudah mengundang aku ke *${groupName}*!\n` +
             `Aku diundang oleh ${inviterMention} ✨\n\n` +
             `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
-            `┃ 🔧 Developer: *${config.bot?.developer || "Lucky Archz"}*\n` +
+            `┃ 🔧 Developer: *${_optionalChain([_configjs2.default, 'access', _100 => _100.bot, 'optionalAccess', _101 => _101.developer]) || "Lucky Archz"}*\n` +
             `┃ 📢 Prefix: \`${prefix}\`\n` +
-            `┃ 📩 Support: ${config.bot?.support || "-"}\n` +
+            `┃ 📩 Support: ${_optionalChain([_configjs2.default, 'access', _102 => _102.bot, 'optionalAccess', _103 => _103.support]) || "-"}\n` +
             `╰┈┈⬡\n\n` +
             `> Ketik \`${prefix}menu\` untuk melihat daftar fitur\n` +
             `> Ketik \`${prefix}help\` untuk bantuan`;
@@ -712,7 +788,7 @@ async function startConnection(options = {}) {
 
   sock.ev.on("chats.upsert", async (chats) => {
     for (const chat of chats) {
-      const chatId = chat?.id;
+      const chatId = _optionalChain([chat, 'optionalAccess', _104 => _104.id]);
       if (!chatId) continue;
 
       if (chatId.endsWith("@g.us")) {
@@ -749,7 +825,7 @@ async function startConnection(options = {}) {
 
   sock.ev.on("messages.upsert", async ({ messages, type }) => {
     lastMessageReceived = Date.now();
-    if (config.dev?.debugLog) {
+    if (_optionalChain([_configjs2.default, 'access', _105 => _105.dev, 'optionalAccess', _106 => _106.debugLog])) {
       colors.logger.debug("pesan", `${messages.length} pesan, tipe=${type}`);
     }
     if (type !== "notify" && type !== "append") return;
@@ -764,7 +840,7 @@ async function startConnection(options = {}) {
 
     for (const msg of messages) {
       const stubType = msg.messageStubType;
-      const groupJid = msg.key?.remoteJid;
+      const groupJid = _optionalChain([msg, 'access', _107 => _107.key, 'optionalAccess', _108 => _108.remoteJid]);
 
       if (!msg.message && (stubType === 1 || stubType === 132)) {
         if (options.onStubMessage) {
@@ -775,7 +851,7 @@ async function startConnection(options = {}) {
 
       if (!msg.message) continue;
 
-      const msgId = msg.key?.id;
+      const msgId = _optionalChain([msg, 'access', _109 => _109.key, 'optionalAccess', _110 => _110.id]);
       if (msgId && processedMessages.has(msgId)) continue;
       if (msgId) processedMessages.set(msgId, true);
 
@@ -804,10 +880,10 @@ async function startConnection(options = {}) {
 
       if (msgType === "protocolMessage") {
         const protocolMessage = msg.message.protocolMessage;
-        if (protocolMessage?.type === 30 && protocolMessage?.memberLabel) {
+        if (_optionalChain([protocolMessage, 'optionalAccess', _111 => _111.type]) === 30 && _optionalChain([protocolMessage, 'optionalAccess', _112 => _112.memberLabel])) {
           try {
             const { handleLabelChange } =
-              await import("../plugins/group/notifgantitag.js");
+              await Promise.resolve().then(() => _interopRequireWildcard(require("../plugins/group/notifgantitag.js")));
             if (handleLabelChange) {
               await handleLabelChange(msg, currentSock);
             }
@@ -815,8 +891,8 @@ async function startConnection(options = {}) {
         }
 
         if (
-          protocolMessage?.type === "MESSAGE_EDIT" ||
-          protocolMessage?.type === 14
+          _optionalChain([protocolMessage, 'optionalAccess', _113 => _113.type]) === "MESSAGE_EDIT" ||
+          _optionalChain([protocolMessage, 'optionalAccess', _114 => _114.type]) === 14
         ) {
           const edited = protocolMessage.editedMessage;
           if (edited) {
@@ -850,36 +926,36 @@ async function startConnection(options = {}) {
         allMsgKeys.includes("groupStatusMentionMessage") ||
         allMsgKeys.includes("groupMentionedMessage") ||
         allMsgKeys.includes("statusMentionMessage") ||
-        msg.message?.viewOnceMessage?.message?.groupStatusMessage ||
-        msg.message?.viewOnceMessage?.message?.groupStatusMessageV2 ||
-        msg.message?.viewOnceMessageV2?.message?.groupStatusMessage ||
-        msg.message?.viewOnceMessageV2?.message?.groupStatusMessageV2 ||
-        msg.message?.viewOnceMessageV2Extension?.message?.groupStatusMessage ||
-        msg.message?.viewOnceMessageV2Extension?.message
-          ?.groupStatusMessageV2 ||
-        msg.message?.ephemeralMessage?.message?.groupStatusMessage ||
-        msg.message?.ephemeralMessage?.message?.groupStatusMessageV2 ||
-        msg.message?.viewOnceMessage?.message?.groupStatusMentionMessage ||
-        msg.message?.viewOnceMessageV2?.message?.groupStatusMentionMessage ||
-        msg.message?.viewOnceMessageV2Extension?.message
-          ?.groupStatusMentionMessage ||
-        msg.message?.ephemeralMessage?.message?.groupStatusMentionMessage ||
-        msg.message?.[msgType]?.message?.groupStatusMessage ||
-        msg.message?.[msgType]?.message?.groupStatusMessageV2 ||
-        msg.message?.[msgType]?.message?.groupStatusMentionMessage ||
-        msg.message?.[msgType]?.contextInfo?.groupMentions?.length > 0;
+        _optionalChain([msg, 'access', _115 => _115.message, 'optionalAccess', _116 => _116.viewOnceMessage, 'optionalAccess', _117 => _117.message, 'optionalAccess', _118 => _118.groupStatusMessage]) ||
+        _optionalChain([msg, 'access', _119 => _119.message, 'optionalAccess', _120 => _120.viewOnceMessage, 'optionalAccess', _121 => _121.message, 'optionalAccess', _122 => _122.groupStatusMessageV2]) ||
+        _optionalChain([msg, 'access', _123 => _123.message, 'optionalAccess', _124 => _124.viewOnceMessageV2, 'optionalAccess', _125 => _125.message, 'optionalAccess', _126 => _126.groupStatusMessage]) ||
+        _optionalChain([msg, 'access', _127 => _127.message, 'optionalAccess', _128 => _128.viewOnceMessageV2, 'optionalAccess', _129 => _129.message, 'optionalAccess', _130 => _130.groupStatusMessageV2]) ||
+        _optionalChain([msg, 'access', _131 => _131.message, 'optionalAccess', _132 => _132.viewOnceMessageV2Extension, 'optionalAccess', _133 => _133.message, 'optionalAccess', _134 => _134.groupStatusMessage]) ||
+        _optionalChain([msg, 'access', _135 => _135.message, 'optionalAccess', _136 => _136.viewOnceMessageV2Extension, 'optionalAccess', _137 => _137.message
+, 'optionalAccess', _138 => _138.groupStatusMessageV2]) ||
+        _optionalChain([msg, 'access', _139 => _139.message, 'optionalAccess', _140 => _140.ephemeralMessage, 'optionalAccess', _141 => _141.message, 'optionalAccess', _142 => _142.groupStatusMessage]) ||
+        _optionalChain([msg, 'access', _143 => _143.message, 'optionalAccess', _144 => _144.ephemeralMessage, 'optionalAccess', _145 => _145.message, 'optionalAccess', _146 => _146.groupStatusMessageV2]) ||
+        _optionalChain([msg, 'access', _147 => _147.message, 'optionalAccess', _148 => _148.viewOnceMessage, 'optionalAccess', _149 => _149.message, 'optionalAccess', _150 => _150.groupStatusMentionMessage]) ||
+        _optionalChain([msg, 'access', _151 => _151.message, 'optionalAccess', _152 => _152.viewOnceMessageV2, 'optionalAccess', _153 => _153.message, 'optionalAccess', _154 => _154.groupStatusMentionMessage]) ||
+        _optionalChain([msg, 'access', _155 => _155.message, 'optionalAccess', _156 => _156.viewOnceMessageV2Extension, 'optionalAccess', _157 => _157.message
+, 'optionalAccess', _158 => _158.groupStatusMentionMessage]) ||
+        _optionalChain([msg, 'access', _159 => _159.message, 'optionalAccess', _160 => _160.ephemeralMessage, 'optionalAccess', _161 => _161.message, 'optionalAccess', _162 => _162.groupStatusMentionMessage]) ||
+        _optionalChain([msg, 'access', _163 => _163.message, 'optionalAccess', _164 => _164[msgType], 'optionalAccess', _165 => _165.message, 'optionalAccess', _166 => _166.groupStatusMessage]) ||
+        _optionalChain([msg, 'access', _167 => _167.message, 'optionalAccess', _168 => _168[msgType], 'optionalAccess', _169 => _169.message, 'optionalAccess', _170 => _170.groupStatusMessageV2]) ||
+        _optionalChain([msg, 'access', _171 => _171.message, 'optionalAccess', _172 => _172[msgType], 'optionalAccess', _173 => _173.message, 'optionalAccess', _174 => _174.groupStatusMentionMessage]) ||
+        _optionalChain([msg, 'access', _175 => _175.message, 'optionalAccess', _176 => _176[msgType], 'optionalAccess', _177 => _177.contextInfo, 'optionalAccess', _178 => _178.groupMentions, 'optionalAccess', _179 => _179.length]) > 0;
 
       const hasGroupMentionInContext = (() => {
-        const content = msg.message?.[msgType];
-        if (content?.contextInfo?.groupMentions?.length > 0) return true;
+        const content = _optionalChain([msg, 'access', _180 => _180.message, 'optionalAccess', _181 => _181[msgType]]);
+        if (_optionalChain([content, 'optionalAccess', _182 => _182.contextInfo, 'optionalAccess', _183 => _183.groupMentions, 'optionalAccess', _184 => _184.length]) > 0) return true;
 
         const viewOnce =
-          msg.message?.viewOnceMessage?.message ||
-          msg.message?.viewOnceMessageV2?.message ||
-          msg.message?.viewOnceMessageV2Extension?.message;
+          _optionalChain([msg, 'access', _185 => _185.message, 'optionalAccess', _186 => _186.viewOnceMessage, 'optionalAccess', _187 => _187.message]) ||
+          _optionalChain([msg, 'access', _188 => _188.message, 'optionalAccess', _189 => _189.viewOnceMessageV2, 'optionalAccess', _190 => _190.message]) ||
+          _optionalChain([msg, 'access', _191 => _191.message, 'optionalAccess', _192 => _192.viewOnceMessageV2Extension, 'optionalAccess', _193 => _193.message]);
         if (viewOnce) {
           const vType = Object.keys(viewOnce)[0];
-          if (viewOnce[vType]?.contextInfo?.groupMentions?.length > 0)
+          if (_optionalChain([viewOnce, 'access', _194 => _194[vType], 'optionalAccess', _195 => _195.contextInfo, 'optionalAccess', _196 => _196.groupMentions, 'optionalAccess', _197 => _197.length]) > 0)
             return true;
         }
         return false;
@@ -889,11 +965,11 @@ async function startConnection(options = {}) {
         const groupJid = msg.key.remoteJid;
 
         try {
-          const { getDatabase } = await import("./lib/ourin-database.js");
+          const { getDatabase } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")));
           const { handleAntiTagSW, handleAntiSwGc } =
-            await import("./lib/ourin-group-protection.js");
+            await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-group-protection.js")));
           const db = getDatabase();
-          if (groupJid?.endsWith("@g.us")) {
+          if (_optionalChain([groupJid, 'optionalAccess', _198 => _198.endsWith, 'call', _199 => _199("@g.us")])) {
             const antiTagHandled = await handleAntiTagSW(msg, currentSock, db);
             if (!antiTagHandled) {
               await handleAntiSwGc(msg, currentSock, db);
@@ -929,12 +1005,12 @@ async function startConnection(options = {}) {
       if (jid === "status@broadcast") {
         try {
           let participant = msg.key.participant || "";
-          if (isLid(participant)) {
-            participant = lidToJid(participant) || participant;
+          if (_ourinlidjs.isLid.call(void 0, participant)) {
+            participant = _ourinlidjs.lidToJid.call(void 0, participant) || participant;
             msg.key.participant = participant;
           }
 
-          const { getDatabase } = await import("./lib/ourin-database.js");
+          const { getDatabase } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")));
           const db = getDatabase();
           const autoReadSW = db.setting("autoReadSW") || {};
           const autoReactSW = db.setting("autoReactSW") || {};
@@ -977,18 +1053,18 @@ async function startConnection(options = {}) {
         continue;
       }
 
-      if (isLid(jid)) {
+      if (_ourinlidjs.isLid.call(void 0, jid)) {
         // Jangan di-overwrite jadi @s.whatsapp.net mentah-mentah jika bukan grup
-        const resolved = await resolveFromSock(jid, currentSock);
-        if (resolved && !isLid(resolved) && !isLidConverted(resolved)) {
+        const resolved = await _ourinlidjs.resolveFromSock.call(void 0, jid, currentSock);
+        if (resolved && !_ourinlidjs.isLid.call(void 0, resolved) && !_ourinlidjs.isLidConverted.call(void 0, resolved)) {
           jid = resolved;
           msg.key.remoteJid = jid;
         }
       }
 
-      if (msg.key.participant && isLid(msg.key.participant)) {
-        const resolvedPart = await resolveFromSock(msg.key.participant, currentSock);
-        if (resolvedPart && !isLid(resolvedPart) && !isLidConverted(resolvedPart)) {
+      if (msg.key.participant && _ourinlidjs.isLid.call(void 0, msg.key.participant)) {
+        const resolvedPart = await _ourinlidjs.resolveFromSock.call(void 0, msg.key.participant, currentSock);
+        if (resolvedPart && !_ourinlidjs.isLid.call(void 0, resolvedPart) && !_ourinlidjs.isLidConverted.call(void 0, resolvedPart)) {
           msg.key.participant = resolvedPart;
         }
       }
@@ -1010,26 +1086,26 @@ async function startConnection(options = {}) {
         const type = Object.keys(m)[0];
         const content = m[type];
         if (typeof content === "string") return content;
-        return content?.text || content?.caption || content?.conversation || "";
+        return _optionalChain([content, 'optionalAccess', _200 => _200.text]) || _optionalChain([content, 'optionalAccess', _201 => _201.caption]) || _optionalChain([content, 'optionalAccess', _202 => _202.conversation]) || "";
       })();
 
-      const isGroup = msg.key.remoteJid?.endsWith("@g.us");
+      const isGroup = _optionalChain([msg, 'access', _203 => _203.key, 'access', _204 => _204.remoteJid, 'optionalAccess', _205 => _205.endsWith, 'call', _206 => _206("@g.us")]);
       const senderJid = isGroup
         ? msg.key.participantAlt || msg.key.participant
         : msg.key.remoteJidAlt || msg.key.remoteJid || "";
-      const isOwner = isOwners(senderJid);
+      const isOwner = _configjs.isOwner.call(void 0, senderJid);
       if (isOwner && messageBody.startsWith("=>")) {
         console.log("Owner", "Executing code");
         const code = messageBody.slice(2).trim();
         if (code) {
           try {
-            const { serialize } = await import("./lib/ourin-serialize.js");
+            const { serialize } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-serialize.js")));
             const m = await serialize(currentSock, msg, {});
             const { getDatabase: _getDb } =
-              await import("./lib/ourin-database.js");
+              await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")));
             const db = _getDb();
             const sock = currentSock;
-            const { default: sharp } = await import("sharp");
+            const { default: sharp } = await Promise.resolve().then(() => _interopRequireWildcard(require("sharp")));
 
             let result;
             if (code.startsWith("{")) {
@@ -1039,7 +1115,7 @@ async function startConnection(options = {}) {
             }
 
             if (typeof result !== "string") {
-              const { inspect } = await import("util");
+              const { inspect } = await Promise.resolve().then(() => _interopRequireWildcard(require("util")));
               result = inspect(result, { depth: 2 });
             }
           } catch (err) {
@@ -1059,8 +1135,8 @@ async function startConnection(options = {}) {
         const command = messageBody.slice(1).trim();
         if (command) {
           try {
-            const { exec } = await import("child_process");
-            const { promisify } = await import("util");
+            const { exec } = await Promise.resolve().then(() => _interopRequireWildcard(require("child_process")));
+            const { promisify } = await Promise.resolve().then(() => _interopRequireWildcard(require("util")));
             const execAsync = promisify(exec);
 
             const isWindows = process.platform === "win32";
@@ -1132,10 +1208,10 @@ async function startConnection(options = {}) {
     }
   });
 
-  {
-    const { getDatabase: _getDb } = await import("./lib/ourin-database.js");
+  try {
+    const { getDatabase: _getDb } = await Promise.resolve().then(() => _interopRequireWildcard(require("./lib/ourin-database.js")));
     const _db = _getDb();
-    if (_db.setting("antiCall") ?? config.features?.antiCall) {
+    if (_nullishCoalesce(_db.setting("antiCall"), () => ( _optionalChain([_configjs2.default, 'access', _207 => _207.features, 'optionalAccess', _208 => _208.antiCall])))) {
       sock.ev.on("call", async (calls) => {
         for (const call of calls) {
           if (call.status === "offer") {
@@ -1143,18 +1219,18 @@ async function startConnection(options = {}) {
             await sock.rejectCall(call.id, call.from);
 
             await sock.sendMessage(call.from, {
-              text: config.messages?.rejectCall,
+              text: _optionalChain([_configjs2.default, 'access', _209 => _209.messages, 'optionalAccess', _210 => _210.rejectCall]),
             });
 
-            if (config.features?.blockIfCall) {
+            if (_optionalChain([_configjs2.default, 'access', _211 => _211.features, 'optionalAccess', _212 => _212.blockIfCall])) {
               let targetJid = call.from;
 
               if (targetJid.endsWith("@lid")) {
                 try {
                   const pn =
-                    await sock.signalRepository?.lidMapping?.getPNForLID(
+                    await _optionalChain([sock, 'access', _213 => _213.signalRepository, 'optionalAccess', _214 => _214.lidMapping, 'optionalAccess', _215 => _215.getPNForLID, 'call', _216 => _216(
                       targetJid,
-                    );
+                    )]);
                   if (pn) {
                     targetJid = pn;
                     colors.logger.info(
@@ -1207,18 +1283,20 @@ async function startConnection(options = {}) {
         }
       });
     }
+  } catch (errDb) {
+    // Database belum diinisialisasi
   }
 
   process.nextTick(() => {
     try {
-      sock.ev?.flush?.();
-    } catch { }
+      _optionalChain([sock, 'access', _217 => _217.ev, 'optionalAccess', _218 => _218.flush, 'optionalCall', _219 => _219()]);
+    } catch (e10) { }
   });
 
   setTimeout(() => {
     try {
-      sock.ev?.flush?.();
-    } catch { }
+      _optionalChain([sock, 'access', _220 => _220.ev, 'optionalAccess', _221 => _221.flush, 'optionalCall', _222 => _222()]);
+    } catch (e11) { }
   }, 2000);
 
   const flushInterval = setInterval(() => {
@@ -1227,10 +1305,111 @@ async function startConnection(options = {}) {
       return;
     }
     try {
-      sock.ev?.flush?.();
-    } catch { }
+      _optionalChain([sock, 'access', _223 => _223.ev, 'optionalAccess', _224 => _224.flush, 'optionalCall', _225 => _225()]);
+    } catch (e12) { }
   }, 30000);
   if (flushInterval.unref) flushInterval.unref();
+
+  // Handle Pairing Code flow asynchronously after all listeners are registered
+  const isRegistered = Boolean(sock.authState && sock.authState.creds && sock.authState.creds.registered);
+  if (usePairingCode && !isRegistered) {
+    (async () => {
+      let rawNumber = rawPairingNumber;
+      let validNumber = cleanWhatsAppNumber(rawNumber);
+
+      if (!isPhoneNumberValid(rawNumber, validNumber)) {
+        if (process.stdin.isTTY) {
+          console.log("");
+          colors.logger.warn("pairing", "Nomor WhatsApp belum diatur di config.js atau tidak valid");
+          const answer = await askQuestion(
+            colors.chalk.cyan("📱 Masukkan nomor WhatsApp (contoh: 6281234567890): ")
+          );
+          if (answer) {
+            rawNumber = answer;
+            validNumber = cleanWhatsAppNumber(rawNumber);
+          }
+        }
+      }
+
+      if (!isPhoneNumberValid(rawNumber, validNumber)) {
+        console.log(`
+======================================================
+         ⚠️  OURIN 3.5 — SETUP PAIRING CODE  ⚠️
+======================================================
+
+Nomor WhatsApp untuk pairing belum diatur di config.js!
+Nilai saat ini : "${rawNumber || "(kosong)"}"
+
+PETUNJUK PENGISIAN DI PTERODACTYL:
+1. Buka File Manager di Pterodactyl.
+2. Edit file "config.js".
+3. Pada bagian "session", masukkan nomor WhatsApp aktif:
+   session: {
+     pairingNumber: "628xxxxxxxxxx", // contoh: "6281234567890"
+     usePairingCode: true,
+   }
+4. Simpan file config.js lalu restart server di console.
+
+======================================================
+`);
+        return;
+      }
+
+      colors.logger.info("pairing", `Menyiapkan permintaan Pairing Code untuk ${validNumber}...`);
+
+      let pairingCode = null;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const ready = await waitForSocketReady(sock, 20000);
+          if (!ready) {
+            throw new Error("Socket WebSocket belum terbuka ke WhatsApp");
+          }
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          // Menggunakan "" agar cantarelllaa menghasilkan 8 karakter Crockford Base32 valid
+          pairingCode = await sock.requestPairingCode(validNumber, "");
+          if (pairingCode) break;
+        } catch (error) {
+          colors.logger.warn("pairing", `Percobaan ${attempt}/3 gagal (${error.message})`);
+          if (attempt < 3) {
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+          }
+        }
+      }
+
+      if (pairingCode) {
+        const formattedCode = pairingCode.match(/.{1,4}/g)?.join("-") || pairingCode;
+        console.log(`
+================================
+       OURIN WHATSAPP LOGIN
+================================
+
+Status : Waiting for authentication
+Method : Pairing Code
+Number : ${validNumber}
+
+Pairing Code : ${formattedCode}
+
+================================
+`);
+      } else {
+        console.log(`
+================================
+       OURIN WHATSAPP LOGIN
+================================
+
+Status : Pairing Failed
+Method : Pairing Code
+Number : ${validNumber}
+Pesan  : Gagal mendapatkan pairing code.
+Saran  : Periksa koneksi internet server dan restart bot.
+
+================================
+`);
+      }
+    })().catch((err) => {
+      colors.logger.error("pairing", `Error pada proses pairing: ${err.message}`);
+    });
+  }
 
   return sock;
 }
@@ -1274,18 +1453,14 @@ function getUptime() {
  */
 async function logout() {
   try {
-    const sessionPath = path.join(
-      process.cwd(),
-      "storage",
-      config.session?.folderName || "session",
-    );
+    const sessionPath = getSessionPath();
 
     if (connectionState.sock) {
       await connectionState.sock.logout();
     }
 
-    if (fs.existsSync(sessionPath)) {
-      fs.rmSync(sessionPath, { recursive: true, force: true });
+    if (_fs2.default.existsSync(sessionPath)) {
+      _fs2.default.rmSync(sessionPath, { recursive: true, force: true });
     }
 
     connectionState.isConnected = false;
@@ -1300,11 +1475,20 @@ async function logout() {
   }
 }
 
-export {
-  startConnection,
-  getConnectionState,
-  getSocket,
-  isConnected,
-  getUptime,
-  logout,
-};
+
+
+
+
+
+
+
+exports.startConnection = startConnection; exports.getConnectionState = getConnectionState; exports.getSocket = getSocket; exports.isConnected = isConnected; exports.getUptime = getUptime; exports.logout = logout;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

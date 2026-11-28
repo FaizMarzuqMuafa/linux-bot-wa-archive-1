@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
   name: "hitungwrmlbb",
@@ -32,7 +32,7 @@ async function handler(m, { sock, args }) {
 
   try {
     const apiUrl = `https://api.nexray.eu.cc/tools/winrate-mlbb?total_match=${totalMatch}&wr_now=${wrNow}&wr_target=${wrTarget}`;
-    const res = await axios.get(apiUrl);
+    const res = await _axios2.default.get(apiUrl);
     const data = res.data;
 
     if (!data.status || !data.result) {
@@ -56,4 +56,9 @@ async function handler(m, { sock, args }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

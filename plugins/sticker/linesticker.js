@@ -1,6 +1,6 @@
-import axios from 'axios'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'linesticker',
     alias: ['linepack', 'line'],
@@ -18,7 +18,7 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const url = m.args?.[0]?.trim()
+    const url = _optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0], 'optionalAccess', _3 => _3.trim, 'call', _4 => _4()])
     
     if (!url || !url.includes('store.line.me')) {
         return m.reply(
@@ -39,16 +39,16 @@ async function handler(m, { sock }) {
     await m.react('🕕')
     
     try {
-        const apikey = config.APIkey?.neoxr
+        const apikey = _optionalChain([_configjs2.default, 'access', _5 => _5.APIkey, 'optionalAccess', _6 => _6.neoxr])
         if (!apikey) {
             await m.react('❌')
             return m.reply(`❌ API Key Neoxr tidak ditemukan di config!`)
         }
         
         const apiUrl = `https://api.neoxr.eu/api/linesticker?url=${encodeURIComponent(url)}&apikey=${apikey}`
-        const res = await axios.get(apiUrl, { timeout: 60000 })
+        const res = await _axios2.default.get(apiUrl, { timeout: 60000 })
         
-        if (!res.data?.status || !res.data?.data) {
+        if (!_optionalChain([res, 'access', _7 => _7.data, 'optionalAccess', _8 => _8.status]) || !_optionalChain([res, 'access', _9 => _9.data, 'optionalAccess', _10 => _10.data])) {
             await m.react('❌')
             return m.reply(`❌ Gagal mengambil sticker dari URL tersebut!`)
         }
@@ -58,7 +58,7 @@ async function handler(m, { sock }) {
         const author = data.author || 'Unknown'
         const isAnimated = data.animated || false
         
-        const stickerUrls = isAnimated && data.sticker_animation_url?.length
+        const stickerUrls = isAnimated && _optionalChain([data, 'access', _11 => _11.sticker_animation_url, 'optionalAccess', _12 => _12.length])
             ? data.sticker_animation_url
             : data.sticker_url || []
         
@@ -85,7 +85,7 @@ async function handler(m, { sock }) {
         let sent = 0
         for (let i = 0; i < maxStickers; i++) {
             try {
-                const response = await axios.get(stickerUrls[i], {
+                const response = await _axios2.default.get(stickerUrls[i], {
                     responseType: 'arraybuffer',
                     timeout: 30000,
                     headers: { 'User-Agent': 'Mozilla/5.0' }
@@ -115,8 +115,12 @@ async function handler(m, { sock }) {
     } catch (error) {
         console.error('[LineSticker] Error:', error.message)
         await m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

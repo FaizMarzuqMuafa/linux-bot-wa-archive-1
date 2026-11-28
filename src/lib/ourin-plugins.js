@@ -1,6 +1,6 @@
-import fs from "fs";
-import path from "path";
-import { theme, chalk, logger } from "./ourin-logger.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinloggerjs = require('./ourin-logger.js');
 /**
  * @typedef {Object} PluginConfig
  * @property {string} name - Nama command (tanpa prefix)
@@ -102,11 +102,11 @@ const findRegisteredPluginByFilePath = (filePath) => {
   if (!filePath) {
     return null;
   }
-  const resolvedFilePath = path.resolve(filePath);
+  const resolvedFilePath = _path2.default.resolve(filePath);
   for (const plugin of new Set(pluginStore.commands.values())) {
     if (
-      plugin?.filePath &&
-      path.resolve(plugin.filePath) === resolvedFilePath
+      _optionalChain([plugin, 'optionalAccess', _ => _.filePath]) &&
+      _path2.default.resolve(plugin.filePath) === resolvedFilePath
     ) {
       return plugin;
     }
@@ -115,7 +115,7 @@ const findRegisteredPluginByFilePath = (filePath) => {
 };
 
 const removePluginFromStore = (plugin) => {
-  if (!plugin?.config) {
+  if (!_optionalChain([plugin, 'optionalAccess', _2 => _2.config])) {
     return false;
   }
   const names = normalizePluginNames(plugin.config.name);
@@ -144,42 +144,59 @@ const removePluginFromStore = (plugin) => {
  * @example
  * const plugin = await loadPlugin('./plugins/main/ping.js');
  */
-import { pathToFileURL } from "url";
+var _url = require('url');
 
 async function loadPlugin(filePath, bustCache = false) {
   try {
-    const fileUrl =
-      pathToFileURL(path.resolve(filePath)).href +
-      (bustCache ? "?t=" + Date.now() : "");
-    let plugin = await import(fileUrl);
+    const resolved = _path2.default.resolve(filePath);
+    if (bustCache && require.cache[resolved]) {
+      delete require.cache[resolved];
+    }
+    let raw = require(resolved);
+    let plugin = (raw && raw.default) ? raw.default : raw;
 
-    if ((!plugin.config || !plugin.handler) && plugin.default) {
-      plugin = plugin.default;
+    let config = plugin ? plugin.config : null;
+    let handler = plugin ? plugin.handler : null;
+
+    if (!config && typeof plugin === "function") {
+      handler = plugin;
+      config = {
+        name: plugin.command ? (Array.isArray(plugin.command) ? plugin.command[0] : plugin.command) : _path2.default.basename(filePath, _path2.default.extname(filePath)),
+        alias: plugin.command && Array.isArray(plugin.command) ? plugin.command.slice(1) : [],
+        category: plugin.tags ? (Array.isArray(plugin.tags) ? plugin.tags[0] : plugin.tags) : "tools",
+        description: plugin.help ? (Array.isArray(plugin.help) ? plugin.help.join(", ") : plugin.help) : "",
+        isOwner: Boolean(plugin.rowner || plugin.owner),
+        isPremium: Boolean(plugin.premium),
+        isGroup: Boolean(plugin.group),
+        isPrivate: Boolean(plugin.private),
+        isAdmin: Boolean(plugin.admin),
+        isBotAdmin: Boolean(plugin.botAdmin),
+        limit: plugin.limit ? 1 : 0
+      };
+    } else if (!config && plugin && plugin.name && typeof plugin.handler === "function") {
+      config = plugin;
+      handler = plugin.handler;
     }
 
-    if (!plugin.config || !plugin.handler) {
-      return null;
-    }
-
-    if (typeof plugin.handler !== "function") {
+    if (!config || typeof handler !== "function") {
       return null;
     }
 
     let pInfo = {
-      config: { ...defaultConfig, ...plugin.config },
-      handler: plugin.handler,
+      config: { ...defaultConfig, ...config },
+      handler: handler,
       filePath: filePath,
     };
 
     if (!pInfo.config.name) {
-      pInfo.config.name = path.basename(filePath, path.extname(filePath));
+      pInfo.config.name = _path2.default.basename(filePath, _path2.default.extname(filePath));
     }
 
     return pInfo;
   } catch (error) {
-    const fileName = path.basename(filePath);
+    const fileName = _path2.default.basename(filePath);
     if (process.env.DEBUG_PLUGINS === "true" || true) {
-      logger.error("plugin", `failed ${fileName} - ${error.message}`);
+      _ourinloggerjs.logger.error("plugin", "failed " + fileName + " - " + error.message);
     }
     return null;
   }
@@ -248,27 +265,27 @@ function printPluginTable(plugins) {
   const COL_W = 25;
   const pad = (cat, count, index) => {
     const label = String(cat).padEnd(12);
-    return `${theme.colorizeCategory(label, index)} ${theme.pill(String(count), "accent")}`.padEnd(
+    return `${_ourinloggerjs.theme.colorizeCategory(label, index)} ${_ourinloggerjs.theme.pill(String(count), "accent")}`.padEnd(
       COL_W + 12,
     );
   };
 
   console.log("");
   console.log(
-    `  ${theme.pill("plugins", "primary")} ${theme.rainbow(String(plugins.length))} ${theme.dim("total")} ${theme.border("│")} ${chalk.whiteBright(`${catCount} kategori`)}`,
+    `  ${_ourinloggerjs.theme.pill("plugins", "primary")} ${_ourinloggerjs.theme.rainbow(String(plugins.length))} ${_ourinloggerjs.theme.dim("total")} ${_ourinloggerjs.theme.border("│")} ${_ourinloggerjs.chalk.whiteBright(`${catCount} kategori`)}`,
   );
-  console.log(`  ${theme.borderFx("─".repeat(58))}`);
+  console.log(`  ${_ourinloggerjs.theme.borderFx("─".repeat(58))}`);
 
   for (let i = 0; i < top.length; i += 2) {
     const left = pad(top[i][0], top[i][1], i);
     const right =
       i + 1 < top.length ? pad(top[i + 1][0], top[i + 1][1], i + 1) : "";
-    console.log(`  ${left}  ${theme.border("│")}  ${right}`);
+    console.log(`  ${left}  ${_ourinloggerjs.theme.border("│")}  ${right}`);
   }
 
   if (rest.length > 0) {
     console.log(
-      `  ${theme.dim(`+${rest.length} lainnya`.padEnd(14))}${theme.pill(String(restTotal), "system")}`,
+      `  ${_ourinloggerjs.theme.dim(`+${rest.length} lainnya`.padEnd(14))}${_ourinloggerjs.theme.pill(String(restTotal), "system")}`,
     );
   }
 
@@ -291,17 +308,17 @@ async function loadPlugins(pluginsDir) {
   let loadedCount = 0;
   const loadedPlugins = [];
 
-  if (!fs.existsSync(pluginsDir)) {
-    logger.warn("plugin", `directory not found: ${pluginsDir}`);
+  if (!_fs2.default.existsSync(pluginsDir)) {
+    _ourinloggerjs.logger.warn("plugin", `directory not found: ${pluginsDir}`);
     return 0;
   }
 
-  const categories = fs.readdirSync(pluginsDir);
+  const categories = _fs2.default.readdirSync(pluginsDir);
 
   for (const category of categories) {
-    const categoryPath = path.join(pluginsDir, category);
+    const categoryPath = _path2.default.join(pluginsDir, category);
 
-    if (!fs.statSync(categoryPath).isDirectory()) {
+    if (!_fs2.default.statSync(categoryPath).isDirectory()) {
       if (category.endsWith(".js") && category !== "_index.js") {
         const plugin = await loadPlugin(categoryPath);
         if (plugin && registerPlugin(plugin)) {
@@ -315,12 +332,12 @@ async function loadPlugins(pluginsDir) {
       continue;
     }
 
-    const files = fs.readdirSync(categoryPath);
+    const files = _fs2.default.readdirSync(categoryPath);
 
     for (const file of files) {
       if (!file.endsWith(".js") || file.startsWith("_")) continue;
 
-      const filePath = path.join(categoryPath, file);
+      const filePath = _path2.default.join(categoryPath, file);
       const plugin = await loadPlugin(filePath);
 
       if (plugin) {
@@ -490,7 +507,7 @@ function reloadPlugin(name) {
 
   const newPlugin = loadPlugin(plugin.filePath);
   if (newPlugin && registerPlugin(newPlugin)) {
-    logger.success("plugin", `reloaded: ${name}`);
+    _ourinloggerjs.logger.success("plugin", `reloaded: ${name}`);
     return true;
   }
 
@@ -552,13 +569,13 @@ async function hotReloadPlugin(filePath) {
     }
 
     if (registerPlugin(plugin)) {
-      logger.success("plugin", `hot reloaded: ${primaryName}`);
+      _ourinloggerjs.logger.success("plugin", `hot reloaded: ${primaryName}`);
       return { success: true, name: primaryName };
     }
 
     return { success: false, error: "Failed to register plugin" };
   } catch (error) {
-    logger.error("plugin", `hot reload error: ${error.message}`);
+    _ourinloggerjs.logger.error("plugin", `hot reload error: ${error.message}`);
     return { success: false, error: error.message };
   }
 }
@@ -591,35 +608,44 @@ function unloadPlugin(name) {
     if (plugin.filePath) {
       try {
         // require.cache removed
-      } catch {}
+      } catch (e) {}
     }
 
-    logger.warn("plugin", `unloaded: ${primaryName}`);
+    _ourinloggerjs.logger.warn("plugin", `unloaded: ${primaryName}`);
     return { success: true, name: primaryName };
   } catch (error) {
-    logger.error("plugin", `unload error: ${error.message}`);
+    _ourinloggerjs.logger.error("plugin", `unload error: ${error.message}`);
     return { success: false, error: error.message };
   }
 }
 
-export {
-  loadPlugin,
-  loadPlugins,
-  registerPlugin,
-  getPlugin,
-  getPluginsByCategory,
-  getCategories,
-  getAllPlugins,
-  getPluginCount,
-  getCommandsByCategory,
-  getPluginInfo,
-  reloadPlugin,
-  disablePlugin,
-  enablePlugin,
-  isPluginEnabled,
-  hotReloadPlugin,
-  unloadPlugin,
-  pluginStore,
-  defaultConfig,
-  getAllCommandNames,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.loadPlugin = loadPlugin; exports.loadPlugins = loadPlugins; exports.registerPlugin = registerPlugin; exports.getPlugin = getPlugin; exports.getPluginsByCategory = getPluginsByCategory; exports.getCategories = getCategories; exports.getAllPlugins = getAllPlugins; exports.getPluginCount = getPluginCount; exports.getCommandsByCategory = getCommandsByCategory; exports.getPluginInfo = getPluginInfo; exports.reloadPlugin = reloadPlugin; exports.disablePlugin = disablePlugin; exports.enablePlugin = enablePlugin; exports.isPluginEnabled = isPluginEnabled; exports.hotReloadPlugin = hotReloadPlugin; exports.unloadPlugin = unloadPlugin; exports.pluginStore = pluginStore; exports.defaultConfig = defaultConfig; exports.getAllCommandNames = getAllCommandNames;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

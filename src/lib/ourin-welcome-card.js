@@ -1,11 +1,11 @@
-let _canvas = null;
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }let _canvas = null;
 async function _getCanvas() {
-  if (!_canvas) _canvas = await import("@napi-rs/canvas");
+  if (!_canvas) _canvas = await Promise.resolve().then(() => _interopRequireWildcard(require("@napi-rs/canvas")));
   return _canvas;
 }
-import fs from "fs";
-import path from "path";
-import axios from "axios";
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 const DEFAULT_AVATAR = "https://i.imgur.com/TuItj4L.png";
 
 function drawRoundedRect(ctx, x, y, width, height, radius) {
@@ -24,7 +24,7 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 
 async function loadAvatarSafe(avatarUrl) {
   const { loadImage } = await _getCanvas();
-  const localFallback = path.join(
+  const localFallback = _path2.default.join(
     process.cwd(),
     "assets",
     "images",
@@ -33,8 +33,8 @@ async function loadAvatarSafe(avatarUrl) {
 
   try {
     if (!avatarUrl) {
-      if (fs.existsSync(localFallback)) {
-        const buffer = fs.readFileSync(localFallback);
+      if (_fs2.default.existsSync(localFallback)) {
+        const buffer = _fs2.default.readFileSync(localFallback);
         return await loadImage(buffer);
       }
       return await loadImage(DEFAULT_AVATAR);
@@ -44,14 +44,14 @@ async function loadAvatarSafe(avatarUrl) {
       avatarUrl === localFallback ||
       (typeof avatarUrl === "string" && avatarUrl.includes("pp-kosong"))
     ) {
-      if (fs.existsSync(localFallback)) {
-        const buffer = fs.readFileSync(localFallback);
+      if (_fs2.default.existsSync(localFallback)) {
+        const buffer = _fs2.default.readFileSync(localFallback);
         return await loadImage(buffer);
       }
     }
 
     if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) {
-      const response = await axios.get(avatarUrl, {
+      const response = await _axios2.default.get(avatarUrl, {
         responseType: "arraybuffer",
         timeout: 10000,
         headers: { "User-Agent": "Mozilla/5.0" },
@@ -59,25 +59,25 @@ async function loadAvatarSafe(avatarUrl) {
       return await loadImage(Buffer.from(response.data));
     }
 
-    if (fs.existsSync(avatarUrl)) {
-      const buffer = fs.readFileSync(avatarUrl);
+    if (_fs2.default.existsSync(avatarUrl)) {
+      const buffer = _fs2.default.readFileSync(avatarUrl);
       return await loadImage(buffer);
     }
 
-    if (fs.existsSync(localFallback)) {
-      const buffer = fs.readFileSync(localFallback);
+    if (_fs2.default.existsSync(localFallback)) {
+      const buffer = _fs2.default.readFileSync(localFallback);
       return await loadImage(buffer);
     }
 
     return await loadImage(DEFAULT_AVATAR);
   } catch (err) {
     try {
-      if (fs.existsSync(localFallback)) {
-        const buffer = fs.readFileSync(localFallback);
+      if (_fs2.default.existsSync(localFallback)) {
+        const buffer = _fs2.default.readFileSync(localFallback);
         return await loadImage(buffer);
       }
       return await loadImage(DEFAULT_AVATAR);
-    } catch {
+    } catch (e2) {
       return null;
     }
   }
@@ -418,7 +418,7 @@ async function createWelcomeCardV4(
         avatarSize,
         avatarSize,
       );
-  } catch {
+  } catch (e3) {
     ctx.fillStyle = "#ccc";
     ctx.fillRect(
       avatarX - avatarSize / 2,
@@ -539,7 +539,7 @@ async function createGoodbyeCardV4(
         avatarSize,
         avatarSize,
       );
-  } catch {
+  } catch (e4) {
     ctx.fillStyle = "#ccc";
     ctx.fillRect(
       avatarX - avatarSize / 2,
@@ -592,9 +592,18 @@ async function createGoodbyeCardV4(
   return canvas.toBuffer("image/png");
 }
 
-export {
-  createWideDiscordCard,
-  createGoodbyeCard,
-  createWelcomeCardV4,
-  createGoodbyeCardV4,
-};
+
+
+
+
+
+exports.createWideDiscordCard = createWideDiscordCard; exports.createGoodbyeCard = createGoodbyeCard; exports.createWelcomeCardV4 = createWelcomeCardV4; exports.createGoodbyeCardV4 = createGoodbyeCardV4;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

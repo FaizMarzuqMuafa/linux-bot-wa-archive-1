@@ -1,4 +1,4 @@
-import { getQuotedStickerHash, deleteStickerCommand, listStickerCommands, findByCommand } from '../../src/lib/ourin-sticker-command.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinstickercommandjs = require('../../src/lib/ourin-sticker-command.js');
 const pluginConfig = {
     name: 'delstickercmd',
     alias: ['delcmdsticker', 'removesticker', 'unsticker'],
@@ -20,7 +20,7 @@ async function handler(m, { sock }) {
     const args = m.args || []
     const commandName = args[0]
     if (!commandName && !m.quoted) {
-        const existingCmds = listStickerCommands()
+        const existingCmds = _ourinstickercommandjs.listStickerCommands.call(void 0, )
         if (existingCmds.length === 0) {
             return m.reply(
                 `🖼️ *sᴛɪᴄᴋᴇʀ ᴄᴏᴍᴍᴀɴᴅs*\n\n` +
@@ -47,9 +47,9 @@ async function handler(m, { sock }) {
     let deleted = false
     let deletedCmd = ''
     if (m.quoted) {
-        const stickerHash = getQuotedStickerHash(m)
+        const stickerHash = _ourinstickercommandjs.getQuotedStickerHash.call(void 0, m)
         if (stickerHash) {
-            const success = deleteStickerCommand(stickerHash)
+            const success = _ourinstickercommandjs.deleteStickerCommand.call(void 0, stickerHash)
             if (success) {
                 deleted = true
                 deletedCmd = 'sticker yang di-reply'
@@ -58,10 +58,10 @@ async function handler(m, { sock }) {
     }
     if (!deleted && commandName) {
         const cleanCmd = commandName.toLowerCase().replace(/^\./, '')
-        const found = findByCommand(cleanCmd)
+        const found = _ourinstickercommandjs.findByCommand.call(void 0, cleanCmd)
         
         if (found) {
-            const success = deleteStickerCommand(found.hash)
+            const success = _ourinstickercommandjs.deleteStickerCommand.call(void 0, found.hash)
             if (success) {
                 deleted = true
                 deletedCmd = cleanCmd
@@ -89,4 +89,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

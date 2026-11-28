@@ -1,8 +1,8 @@
-import axios from "axios";
+"use strict"; function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 async function downloadSpotify(spotifyUrl) {
   try {
-    const response = await axios.post(
+    const response = await _axios2.default.post(
       "https://spotyloader.com/api/spotify/track",
       { url: spotifyUrl },
       {
@@ -32,3 +32,12 @@ async function downloadSpotify(spotifyUrl) {
 downloadSpotify(
   process.argv[2] || "https://open.spotify.com/track/1XabvPK1VQEH4YqzDovs46",
 );
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

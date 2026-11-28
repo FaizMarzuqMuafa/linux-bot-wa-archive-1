@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
   name: "setgoodbye",
   alias: ["customgoodbye"],
@@ -17,7 +17,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const text = m.text || m.args.join(" ");
 
   if (!text) {
@@ -52,4 +52,9 @@ async function handler(m, { sock }) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

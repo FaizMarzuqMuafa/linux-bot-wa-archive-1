@@ -1,8 +1,8 @@
-import axios from 'axios'
-import FormData from 'form-data'
-import * as cheerio from 'cheerio'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const EFFECT_URLS = {
     glitchtext: 'https://en.ephoto360.com/create-digital-glitch-text-effects-online-767.html',
     writetext: 'https://en.ephoto360.com/write-text-on-wet-glass-online-589.html',
@@ -63,9 +63,9 @@ const pluginConfig = {
 }
 
 async function ephoto(url, textInput) {
-    const formData = new FormData()
+    const formData = new (0, _formdata2.default)()
     
-    const initialResponse = await axios.get(url, {
+    const initialResponse = await _axios2.default.get(url, {
         headers: {
             'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36'
         }
@@ -82,7 +82,7 @@ async function ephoto(url, textInput) {
     formData.append('build_server', buildServer)
     formData.append('build_server_id', buildServerId)
     
-    const postResponse = await axios({
+    const postResponse = await _axios2.default.call(void 0, {
         url: url,
         method: 'POST',
         data: formData,
@@ -90,7 +90,7 @@ async function ephoto(url, textInput) {
             'Accept': '*/*',
             'Accept-Language': 'en-US,en;q=0.9',
             'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36',
-            'cookie': initialResponse.headers['set-cookie']?.join('; '),
+            'cookie': _optionalChain([initialResponse, 'access', _ => _.headers, 'access', _2 => _2['set-cookie'], 'optionalAccess', _3 => _3.join, 'call', _4 => _4('; ')]),
             ...formData.getHeaders()
         }
     })
@@ -100,7 +100,7 @@ async function ephoto(url, textInput) {
     formValueInput['text[]'] = formValueInput.text
     delete formValueInput.text
     
-    const { data: finalResponseData } = await axios.post('https://en.ephoto360.com/effect/create-image', new URLSearchParams(formValueInput), {
+    const { data: finalResponseData } = await _axios2.default.post('https://en.ephoto360.com/effect/create-image', new URLSearchParams(formValueInput), {
         headers: {
             'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36',
             'cookie': initialResponse.headers['set-cookie'].join('; ')
@@ -112,7 +112,7 @@ async function ephoto(url, textInput) {
 
 async function handler(m, { sock }) {
     const command = m.command.toLowerCase()
-    const text = m.text?.trim()
+    const text = _optionalChain([m, 'access', _5 => _5.text, 'optionalAccess', _6 => _6.trim, 'call', _7 => _7()])
     
     if (command === 'ephoto') {
         const effectList = Object.keys(EFFECT_URLS).map(e => `• \`${m.prefix}${e}\``).join('\n')
@@ -146,8 +146,12 @@ async function handler(m, { sock }) {
         
     } catch (error) {
         await m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

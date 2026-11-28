@@ -1,5 +1,5 @@
-import axios from 'axios'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'islami',
     alias: [
@@ -19,7 +19,7 @@ const pluginConfig = {
 
 async function fetchJson(url) {
     try {
-        const response = await axios.get(url)
+        const response = await _axios2.default.get(url)
         return response.data
     } catch (e) {
         throw e
@@ -150,4 +150,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import axios from "axios";
-import * as cheerio from "cheerio";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "wikipedia",
@@ -66,7 +66,7 @@ function uniqueBy(array, key) {
 }
 
 async function searchWikipedia(query) {
-  const { data, status } = await axios.get(API, {
+  const { data, status } = await _axios2.default.get(API, {
     params: {
       action: "query",
       list: "search",
@@ -83,7 +83,7 @@ async function searchWikipedia(query) {
 
   return {
     code: status,
-    results: data?.query?.search || []
+    results: _optionalChain([data, 'optionalAccess', _2 => _2.query, 'optionalAccess', _3 => _3.search]) || []
   };
 }
 
@@ -91,7 +91,7 @@ async function getFullArticle(title) {
   const pagePath = `/wiki/${encodeURIComponent(title.replaceAll(" ", "_"))}`;
   const pageUrl = `${BASE}${pagePath}`;
 
-  const { data, status } = await axios.get(pageUrl, {
+  const { data, status } = await _axios2.default.get(pageUrl, {
     headers: {
       "user-agent": UA,
       "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
@@ -186,7 +186,7 @@ async function getFullArticle(title) {
 }
 
 async function handler(m, { sock }) {
-  const query = m.args.join(" ") || m.text?.trim();
+  const query = m.args.join(" ") || _optionalChain([m, 'access', _4 => _4.text, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()]);
 
   if (!query) {
     return m.reply("❌ Masukkan kata kunci pencarian Wikipedia.\n\nContoh: `.wikipedia Indonesia`");
@@ -242,4 +242,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

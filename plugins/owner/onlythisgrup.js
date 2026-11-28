@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: 'onlythisgrup',
@@ -19,7 +19,7 @@ const pluginConfig = {
 
 async function handler(m, { sock }) {
     try {
-        const db = getDatabase()
+        const db = _ourindatabasejs.getDatabase.call(void 0, )
         const current = db.setting('onlyThisGroup') || null
 
         if (current && (current === m.chat || current.jid === m.chat)) {
@@ -36,7 +36,7 @@ async function handler(m, { sock }) {
         }
 
         const participants = groupMetadata.participants
-        const isBotAdmin = participants.find(p => p.id === botNumber)?.admin !== null
+        const isBotAdmin = _optionalChain([participants, 'access', _ => _.find, 'call', _2 => _2(p => p.id === botNumber), 'optionalAccess', _3 => _3.admin]) !== null
 
         if (!isBotAdmin) {
             return m.reply(`❌ *AKSES DITOLAK*\n\nBot harus menjadi admin di grup ini terlebih dahulu agar bisa mengambil tautan undangan (link grup).`)
@@ -68,8 +68,12 @@ async function handler(m, { sock }) {
         )
     } catch (error) {
         console.error(error)
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

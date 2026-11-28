@@ -1,21 +1,21 @@
-import axios from "axios";
-import FormData from "form-data";
-import http from "node:http";
-import https from "node:https";
-import { LRUCache } from "lru-cache";
-import qs from "qs";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _nodehttp = require('node:http'); var _nodehttp2 = _interopRequireDefault(_nodehttp);
+var _nodehttps = require('node:https'); var _nodehttps2 = _interopRequireDefault(_nodehttps);
+var _lrucache = require('lru-cache');
+var _qs = require('qs'); var _qs2 = _interopRequireDefault(_qs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const DEF_TIMEOUT = 60000;
 const DEF_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 const DEF_CACHE_MAX = 500;
-const HTTP_AGENT = new http.Agent({
+const HTTP_AGENT = new _nodehttp2.default.Agent({
   keepAlive: true,
   maxSockets: 100,
   maxFreeSockets: 20,
 });
-const HTTPS_AGENT = new https.Agent({
+const HTTPS_AGENT = new _nodehttps2.default.Agent({
   keepAlive: true,
   maxSockets: 100,
   maxFreeSockets: 20,
@@ -573,10 +573,10 @@ class OurinApiManager {
     this.userAgent = opt.userAgent || DEF_UA;
     this.httpAgent = opt.httpAgent || HTTP_AGENT;
     this.httpsAgent = opt.httpsAgent || HTTPS_AGENT;
-    this.cache = new LRUCache({
+    this.cache = new (0, _lrucache.LRUCache)({
       max: opt.cacheMax || DEF_CACHE_MAX,
     });
-    this.client = axios.create({
+    this.client = _axios2.default.create({
       timeout: this.timeout,
       headers: {
         "User-Agent": this.userAgent,
@@ -695,7 +695,7 @@ class OurinApiManager {
   }
 
   makeProviderClient(name) {
-    const ProviderClass = this.providerClasses?.[name] || OurinApiProvider;
+    const ProviderClass = _optionalChain([this, 'access', _ => _.providerClasses, 'optionalAccess', _2 => _2[name]]) || OurinApiProvider;
     return new ProviderClass(this, name);
   }
 
@@ -705,8 +705,8 @@ class OurinApiManager {
       ...newCfg,
       headers: this.mergeHeaders(oldCfg.headers, newCfg.headers),
       auth: {
-        headers: this.mergeHeaders(oldCfg.auth?.headers, newCfg.auth?.headers),
-        params: this.mergeParams(oldCfg.auth?.params, newCfg.auth?.params),
+        headers: this.mergeHeaders(_optionalChain([oldCfg, 'access', _3 => _3.auth, 'optionalAccess', _4 => _4.headers]), _optionalChain([newCfg, 'access', _5 => _5.auth, 'optionalAccess', _6 => _6.headers])),
+        params: this.mergeParams(_optionalChain([oldCfg, 'access', _7 => _7.auth, 'optionalAccess', _8 => _8.params]), _optionalChain([newCfg, 'access', _9 => _9.auth, 'optionalAccess', _10 => _10.params])),
       },
     };
   }
@@ -785,8 +785,8 @@ class OurinApiManager {
       data: opt.data,
       responseType: opt.responseType || "json",
       timeout: opt.timeout || this.timeout,
-      maxBodyLength: opt.maxBodyLength ?? Infinity,
-      maxContentLength: opt.maxContentLength ?? Infinity,
+      maxBodyLength: _nullishCoalesce(opt.maxBodyLength, () => ( Infinity)),
+      maxContentLength: _nullishCoalesce(opt.maxContentLength, () => ( Infinity)),
     };
 
     try {
@@ -1034,8 +1034,8 @@ class OurinApiManager {
       data: opt.data,
       responseType: opt.responseType || "json",
       timeout: opt.timeout || pvd.timeout || this.timeout,
-      maxBodyLength: opt.maxBodyLength ?? Infinity,
-      maxContentLength: opt.maxContentLength ?? Infinity,
+      maxBodyLength: _nullishCoalesce(opt.maxBodyLength, () => ( Infinity)),
+      maxContentLength: _nullishCoalesce(opt.maxContentLength, () => ( Infinity)),
     };
   }
 
@@ -1055,7 +1055,7 @@ class OurinApiManager {
   }
 
   getCacheTTL(provider, opt = {}) {
-    const ttl = opt.cacheTTL ?? this.getProviderConfig(provider).cacheTTL ?? 0;
+    const ttl = _nullishCoalesce(_nullishCoalesce(opt.cacheTTL, () => ( this.getProviderConfig(provider).cacheTTL)), () => ( 0));
     return Number(ttl) > 0 ? Number(ttl) : 0;
   }
 
@@ -1071,11 +1071,11 @@ class OurinApiManager {
   }
 
   resolveHeaders(pvd) {
-    return this.resolveMap(pvd.auth?.headers);
+    return this.resolveMap(_optionalChain([pvd, 'access', _11 => _11.auth, 'optionalAccess', _12 => _12.headers]));
   }
 
   resolveParams(pvd) {
-    return this.resolveMap(pvd.auth?.params);
+    return this.resolveMap(_optionalChain([pvd, 'access', _13 => _13.auth, 'optionalAccess', _14 => _14.params]));
   }
 
   resolveMap(src = {}) {
@@ -1091,7 +1091,7 @@ class OurinApiManager {
   }
 
   makeForm(fields = {}, files = []) {
-    const form = new FormData();
+    const form = new (0, _formdata2.default)();
 
     for (const [k, v] of Object.entries(fields || {})) {
       if (this.empty(v)) continue;
@@ -1100,7 +1100,7 @@ class OurinApiManager {
 
     for (const file of this.normFiles(files)) {
       const name = file.name || "file";
-      const value = file.value ?? file.buffer ?? file.file;
+      const value = _nullishCoalesce(_nullishCoalesce(file.value, () => ( file.buffer)), () => ( file.file));
       if (this.empty(value)) continue;
 
       const meta = {};
@@ -1133,15 +1133,15 @@ class OurinApiManager {
 
   makeError(provider, endpoint, err) {
     const msg =
-      err?.response?.data?.message ||
-      err?.response?.data?.msg ||
-      err?.message ||
+      _optionalChain([err, 'optionalAccess', _15 => _15.response, 'optionalAccess', _16 => _16.data, 'optionalAccess', _17 => _17.message]) ||
+      _optionalChain([err, 'optionalAccess', _18 => _18.response, 'optionalAccess', _19 => _19.data, 'optionalAccess', _20 => _20.msg]) ||
+      _optionalChain([err, 'optionalAccess', _21 => _21.message]) ||
       "Request gagal";
     const ex = new Error(`[${provider}] ${msg}`);
     ex.provider = provider;
     ex.endpoint = endpoint;
-    ex.status = err?.response?.status || 500;
-    ex.data = err?.response?.data || null;
+    ex.status = _optionalChain([err, 'optionalAccess', _22 => _22.response, 'optionalAccess', _23 => _23.status]) || 500;
+    ex.data = _optionalChain([err, 'optionalAccess', _24 => _24.response, 'optionalAccess', _25 => _25.data]) || null;
     ex.cause = err;
     return ex;
   }
@@ -1155,7 +1155,7 @@ class OurinApiManager {
   }
 
   serializeParams(params = {}) {
-    return qs.stringify(this.cleanParams(params), {
+    return _qs2.default.stringify(this.cleanParams(params), {
       arrayFormat: "repeat",
       skipNulls: true,
       encodeValuesOnly: true,
@@ -1203,7 +1203,7 @@ class OurinApiManager {
     const parts = String(path || "")
       .split(".")
       .filter(Boolean);
-    let cur = config;
+    let cur = _configjs2.default;
 
     for (const part of parts) {
       if (cur == null || !Object.prototype.hasOwnProperty.call(cur, part)) {
@@ -1255,5 +1255,14 @@ class OurinApiManager {
 
 const ourinApi = new OurinApiManager();
 
-export { OurinApiManager, OurinApiProvider, ourinApi };
-export default ourinApi;
+exports.OurinApiManager = OurinApiManager; exports.OurinApiProvider = OurinApiProvider; exports.ourinApi = ourinApi;
+exports. default = ourinApi;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,8 +1,8 @@
-import { generateWAMessageFromContent, proto } from "ourin";
-import fs from "fs";
-import path from "path";
-import { saluranCtx } from "./ourin-context.js";
-import { fetchBuffer, getMimeType } from "./ourin-utils.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourin = require('ourin');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourincontextjs = require('./ourin-context.js');
+var _ourinutilsjs = require('./ourin-utils.js');
 /**
  * @typedef {Object} MessageOptions
  * @property {Object} [quoted] - Pesan untuk di-quote
@@ -75,9 +75,9 @@ async function sendImage(sock, jid, image, caption = "", options = {}) {
 
   if (typeof image === "string") {
     if (image.startsWith("http")) {
-      buffer = await fetchBuffer(image);
-    } else if (fs.existsSync(image)) {
-      buffer = fs.readFileSync(image);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, image);
+    } else if (_fs2.default.existsSync(image)) {
+      buffer = _fs2.default.readFileSync(image);
     } else {
       throw new Error("Invalid image source");
     }
@@ -113,9 +113,9 @@ async function sendVideo(sock, jid, video, caption = "", options = {}) {
 
   if (typeof video === "string") {
     if (video.startsWith("http")) {
-      buffer = await fetchBuffer(video);
-    } else if (fs.existsSync(video)) {
-      buffer = fs.readFileSync(video);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, video);
+    } else if (_fs2.default.existsSync(video)) {
+      buffer = _fs2.default.readFileSync(video);
     } else {
       throw new Error("Invalid video source");
     }
@@ -151,9 +151,9 @@ async function sendAudio(sock, jid, audio, ptt = false, options = {}) {
 
   if (typeof audio === "string") {
     if (audio.startsWith("http")) {
-      buffer = await fetchBuffer(audio);
-    } else if (fs.existsSync(audio)) {
-      buffer = fs.readFileSync(audio);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, audio);
+    } else if (_fs2.default.existsSync(audio)) {
+      buffer = _fs2.default.readFileSync(audio);
     } else {
       throw new Error("Invalid audio source");
     }
@@ -187,9 +187,9 @@ async function sendSticker(sock, jid, sticker, options = {}) {
 
   if (typeof sticker === "string") {
     if (sticker.startsWith("http")) {
-      buffer = await fetchBuffer(sticker);
-    } else if (fs.existsSync(sticker)) {
-      buffer = fs.readFileSync(sticker);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, sticker);
+    } else if (_fs2.default.existsSync(sticker)) {
+      buffer = _fs2.default.readFileSync(sticker);
     } else {
       throw new Error("Invalid sticker source");
     }
@@ -223,9 +223,9 @@ async function sendDocument(sock, jid, file, fileName, mimetype, options = {}) {
 
   if (typeof file === "string") {
     if (file.startsWith("http")) {
-      buffer = await fetchBuffer(file);
-    } else if (fs.existsSync(file)) {
-      buffer = fs.readFileSync(file);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, file);
+    } else if (_fs2.default.existsSync(file)) {
+      buffer = _fs2.default.readFileSync(file);
     } else {
       throw new Error("Invalid file source");
     }
@@ -233,7 +233,7 @@ async function sendDocument(sock, jid, file, fileName, mimetype, options = {}) {
     buffer = file;
   }
 
-  const mime = mimetype || getMimeType(buffer);
+  const mime = mimetype || _ourinutilsjs.getMimeType.call(void 0, buffer);
 
   return sock.sendMessage(
     jid,
@@ -433,7 +433,7 @@ function createQuotedDummy(jid, text, pushName = "Bot") {
  * @returns {Promise<Object>} Sent message
  */
 async function sendWithPreview(sock, jid, text, preview, options = {}) {
-  const ctx = saluranCtx();
+  const ctx = _ourincontextjs.saluranCtx.call(void 0, );
   ctx.mentionedJid = options.mentions || [];
   return sock.sendMessage(
     jid,
@@ -454,22 +454,31 @@ async function sendMenu(sock, jid, text, image = null, options = {}) {
   return sendText(sock, jid, text, options);
 }
 
-export {
-  sendText,
-  sendReply,
-  sendImage,
-  sendVideo,
-  sendAudio,
-  sendSticker,
-  sendDocument,
-  sendContact,
-  sendLocation,
-  sendReact,
-  sendWithTyping,
-  sendToMultiple,
-  forwardMessage,
-  deleteMessage,
-  createQuotedDummy,
-  sendWithPreview,
-  sendMenu,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.sendText = sendText; exports.sendReply = sendReply; exports.sendImage = sendImage; exports.sendVideo = sendVideo; exports.sendAudio = sendAudio; exports.sendSticker = sendSticker; exports.sendDocument = sendDocument; exports.sendContact = sendContact; exports.sendLocation = sendLocation; exports.sendReact = sendReact; exports.sendWithTyping = sendWithTyping; exports.sendToMultiple = sendToMultiple; exports.forwardMessage = forwardMessage; exports.deleteMessage = deleteMessage; exports.createQuotedDummy = createQuotedDummy; exports.sendWithPreview = sendWithPreview; exports.sendMenu = sendMenu;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

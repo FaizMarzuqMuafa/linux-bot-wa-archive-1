@@ -1,4 +1,4 @@
-import { downloadContentFromMessage } from 'ourin'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourin = require('ourin');
 const pluginConfig = {
     name: 'rvo',
     alias: [],
@@ -75,7 +75,7 @@ async function handler(m, { sock }) {
             return
         }
 
-        const stream = await downloadContentFromMessage(content, mediaType)
+        const stream = await _ourin.downloadContentFromMessage.call(void 0, content, mediaType)
         
         let buffer = Buffer.from([])
         for await (const chunk of stream) {
@@ -117,4 +117,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

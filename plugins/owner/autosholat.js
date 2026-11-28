@@ -1,12 +1,12 @@
-import * as timeHelper from "../../src/lib/ourin-time.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import config from "../../config.js";
-import {
-  getTodaySchedule,
-  extractPrayerTimes,
-  searchKota,
-} from "../../src/lib/ourin-sholat-api.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+
+
+
+
+var _ourinsholatapijs = require('../../src/lib/ourin-sholat-api.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "autosholat",
@@ -27,8 +27,8 @@ const pluginConfig = {
 const AUDIO_ADZAN = "https://media.vocaroo.com/mp3/1ofLT2YUJAjQ";
 
 async function handler(m, { sock, db }) {
-  const args = m.args[0]?.toLowerCase();
-  const database = getDatabase();
+  const args = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()]);
+  const database = _ourindatabasejs.getDatabase.call(void 0, );
   
   if (!args || args === "status") {
     const status = database.setting("autoSholat") ? "Aktif ✅" : "Nonaktif ❌";
@@ -38,12 +38,12 @@ async function handler(m, { sock, db }) {
     
     let jadwalText = "";
     try {
-      const jadwalData = await getTodaySchedule(kotaSetting.id);
-      const times = extractPrayerTimes(jadwalData);
+      const jadwalData = await _ourinsholatapijs.getTodaySchedule.call(void 0, kotaSetting.id);
+      const times = _ourinsholatapijs.extractPrayerTimes.call(void 0, jadwalData);
       for (const [nama, waktu] of Object.entries(times)) {
         jadwalText += `- **${nama.charAt(0).toUpperCase() + nama.slice(1)}**: ${waktu}\n`;
       }
-    } catch {
+    } catch (e2) {
       jadwalText = "- Gagal memuat jadwal dari MyQuran\n";
     }
 
@@ -86,7 +86,7 @@ async function handler(m, { sock, db }) {
   }
 
   if (args === "close") {
-    const subArg = m.args[1]?.toLowerCase();
+    const subArg = _optionalChain([m, 'access', _5 => _5.args, 'access', _6 => _6[1], 'optionalAccess', _7 => _7.toLowerCase, 'call', _8 => _8()]);
     if (subArg === "on") {
       database.setting("autoSholatCloseGroup", true);
       await m.react("🔒");
@@ -126,7 +126,7 @@ async function handler(m, { sock, db }) {
     }
     await m.react("🔍");
     try {
-      const result = await searchKota(kotaName);
+      const result = await _ourinsholatapijs.searchKota.call(void 0, kotaName);
       if (!result) {
         return m.reply(`Aduh, aku sudah mencari di database MyQuran tapi nama daerah **${kotaName}** tidak dapat kutemukan. Coba nama kota yang lain?`);
       }
@@ -140,7 +140,7 @@ async function handler(m, { sock, db }) {
         `Seluruh jadwal sholat sekarang telah dikalibrasi ulang untuk menyesuaikan dengan wilayah **${result.lokasi}**.`
       );
     } catch (e) {
-      await m.reply(te(m.prefix, m.command, m.pushName));
+      await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
   }
 
@@ -148,7 +148,7 @@ async function handler(m, { sock, db }) {
 }
 
 async function runAutoSholat(sock) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   if (!db.setting("autoSholat")) return;
   
   const kotaSetting = db.setting("autoSholatKota") || {
@@ -158,9 +158,9 @@ async function runAutoSholat(sock) {
   
   let times;
   try {
-    const jadwalData = await getTodaySchedule(kotaSetting.id);
-    times = extractPrayerTimes(jadwalData);
-  } catch {
+    const jadwalData = await _ourinsholatapijs.getTodaySchedule.call(void 0, kotaSetting.id);
+    times = _ourinsholatapijs.extractPrayerTimes.call(void 0, jadwalData);
+  } catch (e3) {
     return;
   }
   
@@ -190,7 +190,7 @@ async function runAutoSholat(sock) {
         const duration = db.setting("autoSholatDuration") || 5;
 
         for (const jid of groupList) {
-          const groupData = db.data?.groups?.[jid] || {};
+          const groupData = _optionalChain([db, 'access', _9 => _9.data, 'optionalAccess', _10 => _10.groups, 'optionalAccess', _11 => _11[jid]]) || {};
           if (groupData.notifSholat === false) continue;
           
           try {
@@ -249,4 +249,9 @@ async function runAutoSholat(sock) {
   }
 }
 
-export { pluginConfig as config, handler, runAutoSholat, AUDIO_ADZAN };
+exports.config = pluginConfig; exports.handler = handler; exports.runAutoSholat = runAutoSholat; exports.AUDIO_ADZAN = AUDIO_ADZAN;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

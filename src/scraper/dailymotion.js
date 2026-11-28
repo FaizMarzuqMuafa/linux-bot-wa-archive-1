@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const getRndIP = () =>
   Array.from({ length: 4 }, () => Math.floor(Math.random() * 255)).join(".");
@@ -6,7 +6,7 @@ const getRndIP = () =>
 async function DailymotionDL(url) {
   const fakeIP = getRndIP();
 
-  const response = await axios({
+  const response = await _axios2.default.call(void 0, {
     method: "post",
     url: "https://vidomon.com/wp-json/aio-dl/video-data/",
     data: `url=${encodeURIComponent(url)}`,
@@ -45,4 +45,13 @@ async function DailymotionDL(url) {
   };
 }
 
-export { DailymotionDL };
+exports.DailymotionDL = DailymotionDL;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

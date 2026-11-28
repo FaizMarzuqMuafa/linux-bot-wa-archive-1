@@ -1,6 +1,6 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { hasAccessToServer, VALID_SERVERS } from '../../src/lib/ourin-roles-cpanel.js'
-import * as timeHelper from '../../src/lib/ourin-time.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinrolescpaneljs = require('../../src/lib/ourin-roles-cpanel.js');
+var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
 const DEFAULT_JEDA = 5 * 60 * 1000;
 
 const pluginConfig = {
@@ -33,16 +33,16 @@ function formatTime(ms) {
 }
 
 function handler(m, { sock }) {
-  const hasAccess = VALID_SERVERS.some((server) =>
-    hasAccessToServer(m.sender, server, m.isOwner),
+  const hasAccess = _ourinrolescpaneljs.VALID_SERVERS.some((server) =>
+    _ourinrolescpaneljs.hasAccessToServer.call(void 0, m.sender, server, m.isOwner),
   );
 
   if (!hasAccess && !m.isOwner) {
     return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Kamu tidak memiliki akses ke CPanel!`);
   }
 
-  const db = getDatabase();
-  const jedaMs = db.setting("panelCreateJeda") ?? DEFAULT_JEDA;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const jedaMs = _nullishCoalesce(db.setting("panelCreateJeda"), () => ( DEFAULT_JEDA));
   const lastUsed = db.setting("panelCreateLastUsed") || 0;
   const now = Date.now();
   const elapsed = now - lastUsed;
@@ -87,4 +87,8 @@ function handler(m, { sock }) {
   return m.reply(text);
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

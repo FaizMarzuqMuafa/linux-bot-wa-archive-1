@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
   name: "gacha",
   alias: ["spin", "pull", "lucky"],
@@ -135,7 +135,7 @@ function createGachaAnimation() {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   const reward = getRandomReward();
@@ -189,4 +189,9 @@ async function handler(m, { sock }) {
   await m.reply(text);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

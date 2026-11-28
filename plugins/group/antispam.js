@@ -1,4 +1,4 @@
-import te from "../../src/lib/ourin-error.js"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: "antispam",
@@ -20,8 +20,8 @@ const spamTracker = new Map()
 
 async function handler(m, { sock, db }) {
     const args = m.args
-    const action = args[0]?.toLowerCase()
-    const delayMatch = action?.match(/^(\d+)(s|ms)?$/)
+    const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
+    const delayMatch = _optionalChain([action, 'optionalAccess', _4 => _4.match, 'call', _5 => _5(/^(\d+)(s|ms)?$/)])
     
     if (!action || (!["on", "off", "warning", "kick", "delete"].includes(action) && !delayMatch)) {
         return m.reply(
@@ -184,4 +184,9 @@ async function handleSpamAction(m, sock, db) {
     }
 }
 
-export { pluginConfig as config, handler, checkSpam, handleSpamAction }
+exports.config = pluginConfig; exports.handler = handler; exports.checkSpam = checkSpam; exports.handleSpamAction = handleSpamAction;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,9 +1,9 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
-const NEOXR_APIKEY = config.APIkey?.neoxr || "Milik-Bot-OurinMD";
+const NEOXR_APIKEY = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.neoxr]) || "Milik-Bot-OurinMD";
 
 const pluginConfig = {
     name: "character-ai",
@@ -40,7 +40,7 @@ async function handler(m, { sock, args, text }) {
         await m.react("🕕");
         try {
             const searchUrl = `https://api.neoxr.eu/api/cai-search?q=${encodeURIComponent(query)}&apikey=${NEOXR_APIKEY}`;
-            const response = await axios.get(searchUrl, { timeout: 30000 });
+            const response = await _axios2.default.get(searchUrl, { timeout: 30000 });
             const resData = response.data;
 
             if (!resData || !resData.status || !resData.data || resData.data.length === 0) {
@@ -71,7 +71,7 @@ async function handler(m, { sock, args, text }) {
 
             listTxt += `> 💡 *Kirim angka (contoh: 1)* untuk memilih dan mengaktifkan AI, atau ketik \`batal\` untuk membatalkan.`;
 
-            const db = getDatabase();
+            const db = _ourindatabasejs.getDatabase.call(void 0, );
             const user = db.getUser(m.sender);
             
             user.cai_search_session = {
@@ -86,13 +86,13 @@ async function handler(m, { sock, args, text }) {
         } catch (error) {
             console.error("[CAI Search Error]", error);
             await m.react("☢");
-            m.reply(te(m.prefix, m.command, m.pushName));
+            m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
         }
     } else if (cmd === "off") {
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         if (!db.db.data.characterai) db.db.data.characterai = {};
         
-        if (db.db.data.characterai[m.chat]?.enabled) {
+        if (_optionalChain([db, 'access', _3 => _3.db, 'access', _4 => _4.data, 'access', _5 => _5.characterai, 'access', _6 => _6[m.chat], 'optionalAccess', _7 => _7.enabled])) {
             delete db.db.data.characterai[m.chat];
             db.save();
             m.reply(`✅ *Auto Character AI dinonaktifkan di chat ini.*`);
@@ -100,11 +100,11 @@ async function handler(m, { sock, args, text }) {
             m.reply(`❌ Tidak ada Auto Character AI yang aktif di chat ini.`);
         }
     } else if (cmd === "reset") {
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         if (!db.db.data.characterai) db.db.data.characterai = {};
         
         const chatAi = db.db.data.characterai[m.chat];
-        if (chatAi?.enabled) {
+        if (_optionalChain([chatAi, 'optionalAccess', _8 => _8.enabled])) {
             chatAi.conversation_id = null;
             db.save();
             m.reply(`✅ *Memori obrolan berhasil direset.*\n\nKarakter "${chatAi.name}" sekarang tidak mengingat percakapan sebelumnya.`);
@@ -119,7 +119,7 @@ async function handler(m, { sock, args, text }) {
 async function caiAnswerHandler(m, sock) {
     if (!m.body || m.isCommand) return false;
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const user = db.getUser(m.sender);
 
     if (!user || !user.cai_search_session) return false;
@@ -174,7 +174,7 @@ async function caiAnswerHandler(m, sock) {
 async function caiChatHandler(m, sock) {
     if (!m.body || m.isCommand) return false;
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     if (!db.db.data.characterai) return false;
 
     const chatAi = db.db.data.characterai[m.chat];
@@ -193,7 +193,7 @@ async function caiChatHandler(m, sock) {
             apiUrl += `&conversation_id=${encodeURIComponent(chatAi.conversation_id)}`;
         }
 
-        const response = await axios.get(apiUrl, { timeout: 45000 });
+        const response = await _axios2.default.get(apiUrl, { timeout: 45000 });
         const resData = response.data;
 
         if (resData && resData.status && resData.data) {
@@ -218,4 +218,9 @@ async function caiChatHandler(m, sock) {
     return true;
 }
 
-export { pluginConfig as config, handler, caiAnswerHandler, caiChatHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.caiAnswerHandler = caiAnswerHandler; exports.caiChatHandler = caiChatHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

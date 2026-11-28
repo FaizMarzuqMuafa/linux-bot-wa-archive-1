@@ -1,5 +1,5 @@
-import moment from "moment-timezone";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
   name: "cekabsen",
   alias: ["listabsen", "daftarabsen", "lihathadir"],
@@ -27,9 +27,9 @@ async function handler(m, { sock }) {
     );
   }
   const absen = global.absensi[chatId];
-  const now = moment().tz("Asia/Jakarta");
+  const now = _momenttimezone2.default.call(void 0, ).tz("Asia/Jakarta");
   const dateStr = now.format("D MMMM YYYY");
-  const createdDate = moment(absen.createdAt).tz("Asia/Jakarta");
+  const createdDate = _momenttimezone2.default.call(void 0, absen.createdAt).tz("Asia/Jakarta");
   const timeStr = createdDate.format("HH:mm");
   let list = "┃ _Belum ada yang absen_";
   if (absen.peserta.length > 0) {
@@ -37,8 +37,8 @@ async function handler(m, { sock }) {
       .map((jid, i) => `┃ ${i + 1}. @${jid.split("@")[0]}`)
       .join("\n");
   }
-  const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-  const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
   await m.reply(
     `📋 *DAFTAR YANG UDAH ABSEN*\n\n` +
       `╭┈┈⬡「 📋 *INFO* 」\n` +
@@ -53,4 +53,9 @@ async function handler(m, { sock }) {
     { mentions: [...absen.peserta, absen.createdBy] },
   );
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import os from "os";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "stats",
@@ -43,12 +43,12 @@ function formatUptime(ms) {
 
 async function handler(m, { sock, db, uptime, config: botConfig }) {
   try {
-    const users = db.db?.data?.users || {};
-    const groups = db.db?.data?.groups || {};
+    const users = _optionalChain([db, 'access', _ => _.db, 'optionalAccess', _2 => _2.data, 'optionalAccess', _3 => _3.users]) || {};
+    const groups = _optionalChain([db, 'access', _4 => _4.db, 'optionalAccess', _5 => _5.data, 'optionalAccess', _6 => _6.groups]) || {};
     const memUsed = process.memoryUsage();
-    const cpuUsage = os.loadavg()[0].toFixed(2);
-    const totalMem = os.totalmem();
-    const freeMem = os.freemem();
+    const cpuUsage = _os2.default.loadavg()[0].toFixed(2);
+    const totalMem = _os2.default.totalmem();
+    const freeMem = _os2.default.freemem();
     const usedMem = totalMem - freeMem;
 
     const totalUsers = Object.keys(users).length;
@@ -56,8 +56,8 @@ async function handler(m, { sock, db, uptime, config: botConfig }) {
     const premiumUsers = Object.values(users).filter((u) => u.premium).length;
 
     const statsObj = {
-      bot: botConfig?.bot?.name || "Ourin-AI",
-      version: `v${botConfig?.bot?.version || "1.0.0"}`,
+      bot: _optionalChain([botConfig, 'optionalAccess', _7 => _7.bot, 'optionalAccess', _8 => _8.name]) || "Ourin-AI",
+      version: `v${_optionalChain([botConfig, 'optionalAccess', _9 => _9.bot, 'optionalAccess', _10 => _10.version]) || "1.0.0"}`,
       uptime: formatUptime(uptime),
       database: {
         users: totalUsers,
@@ -65,7 +65,7 @@ async function handler(m, { sock, db, uptime, config: botConfig }) {
         groups: totalGroups,
       },
       system: {
-        platform: `${os.platform()} ${os.arch()}`,
+        platform: `${_os2.default.platform()} ${_os2.default.arch()}`,
         node: process.version,
         cpuLoad: `${cpuUsage}%`,
         ram: `${formatBytes(usedMem)} / ${formatBytes(totalMem)}`,
@@ -87,11 +87,16 @@ async function handler(m, { sock, db, uptime, config: botConfig }) {
 
     await sock.sendTableV2(m.chat, table, m, {
       title: "📊 Berikut ini adalah statistik dari bot kami",
-      footer: botConfig?.bot?.name,
+      footer: _optionalChain([botConfig, 'optionalAccess', _11 => _11.bot, 'optionalAccess', _12 => _12.name]),
     });
   } catch (error) {
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

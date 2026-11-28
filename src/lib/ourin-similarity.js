@@ -1,4 +1,4 @@
-function levenshteinDistance(str1, str2) {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});function levenshteinDistance(str1, str2) {
     const m = str1.length
     const n = str2.length
     
@@ -384,4 +384,12 @@ function fuzzyMatch(input, commands, threshold = 0.3) {
         .filter(r => r.similarity >= threshold)
 }
 
-export { levenshteinDistance, damerauLevenshteinDistance, jaroWinklerSimilarity, nGramSimilarity, tokenSortRatio, getSimilarity, getAdvancedSimilarity, findSimilarCommands, formatSuggestionMessage, formatSuggestionButtons, createSuggestionResponse, createProgressBar, fuzzyMatch }
+exports.levenshteinDistance = levenshteinDistance; exports.damerauLevenshteinDistance = damerauLevenshteinDistance; exports.jaroWinklerSimilarity = jaroWinklerSimilarity; exports.nGramSimilarity = nGramSimilarity; exports.tokenSortRatio = tokenSortRatio; exports.getSimilarity = getSimilarity; exports.getAdvancedSimilarity = getAdvancedSimilarity; exports.findSimilarCommands = findSimilarCommands; exports.formatSuggestionMessage = formatSuggestionMessage; exports.formatSuggestionButtons = formatSuggestionButtons; exports.createSuggestionResponse = createSuggestionResponse; exports.createProgressBar = createProgressBar; exports.fuzzyMatch = fuzzyMatch;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

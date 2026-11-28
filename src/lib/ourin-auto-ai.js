@@ -1,12 +1,12 @@
-import { exec } from "child_process";
-import { promisify } from "util";
-import { chat as geminiChat } from "../scraper/geminiVision.js";
-import { getDatabase } from "./ourin-database.js";
-import { pinterest } from "btch-downloader";
-import config from "../../config.js";
-import axios from "axios";
-import path from "path";
-import fs from "fs";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _child_process = require('child_process');
+var _util = require('util');
+var _geminiVisionjs = require('../scraper/geminiVision.js');
+var _ourindatabasejs = require('./ourin-database.js');
+var _btchdownloader = require('btch-downloader');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
 const userCooldowns = new Map();
 const COOLDOWN_MS = 3000;
 
@@ -393,7 +393,7 @@ async function sendRichMessage(rich, sock, jid, quoted) {
       let stickerInput = url;
       if (/^https?:\/\//.test(url)) {
         try {
-          const res = await axios.get(url, {
+          const res = await _axios2.default.get(url, {
             responseType: "arraybuffer",
             timeout: 30000,
             headers: {
@@ -418,7 +418,7 @@ async function sendRichMessage(rich, sock, jid, quoted) {
         return false;
       }
       await sock.sendImageAsSticker(jid, stickerInput, quoted, {
-        packname: packname || config.bot?.name || "Ourin AI",
+        packname: packname || _optionalChain([_configjs2.default, 'access', _2 => _2.bot, 'optionalAccess', _3 => _3.name]) || "Ourin AI",
         author: author || "AutoAI",
       });
       return true;
@@ -577,8 +577,8 @@ async function executeAction(action, m, sock) {
   const results = [];
 
   const resolveTarget = () => {
-    const botNum = sock.user?.id?.split(":")[0];
-    if (m.mentionedJid?.length > 0) {
+    const botNum = _optionalChain([sock, 'access', _4 => _4.user, 'optionalAccess', _5 => _5.id, 'optionalAccess', _6 => _6.split, 'call', _7 => _7(":"), 'access', _8 => _8[0]]);
+    if (_optionalChain([m, 'access', _9 => _9.mentionedJid, 'optionalAccess', _10 => _10.length]) > 0) {
       return m.mentionedJid.find((j) => !j.includes(botNum));
     }
     const t = action.params.target;
@@ -677,8 +677,8 @@ async function executeAction(action, m, sock) {
       if (!query)
         return [{ ok: false, msg: "Query pencarian tidak ditemukan" }];
       try {
-        const data = await pinterest(query);
-        const pinResults = data?.result?.result?.result?.slice(0, 5);
+        const data = await _btchdownloader.pinterest.call(void 0, query);
+        const pinResults = _optionalChain([data, 'optionalAccess', _11 => _11.result, 'optionalAccess', _12 => _12.result, 'optionalAccess', _13 => _13.result, 'optionalAccess', _14 => _14.slice, 'call', _15 => _15(0, 5)]);
         if (!pinResults || pinResults.length === 0) {
           return [{ ok: false, msg: `Tidak ditemukan gambar untuk: ${query}` }];
         }
@@ -686,14 +686,14 @@ async function executeAction(action, m, sock) {
         for (const item of pinResults) {
           const imageUrl =
             item.image_url ||
-            item.images?.orig?.url ||
-            item.images?.["736x"]?.url;
+            _optionalChain([item, 'access', _16 => _16.images, 'optionalAccess', _17 => _17.orig, 'optionalAccess', _18 => _18.url]) ||
+            _optionalChain([item, 'access', _19 => _19.images, 'optionalAccess', _20 => _20["736x"], 'optionalAccess', _21 => _21.url]);
           if (!imageUrl) continue;
           try {
             imagenya.push({
               image: { url: imageUrl },
             });
-          } catch {}
+          } catch (e2) {}
         }
         await sock.sendMessage(
           m.chat,
@@ -725,7 +725,7 @@ async function executeAction(action, m, sock) {
         [jid],
         "add",
       );
-      const status = addResult?.[0]?.status;
+      const status = _optionalChain([addResult, 'optionalAccess', _22 => _22[0], 'optionalAccess', _23 => _23.status]);
       if (status === "200") {
         results.push({ ok: true, msg: `Berhasil menambahkan @${num}` });
       } else if (status === "408") {
@@ -783,7 +783,7 @@ async function executeAction(action, m, sock) {
     case "DELETE": {
       if (!m.quoted)
         return [{ ok: false, msg: "Reply pesan bot yang ingin dihapus" }];
-      if (!m.quoted.key?.fromMe)
+      if (!_optionalChain([m, 'access', _24 => _24.quoted, 'access', _25 => _25.key, 'optionalAccess', _26 => _26.fromMe]))
         return [{ ok: false, msg: "Hanya bisa hapus pesan bot" }];
       await sock.sendMessage(m.chat, { delete: m.quoted.key });
       results.push({ ok: true, msg: "Pesan dihapus" });
@@ -796,8 +796,8 @@ async function executeAction(action, m, sock) {
       const warnTarget = resolveTarget();
       if (!warnTarget)
         return [{ ok: false, msg: "Tag orang yang mau di-warn" }];
-      const db = getDatabase();
-      const warns = db.getGroup(m.chat)?.warns || {};
+      const db = _ourindatabasejs.getDatabase.call(void 0, );
+      const warns = _optionalChain([db, 'access', _27 => _27.getGroup, 'call', _28 => _28(m.chat), 'optionalAccess', _29 => _29.warns]) || {};
       const targetNum = warnTarget.split("@")[0];
       warns[targetNum] = (warns[targetNum] || 0) + 1;
       db.setGroup(m.chat, { warns });
@@ -816,7 +816,7 @@ async function executeAction(action, m, sock) {
             ok: true,
             msg: `@${targetNum} di-kick karena 3x warning`,
           });
-        } catch {}
+        } catch (e3) {}
       }
       break;
     }
@@ -824,7 +824,7 @@ async function executeAction(action, m, sock) {
       let stickerBuffer = null;
       if (m.isImage && m.download) {
         stickerBuffer = await m.download();
-      } else if (m.quoted?.isImage && m.quoted?.download) {
+      } else if (_optionalChain([m, 'access', _30 => _30.quoted, 'optionalAccess', _31 => _31.isImage]) && _optionalChain([m, 'access', _32 => _32.quoted, 'optionalAccess', _33 => _33.download])) {
         stickerBuffer = await m.quoted.download();
       }
       if (!stickerBuffer)
@@ -835,7 +835,7 @@ async function executeAction(action, m, sock) {
         m.chat,
         {
           sticker: stickerBuffer,
-          packname: config.bot?.name || "Ourin",
+          packname: _optionalChain([_configjs2.default, 'access', _34 => _34.bot, 'optionalAccess', _35 => _35.name]) || "Ourin",
           author: "AutoAI",
         },
         { quoted: m },
@@ -850,7 +850,7 @@ async function executeAction(action, m, sock) {
       const alMode = (action.params.mode || "").toLowerCase();
       if (!["on", "off"].includes(alMode))
         return [{ ok: false, msg: "Mode harus on atau off" }];
-      const alDb = getDatabase();
+      const alDb = _ourindatabasejs.getDatabase.call(void 0, );
       alDb.setGroup(m.chat, { antilink: alMode === "on" });
       alDb.save();
       results.push({
@@ -868,8 +868,8 @@ async function handleAutoAI(m, sock) {
   if (!m.isGroup) return false;
   if (m.fromMe) return false;
 
-  const db = getDatabase();
-  if (!db?.db?.data) return false;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  if (!_optionalChain([db, 'optionalAccess', _36 => _36.db, 'optionalAccess', _37 => _37.data])) return false;
   if (!db.db.data.autoai) db.db.data.autoai = {};
   if (!db.db.data.autoai_global) db.db.data.autoai_global = { enabled: false };
 
@@ -896,10 +896,10 @@ async function handleAutoAI(m, sock) {
     };
   }
 
-  const botJid = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
-  const botLid = sock.user?.lid || null;
-  const botNumber = sock.user?.id?.split(":")[0] || "";
-  const botFullId = sock.user?.id || "";
+  const botJid = _optionalChain([sock, 'access', _38 => _38.user, 'optionalAccess', _39 => _39.id, 'optionalAccess', _40 => _40.split, 'call', _41 => _41(":"), 'access', _42 => _42[0]]) + "@s.whatsapp.net";
+  const botLid = _optionalChain([sock, 'access', _43 => _43.user, 'optionalAccess', _44 => _44.lid]) || null;
+  const botNumber = _optionalChain([sock, 'access', _45 => _45.user, 'optionalAccess', _46 => _46.id, 'optionalAccess', _47 => _47.split, 'call', _48 => _48(":"), 'access', _49 => _49[0]]) || "";
+  const botFullId = _optionalChain([sock, 'access', _50 => _50.user, 'optionalAccess', _51 => _51.id]) || "";
 
   if (m.isCommand && m.command === "autoai") return false;
 
@@ -908,21 +908,21 @@ async function handleAutoAI(m, sock) {
     return true;
   }
 
-  const isMentioned = m.mentionedJid?.some((jid) => {
+  const isMentioned = _optionalChain([m, 'access', _52 => _52.mentionedJid, 'optionalAccess', _53 => _53.some, 'call', _54 => _54((jid) => {
     if (!jid) return false;
     if (jid === botJid) return true;
     if (jid === botLid) return true;
     if (jid === botFullId) return true;
     if (jid.includes(botNumber)) return true;
-    const jidUser = jid.split("@")[0]?.split(":")[0];
+    const jidUser = _optionalChain([jid, 'access', _55 => _55.split, 'call', _56 => _56("@"), 'access', _57 => _57[0], 'optionalAccess', _58 => _58.split, 'call', _59 => _59(":"), 'access', _60 => _60[0]]);
     if (jidUser && jidUser === botNumber) return true;
     return false;
-  });
+  })]);
 
   let isBotQuoted = false;
   if (m.quoted) {
-    const quotedSender = m.quoted.sender || m.quoted.key?.participant || "";
-    const quotedFromMe = m.quoted.key?.fromMe;
+    const quotedSender = m.quoted.sender || _optionalChain([m, 'access', _61 => _61.quoted, 'access', _62 => _62.key, 'optionalAccess', _63 => _63.participant]) || "";
+    const quotedFromMe = _optionalChain([m, 'access', _64 => _64.quoted, 'access', _65 => _65.key, 'optionalAccess', _66 => _66.fromMe]);
     if (quotedSender === botJid) {
       isBotQuoted = true;
     } else if (quotedFromMe) {
@@ -958,7 +958,7 @@ async function handleAutoAI(m, sock) {
       try {
         if (m.isImage && m.download) {
           imageBuffer = await m.download();
-        } else if (m.quoted?.download) {
+        } else if (_optionalChain([m, 'access', _67 => _67.quoted, 'optionalAccess', _68 => _68.download])) {
           imageBuffer = await m.quoted.download();
         }
       } catch (e) {
@@ -977,9 +977,9 @@ async function handleAutoAI(m, sock) {
     if (m.isOwner) contextParts.push("User ini adalah OWNER bot.");
     if (m.isAdmin) contextParts.push("User ini adalah ADMIN grup.");
 
-    if (m.mentionedJid?.length > 0) {
+    if (_optionalChain([m, 'access', _69 => _69.mentionedJid, 'optionalAccess', _70 => _70.length]) > 0) {
       const mentionList = m.mentionedJid
-        .filter((j) => !j.includes(sock.user?.id?.split(":")[0]))
+        .filter((j) => !j.includes(_optionalChain([sock, 'access', _71 => _71.user, 'optionalAccess', _72 => _72.id, 'optionalAccess', _73 => _73.split, 'call', _74 => _74(":"), 'access', _75 => _75[0]])))
         .map((j) => j)
         .join(", ");
       if (mentionList) contextParts.push(`User menyebut/tag: ${mentionList}`);
@@ -1007,7 +1007,7 @@ async function handleAutoAI(m, sock) {
 
     let aiResponse = "";
     try {
-      const result = await geminiChat({
+      const result = await _geminiVisionjs.chat.call(void 0, {
         message: fullMessage,
         instruction: fullInstruction,
         imageBuffer,
@@ -1043,25 +1043,25 @@ async function handleAutoAI(m, sock) {
     if (autoai.responseType === "voice") {
       try {
         await sock.sendPresenceUpdate("recording", m.chat);
-        const execAsync = promisify(exec);
+        const execAsync = _util.promisify.call(void 0, _child_process.exec);
 
-        const tempDir = path.join(process.cwd(), "temp");
-        if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+        const tempDir = _path2.default.join(process.cwd(), "temp");
+        if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true });
 
-        const apiUrl = `https://firefly.maiku.my.id/api/crikk?apikey=${config.APIkey.firefly}&text=${encodeURIComponent(cleanResponse.substring(0, 500))}&voice=id-ID-ArdiNeural`;
-        const response = await axios.get(apiUrl);
+        const apiUrl = `https://firefly.maiku.my.id/api/crikk?apikey=${_configjs2.default.APIkey.firefly}&text=${encodeURIComponent(cleanResponse.substring(0, 500))}&voice=id-ID-ArdiNeural`;
+        const response = await _axios2.default.get(apiUrl);
         
-        if (!response.data?.status || !response.data?.data?.audio) {
+        if (!_optionalChain([response, 'access', _76 => _76.data, 'optionalAccess', _77 => _77.status]) || !_optionalChain([response, 'access', _78 => _78.data, 'optionalAccess', _79 => _79.data, 'optionalAccess', _80 => _80.audio])) {
           throw new Error("Gagal generate audio dari API Firefly");
         }
         
-        const audioRes = await axios.get(response.data.data.audio, {
+        const audioRes = await _axios2.default.get(response.data.data.audio, {
           responseType: "arraybuffer",
           timeout: 30000
         });
 
-        const mp3Path = path.join(tempDir, `autoai_${Date.now()}.mp3`);
-        fs.writeFileSync(mp3Path, Buffer.from(audioRes.data));
+        const mp3Path = _path2.default.join(tempDir, `autoai_${Date.now()}.mp3`);
+        _fs2.default.writeFileSync(mp3Path, Buffer.from(audioRes.data));
 
         const oggPath = mp3Path.replace(".mp3", ".ogg");
         try {
@@ -1069,22 +1069,22 @@ async function handleAutoAI(m, sock) {
             `ffmpeg -y -i "${mp3Path}" -c:a libopus -b:a 64k -ac 1 -ar 48000 "${oggPath}"`,
             { timeout: 30000 },
           );
-        } catch {}
+        } catch (e4) {}
 
         let audioBuffer;
         let mime = "audio/mpeg";
-        if (fs.existsSync(oggPath)) {
-          audioBuffer = fs.readFileSync(oggPath);
+        if (_fs2.default.existsSync(oggPath)) {
+          audioBuffer = _fs2.default.readFileSync(oggPath);
           mime = "audio/ogg; codecs=opus";
           try {
-            fs.unlinkSync(oggPath);
-          } catch {}
+            _fs2.default.unlinkSync(oggPath);
+          } catch (e5) {}
         } else {
-          audioBuffer = fs.readFileSync(mp3Path);
+          audioBuffer = _fs2.default.readFileSync(mp3Path);
         }
         try {
-          fs.unlinkSync(mp3Path);
-        } catch {}
+          _fs2.default.unlinkSync(mp3Path);
+        } catch (e6) {}
 
         await sock.sendMessage(
           m.chat,
@@ -1097,7 +1097,7 @@ async function handleAutoAI(m, sock) {
         );
 
         await sock.sendPresenceUpdate("paused", m.chat);
-      } catch {
+      } catch (e7) {
         await m.reply(cleanResponse);
       }
     } else {
@@ -1140,29 +1140,38 @@ async function handleAutoAI(m, sock) {
     await sock.sendPresenceUpdate("paused", m.chat);
     try {
       await m.reply(getFallbackResponse());
-    } catch {}
+    } catch (e8) {}
     return true;
   }
 }
 
 function isAutoAIEnabled(chatId) {
-  const db = getDatabase();
-  if (!db?.db?.data?.autoai) return false;
-  return db.db.data.autoai[chatId]?.enabled || false;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  if (!_optionalChain([db, 'optionalAccess', _81 => _81.db, 'optionalAccess', _82 => _82.data, 'optionalAccess', _83 => _83.autoai])) return false;
+  return _optionalChain([db, 'access', _84 => _84.db, 'access', _85 => _85.data, 'access', _86 => _86.autoai, 'access', _87 => _87[chatId], 'optionalAccess', _88 => _88.enabled]) || false;
 }
 
 function getAutoAICharacter(chatId) {
-  const db = getDatabase();
-  if (!db?.db?.data?.autoai) return null;
-  return db.db.data.autoai[chatId]?.characterName || null;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  if (!_optionalChain([db, 'optionalAccess', _89 => _89.db, 'optionalAccess', _90 => _90.data, 'optionalAccess', _91 => _91.autoai])) return null;
+  return _optionalChain([db, 'access', _92 => _92.db, 'access', _93 => _93.data, 'access', _94 => _94.autoai, 'access', _95 => _95[chatId], 'optionalAccess', _96 => _96.characterName]) || null;
 }
 
 function clearUserSession(chatId, senderNumber) {
-  const db = getDatabase();
-  if (!db?.db?.data?.autoai?.[chatId]?.sessions?.[senderNumber]) return false;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  if (!_optionalChain([db, 'optionalAccess', _97 => _97.db, 'optionalAccess', _98 => _98.data, 'optionalAccess', _99 => _99.autoai, 'optionalAccess', _100 => _100[chatId], 'optionalAccess', _101 => _101.sessions, 'optionalAccess', _102 => _102[senderNumber]])) return false;
   delete db.db.data.autoai[chatId].sessions[senderNumber];
   db.save();
   return true;
 }
 
-export { handleAutoAI, isAutoAIEnabled, getAutoAICharacter, clearUserSession };
+exports.handleAutoAI = handleAutoAI; exports.isAutoAIEnabled = isAutoAIEnabled; exports.getAutoAICharacter = getAutoAICharacter; exports.clearUserSession = clearUserSession;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

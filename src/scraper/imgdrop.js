@@ -1,6 +1,6 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import crypto from "node:crypto";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _promises = require('node:fs/promises'); var _promises2 = _interopRequireDefault(_promises);
+var _nodepath = require('node:path'); var _nodepath2 = _interopRequireDefault(_nodepath);
+var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
 
 const BASE_URL = "https://imgdrop.web.id";
 const UPLOAD_URL = `${BASE_URL}/upload.php`;
@@ -8,12 +8,12 @@ const REFERER = `${BASE_URL}/?i=1`;
 const FILE_PATH = "/home/container/assets/Narutogesamt.webp";
 
 function randomBoundary() {
-  const rand = crypto.randomBytes(12).toString("base64url").replace(/[^a-zA-Z0-9]/g, "");
+  const rand = _nodecrypto2.default.randomBytes(12).toString("base64url").replace(/[^a-zA-Z0-9]/g, "");
   return `----WebKitFormBoundary${rand.slice(0, 16)}`;
 }
 
 function guessMime(filename) {
-  const ext = path.extname(filename).toLowerCase();
+  const ext = _nodepath2.default.extname(filename).toLowerCase();
 
   const map = {
     ".jpg": "image/jpeg",
@@ -43,7 +43,7 @@ function solveJsChallenge(html) {
   const iv = Buffer.from(match[2], "hex");
   const encrypted = Buffer.from(match[3], "hex");
 
-  const decipher = crypto.createDecipheriv("aes-128-cbc", key, iv);
+  const decipher = _nodecrypto2.default.createDecipheriv("aes-128-cbc", key, iv);
   decipher.setAutoPadding(false);
 
   const decrypted = Buffer.concat([
@@ -190,17 +190,25 @@ async function uploadImage(buffer, filename) {
 
   try {
     json = JSON.parse(result.responseText);
-  } catch {
+  } catch (e) {
     json = null;
   }
 
   return {
-    status: result.res.ok && Boolean(json?.success),
+    status: result.res.ok && Boolean(_optionalChain([json, 'optionalAccess', _ => _.success])),
     code: result.res.status,
-    url: json?.url || "",
-    size: json?.size || "",
-    filename: json?.filename || ""
+    url: _optionalChain([json, 'optionalAccess', _2 => _2.url]) || "",
+    size: _optionalChain([json, 'optionalAccess', _3 => _3.size]) || "",
+    filename: _optionalChain([json, 'optionalAccess', _4 => _4.filename]) || ""
   };
 }
 
-export default uploadImage;
+exports. default = uploadImage;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 const YUULABS_API = "https://api.yuulabs.web.id/api/downloader/tiktok?url=";
 const REQUEST_HEADERS = {
@@ -8,13 +8,13 @@ const REQUEST_HEADERS = {
 };
 
 async function ttdownFromYuuLabs(url) {
-  const { data } = await axios.get(`${YUULABS_API}${encodeURIComponent(url)}`, {
+  const { data } = await _axios2.default.get(`${YUULABS_API}${encodeURIComponent(url)}`, {
     timeout: 30000,
     headers: REQUEST_HEADERS,
   });
 
-  if (!data?.status || !data?.result) {
-    throw new Error(data?.message || "YuuLabs response invalid");
+  if (!_optionalChain([data, 'optionalAccess', _ => _.status]) || !_optionalChain([data, 'optionalAccess', _2 => _2.result])) {
+    throw new Error(_optionalChain([data, 'optionalAccess', _3 => _3.message]) || "YuuLabs response invalid");
   }
 
   const result = data.result;
@@ -60,7 +60,7 @@ async function ttdownFromYuuLabs(url) {
 }
 
 async function ttdownFromMusicalDown(url) {
-  const { data: html, headers } = await axios.get(
+  const { data: html, headers } = await _axios2.default.get(
     "https://musicaldown.com/en",
     {
       timeout: 30000,
@@ -83,7 +83,7 @@ async function ttdownFromMusicalDown(url) {
     ? headers["set-cookie"].join("; ")
     : "";
 
-  const { data } = await axios.post(
+  const { data } = await _axios2.default.post(
     "https://musicaldown.com/download",
     new URLSearchParams(payload).toString(),
     {
@@ -101,12 +101,12 @@ async function ttdownFromMusicalDown(url) {
   const $$ = cheerio.load(data);
   const videoHeader = $$(".video-header");
   const bgImage = videoHeader.attr("style");
-  const coverMatch = bgImage?.match(/url\((.*?)\)/);
+  const coverMatch = _optionalChain([bgImage, 'optionalAccess', _4 => _4.match, 'call', _5 => _5(/url\((.*?)\)/)]);
 
   const downloads = [];
   $$("a.download").each((i, elem) => {
     const $elem = $$(elem);
-    const type = $elem.data("event")?.replace("_download_click", "");
+    const type = _optionalChain([$elem, 'access', _6 => _6.data, 'call', _7 => _7("event"), 'optionalAccess', _8 => _8.replace, 'call', _9 => _9("_download_click", "")]);
     const label = $elem.text().trim();
     const downloadUrl = $elem.attr("href");
     if (!downloadUrl) return;
@@ -137,7 +137,7 @@ async function ttdown(url) {
     if (!url.includes("tiktok.com")) throw new Error("Invalid url.");
     try {
       return await ttdownFromYuuLabs(url);
-    } catch {
+    } catch (e) {
       return await ttdownFromMusicalDown(url);
     }
   } catch (error) {
@@ -145,4 +145,13 @@ async function ttdown(url) {
   }
 }
 
-export default ttdown;
+exports. default = ttdown;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

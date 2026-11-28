@@ -1,4 +1,4 @@
-import { sendStoreBackup, SCHEMA_VERSION } from '../../src/lib/ourin-store-backup.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinstorebackupjs = require('../../src/lib/ourin-store-backup.js');
 const pluginConfig = {
     name: 'backupdb',
     alias: ['dbbackup', 'backupstore', 'storebackup'],
@@ -27,14 +27,14 @@ async function handler(m, { sock }) {
         `\n╰┈┈┈┈┈┈┈┈⬡`
     )
     
-    const result = await sendStoreBackup(sock)
+    const result = await _ourinstorebackupjs.sendStoreBackup.call(void 0, sock)
     
     if (result.success) {
         await m.reply(
             `✅ *Backup Berhasil!*\n\n` +
             `📦 Size: ${result.size}\n` +
             `📁 Files: ${result.files}\n` +
-            `🔖 Schema: v${SCHEMA_VERSION}\n\n` +
+            `🔖 Schema: v${_ourinstorebackupjs.SCHEMA_VERSION}\n\n` +
             `> Type-safe backup, kompatibel dengan update mendatang.\n` +
             `> Backup telah dikirim ke owner utama.`
         )
@@ -43,4 +43,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

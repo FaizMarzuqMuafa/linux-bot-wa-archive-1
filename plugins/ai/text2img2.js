@@ -1,5 +1,5 @@
-import axios from 'axios'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: 'text2img2',
@@ -24,7 +24,7 @@ async function handler(m, { sock }) {
 
   try {
     const url = `https://api-abztech.zone.id/ai/genimg?text=${encodeURIComponent(m.fullArgs)}`
-    const response = await axios.get(url, {
+    const response = await _axios2.default.get(url, {
       responseType: 'arraybuffer',
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
@@ -40,8 +40,12 @@ async function handler(m, { sock }) {
   } catch (e) {
     console.error(e)
     await m.react('❌')
-    return m.reply(te(m.prefix, m.command, m.pushName))
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
   }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

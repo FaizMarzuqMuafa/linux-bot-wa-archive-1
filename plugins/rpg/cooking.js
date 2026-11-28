@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 
 const pluginConfig = {
   name: "cooking",
@@ -31,14 +31,14 @@ const RECIPES = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.inventory) user.inventory = {};
   if (!user.rpg) user.rpg = {};
 
   const args = m.args || [];
-  const recipeName = args[0]?.toLowerCase();
+  const recipeName = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
 
   if (!recipeName) {
     let txt = `Halo Master Chef! Mau masak resep yang mana nih? 👨‍🍳🍳\n\n`;
@@ -92,7 +92,7 @@ async function handler(m, { sock }) {
   const maxMana = 50 + userLevel * 3;
 
   if (recipe.effect.stamina) {
-    user.rpg.stamina = Math.min(maxStamina, (user.rpg.stamina ?? 100) + recipe.effect.stamina);
+    user.rpg.stamina = Math.min(maxStamina, (_nullishCoalesce(user.rpg.stamina, () => ( 100))) + recipe.effect.stamina);
   }
   if (recipe.effect.health) {
     user.rpg.health = Math.min(maxHealth, (user.rpg.health || 100) + recipe.effect.health);
@@ -101,7 +101,7 @@ async function handler(m, { sock }) {
     user.rpg.mana = Math.min(maxMana, (user.rpg.mana || 50) + recipe.effect.mana);
   }
 
-  await addExpWithLevelCheck(sock, m, db, user, recipe.exp);
+  await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, recipe.exp);
   db.save();
 
   await m.react("✅");
@@ -120,4 +120,9 @@ async function handler(m, { sock }) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

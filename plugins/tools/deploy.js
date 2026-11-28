@@ -1,6 +1,6 @@
-import axios from 'axios'
-import config from '../../config.js'
-import AdmZip from 'adm-zip'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _admzip = require('adm-zip'); var _admzip2 = _interopRequireDefault(_admzip);
 
 const pluginConfig = {
     name: 'deploy',
@@ -31,7 +31,7 @@ async function handler(m, { sock }) {
         )
     }
 
-    const token = config.vercel?.token
+    const token = _optionalChain([_configjs2.default, 'access', _ => _.vercel, 'optionalAccess', _2 => _2.token])
     if (!token) {
         return m.reply(`❌ *TOKEN BELUM DIATUR*\n\nToken Vercel belum dikonfigurasi di pengaturan sistem. Silakan atur \`config.vercel.token\` terlebih dahulu.`)
     }
@@ -45,7 +45,7 @@ async function handler(m, { sock }) {
         if (m.quoted.mimetype === 'application/zip' || (m.quoted.filename && m.quoted.filename.endsWith('.zip'))) {
             isZip = true
             const buffer = await m.quoted.download()
-            const zip = new AdmZip(buffer)
+            const zip = new (0, _admzip2.default)(buffer)
             const zipEntries = zip.getEntries()
 
             for (const entry of zipEntries) {
@@ -103,7 +103,7 @@ async function handler(m, { sock }) {
             }
         }
 
-        await axios.post(
+        await _axios2.default.post(
             'https://api.vercel.com/v13/deployments',
             payload,
             {
@@ -118,7 +118,7 @@ async function handler(m, { sock }) {
         let domain = `${name}.vercel.app`
 
         try {
-            const domainsRes = await axios.get(
+            const domainsRes = await _axios2.default.get(
                 `https://api.vercel.com/v9/projects/${name}/domains`,
                 {
                     headers: {
@@ -131,10 +131,10 @@ async function handler(m, { sock }) {
             const domains = domainsRes.data.domains || []
 
             domain =
-                domains.find(d => !d.name.endsWith('.vercel.app'))?.name ||
-                domains.find(d => d.name.endsWith('.vercel.app'))?.name ||
+                _optionalChain([domains, 'access', _3 => _3.find, 'call', _4 => _4(d => !d.name.endsWith('.vercel.app')), 'optionalAccess', _5 => _5.name]) ||
+                _optionalChain([domains, 'access', _6 => _6.find, 'call', _7 => _7(d => d.name.endsWith('.vercel.app')), 'optionalAccess', _8 => _8.name]) ||
                 domain
-        } catch {
+        } catch (e) {
             // fallback ke default domain jika gagal mengambil data domain
         }
 
@@ -153,12 +153,16 @@ async function handler(m, { sock }) {
         m.react('❌')
 
         const err =
-            error.response?.data?.error?.message ||
-            error.response?.data?.message ||
+            _optionalChain([error, 'access', _9 => _9.response, 'optionalAccess', _10 => _10.data, 'optionalAccess', _11 => _11.error, 'optionalAccess', _12 => _12.message]) ||
+            _optionalChain([error, 'access', _13 => _13.response, 'optionalAccess', _14 => _14.data, 'optionalAccess', _15 => _15.message]) ||
             error.message
 
         m.reply(`❌ *DEPLOY GAGAL*\n\nTerjadi kesalahan saat mencoba mengunggah proyek ke Vercel.\n\n*Penyebab Error:*\n> ${err}`)
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

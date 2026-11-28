@@ -1,8 +1,8 @@
-import axios from "axios";
-import fs from "fs";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
 async function upscaler(path) {
   try {
-    const img = fs.readFileSync(path).toString("base64");
+    const img = _fs2.default.readFileSync(path).toString("base64");
 
     const headers = {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10)",
@@ -11,7 +11,7 @@ async function upscaler(path) {
       referer: "https://aienhancer.ai/ai-image-upscaler",
     };
 
-    const create = await axios.post(
+    const create = await _axios2.default.post(
       "https://aienhancer.ai/api/v1/r/image-enhance/create",
       {
         model: 3,
@@ -26,7 +26,7 @@ async function upscaler(path) {
     for (let i = 0; i < 10; i++) {
       await new Promise((r) => setTimeout(r, 2500));
 
-      const result = await axios.post(
+      const result = await _axios2.default.post(
         "https://aienhancer.ai/api/v1/r/image-enhance/result",
         { task_id: id },
         { headers },
@@ -51,4 +51,13 @@ async function upscaler(path) {
   console.log(await upscaler("./z.png"));
 })();
 
-export default upscaler;
+exports. default = upscaler;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

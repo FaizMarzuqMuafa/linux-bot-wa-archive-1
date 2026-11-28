@@ -1,14 +1,14 @@
-import FormData from 'form-data'
-import _sharp from 'sharp'
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 function getSharp() {
-  return _sharp;
+  return _sharp3.default;
 }
-import fs from "fs";
-import path from "path";
-import { config } from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "smeme",
   alias: ["memesticker", "memes"],
@@ -68,14 +68,14 @@ async function handler(m, { sock }) {
       console.log("[SMEME] Sharp resize failed:", e.message);
       imageBuffer = mediaBuffer;
     }
-    const form = new FormData();
+    const form = new (0, _formdata2.default)();
     form.append('file', imageBuffer, {
       filename: "meme.png",
       contentType: "image/png",
     });
     let imageUrl;
     try {
-      const uploadRes = await axios.post(
+      const uploadRes = await _axios2.default.post(
         "https://c.termai.cc/api/upload?key=AIzaBj7z2z3xBjsk",
         form,
         {
@@ -83,20 +83,20 @@ async function handler(m, { sock }) {
           timeout: 30000,
         },
       );
-      if (uploadRes.data?.status && uploadRes.data?.path) {
+      if (_optionalChain([uploadRes, 'access', _ => _.data, 'optionalAccess', _2 => _2.status]) && _optionalChain([uploadRes, 'access', _3 => _3.data, 'optionalAccess', _4 => _4.path])) {
         imageUrl = uploadRes.data.path;
       }
     } catch (e) {
-      console.log("[SMEME] Termai failed:", e.response?.data || e.message, "Trying telegraph...");
+      console.log("[SMEME] Termai failed:", _optionalChain([e, 'access', _5 => _5.response, 'optionalAccess', _6 => _6.data]) || e.message, "Trying telegraph...");
     }
     if (!imageUrl) {
       try {
-        const form2 = new FormData();
+        const form2 = new (0, _formdata2.default)();
         form2.append('file', imageBuffer, {
           filename: "meme.png",
           contentType: "image/png",
         });
-        const telegraphRes = await axios.post(
+        const telegraphRes = await _axios2.default.post(
           "https://telegra.ph/upload",
           form2,
           {
@@ -104,7 +104,7 @@ async function handler(m, { sock }) {
             timeout: 30000,
           },
         );
-        if (telegraphRes.data?.[0]?.src) {
+        if (_optionalChain([telegraphRes, 'access', _7 => _7.data, 'optionalAccess', _8 => _8[0], 'optionalAccess', _9 => _9.src])) {
           imageUrl = "https://telegra.ph" + telegraphRes.data[0].src;
         }
       } catch (e) {
@@ -126,7 +126,7 @@ async function handler(m, { sock }) {
     const topEncoded = encodeText(top);
     const bottomEncoded = encodeText(bottom);
     const memeUrl = `https://api.memegen.link/images/custom/${topEncoded}/${bottomEncoded}.png?background=${encodeURIComponent(imageUrl)}`;
-    const response = await axios.get(memeUrl, {
+    const response = await _axios2.default.get(memeUrl, {
       responseType: "arraybuffer",
       timeout: 30000,
       headers: {
@@ -136,14 +136,19 @@ async function handler(m, { sock }) {
     });
     const buffer = Buffer.from(response.data);
     await sock.sendImageAsSticker(m.chat, buffer, m, {
-      packname: config.sticker?.packname || "Ourin-AI",
-      author: config.sticker?.author || "Bot",
+      packname: _optionalChain([_configjs.config, 'access', _10 => _10.sticker, 'optionalAccess', _11 => _11.packname]) || "Ourin-AI",
+      author: _optionalChain([_configjs.config, 'access', _12 => _12.sticker, 'optionalAccess', _13 => _13.author]) || "Bot",
     });
     m.react("✅");
   } catch (error) {
     console.log("[SMEME] Error:", error.message);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

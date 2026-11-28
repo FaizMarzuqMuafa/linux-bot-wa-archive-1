@@ -1,5 +1,5 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "pddikti",
@@ -18,7 +18,7 @@ const API_BASE = "https://api-pddikti.kemdiktisaintek.go.id";
 const FRONTEND_ORIGIN = "https://pddikti.kemdiktisaintek.go.id";
 
 async function pddiktiGet(path) {
-  const res = await axios.get(`${CORS_PROXY}${API_BASE}${path}`, {
+  const res = await _axios2.default.get(`${CORS_PROXY}${API_BASE}${path}`, {
     timeout: 30000,
     validateStatus: () => true,
     headers: {
@@ -34,17 +34,17 @@ async function pddiktiGet(path) {
 
 async function pddikti(input) {
   try {
-    const mode = (input?.mode ?? "all").toLowerCase();
-    const query = typeof input?.query === "string" ? input.query.trim() : "";
+    const mode = (_nullishCoalesce(_optionalChain([input, 'optionalAccess', _ => _.mode]), () => ( "all"))).toLowerCase();
+    const query = typeof _optionalChain([input, 'optionalAccess', _2 => _2.query]) === "string" ? input.query.trim() : "";
 
     if (mode === "detail") {
-      const mhsId = typeof input?.mahasiswaId === "string" ? input.mahasiswaId.trim() : "";
+      const mhsId = typeof _optionalChain([input, 'optionalAccess', _3 => _3.mahasiswaId]) === "string" ? input.mahasiswaId.trim() : "";
       if (!mhsId) {
         return { Status: false, Code: 400, Input: input, Result: null,
           Error: "Field 'mahasiswaId' wajib untuk mode 'detail'. Ambil dari hasil search mhs (field 'id')." };
       }
       const data = await pddiktiGet(`/detail/mhs/${encodeURIComponent(mhsId)}`);
-      const message = data?.nama
+      const message = _optionalChain([data, 'optionalAccess', _4 => _4.nama])
         ? `🎓 ${data.nama} — ${data.nim} | ${data.prodi} @ ${data.nama_pt}`
         : "🎓 Detail mahasiswa";
       return {
@@ -58,7 +58,7 @@ async function pddikti(input) {
           prodi: data.prodi,
           kodeProdi: data.kode_prodi,
           namaPt: data.nama_pt,
-          kodePt: data.kode_pt?.trim(),
+          kodePt: _optionalChain([data, 'access', _5 => _5.kode_pt, 'optionalAccess', _6 => _6.trim, 'call', _7 => _7()]),
           tanggalMasuk: data.tanggal_masuk,
           jenisDaftar: data.jenis_daftar,
           statusSaatIni: data.status_saat_ini,
@@ -130,10 +130,10 @@ async function pddikti(input) {
   } catch (e) {
     return {
       Status: false,
-      Code: e.response?.status ?? 500,
+      Code: _nullishCoalesce(_optionalChain([e, 'access', _8 => _8.response, 'optionalAccess', _9 => _9.status]), () => ( 500)),
       Input: input,
       Result: null,
-      Error: e.message ?? String(e),
+      Error: _nullishCoalesce(e.message, () => ( String(e))),
     };
   }
 }
@@ -172,7 +172,7 @@ async function handler(m, { args }) {
       let txt = `🎓 *DETAIL MAHASISWA*\n\n`;
       txt += `- 📝 Nama          : *${r.nama}*\n`;
       txt += `- 🆔 NIM           : *${r.nim}*\n`;
-      txt += `- 👤 Jenis Kelamin : *${r.jenisKelamin ?? "-"}*\n`;
+      txt += `- 👤 Jenis Kelamin : *${_nullishCoalesce(r.jenisKelamin, () => ( "-"))}*\n`;
       txt += `- 🎓 Jenjang       : *${r.jenjang}*\n`;
       txt += `- 📚 Prodi         : *${r.prodi}*\n`;
       txt += `- 🏛️ Perguruan T.  : *${r.namaPt}*\n`;
@@ -215,12 +215,12 @@ async function handler(m, { args }) {
       }
       if (pt.length) {
         txt += `🏛️ *PERGURUAN TINGGI (top 3):*\n`;
-        for (const p of pt) txt += `- ${p.nama} (${p.nama_singkat ?? p.sinkatan_pt ?? "-"})\n`;
+        for (const p of pt) txt += `- ${p.nama} (${_nullishCoalesce(_nullishCoalesce(p.nama_singkat, () => ( p.sinkatan_pt)), () => ( "-"))})\n`;
         txt += `\n`;
       }
       if (pr.length) {
         txt += `📚 *PRODI (top 3):*\n`;
-        for (const p of pr) txt += `- ${p.nama} @ ${p.nama_pt ?? "-"}\n`;
+        for (const p of pr) txt += `- ${p.nama} @ ${_nullishCoalesce(p.nama_pt, () => ( "-"))}\n`;
         txt += `\n`;
       }
     } else {
@@ -234,11 +234,11 @@ async function handler(m, { args }) {
           txt += `*#${i + 1} ${item.nama} [NIDN ${item.nidn}]*\n`;
           txt += `- 📚 ${item.nama_prodi} @ ${item.nama_pt}\n\n`;
         } else if (mode === "pt") {
-          txt += `*#${i + 1} ${item.nama} (${item.nama_singkat ?? "-"})*\n`;
-          txt += `- Kode: ${item.kode ?? "-"}\n\n`;
+          txt += `*#${i + 1} ${item.nama} (${_nullishCoalesce(item.nama_singkat, () => ( "-"))})*\n`;
+          txt += `- Kode: ${_nullishCoalesce(item.kode, () => ( "-"))}\n\n`;
         } else if (mode === "prodi") {
           txt += `*#${i + 1} ${item.nama}*\n`;
-          txt += `- @ ${item.nama_pt ?? "-"}\n\n`;
+          txt += `- @ ${_nullishCoalesce(item.nama_pt, () => ( "-"))}\n\n`;
         }
       }
       if (r.count > 10) txt += `> ... +${r.count - 10} hasil lainnya.\n`;
@@ -250,8 +250,13 @@ async function handler(m, { args }) {
   } catch (err) {
     console.error("[PDDIKTI]", err.message);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

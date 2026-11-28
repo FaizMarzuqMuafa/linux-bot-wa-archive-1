@@ -1,7 +1,7 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
-import { generateWAMessageFromContent } from "ourin";
-import sharp from "sharp";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourin = require('ourin');
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
 
 const pluginConfig = {
   name: "spotify",
@@ -27,7 +27,7 @@ async function handler(m, { sock, text }) {
   await m.react("🕕");
 
   try {
-    const res = await axios.get(`https://api.nexray.eu.cc/search/spotify?q=${encodeURIComponent(text)}`);
+    const res = await _axios2.default.get(`https://api.nexray.eu.cc/search/spotify?q=${encodeURIComponent(text)}`);
     const data = res.data;
 
     if (!data.status || !data.result || data.result.length === 0) {
@@ -51,8 +51,8 @@ async function handler(m, { sock, text }) {
 
     let thumbnailBuffer = null;
     try {
-      const imageResponse = await axios.get(firstResult.thumbnail, { responseType: "arraybuffer" });
-      thumbnailBuffer = await sharp(imageResponse.data).resize(300, 170).jpeg().toBuffer();
+      const imageResponse = await _axios2.default.get(firstResult.thumbnail, { responseType: "arraybuffer" });
+      thumbnailBuffer = await _sharp2.default.call(void 0, imageResponse.data).resize(300, 170).jpeg().toBuffer();
     } catch (e) {
     }
 
@@ -77,7 +77,7 @@ async function handler(m, { sock, text }) {
         },
       };
 
-      const msg = generateWAMessageFromContent(m.chat, content, { quoted: m });
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, content, { quoted: m });
       await sock.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
     } else {
       await m.reply(contentText);
@@ -92,4 +92,9 @@ async function handler(m, { sock, text }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

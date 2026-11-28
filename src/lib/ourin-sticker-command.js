@@ -1,15 +1,15 @@
-/**
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }/**
  * @file src/lib/stickerCommand.js
  * @description Global sticker-to-command mapping system
  */
 
-import fs from 'fs'
-import path from 'path'
-import crypto from 'crypto'
-import { fileURLToPath } from 'url'
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const STICKER_CMD_FILE = path.join(__dirname, '../../database/stickerCommands.json')
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _url = require('url');
+// __filename provided by CJS
+// __dirname provided by CJS
+const STICKER_CMD_FILE = _path2.default.join(__dirname, '../../database/stickerCommands.json')
 
 // In-memory cache
 let stickerCommands = {}
@@ -17,8 +17,8 @@ let stickerCommands = {}
 // Load from file
 function loadStickerCommands() {
     try {
-        if (fs.existsSync(STICKER_CMD_FILE)) {
-            const data = fs.readFileSync(STICKER_CMD_FILE, 'utf-8')
+        if (_fs2.default.existsSync(STICKER_CMD_FILE)) {
+            const data = _fs2.default.readFileSync(STICKER_CMD_FILE, 'utf-8')
             stickerCommands = JSON.parse(data)
         }
     } catch (e) {
@@ -30,11 +30,11 @@ function loadStickerCommands() {
 // Save to file
 function saveStickerCommands() {
     try {
-        const dir = path.dirname(STICKER_CMD_FILE)
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true })
+        const dir = _path2.default.dirname(STICKER_CMD_FILE)
+        if (!_fs2.default.existsSync(dir)) {
+            _fs2.default.mkdirSync(dir, { recursive: true })
         }
-        fs.writeFileSync(STICKER_CMD_FILE, JSON.stringify(stickerCommands, null, 2))
+        _fs2.default.writeFileSync(STICKER_CMD_FILE, JSON.stringify(stickerCommands, null, 2))
     } catch (e) {
         console.error('Error saving sticker commands:', e)
     }
@@ -48,9 +48,9 @@ function getStickerHash(m) {
     if (!m) return null
     
     // Check if message is sticker
-    const stickerMsg = m.message?.stickerMessage || 
-                       m.quoted?.message?.stickerMessage ||
-                       m.message?.documentWithCaptionMessage?.message?.stickerMessage
+    const stickerMsg = _optionalChain([m, 'access', _ => _.message, 'optionalAccess', _2 => _2.stickerMessage]) || 
+                       _optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.message, 'optionalAccess', _5 => _5.stickerMessage]) ||
+                       _optionalChain([m, 'access', _6 => _6.message, 'optionalAccess', _7 => _7.documentWithCaptionMessage, 'optionalAccess', _8 => _8.message, 'optionalAccess', _9 => _9.stickerMessage])
     
     if (!stickerMsg) return null
     
@@ -80,7 +80,7 @@ function getStickerHash(m) {
 function getQuotedStickerHash(m) {
     if (!m.quoted) return null
     
-    const stickerMsg = m.quoted.message?.stickerMessage
+    const stickerMsg = _optionalChain([m, 'access', _10 => _10.quoted, 'access', _11 => _11.message, 'optionalAccess', _12 => _12.stickerMessage])
     if (!stickerMsg) return null
     
     if (stickerMsg.fileSha256) {
@@ -187,4 +187,12 @@ function checkStickerCommand(m) {
 // Initialize
 loadStickerCommands()
 
-export { getStickerHash, getQuotedStickerHash, addStickerCommand, deleteStickerCommand, getStickerCommand, listStickerCommands, findByCommand, checkStickerCommand, loadStickerCommands }
+exports.getStickerHash = getStickerHash; exports.getQuotedStickerHash = getQuotedStickerHash; exports.addStickerCommand = addStickerCommand; exports.deleteStickerCommand = deleteStickerCommand; exports.getStickerCommand = getStickerCommand; exports.listStickerCommands = listStickerCommands; exports.findByCommand = findByCommand; exports.checkStickerCommand = checkStickerCommand; exports.loadStickerCommands = loadStickerCommands;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

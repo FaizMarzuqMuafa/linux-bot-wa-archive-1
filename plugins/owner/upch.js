@@ -1,13 +1,13 @@
-import fs from 'fs'
-import path from 'path'
-import crypto from 'crypto'
-import { exec } from 'child_process'
-import { promisify } from 'util'
-import { downloadMediaMessage } from 'ourin'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _child_process = require('child_process');
+var _util = require('util');
+var _ourin = require('ourin');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
-const run = promisify(exec)
+const run = _util.promisify.call(void 0, _child_process.exec)
 
 const pluginConfig = {
     name: "upch",
@@ -23,16 +23,16 @@ const pluginConfig = {
 }
 
 async function toOggOpus(inputBuf) {
-    const tmp = path.join(process.cwd(), "temp")
-    if (!fs.existsSync(tmp)) fs.mkdirSync(tmp, { recursive: true })
-    const id = crypto.randomBytes(6).toString("hex")
-    const inp = path.join(tmp, `upch_in_${id}`)
-    const out = path.join(tmp, `upch_out_${id}.ogg`)
-    fs.writeFileSync(inp, inputBuf)
+    const tmp = _path2.default.join(process.cwd(), "temp")
+    if (!_fs2.default.existsSync(tmp)) _fs2.default.mkdirSync(tmp, { recursive: true })
+    const id = _crypto2.default.randomBytes(6).toString("hex")
+    const inp = _path2.default.join(tmp, `upch_in_${id}`)
+    const out = _path2.default.join(tmp, `upch_out_${id}.ogg`)
+    _fs2.default.writeFileSync(inp, inputBuf)
     await run(`ffmpeg -y -i "${inp}" -vn -map_metadata -1 -ac 1 -ar 48000 -c:a libopus -b:a 96k -vbr on -application audio -f ogg "${out}"`)
-    const buf = fs.readFileSync(out)
-    try { fs.unlinkSync(inp) } catch {}
-    try { fs.unlinkSync(out) } catch {}
+    const buf = _fs2.default.readFileSync(out)
+    try { _fs2.default.unlinkSync(inp) } catch (e2) {}
+    try { _fs2.default.unlinkSync(out) } catch (e3) {}
     return buf
 }
 
@@ -52,9 +52,9 @@ function generateWaveform(audioBuf, samples = 64) {
 }
 
 async function handler(m, { sock }) {
-    const args = m.text?.replace(/^\.upch\s+/i, '').split(" ") || []
-    const chId = args[0]?.includes("@newsletter") ? args.shift() : config?.saluran?.id
-    const chName = config?.saluran?.name || config?.bot?.name || "Ourin-AI"
+    const args = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.replace, 'call', _3 => _3(/^\.upch\s+/i, ''), 'access', _4 => _4.split, 'call', _5 => _5(" ")]) || []
+    const chId = _optionalChain([args, 'access', _6 => _6[0], 'optionalAccess', _7 => _7.includes, 'call', _8 => _8("@newsletter")]) ? args.shift() : _optionalChain([_configjs2.default, 'optionalAccess', _9 => _9.saluran, 'optionalAccess', _10 => _10.id])
+    const chName = _optionalChain([_configjs2.default, 'optionalAccess', _11 => _11.saluran, 'optionalAccess', _12 => _12.name]) || _optionalChain([_configjs2.default, 'optionalAccess', _13 => _13.bot, 'optionalAccess', _14 => _14.name]) || "Ourin-AI"
     const caption = args.join(" ").trim()
 
     const quoted = m.quoted || m
@@ -85,7 +85,7 @@ async function handler(m, { sock }) {
             return m.reply(`✅ Teks berhasil dikirim ke saluran`)
         }
 
-        const mediaBuf = await downloadMediaMessage(quoted, "buffer", {})
+        const mediaBuf = await _ourin.downloadMediaMessage.call(void 0, quoted, "buffer", {})
         if (!mediaBuf || mediaBuf.length < 1000) throw new Error("Media terlalu kecil atau gagal download")
 
         if (isImage) {
@@ -124,8 +124,13 @@ async function handler(m, { sock }) {
     } catch (e) {
         console.error("[UpCh]", e)
         await m.react("☢")
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-const biomes = {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});const biomes = {
   plains: {
     name: "🌿 Plains",
     desc: "Dataran hijau yang tenang",
@@ -407,9 +407,18 @@ const JACKPOT_POOLS = [
   },
 ]
 
-export {
-  biomes, travelRequirements, pickaxes, pickEnchants, mobData,
-  RARITY_EMOJI, RARITY_ORDER, UPGRADES, DAILY_REWARDS, TOKEN_SHOP,
-  GACHA_COST_COINS, GACHA_PITY_LIMIT, GACHA_POOL,
-  SMELT_RECIPES, CRAFT_RECIPES, JACKPOT_POOLS,
+
+
+
+
+
+exports.biomes = biomes; exports.travelRequirements = travelRequirements; exports.pickaxes = pickaxes; exports.pickEnchants = pickEnchants; exports.mobData = mobData; exports.RARITY_EMOJI = RARITY_EMOJI; exports.RARITY_ORDER = RARITY_ORDER; exports.UPGRADES = UPGRADES; exports.DAILY_REWARDS = DAILY_REWARDS; exports.TOKEN_SHOP = TOKEN_SHOP; exports.GACHA_COST_COINS = GACHA_COST_COINS; exports.GACHA_PITY_LIMIT = GACHA_PITY_LIMIT; exports.GACHA_POOL = GACHA_POOL; exports.SMELT_RECIPES = SMELT_RECIPES; exports.CRAFT_RECIPES = CRAFT_RECIPES; exports.JACKPOT_POOLS = JACKPOT_POOLS;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

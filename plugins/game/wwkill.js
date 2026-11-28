@@ -1,5 +1,5 @@
-import { nightActionHandler } from './werewolf.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _werewolfjs = require('./werewolf.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'wwkill',
     alias: ['wolfkill', 'wk'],
@@ -18,11 +18,15 @@ const pluginConfig = {
 
 async function handler(m, { sock }) {
     try {
-        return await nightActionHandler(m, { sock })
+        return await _werewolfjs.nightActionHandler.call(void 0, m, { sock })
     } catch (error) {
         console.error('[WWKILL ERROR]', error)
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

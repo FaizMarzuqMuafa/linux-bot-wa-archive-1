@@ -1,4 +1,4 @@
-import axios from "axios"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 async function scdl(url) {
     const base = 'https://convertico.com/';
     const endpoint = base + 'soundcloud-downloader/soundcloud-downloader.php';
@@ -11,7 +11,7 @@ async function scdl(url) {
     };
 
     try {
-        const responseInfo = await axios.post(endpoint, new URLSearchParams({
+        const responseInfo = await _axios2.default.post(endpoint, new URLSearchParams({
             action: 'fetch',
             url: url
         }), { headers });
@@ -19,7 +19,7 @@ async function scdl(url) {
         const info = responseInfo.data;
         if (!info.status) throw new Error("Gagal mengambil info lagu");
 
-        const responseDl = await axios.post(endpoint, new URLSearchParams({
+        const responseDl = await _axios2.default.post(endpoint, new URLSearchParams({
             action: 'download',
             url: url,
             quality: '192',
@@ -47,4 +47,12 @@ async function scdl(url) {
     }
 }
 
-export default scdl;
+exports. default = scdl;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

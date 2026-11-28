@@ -1,9 +1,9 @@
-import fs from "fs";
-import axios from "axios";
-import path from "path";
-import { queueFFmpeg } from "./../../src/lib/ourin-ffmpeg.js";
-import { f } from "../../src/lib/ourin-http.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinffmpegjs = require('./../../src/lib/ourin-ffmpeg.js');
+var _ourinhttpjs = require('../../src/lib/ourin-http.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "pindl",
   alias: ["pinterestdl", "pindownload", "pintdl"],
@@ -20,7 +20,7 @@ const pluginConfig = {
   isEnabled: true,
 };
 async function handler(m, { sock }) {
-  const url = m.text?.trim();
+  const url = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   if (!url) {
     return m.reply(
       `📌 *ᴘɪɴᴛᴇʀᴇsᴛ ᴅᴏᴡɴʟᴏᴀᴅ*\n\n` +
@@ -35,7 +35,7 @@ async function handler(m, { sock }) {
   }
   m.react("🕕");
   try {
-    const res = await axios.get(`https://api.azbry.com/api/download/pinterest?url=${encodeURIComponent(url)}`);
+    const res = await _axios2.default.get(`https://api.azbry.com/api/download/pinterest?url=${encodeURIComponent(url)}`);
     if (!res.data || !res.data.status || !res.data.result) {
       throw new Error("Gagal mengambil data dari API Pinterest.");
     }
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
     const mediaList = [];
 
     if (data.type === 'video') {
-        const vidUrl = data.videos?.[0]?.url || data.download;
+        const vidUrl = _optionalChain([data, 'access', _4 => _4.videos, 'optionalAccess', _5 => _5[0], 'optionalAccess', _6 => _6.url]) || data.download;
         if (vidUrl) mediaList.push({ type: 'video', url: vidUrl });
     }
 
@@ -66,16 +66,16 @@ async function handler(m, { sock }) {
             masterUrl = masterUrl.replace(/720p|480p|360p|240p/g, 'hls').replace('.mp4', '.m3u8');
         }
 
-        const tempDir = path.join(process.cwd(), "temp");
-        if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+        const tempDir = _path2.default.join(process.cwd(), "temp");
+        if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true });
         
         const timestamp = Date.now();
-        const videoTemp = path.join(tempDir, `${timestamp}_v.mp4`);
-        const audioTemp = path.join(tempDir, `${timestamp}_a.mp4`);
-        const outputFile = path.join(tempDir, `${timestamp}_final.mp4`);
+        const videoTemp = _path2.default.join(tempDir, `${timestamp}_v.mp4`);
+        const audioTemp = _path2.default.join(tempDir, `${timestamp}_a.mp4`);
+        const outputFile = _path2.default.join(tempDir, `${timestamp}_final.mp4`);
 
         try {
-            const resHls = await axios.get(masterUrl, {
+            const resHls = await _axios2.default.get(masterUrl, {
                 headers: {
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                     'Referer': 'https://www.pinterest.com/'
@@ -96,7 +96,7 @@ async function handler(m, { sock }) {
                 if (bw > lastBandwidth) {
                   lastBandwidth = bw;
                   const u = lines[i + 1];
-                  videoStreamUrl = u?.startsWith("http") ? u : baseUrl + u;
+                  videoStreamUrl = _optionalChain([u, 'optionalAccess', _7 => _7.startsWith, 'call', _8 => _8("http")]) ? u : baseUrl + u;
                 }
               }
               if (lines[i].startsWith("#EXT-X-MEDIA") && lines[i].includes("TYPE=AUDIO")) {
@@ -108,18 +108,18 @@ async function handler(m, { sock }) {
             const ffmpegHdr = `-user_agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" -headers "Referer: https://www.pinterest.com/"`;
 
             if (!videoStreamUrl) {
-                await queueFFmpeg(`ffmpeg -y ${ffmpegHdr} -i "${masterUrl}" -c copy "${outputFile}"`);
+                await _ourinffmpegjs.queueFFmpeg.call(void 0, `ffmpeg -y ${ffmpegHdr} -i "${masterUrl}" -c copy "${outputFile}"`);
             } else {
-                await queueFFmpeg(`ffmpeg -y ${ffmpegHdr} -i "${videoStreamUrl}" -c copy "${videoTemp}"`);
+                await _ourinffmpegjs.queueFFmpeg.call(void 0, `ffmpeg -y ${ffmpegHdr} -i "${videoStreamUrl}" -c copy "${videoTemp}"`);
                 if (audioStreamUrl) {
-                    await queueFFmpeg(`ffmpeg -y ${ffmpegHdr} -i "${audioStreamUrl}" -c copy "${audioTemp}"`);
-                    await queueFFmpeg(`ffmpeg -y -i "${videoTemp}" -i "${audioTemp}" -c copy "${outputFile}"`);
+                    await _ourinffmpegjs.queueFFmpeg.call(void 0, `ffmpeg -y ${ffmpegHdr} -i "${audioStreamUrl}" -c copy "${audioTemp}"`);
+                    await _ourinffmpegjs.queueFFmpeg.call(void 0, `ffmpeg -y -i "${videoTemp}" -i "${audioTemp}" -c copy "${outputFile}"`);
                 } else {
-                    fs.renameSync(videoTemp, outputFile);
+                    _fs2.default.renameSync(videoTemp, outputFile);
                 }
             }
             
-            await sock.sendMedia(m.chat, fs.readFileSync(outputFile), null, m, {
+            await sock.sendMedia(m.chat, _fs2.default.readFileSync(outputFile), null, m, {
                 type: "video",
                 contextInfo: { forwardingScore: 99, isForwarded: true }
             });
@@ -128,7 +128,7 @@ async function handler(m, { sock }) {
             console.error("[PinDL HLS Error]:", err.message);
             try {
                 // Fallback: Pinterest memblokir generic axios (403), jadi download manual pakai User-Agent
-                const fallbackBuffer = await axios.get(media.url, { 
+                const fallbackBuffer = await _axios2.default.get(media.url, { 
                     responseType: 'arraybuffer',
                     headers: {
                         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -143,27 +143,27 @@ async function handler(m, { sock }) {
                 console.error("[PinDL Fallback Error]:", fallbackErr.message);
             }
         } finally {
-            if (fs.existsSync(videoTemp)) fs.unlinkSync(videoTemp);
-            if (fs.existsSync(audioTemp)) fs.unlinkSync(audioTemp);
-            if (fs.existsSync(outputFile)) fs.unlinkSync(outputFile);
+            if (_fs2.default.existsSync(videoTemp)) _fs2.default.unlinkSync(videoTemp);
+            if (_fs2.default.existsSync(audioTemp)) _fs2.default.unlinkSync(audioTemp);
+            if (_fs2.default.existsSync(outputFile)) _fs2.default.unlinkSync(outputFile);
         }
       } else if (media.type === "image") {
         if (media.url.includes("gif")) {
-          const tempPath = path.join(process.cwd(), "temp");
-          if (!fs.existsSync(tempPath))
-            fs.mkdirSync(tempPath, { recursive: true });
+          const tempPath = _path2.default.join(process.cwd(), "temp");
+          if (!_fs2.default.existsSync(tempPath))
+            _fs2.default.mkdirSync(tempPath, { recursive: true });
           const id = Date.now();
-          const gifPath = path.join(tempPath, `pin-${id}.gif`);
-          const mp4Path = path.join(tempPath, `pin-${id}.mp4`);
+          const gifPath = _path2.default.join(tempPath, `pin-${id}.gif`);
+          const mp4Path = _path2.default.join(tempPath, `pin-${id}.mp4`);
           try {
-            const raw = await f(media.url, "buffer");
+            const raw = await _ourinhttpjs.f.call(void 0, media.url, "buffer");
             if (!raw) throw new Error("Gagal download GIF");
-            fs.writeFileSync(gifPath, raw);
-            await queueFFmpeg(
+            _fs2.default.writeFileSync(gifPath, raw);
+            await _ourinffmpegjs.queueFFmpeg.call(void 0, 
               `ffmpeg -y -ignore_loop 0 -i "${gifPath}" -t 30 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -movflags faststart -preset ultrafast -an "${mp4Path}"`,
             );
-            if (!fs.existsSync(mp4Path)) throw new Error("Gagal convert GIF");
-            await sock.sendMedia(m.chat, fs.readFileSync(mp4Path), null, m, {
+            if (!_fs2.default.existsSync(mp4Path)) throw new Error("Gagal convert GIF");
+            await sock.sendMedia(m.chat, _fs2.default.readFileSync(mp4Path), null, m, {
               type: "video",
               gifPlayback: true,
               contextInfo: {
@@ -178,8 +178,8 @@ async function handler(m, { sock }) {
               contextInfo: { forwardingScore: 99, isForwarded: true },
             });
           } finally {
-            if (fs.existsSync(gifPath)) fs.unlinkSync(gifPath);
-            if (fs.existsSync(mp4Path)) fs.unlinkSync(mp4Path);
+            if (_fs2.default.existsSync(gifPath)) _fs2.default.unlinkSync(gifPath);
+            if (_fs2.default.existsSync(mp4Path)) _fs2.default.unlinkSync(mp4Path);
           }
         } else {
           await sock.sendMedia(m.chat, media.url, null, m, {
@@ -196,7 +196,12 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[PinDL] Error:", error);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-let _canvas = null;
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } }let _canvas = null;
 async function _getCanvas() {
-  if (!_canvas) _canvas = await import("@napi-rs/canvas");
+  if (!_canvas) _canvas = await Promise.resolve().then(() => _interopRequireWildcard(require("@napi-rs/canvas")));
   return _canvas;
 }
 /**
@@ -153,4 +153,13 @@ async function generateCarbon(code) {
   return canvas.toBuffer("image/png");
 }
 
-export { generateCarbon };
+exports.generateCarbon = generateCarbon;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

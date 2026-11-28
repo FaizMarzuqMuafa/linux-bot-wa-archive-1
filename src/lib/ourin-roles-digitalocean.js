@@ -1,29 +1,29 @@
-import fs from 'fs'
-import path from 'path'
-const DO_DIR = path.join(process.cwd(), 'database', 'digitalocean')
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+const DO_DIR = _path2.default.join(process.cwd(), 'database', 'digitalocean')
 const VALID_SERVERS = ['do1', 'do2', 'do3', 'do4', 'do5']
 const VALID_ROLES = ['owner', 'ceo', 'reseller']
 
 function ensureDir() {
-    if (!fs.existsSync(DO_DIR)) {
-        fs.mkdirSync(DO_DIR, { recursive: true })
+    if (!_fs2.default.existsSync(DO_DIR)) {
+        _fs2.default.mkdirSync(DO_DIR, { recursive: true })
     }
 }
 
 function getFilePath(role, server) {
-    return path.join(DO_DIR, `${role}_${server}.json`)
+    return _path2.default.join(DO_DIR, `${role}_${server}.json`)
 }
 
 function loadRoleFile(role, server) {
     ensureDir()
     const filePath = getFilePath(role, server)
-    if (!fs.existsSync(filePath)) {
-        fs.writeFileSync(filePath, '[]', 'utf8')
+    if (!_fs2.default.existsSync(filePath)) {
+        _fs2.default.writeFileSync(filePath, '[]', 'utf8')
         return []
     }
     try {
-        return JSON.parse(fs.readFileSync(filePath, 'utf8'))
-    } catch {
+        return JSON.parse(_fs2.default.readFileSync(filePath, 'utf8'))
+    } catch (e) {
         return []
     }
 }
@@ -31,7 +31,7 @@ function loadRoleFile(role, server) {
 function saveRoleFile(role, server, data) {
     ensureDir()
     const filePath = getFilePath(role, server)
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')
+    _fs2.default.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8')
 }
 
 function cleanNumber(jid) {
@@ -177,8 +177,8 @@ function initializeFiles() {
     for (const server of VALID_SERVERS) {
         for (const role of VALID_ROLES) {
             const filePath = getFilePath(role, server)
-            if (!fs.existsSync(filePath)) {
-                fs.writeFileSync(filePath, '[]', 'utf8')
+            if (!_fs2.default.existsSync(filePath)) {
+                _fs2.default.writeFileSync(filePath, '[]', 'utf8')
             }
         }
     }
@@ -186,4 +186,12 @@ function initializeFiles() {
 
 initializeFiles()
 
-export { VALID_SERVERS, VALID_ROLES, getRoles, hasRole, getUserRole, addRole, removeRole, listByRole, getAccessibleServers, hasAccessToServer, hasFullAccess, canManageRole, getAllRolesForUser, cleanNumber }
+exports.VALID_SERVERS = VALID_SERVERS; exports.VALID_ROLES = VALID_ROLES; exports.getRoles = getRoles; exports.hasRole = hasRole; exports.getUserRole = getUserRole; exports.addRole = addRole; exports.removeRole = removeRole; exports.listByRole = listByRole; exports.getAccessibleServers = getAccessibleServers; exports.hasAccessToServer = hasAccessToServer; exports.hasFullAccess = hasFullAccess; exports.canManageRole = canManageRole; exports.getAllRolesForUser = getAllRolesForUser; exports.cleanNumber = cleanNumber;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

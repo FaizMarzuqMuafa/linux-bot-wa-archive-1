@@ -1,12 +1,12 @@
-import fs from 'fs'
-import path from 'path'
-const JADIBOT_AUTH_FOLDER = path.join(process.cwd(), 'session', 'jadibot')
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+const JADIBOT_AUTH_FOLDER = _path2.default.join(process.cwd(), 'session', 'jadibot')
 
 const jadibotDatabases = new Map()
 
 function getJadibotDbPath(jadibotId) {
     const id = jadibotId.replace(/@.+/g, '')
-    return path.join(JADIBOT_AUTH_FOLDER, id, 'data.json')
+    return _path2.default.join(JADIBOT_AUTH_FOLDER, id, 'data.json')
 }
 
 function loadJadibotDb(jadibotId) {
@@ -17,10 +17,10 @@ function loadJadibotDb(jadibotId) {
     }
     
     const dbPath = getJadibotDbPath(id)
-    const dir = path.dirname(dbPath)
+    const dir = _path2.default.dirname(dbPath)
     
-    if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true })
+    if (!_fs2.default.existsSync(dir)) {
+        _fs2.default.mkdirSync(dir, { recursive: true })
     }
     
     let data = {
@@ -31,11 +31,11 @@ function loadJadibotDb(jadibotId) {
         groups: {}
     }
     
-    if (fs.existsSync(dbPath)) {
+    if (_fs2.default.existsSync(dbPath)) {
         try {
-            const content = fs.readFileSync(dbPath, 'utf8')
+            const content = _fs2.default.readFileSync(dbPath, 'utf8')
             data = JSON.parse(content)
-        } catch {}
+        } catch (e) {}
     }
     
     jadibotDatabases.set(id, data)
@@ -48,18 +48,18 @@ function saveJadibotDb(jadibotId) {
     if (!data) return
     
     const dbPath = getJadibotDbPath(id)
-    const dir = path.dirname(dbPath)
+    const dir = _path2.default.dirname(dbPath)
     
-    if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true })
+    if (!_fs2.default.existsSync(dir)) {
+        _fs2.default.mkdirSync(dir, { recursive: true })
     }
     
-    fs.writeFileSync(dbPath, JSON.stringify(data, null, 2))
+    _fs2.default.writeFileSync(dbPath, JSON.stringify(data, null, 2))
 }
 
 function isJadibotOwner(jadibotId, jid) {
     const db = loadJadibotDb(jadibotId)
-    const senderNum = jid?.replace(/[^0-9]/g, '') || ''
+    const senderNum = _optionalChain([jid, 'optionalAccess', _ => _.replace, 'call', _2 => _2(/[^0-9]/g, '')]) || ''
     return db.owners.some(o => o.replace(/[^0-9]/g, '') === senderNum)
 }
 
@@ -93,9 +93,9 @@ function getJadibotOwners(jadibotId) {
 
 function isJadibotPremium(jadibotId, jid) {
     const db = loadJadibotDb(jadibotId)
-    const senderNum = jid?.replace(/[^0-9]/g, '') || ''
+    const senderNum = _optionalChain([jid, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/[^0-9]/g, '')]) || ''
     return db.premiums.some(p => {
-        const premNum = typeof p === 'string' ? p.replace(/[^0-9]/g, '') : p.jid?.replace(/[^0-9]/g, '') || ''
+        const premNum = typeof p === 'string' ? p.replace(/[^0-9]/g, '') : _optionalChain([p, 'access', _5 => _5.jid, 'optionalAccess', _6 => _6.replace, 'call', _7 => _7(/[^0-9]/g, '')]) || ''
         return premNum === senderNum
     })
 }
@@ -104,7 +104,7 @@ function addJadibotPremium(jadibotId, jid, expiry = null) {
     const db = loadJadibotDb(jadibotId)
     const num = jid.replace(/[^0-9]/g, '')
     const existing = db.premiums.find(p => {
-        const premNum = typeof p === 'string' ? p : p.jid?.replace(/[^0-9]/g, '') || ''
+        const premNum = typeof p === 'string' ? p : _optionalChain([p, 'access', _8 => _8.jid, 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/[^0-9]/g, '')]) || ''
         return premNum === num
     })
     
@@ -120,7 +120,7 @@ function removeJadibotPremium(jadibotId, jid) {
     const db = loadJadibotDb(jadibotId)
     const num = jid.replace(/[^0-9]/g, '')
     const idx = db.premiums.findIndex(p => {
-        const premNum = typeof p === 'string' ? p : p.jid?.replace(/[^0-9]/g, '') || ''
+        const premNum = typeof p === 'string' ? p : _optionalChain([p, 'access', _11 => _11.jid, 'optionalAccess', _12 => _12.replace, 'call', _13 => _13(/[^0-9]/g, '')]) || ''
         return premNum === num
     })
     
@@ -174,4 +174,12 @@ function getAllJadibotData(jadibotId) {
     return loadJadibotDb(jadibotId)
 }
 
-export { loadJadibotDb, saveJadibotDb, isJadibotOwner, addJadibotOwner, removeJadibotOwner, getJadibotOwners, isJadibotPremium, addJadibotPremium, removeJadibotPremium, getJadibotPremiums, getJadibotSetting, setJadibotSetting, getJadibotUser, setJadibotUser, getJadibotGroup, setJadibotGroup, getAllJadibotData }
+exports.loadJadibotDb = loadJadibotDb; exports.saveJadibotDb = saveJadibotDb; exports.isJadibotOwner = isJadibotOwner; exports.addJadibotOwner = addJadibotOwner; exports.removeJadibotOwner = removeJadibotOwner; exports.getJadibotOwners = getJadibotOwners; exports.isJadibotPremium = isJadibotPremium; exports.addJadibotPremium = addJadibotPremium; exports.removeJadibotPremium = removeJadibotPremium; exports.getJadibotPremiums = getJadibotPremiums; exports.getJadibotSetting = getJadibotSetting; exports.setJadibotSetting = setJadibotSetting; exports.getJadibotUser = getJadibotUser; exports.setJadibotUser = setJadibotUser; exports.getJadibotGroup = getJadibotGroup; exports.setJadibotGroup = setJadibotGroup; exports.getAllJadibotData = getAllJadibotData;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

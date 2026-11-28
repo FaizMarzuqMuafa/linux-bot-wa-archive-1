@@ -1,9 +1,9 @@
-import moment from "moment-timezone";
-import fs from "fs";
-import path from "path";
-import archiver from "archiver";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _archiver = require('archiver'); var _archiver2 = _interopRequireDefault(_archiver);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "backupsc",
   alias: ["backup", "backupscript", "backupsource"],
@@ -70,18 +70,18 @@ const EXCLUDE_FILES = new Set([
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function shouldExclude(filePath, basePath) {
-  const relativePath = path.relative(basePath, filePath);
-  const parts = relativePath.split(path.sep);
+  const relativePath = _path2.default.relative(basePath, filePath);
+  const parts = relativePath.split(_path2.default.sep);
   for (const part of parts) {
     if (EXCLUDE_DIRS.has(part)) return true;
   }
-  const fileName = path.basename(filePath);
+  const fileName = _path2.default.basename(filePath);
   if (EXCLUDE_FILES.has(fileName)) return true;
-  const ext = path.extname(fileName).toLowerCase();
+  const ext = _path2.default.extname(fileName).toLowerCase();
   if (EXCLUDE_EXTENSIONS.has(ext)) {
     const isAsset =
-      relativePath.startsWith("assets" + path.sep) ||
-      relativePath.startsWith("database" + path.sep);
+      relativePath.startsWith("assets" + _path2.default.sep) ||
+      relativePath.startsWith("database" + _path2.default.sep);
     if (!isAsset) return true;
   }
   if (fileName.endsWith(".tar.gz")) return true;
@@ -89,8 +89,8 @@ function shouldExclude(filePath, basePath) {
 }
 
 function getBackupOutputDir(projectRoot) {
-  const backupDir = path.join(projectRoot, "backups", "script");
-  if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+  const backupDir = _path2.default.join(projectRoot, "backups", "script");
+  if (!_fs2.default.existsSync(backupDir)) _fs2.default.mkdirSync(backupDir, { recursive: true });
   return backupDir;
 }
 
@@ -101,15 +101,15 @@ async function handler(m, { sock }) {
   );
   try {
     const projectRoot = process.cwd();
-    const timestamp = moment().tz("Asia/Jakarta").format("YYYY-MM-DD_HH-mm-ss");
+    const timestamp = _momenttimezone2.default.call(void 0, ).tz("Asia/Jakarta").format("YYYY-MM-DD_HH-mm-ss");
     const botName =
-      config.bot?.name?.replace(/[^a-zA-Z0-9]/g, "") || "OurinBot";
+      _optionalChain([_configjs2.default, 'access', _ => _.bot, 'optionalAccess', _2 => _2.name, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/[^a-zA-Z0-9]/g, "")]) || "OurinBot";
     const zipFileName = `${botName}_backup_${timestamp}.zip`;
     const backupDir = getBackupOutputDir(projectRoot);
-    const zipFilePath = path.join(backupDir, zipFileName);
+    const zipFilePath = _path2.default.join(backupDir, zipFileName);
 
-    const output = fs.createWriteStream(zipFilePath);
-    const archive = archiver("zip", { zlib: { level: 9 } });
+    const output = _fs2.default.createWriteStream(zipFilePath);
+    const archive = _archiver2.default.call(void 0, "zip", { zlib: { level: 9 } });
     let fileCount = 0;
 
     await new Promise((resolve, reject) => {
@@ -119,10 +119,10 @@ async function handler(m, { sock }) {
         settled = true;
         try {
           output.destroy();
-        } catch { }
+        } catch (e) { }
         try {
-          if (fs.existsSync(zipFilePath)) fs.unlinkSync(zipFilePath);
-        } catch { }
+          if (_fs2.default.existsSync(zipFilePath)) _fs2.default.unlinkSync(zipFilePath);
+        } catch (e2) { }
         reject(error);
       };
       const succeed = () => {
@@ -133,11 +133,11 @@ async function handler(m, { sock }) {
       output.on("error", fail);
       output.on("close", () => {
         try {
-          if (!fs.existsSync(zipFilePath)) {
+          if (!_fs2.default.existsSync(zipFilePath)) {
             fail(new Error("File backup tidak ditemukan setelah proses zip"));
             return;
           }
-          const stats = fs.statSync(zipFilePath);
+          const stats = _fs2.default.statSync(zipFilePath);
           if (stats.size <= 0) {
             fail(new Error("File backup kosong atau 0KB"));
             return;
@@ -149,28 +149,28 @@ async function handler(m, { sock }) {
       });
       archive.on("error", reject);
       archive.on("warning", (error) => {
-        if (error?.code !== "ENOENT") fail(error);
+        if (_optionalChain([error, 'optionalAccess', _5 => _5.code]) !== "ENOENT") fail(error);
       });
       archive.pipe(output);
 
       function addDirectory(dirPath) {
         try {
-          const items = fs.readdirSync(dirPath);
+          const items = _fs2.default.readdirSync(dirPath);
           for (const item of items) {
-            const fullPath = path.join(dirPath, item);
+            const fullPath = _path2.default.join(dirPath, item);
             if (shouldExclude(fullPath, projectRoot)) continue;
             try {
-              const stat = fs.statSync(fullPath);
+              const stat = _fs2.default.statSync(fullPath);
               if (stat.isDirectory()) {
                 addDirectory(fullPath);
               } else if (stat.isFile() && stat.size < MAX_FILE_SIZE) {
-                const relativePath = path.relative(projectRoot, fullPath);
+                const relativePath = _path2.default.relative(projectRoot, fullPath);
                 archive.file(fullPath, { name: relativePath });
                 fileCount += 1;
               }
-            } catch { }
+            } catch (e3) { }
           }
-        } catch { }
+        } catch (e4) { }
       }
 
       addDirectory(projectRoot);
@@ -181,15 +181,15 @@ async function handler(m, { sock }) {
       archive.finalize();
     });
 
-    const stats = fs.statSync(zipFilePath);
+    const stats = _fs2.default.statSync(zipFilePath);
     const fileSizeMB = (stats.size / (1024 * 1024)).toFixed(2);
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _6 => _6.saluran, 'optionalAccess', _7 => _7.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _8 => _8.saluran, 'optionalAccess', _9 => _9.name]) || _optionalChain([_configjs2.default, 'access', _10 => _10.bot, 'optionalAccess', _11 => _11.name]) || "Ourin-AI";
 
     await sock.sendMessage(
       m.chat,
       {
-        document: fs.readFileSync(zipFilePath),
+        document: _fs2.default.readFileSync(zipFilePath),
         fileName: zipFileName,
         mimetype: "application/zip",
         caption:
@@ -198,7 +198,7 @@ async function handler(m, { sock }) {
           `┃ 📝 ɴᴀᴍᴀ: \`${zipFileName}\`\n` +
           `┃ 📊 sɪᴢᴇ: \`${fileSizeMB} MB\`\n` +
           `┃ 📁 ꜰɪʟᴇ: \`${fileCount}\`\n` +
-          `┃ 📅 ᴛᴀɴɢɢᴀʟ: \`${moment().tz("Asia/Jakarta").format("DD/MM/YYYY")}\`\n` +
+          `┃ 📅 ᴛᴀɴɢɢᴀʟ: \`${_momenttimezone2.default.call(void 0, ).tz("Asia/Jakarta").format("DD/MM/YYYY")}\`\n` +
           `╰┈┈⬡`,
         contextInfo: {
           forwardingScore: 9999,
@@ -216,12 +216,17 @@ async function handler(m, { sock }) {
     await m.react("✅");
 
     try {
-      fs.unlinkSync(zipFilePath);
-    } catch { }
+      _fs2.default.unlinkSync(zipFilePath);
+    } catch (e5) { }
   } catch (error) {
     await m.react("☢");
-    await m.reply(te(m.prefix, m.command, m.pushName));
+    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

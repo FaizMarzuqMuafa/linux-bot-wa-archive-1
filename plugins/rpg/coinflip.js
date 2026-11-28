@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { sendRpgPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "coinflip",
@@ -18,11 +18,11 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   const args = m.args || [];
-  const choice = args[0]?.toLowerCase();
+  const choice = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
   const bet = parseInt(args[1]);
 
   if (!choice || (choice !== "heads" && choice !== "tails" && choice !== "h" && choice !== "t")) {
@@ -49,7 +49,7 @@ async function handler(m, { sock }) {
   const result = Math.random() < 0.5 ? "heads" : "tails";
   const emoji = result === "heads" ? "🦅" : "🪙";
 
-  await sendRpgPreview(sock, m.chat, `*CLING!* Koin emas dilempar tinggi ke udara... berputar-putar... 🪙✨`, "🪙 COINFLIP", "Flipping!", { quoted: m });
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, `*CLING!* Koin emas dilempar tinggi ke udara... berputar-putar... 🪙✨`, "🪙 COINFLIP", "Flipping!", { quoted: m });
   await new Promise((r) => setTimeout(r, 2500));
 
   const isWin = userChoice === result;
@@ -69,9 +69,14 @@ async function handler(m, { sock }) {
   }
 
   db.save();
-  await sendRpgPreview(sock, m.chat, txt, "🪙 COINFLIP", "Result!", {
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, txt, "🪙 COINFLIP", "Result!", {
     quoted: m,
   });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

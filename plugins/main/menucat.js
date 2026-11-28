@@ -1,17 +1,17 @@
-import * as botmodePlugin from "../group/botmode.js";
-import { getCasesByCategory } from "../../case/ourin.js";
-import { prepareWAMessageMedia, generateWAMessageFromContent } from "ourin";
-import config from "../../config.js";
-import axios from "axios";
-import sharp from "sharp";
-import {
-  getCommandsByCategory,
-  getCategories,
-  getPlugin,
-} from "../../src/lib/ourin-plugins.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { getTimeGreeting } from "../../src/lib/ourin-formatter.js";
-import fs from "fs"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _botmodejs = require('../group/botmode.js'); var botmodePlugin = _interopRequireWildcard(_botmodejs);
+var _ourinjs = require('../../case/ourin.js');
+var _ourin = require('ourin');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+
+
+
+
+var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinformatterjs = require('../../src/lib/ourin-formatter.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
 
 const pluginConfig = {
   name: "menucat",
@@ -106,7 +106,7 @@ function createBracketBox(emoji, title, lines = []) {
 }
 
 function getCommandSymbols(cmdName) {
-  const plugin = getPlugin(cmdName);
+  const plugin = _ourinpluginsjs.getPlugin.call(void 0, cmdName);
   if (!plugin || !plugin.config) return "";
   const symbols = [];
   if (plugin.config.isOwner) symbols.push("Ⓞ");
@@ -119,15 +119,15 @@ function getCommandSymbols(cmdName) {
 }
 
 async function handler(m, { sock, db }) {
-  const prefix = config.command?.prefix || ".";
+  const prefix = _optionalChain([_configjs2.default, 'access', _ => _.command, 'optionalAccess', _2 => _2.prefix]) || ".";
   const args = m.args || [];
-  const categoryArg = args[0]?.toLowerCase();
-  const categories = getCategories();
-  const commandsByCategory = getCommandsByCategory();
-  const casesByCategory = getCasesByCategory();
+  const categoryArg = _optionalChain([args, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]);
+  const categories = _ourinpluginsjs.getCategories.call(void 0, );
+  const commandsByCategory = _ourinpluginsjs.getCommandsByCategory.call(void 0, );
+  const casesByCategory = _ourinjs.getCasesByCategory.call(void 0, );
   const savedVariant = db.setting("menucatVariant");
-  const menucatVariant = savedVariant || config.ui?.menucatVariant || 2;
-  const greeting = getTimeGreeting();
+  const menucatVariant = savedVariant || _optionalChain([_configjs2.default, 'access', _6 => _6.ui, 'optionalAccess', _7 => _7.menucatVariant]) || 2;
+  const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
 
   if (!categoryArg) {
     const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
@@ -231,9 +231,9 @@ async function handler(m, { sock, db }) {
           await m.reply(txt);
           break;
         case 2: {
-          const media = await prepareWAMessageMedia(
+          const media = await _ourin.prepareWAMessageMedia.call(void 0, 
             {
-              image: fs.readFileSync(config.assets["ourin2"]),
+              image: _fs2.default.readFileSync(_configjs2.default.assets["ourin2"]),
             },
             { upload: sock.waUploadToServer },
           );
@@ -261,7 +261,7 @@ async function handler(m, { sock, db }) {
                       forwardingScore: 9,
                       participant: "0@s.whatsapp.net",
                       quotedMessage: {
-                        conversation: `${config.bot?.name}`,
+                        conversation: `${_optionalChain([_configjs2.default, 'access', _8 => _8.bot, 'optionalAccess', _9 => _9.name])}`,
                       },
                       mentionedJid: [`${m.sender}`],
                     },
@@ -270,7 +270,7 @@ async function handler(m, { sock, db }) {
                         limited_time_offer: {
                           text: `${greeting}`,
                           url: "Hai",
-                          copy_code: "Dibuat oleh " + config.bot?.developer,
+                          copy_code: "Dibuat oleh " + _optionalChain([_configjs2.default, 'access', _10 => _10.bot, 'optionalAccess', _11 => _11.developer]),
                           expiration_time: Date.now() + 1000000,
                         },
                       }),
@@ -308,25 +308,25 @@ async function handler(m, { sock, db }) {
 
           async function weatherMenu(city = "Jakarta") {
             try {
-              const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-              const loc = geo.data.results?.[0]
+              const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
+              const loc = _optionalChain([geo, 'access', _12 => _12.data, 'access', _13 => _13.results, 'optionalAccess', _14 => _14[0]])
               if (!loc) return "Cuaca tidak tersedia"
-              const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
+              const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
               const current = res.data.current
               const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
               return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-            } catch {
+            } catch (e2) {
               return "Cuaca tidak tersedia"
             }
           }
 
-          const thumbnail = await sharp(fs.readFileSync(config.assets["ourin"])).resize(300, 300).toBuffer()
+          const thumbnail = await _sharp2.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
           const qOrder = {
             key: { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: m.sender },
             message: { locationMessage: { degreesLatitude: 0, degreesLongitude: 0, name: await weatherMenu(), jpegThumbnail: thumbnail } }
           }
-          const media4 = await prepareWAMessageMedia({ video: fs.readFileSync(config.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
-          const msg4 = generateWAMessageFromContent(m.chat, {
+          const media4 = await _ourin.prepareWAMessageMedia.call(void 0, { video: _fs2.default.readFileSync(_configjs2.default.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
+          const msg4 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
             viewOnceMessage: {
               message: {
                 messageContextInfo: {},
@@ -339,8 +339,8 @@ async function handler(m, { sock, db }) {
                     isForwarded: true,
                     forwardingScore: 9,
                     forwardedNewsletterMessageInfo: {
-                      newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                      newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                      newsletterJid: _optionalChain([_configjs2.default, 'access', _15 => _15.saluran, 'optionalAccess', _16 => _16.id]) || "120363400911374213@newsletter",
+                      newsletterName: _optionalChain([_configjs2.default, 'access', _17 => _17.saluran, 'optionalAccess', _18 => _18.name]) || _optionalChain([_configjs2.default, 'access', _19 => _19.bot, 'optionalAccess', _20 => _20.name]) || "Ourin-AI",
                       serverMessageId: 127,
                     },
                   },
@@ -421,9 +421,9 @@ async function handler(m, { sock, db }) {
         await m.reply(txt);
         break;
       case 2: {
-        const media = await prepareWAMessageMedia(
+        const media = await _ourin.prepareWAMessageMedia.call(void 0, 
           {
-            image: fs.readFileSync(config.assets["ourin2"]),
+            image: _fs2.default.readFileSync(_configjs2.default.assets["ourin2"]),
           },
           { upload: sock.waUploadToServer },
         );
@@ -451,7 +451,7 @@ async function handler(m, { sock, db }) {
                     forwardingScore: 9,
                     participant: "0@s.whatsapp.net",
                     quotedMessage: {
-                      conversation: `${config.bot?.name}`,
+                      conversation: `${_optionalChain([_configjs2.default, 'access', _21 => _21.bot, 'optionalAccess', _22 => _22.name])}`,
                     },
                     mentionedJid: [`${m.sender}`],
                   },
@@ -460,7 +460,7 @@ async function handler(m, { sock, db }) {
                       limited_time_offer: {
                         text: `${greeting}`,
                         url: "Hai",
-                        copy_code: "Dibuat oleh " + config.bot?.developer,
+                        copy_code: "Dibuat oleh " + _optionalChain([_configjs2.default, 'access', _23 => _23.bot, 'optionalAccess', _24 => _24.developer]),
                         expiration_time: Date.now() + 1000000,
                       },
                     }),
@@ -505,25 +505,25 @@ async function handler(m, { sock, db }) {
 
         async function weatherMenu(city = "Jakarta") {
           try {
-            const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = geo.data.results?.[0]
+            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
+            const loc = _optionalChain([geo, 'access', _25 => _25.data, 'access', _26 => _26.results, 'optionalAccess', _27 => _27[0]])
             if (!loc) return "Cuaca tidak tersedia"
-            const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
+            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
             const current = res.data.current
             const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
             return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch {
+          } catch (e3) {
             return "Cuaca tidak tersedia"
           }
         }
 
-        const thumbnail = await sharp(fs.readFileSync(config.assets["ourin"])).resize(300, 300).toBuffer()
+        const thumbnail = await _sharp2.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
         const qOrder = {
           key: { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: m.sender },
           message: { locationMessage: { degreesLatitude: 0, degreesLongitude: 0, name: await weatherMenu(), jpegThumbnail: thumbnail } }
         }
-        const media4 = await prepareWAMessageMedia({ video: fs.readFileSync(config.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
-        const msg4 = generateWAMessageFromContent(m.chat, {
+        const media4 = await _ourin.prepareWAMessageMedia.call(void 0, { video: _fs2.default.readFileSync(_configjs2.default.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
+        const msg4 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
           viewOnceMessage: {
             message: {
               messageContextInfo: {},
@@ -536,8 +536,8 @@ async function handler(m, { sock, db }) {
                   isForwarded: true,
                   forwardingScore: 9,
                   forwardedNewsletterMessageInfo: {
-                    newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                    newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                    newsletterJid: _optionalChain([_configjs2.default, 'access', _28 => _28.saluran, 'optionalAccess', _29 => _29.id]) || "120363400911374213@newsletter",
+                    newsletterName: _optionalChain([_configjs2.default, 'access', _30 => _30.saluran, 'optionalAccess', _31 => _31.name]) || _optionalChain([_configjs2.default, 'access', _32 => _32.bot, 'optionalAccess', _33 => _33.name]) || "Ourin-AI",
                     serverMessageId: 127,
                   },
                 },
@@ -574,21 +574,21 @@ async function handler(m, { sock, db }) {
 
         async function weatherMenu(city = "Jakarta") {
           try {
-            const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = geo.data.results?.[0]
+            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
+            const loc = _optionalChain([geo, 'access', _34 => _34.data, 'access', _35 => _35.results, 'optionalAccess', _36 => _36[0]])
             if (!loc) return "Cuaca tidak tersedia"
-            const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
+            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
             const current = res.data.current
             const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
             return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch {
+          } catch (e4) {
             return "Cuaca tidak tersedia"
           }
         }
 
-        const thumbnail = await sharp(fs.readFileSync(config.assets["ourin"])).resize(300, 300).toBuffer()
+        const thumbnail = await _sharp2.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
 
-        const msg6 = generateWAMessageFromContent(m.chat, {
+        const msg6 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
           viewOnceMessage: {
             message: {
               messageContextInfo: {},
@@ -598,7 +598,7 @@ async function handler(m, { sock, db }) {
                   locationMessage: {
                     degreesLatitude: 0,
                     degreesLongitude: 0,
-                    name: config.bot?.name || "Ourin-AI",
+                    name: _optionalChain([_configjs2.default, 'access', _37 => _37.bot, 'optionalAccess', _38 => _38.name]) || "Ourin-AI",
                     address: await weatherMenu(),
                     jpegThumbnail: thumbnail
                   }
@@ -611,8 +611,8 @@ async function handler(m, { sock, db }) {
                   isForwarded: true,
                   forwardingScore: 9,
                   forwardedNewsletterMessageInfo: {
-                    newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                    newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                    newsletterJid: _optionalChain([_configjs2.default, 'access', _39 => _39.saluran, 'optionalAccess', _40 => _40.id]) || "120363400911374213@newsletter",
+                    newsletterName: _optionalChain([_configjs2.default, 'access', _41 => _41.saluran, 'optionalAccess', _42 => _42.name]) || _optionalChain([_configjs2.default, 'access', _43 => _43.bot, 'optionalAccess', _44 => _44.name]) || "Ourin-AI",
                     serverMessageId: 127,
                   },
                 },
@@ -636,4 +636,9 @@ async function handler(m, { sock, db }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

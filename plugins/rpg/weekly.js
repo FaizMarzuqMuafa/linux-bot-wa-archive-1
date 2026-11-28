@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
   name: "weekly",
@@ -19,7 +19,7 @@ const pluginConfig = {
 const WEEKLY_COOLDOWN = 7 * 24 * 60 * 60 * 1000;
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.cooldowns) user.cooldowns = {};
@@ -57,4 +57,9 @@ async function handler(m, { sock }) {
   await m.reply(txt);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

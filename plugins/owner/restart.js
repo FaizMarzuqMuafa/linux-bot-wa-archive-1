@@ -1,6 +1,6 @@
-import { spawn } from 'child_process'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _child_process = require('child_process');
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'restart',
     alias: ['reset', 'reboot', 'restartbot'],
@@ -51,7 +51,7 @@ async function handler(m, { sock }) {
                 args = ['index.js']
             }
             
-            const child = spawn(command, args, {
+            const child = _child_process.spawn.call(void 0, command, args, {
                 cwd: cwd,
                 detached: true,
                 stdio: 'ignore',
@@ -71,8 +71,12 @@ async function handler(m, { sock }) {
         
     } catch (error) {
         await m.react('☢')
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

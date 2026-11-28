@@ -1,4 +1,4 @@
-/**
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }/**
  * Do not remove this watermark.
  *
  * NIXCODE - Advanced WhatsApp Interactive Message Builder
@@ -31,11 +31,11 @@
 
 const VERSION = '4.6';
 
-import { generateWAMessageFromContent, prepareWAMessageMedia } from 'ourin';
-import crypto from 'crypto';
-import sharp from 'sharp';
-import ffmpeg from 'fluent-ffmpeg';
-import { PassThrough, Readable } from 'stream';
+var _ourin = require('ourin');
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+var _stream = require('stream');
 
 function extractIE(text, { extract = true, hyperlink = true, citation = true, latex = true } = {}) {
     if (!extract) {
@@ -236,7 +236,7 @@ class Toolkit {
     }
 
     static async resize(buffer, x, y, fit = 'cover') {
-        return await sharp(buffer)
+        return await _sharp2.default.call(void 0, buffer)
             .resize(x, y, {
                 fit,
                 position: 'center',
@@ -264,7 +264,7 @@ class Toolkit {
     static async toUrl(_client, path, mediaType = 'document') {
         if (!path) throw new Error('Url or buffer needed');
 
-        const media = await prepareWAMessageMedia(
+        const media = await _ourin.prepareWAMessageMedia.call(void 0, 
             {
                 [mediaType]: Buffer.isBuffer(path) ? path : { url: path },
             },
@@ -274,7 +274,7 @@ class Toolkit {
             }
         );
 
-        return Object.values(media)[0]?.url;
+        return _optionalChain([Object, 'access', _ => _.values, 'call', _2 => _2(media), 'access', _3 => _3[0], 'optionalAccess', _4 => _4.url]);
     }
 
     static async resolveMedia(_client, media, mediaType = 'image', { resolveUrl = false, resolveWAUrl = false, result = 'url', resize = false, width = 300, height = 300 } = {}) {
@@ -437,11 +437,11 @@ class Toolkit {
                     return fail(new Error('videoBuffer tidak valid atau kosong'));
                 }
 
-                const inputStream = new Readable({ read() { } });
+                const inputStream = new (0, _stream.Readable)({ read() { } });
                 inputStream.push(videoBuffer);
                 inputStream.push(null);
 
-                const outputStream = new PassThrough();
+                const outputStream = new (0, _stream.PassThrough)();
                 const chunks = [];
 
                 outputStream.on('data', (chunk) => chunks.push(chunk));
@@ -468,7 +468,7 @@ class Toolkit {
 
                 time ??= Math.min(Toolkit.getMp4Duration(videoBuffer) * 0.2, 10);
 
-                ffmpeg(inputStream)
+                _fluentffmpeg2.default.call(void 0, inputStream)
                     .outputOptions([`-ss ${time}`, '-vframes 1', '-vcodec png', '-f image2pipe'])
                     .on('error', (err) => fail(new Error(`ffmpeg error: ${err.message}`)))
                     .pipe(outputStream, { end: true });
@@ -726,7 +726,7 @@ class Button extends BaseBuilder {
         return this;
     }
 
-    static paramsList = {
+    static __initStatic() {this.paramsList = {
         limited_time_offer: {
             text: 'string',
             url: 'string',
@@ -746,7 +746,7 @@ class Button extends BaseBuilder {
             domain: 'string',
             buttonIndex: 'number',
         },
-    };
+    }}
 
     async toCard() {
         return {
@@ -761,7 +761,7 @@ class Button extends BaseBuilder {
                 subtitle: this._subtitle,
                 hasMediaAttachment: !!this._data,
                 ...(this._data
-                    ? await prepareWAMessageMedia(this._data, { upload: this.#client.waUploadToServer }).catch((e) => {
+                    ? await _ourin.prepareWAMessageMedia.call(void 0, this._data, { upload: this.#client.waUploadToServer }).catch((e) => {
                         if (String(e).includes('Invalid media type')) return this._data;
                         throw e;
                     })
@@ -777,7 +777,7 @@ class Button extends BaseBuilder {
     async build(jid, { ...options } = {}) {
         const message = await this.toCard();
 
-        return generateWAMessageFromContent(
+        return _ourin.generateWAMessageFromContent.call(void 0, 
             jid,
             {
                 ...this._extraPayload,
@@ -812,7 +812,7 @@ class Button extends BaseBuilder {
         });
         return msg;
     }
-}
+} Button.__initStatic();
 
 class ButtonV2 extends BaseBuilder {
     #client;
@@ -829,7 +829,7 @@ class ButtonV2 extends BaseBuilder {
         this._buttons = [];
     }
 
-    addButton(displayText = '', buttonId = crypto.randomUUID()) {
+    addButton(displayText = '', buttonId = _crypto2.default.randomUUID()) {
         this._buttons.push({
             buttonId,
             buttonText: { displayText },
@@ -864,7 +864,7 @@ class ButtonV2 extends BaseBuilder {
 
     async build(jid, { ...options } = {}) {
         let _thumbnail = this._image ? await Toolkit.resize(Buffer.isBuffer(this._image) ? this._image : await Toolkit.fetchBuffer(this._image, {}, { silent: true }), 300, 300) : null;
-        const msg = generateWAMessageFromContent(
+        const msg = _ourin.generateWAMessageFromContent.call(void 0, 
             jid,
             {
                 ...this._extraPayload,
@@ -936,7 +936,7 @@ class Carousel extends BaseBuilder {
         const baseIndex = this._cards.length;
 
         for (const [index, c] of cards.entries()) {
-            if (!c?.header?.hasMediaAttachment) {
+            if (!_optionalChain([c, 'optionalAccess', _5 => _5.header, 'optionalAccess', _6 => _6.hasMediaAttachment])) {
                 throw new Error(`Card [${baseIndex + index}] must include an image or video in header`);
             }
         }
@@ -946,7 +946,7 @@ class Carousel extends BaseBuilder {
     }
 
     build(jid, { ...options } = {}) {
-        return generateWAMessageFromContent(
+        return _ourin.generateWAMessageFromContent.call(void 0, 
             jid,
             {
                 ...this._extraPayload,
@@ -1125,11 +1125,11 @@ class AIRich extends BaseBuilder {
 
         const source = sources.map(([icon, url, text]) => ({
             source_type: 'THIRD_PARTY',
-            source_display_name: text ?? '',
+            source_display_name: _nullishCoalesce(text, () => ( '')),
             source_subtitle: 'AI',
-            source_url: url ?? '',
+            source_url: _nullishCoalesce(url, () => ( '')),
             favicon: {
-                url: Toolkit.resolveMedia(this.#client, icon ?? '', 'image'),
+                url: Toolkit.resolveMedia(this.#client, _nullishCoalesce(icon, () => ( '')), 'image'),
                 mime_type: 'image/jpeg',
                 width: 16,
                 height: 16,
@@ -1162,8 +1162,8 @@ class AIRich extends BaseBuilder {
 
         const reels = reelsItems.map((item) => ({
             ...item,
-            _avatar: Toolkit.resolveMedia(this.#client, item.profileIconUrl ?? item.profile_url ?? item.profile ?? '', 'image'),
-            _thumbnail: Toolkit.resolveMedia(this.#client, item.thumbnailUrl ?? item.thumbnail ?? '', 'image'),
+            _avatar: Toolkit.resolveMedia(this.#client, _nullishCoalesce(_nullishCoalesce(_nullishCoalesce(item.profileIconUrl, () => ( item.profile_url)), () => ( item.profile)), () => ( '')), 'image'),
+            _thumbnail: Toolkit.resolveMedia(this.#client, _nullishCoalesce(_nullishCoalesce(item.thumbnailUrl, () => ( item.thumbnail)), () => ( '')), 'image'),
         }));
 
         this._submessages.push({
@@ -1172,10 +1172,10 @@ class AIRich extends BaseBuilder {
                 contentType: 1,
                 itemsMetadata: reels.map((item) => ({
                     reelItem: {
-                        title: item.username ?? '',
+                        title: _nullishCoalesce(item.username, () => ( '')),
                         profileIconUrl: item._avatar,
                         thumbnailUrl: item._thumbnail,
-                        videoUrl: item.videoUrl ?? item.url ?? '',
+                        videoUrl: _nullishCoalesce(_nullishCoalesce(item.videoUrl, () => ( item.url)), () => ( '')),
                     },
                 })),
             },
@@ -1185,11 +1185,11 @@ class AIRich extends BaseBuilder {
             this._richResponseSources.push({
                 provider: '\u004E\u0049\u0058\u0045\u004C',
                 thumbnailCDNURL: item._thumbnail,
-                sourceProviderURL: item.videoUrl ?? item.url ?? '',
+                sourceProviderURL: _nullishCoalesce(_nullishCoalesce(item.videoUrl, () => ( item.url)), () => ( '')),
                 sourceQuery: '',
                 faviconCDNURL: item._avatar,
                 citationNumber: idx + 1,
-                sourceTitle: item.username ?? '',
+                sourceTitle: _nullishCoalesce(item.username, () => ( '')),
             });
         });
 
@@ -1197,15 +1197,15 @@ class AIRich extends BaseBuilder {
             AIRich.newLayout(
                 'HScroll',
                 reels.map((item) => ({
-                    reels_url: item.videoUrl ?? item.url ?? '',
+                    reels_url: _nullishCoalesce(_nullishCoalesce(item.videoUrl, () => ( item.url)), () => ( '')),
                     thumbnail_url: item._thumbnail,
-                    creator: item.username ?? item.title ?? '',
+                    creator: _nullishCoalesce(_nullishCoalesce(item.username, () => ( item.title)), () => ( '')),
                     avatar_url: item._avatar,
-                    reels_title: item.reels_title ?? item.title ?? '',
-                    likes_count: item.likes_count ?? item.like ?? 0,
-                    shares_count: item.shares_count ?? item.share ?? 0,
-                    view_count: item.view_count ?? item.view ?? 0,
-                    reel_source: item.reel_source ?? item.source ?? 'IG',
+                    reels_title: _nullishCoalesce(_nullishCoalesce(item.reels_title, () => ( item.title)), () => ( '')),
+                    likes_count: _nullishCoalesce(_nullishCoalesce(item.likes_count, () => ( item.like)), () => ( 0)),
+                    shares_count: _nullishCoalesce(_nullishCoalesce(item.shares_count, () => ( item.share)), () => ( 0)),
+                    view_count: _nullishCoalesce(_nullishCoalesce(item.view_count, () => ( item.view)), () => ( 0)),
+                    reel_source: _nullishCoalesce(_nullishCoalesce(item.reel_source, () => ( item.source)), () => ( 'IG')),
                     is_verified: !!(item.is_verified || item.verified),
                     __typename: 'GenAIReelPrimitive',
                 }))
@@ -1244,7 +1244,7 @@ class AIRich extends BaseBuilder {
             messageType: 1,
             gridImageMetadata: {
                 gridImageUrl: {
-                    imagePreviewUrl: list[0]?.imagePreviewUrl,
+                    imagePreviewUrl: _optionalChain([list, 'access', _7 => _7[0], 'optionalAccess', _8 => _8.imagePreviewUrl]),
                 },
                 imageUrls: list,
             },
@@ -1290,11 +1290,11 @@ class AIRich extends BaseBuilder {
         items.forEach((item) => {
             const isObject = isObjectVideo(item);
 
-            const url = isObject ? Toolkit.resolveMedia(this.#client, item.url ?? '', 'video') : Toolkit.resolveMedia(this.#client, item, 'video');
+            const url = isObject ? Toolkit.resolveMedia(this.#client, _nullishCoalesce(item.url, () => ( '')), 'video') : Toolkit.resolveMedia(this.#client, item, 'video');
 
             const bufferPromise = autoFill ? Promise.resolve(url).then((u) => Toolkit.fetchBuffer(u)) : null;
 
-            const file_length = isObject && item.file_length != null ? item.file_length : autoFill ? bufferPromise.then((b) => b?.length ?? 0) : 0;
+            const file_length = isObject && item.file_length != null ? item.file_length : autoFill ? bufferPromise.then((b) => _nullishCoalesce(_optionalChain([b, 'optionalAccess', _9 => _9.length]), () => ( 0))) : 0;
 
             const duration =
                 isObject && item.duration != null
@@ -1330,7 +1330,7 @@ class AIRich extends BaseBuilder {
                 AIRich.newLayout('Single', {
                     media: {
                         url,
-                        mime_type: isObject ? (item.mime_type ?? 'video/mp4') : 'video/mp4',
+                        mime_type: isObject ? (_nullishCoalesce(item.mime_type, () => ( 'video/mp4'))) : 'video/mp4',
                         file_length,
                         duration,
                     },
@@ -1364,13 +1364,13 @@ class AIRich extends BaseBuilder {
             brand: item.brand,
             price: item.price,
             sale_price: item.sale_price,
-            product_url: item.product_url ?? item.url,
+            product_url: _nullishCoalesce(item.product_url, () => ( item.url)),
             image: {
-                url: Toolkit.resolveMedia(this.#client, item.image_url ?? item.image, 'image'),
+                url: Toolkit.resolveMedia(this.#client, _nullishCoalesce(item.image_url, () => ( item.image)), 'image'),
             },
             additional_images: [
                 {
-                    url: Toolkit.resolveMedia(this.#client, item.icon_url ?? item.icon, 'image'),
+                    url: Toolkit.resolveMedia(this.#client, _nullishCoalesce(item.icon_url, () => ( item.icon)), 'image'),
                 },
             ],
             __typename: 'GenAIProductItemCardPrimitive',
@@ -1394,24 +1394,24 @@ class AIRich extends BaseBuilder {
         });
 
         const primitives = posts.map((p) => ({
-            title: p.title ?? '',
-            subtitle: p.subtitle ?? '',
-            username: p.username ?? '',
-            profile_picture_url: Toolkit.resolveMedia(this.#client, p.profile_picture_url ?? p.profile_url ?? p.profile ?? '', 'image'),
+            title: _nullishCoalesce(p.title, () => ( '')),
+            subtitle: _nullishCoalesce(p.subtitle, () => ( '')),
+            username: _nullishCoalesce(p.username, () => ( '')),
+            profile_picture_url: Toolkit.resolveMedia(this.#client, _nullishCoalesce(_nullishCoalesce(_nullishCoalesce(p.profile_picture_url, () => ( p.profile_url)), () => ( p.profile)), () => ( '')), 'image'),
             is_verified: !!(p.is_verified || p.verified),
-            thumbnail_url: Toolkit.resolveMedia(this.#client, p.thumbnail_url ?? p.thumbnail ?? '', 'image'),
-            post_caption: p.post_caption ?? p.caption ?? '',
-            likes_count: p.likes_count ?? p.like ?? 0,
-            comments_count: p.comments_count ?? p.comment ?? 0,
-            shares_count: p.shares_count ?? p.share ?? 0,
-            post_url: p.post_url ?? p.url ?? '',
-            post_deeplink: p.post_deeplink ?? p.deeplink ?? '',
+            thumbnail_url: Toolkit.resolveMedia(this.#client, _nullishCoalesce(_nullishCoalesce(p.thumbnail_url, () => ( p.thumbnail)), () => ( '')), 'image'),
+            post_caption: _nullishCoalesce(_nullishCoalesce(p.post_caption, () => ( p.caption)), () => ( '')),
+            likes_count: _nullishCoalesce(_nullishCoalesce(p.likes_count, () => ( p.like)), () => ( 0)),
+            comments_count: _nullishCoalesce(_nullishCoalesce(p.comments_count, () => ( p.comment)), () => ( 0)),
+            shares_count: _nullishCoalesce(_nullishCoalesce(p.shares_count, () => ( p.share)), () => ( 0)),
+            post_url: _nullishCoalesce(_nullishCoalesce(p.post_url, () => ( p.url)), () => ( '')),
+            post_deeplink: _nullishCoalesce(_nullishCoalesce(p.post_deeplink, () => ( p.deeplink)), () => ( '')),
             source_app: p.source_app || p.source || 'INSTAGRAM',
-            footer_label: p.footer_label ?? p.footer ?? '',
-            footer_icon: Toolkit.resolveMedia(this.#client, p.footer_icon ?? p.icon ?? '', 'image'),
+            footer_label: _nullishCoalesce(_nullishCoalesce(p.footer_label, () => ( p.footer)), () => ( '')),
+            footer_icon: Toolkit.resolveMedia(this.#client, _nullishCoalesce(_nullishCoalesce(p.footer_icon, () => ( p.icon)), () => ( '')), 'image'),
             is_carousel: posts.length > 1,
-            orientation: p.orientation ?? 'LANDSCAPE',
-            post_type: p.post_type ?? 'VIDEO',
+            orientation: _nullishCoalesce(p.orientation, () => ( 'LANDSCAPE')),
+            post_type: _nullishCoalesce(p.post_type, () => ( 'VIDEO')),
             __typename: 'GenAIPostPrimitive',
         }));
 
@@ -1455,7 +1455,7 @@ class AIRich extends BaseBuilder {
                 },
             ];
 
-        const type = layout ?? (suggest.length === 1 ? 'Single' : scroll ? 'HScroll' : 'ActionRow');
+        const type = _nullishCoalesce(layout, () => ( (suggest.length === 1 ? 'Single' : scroll ? 'HScroll' : 'ActionRow')));
 
         this._sections.push(AIRich.newLayout(type, type === 'Single' ? suggest[0] : suggest, { __typename: 'GenAIUnifiedResponseSection' }));
 
@@ -1484,10 +1484,10 @@ class AIRich extends BaseBuilder {
 
         const qObj = quoted
             ? {
-                stanzaId: quoted?.key?.id || quoted?.id,
-                participant: quotedParticipant || quoted?.key?.participant || quoted?.key?.remoteJid,
+                stanzaId: _optionalChain([quoted, 'optionalAccess', _10 => _10.key, 'optionalAccess', _11 => _11.id]) || _optionalChain([quoted, 'optionalAccess', _12 => _12.id]),
+                participant: quotedParticipant || _optionalChain([quoted, 'optionalAccess', _13 => _13.key, 'optionalAccess', _14 => _14.participant]) || _optionalChain([quoted, 'optionalAccess', _15 => _15.key, 'optionalAccess', _16 => _16.remoteJid]),
                 quotedType: 0,
-                quotedMessage: typeof quoted === 'object' && quoted !== null ? (quoted.message ?? quoted) : undefined,
+                quotedMessage: typeof quoted === 'object' && quoted !== null ? (_nullishCoalesce(quoted.message, () => ( quoted))) : undefined,
             }
             : {};
 
@@ -1518,7 +1518,7 @@ class AIRich extends BaseBuilder {
                         messageType: 1,
                         submessages: includesSubmessages ? await waitAllPromises(this._submessages) : [],
                         unifiedResponse: {
-                            data: includesUnifiedResponse ? Buffer.from(JSON.stringify({ response_id: crypto.randomUUID(), sections })).toString('base64') : '',
+                            data: includesUnifiedResponse ? Buffer.from(JSON.stringify({ response_id: _crypto2.default.randomUUID(), sections })).toString('base64') : '',
                         },
                         contextInfo: {
                             ...forward,
@@ -2234,7 +2234,7 @@ class AIRich extends BaseBuilder {
 
             return {
                 ...row,
-                ...(markdown_cells.some((c) => c.inline_entities?.length) ? { markdown_cells } : {}),
+                ...(markdown_cells.some((c) => _optionalChain([c, 'access', _17 => _17.inline_entities, 'optionalAccess', _18 => _18.length])) ? { markdown_cells } : {}),
             };
         });
 
@@ -2261,4 +2261,12 @@ class AIRich extends BaseBuilder {
     }
 }
 
-export { VERSION, Button, ButtonV2, Carousel, AIRich, Toolkit };
+exports.VERSION = VERSION; exports.Button = Button; exports.ButtonV2 = ButtonV2; exports.Carousel = Carousel; exports.AIRich = AIRich; exports.Toolkit = Toolkit;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

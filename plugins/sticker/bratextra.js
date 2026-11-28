@@ -1,10 +1,10 @@
-import { createCanvas, loadImage, GlobalFonts } from "@napi-rs/canvas";
-import fs from "fs";
-import path from "path";
-import fetch from "node-fetch";
-import te from "../../src/lib/ourin-error.js";
-import config from "../../config.js";
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _canvas = require('@napi-rs/canvas');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _nodefetch = require('node-fetch'); var _nodefetch2 = _interopRequireDefault(_nodefetch);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
   name: "bratextra",
@@ -119,7 +119,7 @@ function tokenize(text) {
 
 async function getEmojiImage(emoji) {
   const unified = toUnified(emoji);
-  const filePath = path.join(
+  const filePath = _path2.default.join(
     process.cwd(),
     "node_modules",
     "emoji-datasource-apple",
@@ -128,8 +128,8 @@ async function getEmojiImage(emoji) {
     "64",
     `${unified}.png`
   );
-  if (!fs.existsSync(filePath)) return null;
-  return await loadImage(fs.readFileSync(filePath));
+  if (!_fs2.default.existsSync(filePath)) return null;
+  return await _canvas.loadImage.call(void 0, _fs2.default.readFileSync(filePath));
 }
 
 function getTokenWidth(ctx, token, fontSize) {
@@ -181,7 +181,7 @@ function buildLines(ctx, tokens, fontSize, maxW) {
 }
 
 async function fetchBuffer(url) {
-  const res = await fetch(url);
+  const res = await _nodefetch2.default.call(void 0, url);
   return Buffer.from(await res.arrayBuffer());
 }
 
@@ -198,7 +198,7 @@ async function handler(m, { sock }) {
     
     if (cmd === "brathd") {
       const url = `https://aqul-brat.hf.space/?text=${encodeURIComponent(text)}`;
-      const response = await axios.get(url, {
+      const response = await _axios2.default.get(url, {
           responseType: 'arraybuffer',
           headers: {
               'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -208,8 +208,8 @@ async function handler(m, { sock }) {
           }
       });
       await sock.sendImageAsSticker(m.chat, Buffer.from(response.data), m, {
-        packname: config.sticker.packname,
-        author: config.sticker.author
+        packname: _configjs2.default.sticker.packname,
+        author: _configjs2.default.sticker.author
       });
       await m.react("✅");
       return;
@@ -222,14 +222,14 @@ async function handler(m, { sock }) {
 
     if (!isFontLoaded) {
       const fontBuffer = await fetchBuffer(BRAT_FONT_URL);
-      GlobalFonts.register(fontBuffer, "Poppins");
+      _canvas.GlobalFonts.register(fontBuffer, "Poppins");
       isFontLoaded = true;
     }
 
     const bgBuffer = await fetchBuffer(template.url);
-    const bg = await loadImage(bgBuffer);
+    const bg = await _canvas.loadImage.call(void 0, bgBuffer);
 
-    const canvas = createCanvas(bg.width, bg.height);
+    const canvas = _canvas.createCanvas.call(void 0, bg.width, bg.height);
     const ctx = canvas.getContext("2d");
     ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
 
@@ -342,15 +342,20 @@ async function handler(m, { sock }) {
 
     const buffer = await canvas.encode("png");
     await sock.sendImageAsSticker(m.chat, buffer, m, {
-        packname: config.sticker.packname,
-        author: config.sticker.author
+        packname: _configjs2.default.sticker.packname,
+        author: _configjs2.default.sticker.author
     });
     
     await m.react("✅");
   } catch (error) {
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-import { clearRegistrationSession } from "./daftar.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _daftarjs = require('./daftar.js');
 
 const pluginConfig = {
   name: "bataldaftar",
@@ -18,7 +18,7 @@ const pluginConfig = {
 };
 
 async function handler(m) {
-  const canceled = clearRegistrationSession(m.sender);
+  const canceled = _daftarjs.clearRegistrationSession.call(void 0, m.sender);
 
   if (!canceled) {
     return m.reply(`❌ Kamu tidak punya sesi pendaftaran aktif.`);
@@ -30,4 +30,9 @@ async function handler(m) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

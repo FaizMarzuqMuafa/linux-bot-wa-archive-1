@@ -1,7 +1,7 @@
-import axios from "axios";
-import { f } from "../../src/lib/ourin-http.js";
-import te from "../../src/lib/ourin-error.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinhttpjs = require('../../src/lib/ourin-http.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
   name: "text2img",
   alias: [],
@@ -29,8 +29,8 @@ async function handler(m, { sock }) {
   m.react("🕕");
 
   try {
-    const url = `https://firefly.maiku.my.id/api/deepai?apikey=${config.APIkey.firefly}&prompt=${encodeURIComponent(text)}`;
-    const data = await axios.get(url);
+    const url = `https://firefly.maiku.my.id/api/deepai?apikey=${_configjs2.default.APIkey.firefly}&prompt=${encodeURIComponent(text)}`;
+    const data = await _axios2.default.get(url);
 
     const content = data.data.data.output_url;
 
@@ -41,8 +41,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error(error);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

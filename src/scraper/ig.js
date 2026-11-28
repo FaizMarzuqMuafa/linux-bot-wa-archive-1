@@ -1,8 +1,8 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 async function instagramDownloader(url) {
   const endpoint = "https://api.azbry.com/api/download/instagramv2";
-  const response = await axios.get(endpoint, {
+  const response = await _axios2.default.get(endpoint, {
     params: { url: url },
     headers: {
       "User-Agent":
@@ -42,4 +42,13 @@ async function instagramDownloader(url) {
   };
 }
 
-export default instagramDownloader;
+exports. default = instagramDownloader;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

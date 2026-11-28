@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'buyfitur',
     alias: ['belifitur', 'purchasefeature', 'buyfeature'],
@@ -31,11 +31,11 @@ function formatNumber(num) {
 }
 
 async function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const user = db.getUser(m.sender) || db.setUser(m.sender)
-    const featureName = m.args[0]?.toLowerCase()
+    const featureName = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()])
     
-    if (user.isPremium || config.isPremium(m.sender)) {
+    if (user.isPremium || _configjs2.default.isPremium(m.sender)) {
         return m.reply(
             `✨ *ᴘʀᴇᴍɪᴜᴍ ᴜsᴇʀ*\n\n` +
             `> Kamu sudah premium!\n` +
@@ -117,4 +117,8 @@ async function handler(m, { sock }) {
     )
 }
 
-export { pluginConfig as config, handler, PREMIUM_FEATURES }
+exports.config = pluginConfig; exports.handler = handler; exports.PREMIUM_FEATURES = PREMIUM_FEATURES;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

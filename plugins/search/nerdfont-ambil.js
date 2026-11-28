@@ -1,14 +1,14 @@
-import _sharp from 'sharp'
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 function getSharp() {
-  return _sharp;
+  return _sharp3.default;
 }
-import te from "../../src/lib/ourin-error.js";
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 async function nerdfonts() {
   try {
-    const { data } = await axios.get(
+    const { data } = await _axios2.default.get(
       "https://www.nerdfonts.com/font-downloads",
     );
     const $ = cheerio.load(data);
@@ -70,13 +70,13 @@ function formatNumber(num) {
   return n.toString();
 }
 async function handler(m, { sock }) {
-  const query = m.text?.trim()?.toLowerCase();
+  const query = _optionalChain([m, 'access', _2 => _2.text, 'optionalAccess', _3 => _3.trim, 'call', _4 => _4(), 'optionalAccess', _5 => _5.toLowerCase, 'call', _6 => _6()]);
   if (!query)
     return m.reply(`*NERD FONT*\n\n> Masukan nama font yang ingin didownload`);
   try {
     const res = await nerdfonts();
     const data = res.find(
-      (d, i) => d?.name.toLowerCase() === query.toLowerCase(),
+      (d, i) => _optionalChain([d, 'optionalAccess', _7 => _7.name, 'access', _8 => _8.toLowerCase, 'call', _9 => _9()]) === query.toLowerCase(),
     );
     sock.sendMessage(m.chat, {
       document: { url: data.download_url },
@@ -85,7 +85,7 @@ async function handler(m, { sock }) {
       jpegThumbnail: await (
         await getSharp()
       )(
-        await axios
+        await _axios2.default
           .get(data.preview_image, { responseType: "arraybuffer" })
           .then((res) => Buffer.from(res.data)),
       )
@@ -95,7 +95,12 @@ async function handler(m, { sock }) {
 Jika kamu ingin mendownload lagi, ketik ${m.prefix}nerdfont lagi`,
     });
   } catch (err) {
-    return m.reply(te(m.prefix, m.command, m.pushName));
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

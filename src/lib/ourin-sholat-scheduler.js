@@ -1,10 +1,10 @@
-import { getDatabase } from "./ourin-database.js";
-import { logger } from "./ourin-logger.js";
-import { CronJob } from "cron";
-import config from "../../config.js";
-import * as timeHelper from "./ourin-time.js";
-import { saluranCtx } from "./ourin-context.js";
-import { getTodaySchedule, extractPrayerTimes } from "./ourin-sholat-api.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('./ourin-database.js');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _cron = require('cron');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourintimejs = require('./ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _ourincontextjs = require('./ourin-context.js');
+var _ourinsholatapijs = require('./ourin-sholat-api.js');
 
 const TZ = "Asia/Jakarta";
 
@@ -57,15 +57,15 @@ async function loadTodaySchedule() {
   const todayStr = getTodayDateString();
   if (cachedSchedule && cacheDate === todayStr) return cachedSchedule;
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const kotaSetting = db.setting("autoSholatKota") || {
     id: "1301",
     nama: "KOTA JAKARTA",
   };
 
   try {
-    const jadwalData = await getTodaySchedule(kotaSetting.id);
-    const schedule = extractPrayerTimes(jadwalData);
+    const jadwalData = await _ourinsholatapijs.getTodaySchedule.call(void 0, kotaSetting.id);
+    const schedule = _ourinsholatapijs.extractPrayerTimes.call(void 0, jadwalData);
     const daerah = jadwalData.daerah || "DKI JAKARTA";
     
     let cityTz = "Asia/Jakarta";
@@ -80,7 +80,7 @@ async function loadTodaySchedule() {
     cacheDate = todayStr;
     return cachedSchedule;
   } catch (e) {
-    logger.error("SholatScheduler", `Gagal fetch jadwal: ${e.message}`);
+    _ourinloggerjs.logger.error("SholatScheduler", `Gagal fetch jadwal: ${e.message}`);
     return null;
   }
 }
@@ -93,7 +93,7 @@ function clearSholatCronJobs() {
 async function schedulePrayerTimes() {
   clearSholatCronJobs();
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const globalEnabled = db.setting("autoSholat");
   if (!globalEnabled) return;
 
@@ -108,7 +108,7 @@ async function schedulePrayerTimes() {
     const [hour, minute] = waktu.split(":").map(Number);
     const cronExpr = `${minute} ${hour} * * *`;
 
-    const job = new CronJob(
+    const job = new (0, _cron.CronJob)(
       cronExpr,
       async () => {
         await sendSholatNotifications(sholat, waktu);
@@ -121,7 +121,7 @@ async function schedulePrayerTimes() {
     sholatCronJobs.set(sholat, job);
   }
 
-  logger.info(
+  _ourinloggerjs.logger.info(
     "SholatScheduler",
     `Scheduled ${sholatCronJobs.size} prayer times (Timezone: ${cityTz})`,
   );
@@ -129,7 +129,7 @@ async function schedulePrayerTimes() {
 
 async function sendSholatNotifications(sholat, waktu) {
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
     const closeGroup = db.setting("autoSholatCloseGroup") || false;
     const duration = db.setting("autoSholatDuration") || 5;
@@ -138,15 +138,15 @@ async function sendSholatNotifications(sholat, waktu) {
       nama: "KOTA JAKARTA",
     };
 
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
 
     let groupList = [];
     try {
       const groupsObj = await sock.groupFetchAllParticipating();
       groupList = Object.keys(groupsObj);
     } catch (e) {
-      logger.error("SholatScheduler", `Failed to fetch groups: ${e.message}`);
+      _ourinloggerjs.logger.error("SholatScheduler", `Failed to fetch groups: ${e.message}`);
       return;
     }
 
@@ -169,7 +169,7 @@ async function sendSholatNotifications(sholat, waktu) {
     }
 
     for (const groupId of groupList) {
-      const groupData = db.data?.groups?.[groupId] || {};
+      const groupData = _optionalChain([db, 'access', _7 => _7.data, 'optionalAccess', _8 => _8.groups, 'optionalAccess', _9 => _9[groupId]]) || {};
       if (groupData.notifSholat === false) continue;
 
       try {
@@ -180,7 +180,7 @@ async function sendSholatNotifications(sholat, waktu) {
               mimetype: "audio/mpeg",
               ptt: false,
               contextInfo: {
-                ...saluranCtx(),
+                ..._ourincontextjs.saluranCtx.call(void 0, ),
                 forwardedNewsletterMessageInfo: {
                   newsletterJid: saluranId,
                   newsletterName: saluranName,
@@ -189,14 +189,14 @@ async function sendSholatNotifications(sholat, waktu) {
               },
             });
           } catch (audioErr) {
-            logger.error("SholatScheduler", `Failed to send audio to ${groupId}: ${audioErr.message}`);
+            _ourinloggerjs.logger.error("SholatScheduler", `Failed to send audio to ${groupId}: ${audioErr.message}`);
           }
         }
 
         await sock.sendMessage(groupId, {
           text: message,
           contextInfo: {
-            ...saluranCtx(),
+            ..._ourincontextjs.saluranCtx.call(void 0, ),
             forwardedNewsletterMessageInfo: {
               newsletterJid: saluranId,
               newsletterName: saluranName,
@@ -210,7 +210,7 @@ async function sendSholatNotifications(sholat, waktu) {
             await sock.groupSettingUpdate(groupId, "announcement");
             closedGroups.push(groupId);
           } catch (e) {
-            logger.error(
+            _ourinloggerjs.logger.error(
               "SholatScheduler",
               `Failed to close ${groupId}: ${e.message}`,
             );
@@ -220,7 +220,7 @@ async function sendSholatNotifications(sholat, waktu) {
         sentCount++;
         await new Promise((r) => setTimeout(r, 500));
       } catch (err) {
-        logger.error(
+        _ourinloggerjs.logger.error(
           "SholatScheduler",
           `Failed to send to ${groupId}: ${err.message}`,
         );
@@ -247,13 +247,13 @@ async function sendSholatNotifications(sholat, waktu) {
               });
               await new Promise((r) => setTimeout(r, 600));
             } catch (e) {
-              logger.error(
+              _ourinloggerjs.logger.error(
                 "SholatScheduler",
                 `Failed to open ${groupId}: ${e.message}`,
               );
             }
           }
-          logger.info(
+          _ourinloggerjs.logger.info(
             "SholatScheduler",
             `Opened ${closedGroups.length} groups after ${sholat}`,
           );
@@ -263,14 +263,14 @@ async function sendSholatNotifications(sholat, waktu) {
     }
 
     if (sentCount > 0) {
-      logger.info(
+      _ourinloggerjs.logger.info(
         "SholatScheduler",
         `Sent ${sholat} notification to ${sentCount} groups` +
           (closedGroups.length > 0 ? ` (${closedGroups.length} closed)` : ""),
       );
     }
   } catch (error) {
-    logger.error("SholatScheduler", `Error: ${error.message}`);
+    _ourinloggerjs.logger.error("SholatScheduler", `Error: ${error.message}`);
   }
 }
 
@@ -279,7 +279,7 @@ function initSholatScheduler(socketInstance) {
 
   if (dailyRefreshJob) dailyRefreshJob.stop();
 
-  dailyRefreshJob = new CronJob(
+  dailyRefreshJob = new (0, _cron.CronJob)(
     "1 0 * * *",
     async () => {
       cachedSchedule = null;
@@ -291,7 +291,7 @@ function initSholatScheduler(socketInstance) {
   );
 
   schedulePrayerTimes();
-  logger.info(
+  _ourinloggerjs.logger.info(
     "SholatScheduler",
     "Jadwal waktu sholat otomatis udah nyala ya bosku (Realtime)",
   );
@@ -303,13 +303,22 @@ function stopSholatScheduler() {
     dailyRefreshJob.stop();
     dailyRefreshJob = null;
   }
-  logger.info("SholatScheduler", "Jadwal waktu sholat udah dimatiin");
+  _ourinloggerjs.logger.info("SholatScheduler", "Jadwal waktu sholat udah dimatiin");
 }
 
-export {
-  initSholatScheduler,
-  stopSholatScheduler,
-  SHOLAT_MESSAGES,
-  GAMBAR_SUASANA,
-  AUDIO_ADZAN,
-};
+
+
+
+
+
+
+exports.initSholatScheduler = initSholatScheduler; exports.stopSholatScheduler = stopSholatScheduler; exports.SHOLAT_MESSAGES = SHOLAT_MESSAGES; exports.GAMBAR_SUASANA = GAMBAR_SUASANA; exports.AUDIO_ADZAN = AUDIO_ADZAN;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

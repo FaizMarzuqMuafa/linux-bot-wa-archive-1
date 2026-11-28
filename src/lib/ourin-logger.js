@@ -1,45 +1,45 @@
-import chalk from "chalk";
-import * as timeHelper from "./ourin-time.js";
-import { getCachedJid, isLidConverted } from "./ourin-lid.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _chalk = require('chalk'); var _chalk2 = _interopRequireDefault(_chalk);
+var _ourintimejs = require('./ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _ourinlidjs = require('./ourin-lid.js');
 
 // Mock gradient-string if any other file imports it from here
 const gradientMock = (text) => text;
 const gradient = () => gradientMock;
 
 // 3 Main Colors
-const cGreen = chalk.greenBright;
-const cWhite = chalk.whiteBright;
-const cGray = chalk.gray;
+const cGreen = _chalk2.default.greenBright;
+const cWhite = _chalk2.default.whiteBright;
+const cGray = _chalk2.default.gray;
 
 function makeTag(label, isSuccess = false, isError = false) {
   const l = label.toUpperCase().trim();
   let icon = "•";
-  let colorFn = chalk.white;
+  let colorFn = _chalk2.default.white;
 
   if (isSuccess || l === "OK" || l === "DONE") {
     icon = "✔";
-    colorFn = chalk.green;
+    colorFn = _chalk2.default.green;
   } else if (isError || l === "FAIL" || l === "ERR" || l === "NO") {
     icon = "✖";
-    colorFn = chalk.red;
+    colorFn = _chalk2.default.red;
   } else if (l === "WARN" || l === "WN") {
     icon = "⚠";
-    colorFn = chalk.yellow;
+    colorFn = _chalk2.default.yellow;
   } else if (l === "INFO") {
     icon = "ℹ";
-    colorFn = chalk.blue;
+    colorFn = _chalk2.default.blue;
   } else if (l === "BOOT") {
     icon = "❖";
-    colorFn = chalk.magenta;
+    colorFn = _chalk2.default.magenta;
   } else if (l === "SYS") {
     icon = "⚙";
-    colorFn = chalk.cyan;
+    colorFn = _chalk2.default.cyan;
   } else if (l === "WAIT") {
     icon = "⟳";
-    colorFn = chalk.yellow;
+    colorFn = _chalk2.default.yellow;
   } else if (l === "DBG") {
     icon = "🐛";
-    colorFn = chalk.white;
+    colorFn = _chalk2.default.white;
   }
 
   const text = l.substring(0, 4).padEnd(4, " ");
@@ -67,7 +67,7 @@ function writeLog(kind, label, detail = "") {
   const tag = tags[kind] || SYM.info;
 
   // Format: [  OK  ] Started OURIN AI
-  const msg = `${tag} ${chalk.cyanBright(label)}${detail ? " " + cWhite(detail) : ""}`;
+  const msg = `${tag} ${_chalk2.default.cyanBright(label)}${detail ? " " + cWhite(detail) : ""}`;
   console.log(msg);
 }
 
@@ -133,7 +133,7 @@ async function runLoader(text = "memuat", options = {}) {
 async function playBootSequence(info = {}) {
   const { name = "OURIN", version = "3.4", mode = "public" } = info;
   console.log("");
-  console.log(chalk.cyan(`
+  console.log(_chalk2.default.cyan(`
           ██████╗ ██╗   ██╗██████╗ ██╗███╗   ██╗
          ██╔═══██╗██║   ██║██╔══██╗██║████╗  ██║
          ██║   ██║██║   ██║██████╔╝██║██╔██╗ ██║
@@ -141,11 +141,11 @@ async function playBootSequence(info = {}) {
          ╚██████╔╝╚██████╔╝██║  ██║██║██║ ╚████║
           ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝
 `));
-  console.log(`         ${chalk.magenta.bold("►")} ${chalk.white("OURIN MULTI-DEVICE BOT")} ${chalk.gray(`v${version}`)}`);
-  console.log(`         ${chalk.magenta("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")}`);
+  console.log(`         ${_chalk2.default.magenta.bold("►")} ${_chalk2.default.white("OURIN MULTI-DEVICE BOT")} ${_chalk2.default.gray(`v${version}`)}`);
+  console.log(`         ${_chalk2.default.magenta("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")}`);
   console.log("");
   console.log(`${makeTag("BOOT", true)} ${cWhite(`Memulai Sistem Utama...`)}`);
-  console.log(`${makeTag("INFO")} ${cWhite(`Mode: ${chalk.cyan(mode)}`)}`);
+  console.log(`${makeTag("INFO")} ${cWhite(`Mode: ${_chalk2.default.cyan(mode)}`)}`);
 }
 
 function getTypeTag(msgType, isNewsletter) {
@@ -189,11 +189,11 @@ function logMessage(info) {
 
   msg = msg.replace(/@(\d{10,})/g, (match, num) => {
     const lidJid = num + "@lid";
-    const resolved = getCachedJid(lidJid);
-    if (resolved && !isLidConverted(resolved)) return "@" + resolved.replace(/@.+/g, "");
+    const resolved = _ourinlidjs.getCachedJid.call(void 0, lidJid);
+    if (resolved && !_ourinlidjs.isLidConverted.call(void 0, resolved)) return "@" + resolved.replace(/@.+/g, "");
     const swJid = num + "@s.whatsapp.net";
-    const resolved2 = getCachedJid(swJid);
-    if (resolved2 && !isLidConverted(resolved2)) return "@" + resolved2.replace(/@.+/g, "");
+    const resolved2 = _ourinlidjs.getCachedJid.call(void 0, swJid);
+    if (resolved2 && !_ourinlidjs.isLidConverted.call(void 0, resolved2)) return "@" + resolved2.replace(/@.+/g, "");
     return match;
   });
 
@@ -205,9 +205,9 @@ function logMessage(info) {
   const senderName = pushName || num;
 
   console.log("");
-  console.log(`  ${cWhite("╭─")} ${chalk.bgWhiteBright("Hey, ada pesan masuk nih :3")} ${cGray("•")} ${chatType === "private" ? chalk.yellow("Private") : chalk.whiteBright("Dari Grup") + " " + chalk.bgCyanBright(location)}`);
-  console.log(`  ${cWhite("│")}  👤 ${chalk.greenBright(senderName)} ${cGray(`(${num})`)}`);
-  console.log(`  ${cWhite("│")}  📱 ${chalk.yellowBright(info.device || "Unknown")} ${chalk.red(`• ${time} • ${typeTag}`)}`);
+  console.log(`  ${cWhite("╭─")} ${_chalk2.default.bgWhiteBright("Hey, ada pesan masuk nih :3")} ${cGray("•")} ${chatType === "private" ? _chalk2.default.yellow("Private") : _chalk2.default.whiteBright("Dari Grup") + " " + _chalk2.default.bgCyanBright(location)}`);
+  console.log(`  ${cWhite("│")}  👤 ${_chalk2.default.greenBright(senderName)} ${cGray(`(${num})`)}`);
+  console.log(`  ${cWhite("│")}  📱 ${_chalk2.default.yellowBright(info.device || "Unknown")} ${_chalk2.default.red(`• ${time} • ${typeTag}`)}`);
   const maxWidth = 55;
   const msgLines = [];
 
@@ -234,9 +234,9 @@ function logMessage(info) {
 
   msgLines.forEach((line, index) => {
     if (index === 0) {
-      console.log(`  ${cWhite("│")}  💬 ${chalk.whiteBright(line)}`);
+      console.log(`  ${cWhite("│")}  💬 ${_chalk2.default.whiteBright(line)}`);
     } else {
-      console.log(`  ${cWhite("│")}     ${chalk.whiteBright(line)}`);
+      console.log(`  ${cWhite("│")}     ${_chalk2.default.whiteBright(line)}`);
     }
   });
   console.log(`  ${cWhite("╰─")}`);
@@ -330,25 +330,34 @@ const theme = {
   colorizeCategory: (t) => cWhite(t),
 };
 
-export {
-  c,
-  CODES,
-  logger,
-  createSpinner,
-  spinText,
-  typeLine,
-  runLoader,
-  playBootSequence,
-  logMessage,
-  logPlugin,
-  logConnection,
-  logErrorBox,
-  printBanner,
-  printStartup,
-  createBanner,
-  getTimestamp,
-  divider,
-  theme,
-  chalk,
-  gradient
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.c = c; exports.CODES = CODES; exports.logger = logger; exports.createSpinner = createSpinner; exports.spinText = spinText; exports.typeLine = typeLine; exports.runLoader = runLoader; exports.playBootSequence = playBootSequence; exports.logMessage = logMessage; exports.logPlugin = logPlugin; exports.logConnection = logConnection; exports.logErrorBox = logErrorBox; exports.printBanner = printBanner; exports.printStartup = printStartup; exports.createBanner = createBanner; exports.getTimestamp = getTimestamp; exports.divider = divider; exports.theme = theme; exports.chalk = _chalk2.default; exports.gradient = gradient;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

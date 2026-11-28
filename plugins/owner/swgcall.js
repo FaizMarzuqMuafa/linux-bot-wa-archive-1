@@ -1,12 +1,12 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import { fileTypeFromBuffer } from "file-type";
-import fs from "fs";
-import path from "path";
-import { config } from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _filetype = require('file-type');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
-const botConfig = config;
+const botConfig = _configjs.config;
 
 const pluginConfig = {
   name: "swgcall",
@@ -33,7 +33,7 @@ async function handler(m, { sock, db }) {
   const text = m.text || "";
 
   if (args[0] === "--yes") {
-    const pending = global._swgcallPending?.get(m.sender);
+    const pending = _optionalChain([global, 'access', _ => _._swgcallPending, 'optionalAccess', _2 => _2.get, 'call', _3 => _3(m.sender)]);
     if (!pending) {
       return m.reply(
         `⚠️ *Tidak ada data pending. Kirim ulang media + .swgcall*`,
@@ -81,10 +81,10 @@ async function handler(m, { sock, db }) {
     }
 
     global._swgcallPending.delete(m.sender);
-    if (tempFile && fs.existsSync(tempFile)) {
+    if (tempFile && _fs2.default.existsSync(tempFile)) {
       try {
-        fs.unlinkSync(tempFile);
-      } catch {}
+        _fs2.default.unlinkSync(tempFile);
+      } catch (e2) {}
     }
 
     let report =
@@ -105,17 +105,17 @@ async function handler(m, { sock, db }) {
 
   let rawContent = {};
   let buffer, ext, tempFile;
-  const tempDir = path.join(process.cwd(), "temp");
-  if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+  const tempDir = _path2.default.join(process.cwd(), "temp");
+  if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true });
 
   const source =
     m.quoted &&
     (m.quoted.isImage ||
       m.quoted.isVideo ||
       m.quoted.isAudio ||
-      m.quoted.mimetype?.startsWith("audio"))
+      _optionalChain([m, 'access', _4 => _4.quoted, 'access', _5 => _5.mimetype, 'optionalAccess', _6 => _6.startsWith, 'call', _7 => _7("audio")]))
       ? m.quoted
-      : m.isImage || m.isVideo || m.isAudio || m.mimetype?.startsWith("audio")
+      : m.isImage || m.isVideo || m.isAudio || _optionalChain([m, 'access', _8 => _8.mimetype, 'optionalAccess', _9 => _9.startsWith, 'call', _10 => _10("audio")])
         ? m
         : null;
 
@@ -124,17 +124,17 @@ async function handler(m, { sock, db }) {
       buffer = await source.download();
       if (!buffer) return m.reply(`❌ Gagal mengambil media.`);
 
-      const fileType = await fileTypeFromBuffer(buffer);
-      ext = fileType?.ext || "bin";
-      tempFile = path.join(tempDir, `swgcall_${Date.now()}.${ext}`);
-      fs.writeFileSync(tempFile, buffer);
+      const fileType = await _filetype.fileTypeFromBuffer.call(void 0, buffer);
+      ext = _optionalChain([fileType, 'optionalAccess', _11 => _11.ext]) || "bin";
+      tempFile = _path2.default.join(tempDir, `swgcall_${Date.now()}.${ext}`);
+      _fs2.default.writeFileSync(tempFile, buffer);
 
-      const isImage = source.isImage || fileType?.mime?.startsWith("image");
-      const isVideo = source.isVideo || fileType?.mime?.startsWith("video");
+      const isImage = source.isImage || _optionalChain([fileType, 'optionalAccess', _12 => _12.mime, 'optionalAccess', _13 => _13.startsWith, 'call', _14 => _14("image")]);
+      const isVideo = source.isVideo || _optionalChain([fileType, 'optionalAccess', _15 => _15.mime, 'optionalAccess', _16 => _16.startsWith, 'call', _17 => _17("video")]);
       const isAudio =
         source.isAudio ||
-        fileType?.mime?.startsWith("audio") ||
-        source.mimetype?.startsWith("audio");
+        _optionalChain([fileType, 'optionalAccess', _18 => _18.mime, 'optionalAccess', _19 => _19.startsWith, 'call', _20 => _20("audio")]) ||
+        _optionalChain([source, 'access', _21 => _21.mimetype, 'optionalAccess', _22 => _22.startsWith, 'call', _23 => _23("audio")]);
 
       if (isImage) {
         rawContent.image = buffer;
@@ -144,11 +144,11 @@ async function handler(m, { sock, db }) {
         rawContent.caption = text || "";
       } else if (isAudio) {
         rawContent.audio = buffer;
-        rawContent.mimetype = fileType?.mime || source.mimetype || "audio/mpeg";
-        rawContent.ptt = source.msg?.ptt || false;
+        rawContent.mimetype = _optionalChain([fileType, 'optionalAccess', _24 => _24.mime]) || source.mimetype || "audio/mpeg";
+        rawContent.ptt = _optionalChain([source, 'access', _25 => _25.msg, 'optionalAccess', _26 => _26.ptt]) || false;
       }
-    } catch {
-      return m.reply(te(m.prefix, m.command, m.pushName));
+    } catch (e3) {
+      return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
   } else if (text && text.trim()) {
     rawContent.text = text;
@@ -196,8 +196,8 @@ async function handler(m, { sock, db }) {
 
     let thumbnail = null;
     try {
-      thumbnail = getAssetBuffer("ourin2");
-    } catch {}
+      thumbnail = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2");
+    } catch (e4) {}
 
     const estimatedTime = Math.ceil(groupList.length * 1.5);
 
@@ -210,10 +210,10 @@ async function handler(m, { sock, db }) {
         `⚠️ _Story akan dipost ke SEMUA grup!_\n` +
         `_Tekan konfirmasi untuk melanjutkan._`,
       contextInfo: {
-        ...saluranCtx(),
+        ..._ourincontextjs.saluranCtx.call(void 0, ),
         forwardedNewsletterMessageInfo: {
-          newsletterJid: botConfig?.saluran?.id,
-          newsletterName: botConfig?.saluran?.name,
+          newsletterJid: _optionalChain([botConfig, 'optionalAccess', _27 => _27.saluran, 'optionalAccess', _28 => _28.id]),
+          newsletterName: _optionalChain([botConfig, 'optionalAccess', _29 => _29.saluran, 'optionalAccess', _30 => _30.name]),
         },
       },
       footer: "OURIN MD",
@@ -238,13 +238,18 @@ async function handler(m, { sock, db }) {
     await m.reply(
       `❌ *ᴇʀʀᴏʀ*\n\n> Gagal mengambil daftar grup.\n> _${error.message}_`,
     );
-    if (tempFile && fs.existsSync(tempFile)) {
+    if (tempFile && _fs2.default.existsSync(tempFile)) {
       try {
-        fs.unlinkSync(tempFile);
-      } catch {}
+        _fs2.default.unlinkSync(tempFile);
+      } catch (e5) {}
     }
-    global._swgcallPending?.delete(m.sender);
+    _optionalChain([global, 'access', _31 => _31._swgcallPending, 'optionalAccess', _32 => _32.delete, 'call', _33 => _33(m.sender)]);
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

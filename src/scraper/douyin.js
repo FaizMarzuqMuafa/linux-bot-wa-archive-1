@@ -1,7 +1,7 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 async function DouyinDL(douyinUrl) {
-  const response = await axios.post(
+  const response = await _axios2.default.post(
     "https://snapvideotools.com/api/snap",
     { text: douyinUrl },
     {
@@ -38,4 +38,13 @@ async function DouyinDL(douyinUrl) {
   };
 }
 
-export { DouyinDL };
+exports.DouyinDL = DouyinDL;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

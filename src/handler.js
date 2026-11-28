@@ -1,82 +1,82 @@
-import config from "../config.js";
-import { isSelf } from "../config.js";
-import { generateWAMessageFromContent, prepareWAMessageMedia } from "ourin";
-import { serialize, getCachedThumb } from "./lib/ourin-serialize.js";
-import { saluranCtx } from "./lib/ourin-context.js";
-import {
-  getPlugin,
-  getPluginCount,
-  getAllPlugins,
-  pluginStore,
-  getAllCommandNames,
-} from "./lib/ourin-plugins.js";
-import {
-  findSimilarCommands,
-  formatSuggestionMessage,
-} from "./lib/ourin-similarity.js";
-import { getDatabase } from "./lib/ourin-database.js";
-import {
-  formatUptime,
-  createWaitMessage,
-  createErrorMessage,
-} from "./lib/ourin-formatter.js";
-import { getUptime } from "./connection.js";
-import { logger, logMessage, c } from "./lib/ourin-logger.js";
-import {
-  isLid,
-  isLidConverted,
-  lidToJid,
-  convertLidArray,
-  resolveAnyLidToJid,
-  cacheParticipantLids,
-  savePersistentCache,
-  getLidCacheSize,
-} from "./lib/ourin-lid.js";
-import { hasActiveSession, getSession } from "./lib/ourin-game-data.js";
-import {
-  levenshtein,
-  formatAfkDuration,
-  checkPermission,
-  checkMode,
-} from "./lib/ourin-middleware.js";
-import {
-  handleAntilink,
-  handleAntiJudol,
-  handleAntiPhising,
-  handleAntiCustom,
-  handleAntiRemove,
-  handleAntiRemoveFromUpsert,
-  cacheMessageForAntiRemove,
-  handleAntilinkGc,
-  handleAntilinkAll,
-  handleAntiHidetag,
-  handleAntiSwGc,
-} from "./lib/ourin-group-protection.js";
-import {
-  debounceMessage,
-  getCachedUser,
-  getCachedGroup,
-  getCachedSetting,
-} from "./lib/ourin-performance.js";
-import {
-  isJadibotOwner,
-  isJadibotPremium,
-  loadJadibotDb,
-} from "./lib/ourin-jadibot-database.js";
-import { getActiveJadibots } from "./lib/ourin-jadibot-manager.js";
-import { handleCommand as handleCaseCommand } from "../case/ourin.js";
-import { RateLimiterMemory } from "rate-limiter-flexible";
-import { games as ourinGames } from "./lib/ourin-games.js";
-import fs from "fs";
-import path from "path";
-import { exec } from "child_process";
-import axios from "axios";
-import * as timeHelper from "./lib/ourin-time.js";
-import sharp from "sharp";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+
+var _ourin = require('ourin');
+var _ourinserializejs = require('./lib/ourin-serialize.js');
+var _ourincontextjs = require('./lib/ourin-context.js');
+
+
+
+
+
+
+var _ourinpluginsjs = require('./lib/ourin-plugins.js');
+
+
+
+var _ourinsimilarityjs = require('./lib/ourin-similarity.js');
+var _ourindatabasejs = require('./lib/ourin-database.js');
+
+
+
+
+var _ourinformatterjs = require('./lib/ourin-formatter.js');
+var _connectionjs = require('./connection.js');
+var _ourinloggerjs = require('./lib/ourin-logger.js');
+
+
+
+
+
+
+
+
+
+var _ourinlidjs = require('./lib/ourin-lid.js');
+var _ouringamedatajs = require('./lib/ourin-game-data.js');
+
+
+
+
+
+var _ourinmiddlewarejs = require('./lib/ourin-middleware.js');
+
+
+
+
+
+
+
+
+
+
+
+
+var _ouringroupprotectionjs = require('./lib/ourin-group-protection.js');
+
+
+
+
+
+var _ourinperformancejs = require('./lib/ourin-performance.js');
+
+
+
+
+var _ourinjadibotdatabasejs = require('./lib/ourin-jadibot-database.js');
+var _ourinjadibotmanagerjs = require('./lib/ourin-jadibot-manager.js');
+var _ourinjs = require('../case/ourin.js');
+var _ratelimiterflexible = require('rate-limiter-flexible');
+var _ouringamesjs = require('./lib/ourin-games.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _child_process = require('child_process');
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourintimejs = require('./lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
 const safe = (fn) => {
   try {
     return fn();
-  } catch {
+  } catch (e2) {
     return null;
   }
 };
@@ -120,164 +120,164 @@ let FormData,
   comparationAnswerHandler;
 
 try {
-  FormData = (await import("form-data")).default || (await import("form-data"));
-} catch { }
+  FormData = (_interopRequireWildcard(require("form-data"))).default || (_interopRequireWildcard(require("form-data")));
+} catch (e3) { }
 try {
-  levelHelper = await import("./lib/ourin-level.js");
-} catch { }
+  levelHelper = _interopRequireWildcard(require("./lib/ourin-level.js"));
+} catch (e4) { }
 try {
-  handleBuyerDone = (await import("../plugins/store/done.js")).handleBuyerDone;
-} catch { }
+  handleBuyerDone = (_interopRequireWildcard(require("../plugins/store/done.js"))).handleBuyerDone;
+} catch (e5) { }
 try {
-  registrationAnswerHandler = (await import("../plugins/user/daftar.js"))
+  registrationAnswerHandler = (_interopRequireWildcard(require("../plugins/user/daftar.js")))
     .registrationAnswerHandler;
-} catch { }
+} catch (e6) { }
 try {
-  dungeonAnswerHandler = (await import("../plugins/game/dungeon.js"))
+  dungeonAnswerHandler = (_interopRequireWildcard(require("../plugins/game/dungeon.js")))
     .dungeonAnswerHandler;
-} catch { }
+} catch (e7) { }
 try {
-  kyubigameAnswerHandler = (await import("../plugins/game/kyubigame.js"))
+  kyubigameAnswerHandler = (_interopRequireWildcard(require("../plugins/game/kyubigame.js")))
     .kyubigameAnswerHandler;
-} catch { }
+} catch (e8) { }
 try {
-  family100AnswerHandler = (await import("../plugins/game/family100.js"))
+  family100AnswerHandler = (_interopRequireWildcard(require("../plugins/game/family100.js")))
     .family100AnswerHandler;
-} catch { }
+} catch (e9) { }
 try {
   pushkontakAnswerHandler = (
-    await import("../plugins/pushkontak/pushkontak.js")
+    _interopRequireWildcard(require("../plugins/pushkontak/pushkontak.js"))
   ).pushkontakAnswerHandler;
-} catch { }
+} catch (e10) { }
 try {
-  anticustomReplyHandler = (await import("../plugins/group/anticustom.js"))
+  anticustomReplyHandler = (_interopRequireWildcard(require("../plugins/group/anticustom.js")))
     .replyHandler;
-} catch { }
+} catch (e11) { }
 try {
-  dafontAnswerHandler = (await import("../plugins/tools/dafont.js"))
+  dafontAnswerHandler = (_interopRequireWildcard(require("../plugins/tools/dafont.js")))
     .dafontAnswerHandler;
-} catch { }
+} catch (e12) { }
 try {
-  gantiAssetAnswerHandler = (await import("../plugins/owner/ganti-asset.js"))
+  gantiAssetAnswerHandler = (_interopRequireWildcard(require("../plugins/owner/ganti-asset.js")))
     .gantiAssetAnswerHandler;
-  srtAnswerHandler = (await import("../plugins/owner/srt.js"))
+  srtAnswerHandler = (_interopRequireWildcard(require("../plugins/owner/srt.js")))
     .srtAnswerHandler;
 } catch (e) { }
 try {
-  resepAnswerHandler = (await import("../plugins/search/resep.js"))
+  resepAnswerHandler = (_interopRequireWildcard(require("../plugins/search/resep.js")))
     .resepAnswerHandler;
-} catch { }
+} catch (e13) { }
 try {
-  stickerlyAnswerHandler = (await import("../plugins/sticker/stickerly.js"))
+  stickerlyAnswerHandler = (_interopRequireWildcard(require("../plugins/sticker/stickerly.js")))
     .stickerlyAnswerHandler;
-} catch { }
+} catch (e14) { }
 try {
-  const caiPlugin = await import("../plugins/ai/characterai.js");
+  const caiPlugin = _interopRequireWildcard(require("../plugins/ai/characterai.js"));
   caiAnswerHandler = caiPlugin.caiAnswerHandler;
   caiChatHandler = caiPlugin.caiChatHandler;
-} catch { }
+} catch (e15) { }
 try {
-  comparationAnswerHandler = (await import("../plugins/search/comparation.js"))
+  comparationAnswerHandler = (_interopRequireWildcard(require("../plugins/search/comparation.js")))
     .comparationAnswerHandler;
-} catch { }
+} catch (e16) { }
 try {
-  checkAfk = (await import("../plugins/group/afk.js")).checkAfk;
-} catch { }
+  checkAfk = (_interopRequireWildcard(require("../plugins/group/afk.js"))).checkAfk;
+} catch (e17) { }
 try {
-  isMuted = (await import("../plugins/group/mute.js")).isMuted;
-} catch { }
+  isMuted = (_interopRequireWildcard(require("../plugins/group/mute.js"))).isMuted;
+} catch (e18) { }
 try {
-  isMutedMember = (await import("../plugins/group/mutemember.js"))
+  isMutedMember = (_interopRequireWildcard(require("../plugins/group/mutemember.js")))
     .isMutedMember;
-} catch { }
+} catch (e19) { }
 try {
-  isMutegc = (await import("../plugins/group/mutegc.js")).isMutegc;
-} catch { }
+  isMutegc = (_interopRequireWildcard(require("../plugins/group/mutegc.js"))).isMutegc;
+} catch (e20) { }
 try {
-  detectBot = (await import("../plugins/group/antibot.js")).detectBot;
-} catch { }
+  detectBot = (_interopRequireWildcard(require("../plugins/group/antibot.js"))).detectBot;
+} catch (e21) { }
 try {
-  autoStickerHandler = (await import("../plugins/group/autosticker.js"))
+  autoStickerHandler = (_interopRequireWildcard(require("../plugins/group/autosticker.js")))
     .autoStickerHandler;
-} catch { }
+} catch (e22) { }
 try {
-  autoMediaHandler = (await import("../plugins/group/automedia.js"))
+  autoMediaHandler = (_interopRequireWildcard(require("../plugins/group/automedia.js")))
     .autoMediaHandler;
-} catch { }
+} catch (e23) { }
 try {
-  checkAntidocument = (await import("../plugins/group/antidocument.js"))
+  checkAntidocument = (_interopRequireWildcard(require("../plugins/group/antidocument.js")))
     .checkAntidocument;
-} catch { }
+} catch (e24) { }
 try {
-  checkAntisticker = (await import("../plugins/group/antisticker.js"))
+  checkAntisticker = (_interopRequireWildcard(require("../plugins/group/antisticker.js")))
     .checkAntisticker;
-} catch { }
+} catch (e25) { }
 try {
-  checkAntimedia = (await import("../plugins/group/antimedia.js"))
+  checkAntimedia = (_interopRequireWildcard(require("../plugins/group/antimedia.js")))
     .checkAntimedia;
-} catch { }
+} catch (e26) { }
 try {
-  ytmp4Plugin = await import("../plugins/download/ytmp4.js");
-} catch { }
+  ytmp4Plugin = _interopRequireWildcard(require("../plugins/download/ytmp4.js"));
+} catch (e27) { }
 try {
-  confessPlugin = await import("../plugins/fun/confess.js");
-} catch { }
+  confessPlugin = _interopRequireWildcard(require("../plugins/fun/confess.js"));
+} catch (e28) { }
 try {
-  sulapPlugin = await import("../plugins/fun/sulap.js");
-} catch { }
+  sulapPlugin = _interopRequireWildcard(require("../plugins/fun/sulap.js"));
+} catch (e29) { }
 try {
-  handleAutoAI = (await import("./lib/ourin-auto-ai.js")).handleAutoAI;
-} catch { }
+  handleAutoAI = (_interopRequireWildcard(require("./lib/ourin-auto-ai.js"))).handleAutoAI;
+} catch (e30) { }
 try {
-  handleAutoDownload = (await import("./lib/ourin-auto-download.js"))
+  handleAutoDownload = (_interopRequireWildcard(require("./lib/ourin-auto-download.js")))
     .handleAutoDownload;
-} catch { }
+} catch (e31) { }
 try {
-  checkStickerCommand = (await import("./lib/ourin-sticker-command.js"))
+  checkStickerCommand = (_interopRequireWildcard(require("./lib/ourin-sticker-command.js")))
     .checkStickerCommand;
-} catch { }
+} catch (e32) { }
 try {
-  handleStickerReply = (await import("./lib/ourin-sticker-reply.js"))
+  handleStickerReply = (_interopRequireWildcard(require("./lib/ourin-sticker-reply.js")))
     .handleStickerReply;
-} catch { }
+} catch (e33) { }
 try {
-  sendWelcomeMessage = (await import("../plugins/group/welcome.js"))
+  sendWelcomeMessage = (_interopRequireWildcard(require("../plugins/group/welcome.js")))
     .sendWelcomeMessage;
-} catch { }
+} catch (e34) { }
 try {
-  sendGoodbyeMessage = (await import("../plugins/group/goodbye.js"))
+  sendGoodbyeMessage = (_interopRequireWildcard(require("../plugins/group/goodbye.js")))
     .sendGoodbyeMessage;
-} catch { }
+} catch (e35) { }
 try {
-  autoJoinDetector = (await import("../plugins/owner/autojoingc.js"))
+  autoJoinDetector = (_interopRequireWildcard(require("../plugins/owner/autojoingc.js")))
     .autoJoinDetector;
-} catch { }
+} catch (e36) { }
 
 let checkSpam = null,
   handleSpamAction = null;
 try {
-  const m = await import("../plugins/group/antispam.js");
+  const m = _interopRequireWildcard(require("../plugins/group/antispam.js"));
   checkSpam = m.checkSpam;
   handleSpamAction = m.handleSpamAction;
-} catch { }
+} catch (e37) { }
 
 let checkSlowmode = null,
   incrementChatCount = null;
 try {
-  checkSlowmode = (await import("../plugins/group/slowmode.js")).checkSlowmode;
-} catch { }
+  checkSlowmode = (_interopRequireWildcard(require("../plugins/group/slowmode.js"))).checkSlowmode;
+} catch (e38) { }
 try {
-  incrementChatCount = (await import("../plugins/group/topchat.js"))
+  incrementChatCount = (_interopRequireWildcard(require("../plugins/group/topchat.js")))
     .incrementChatCount;
-} catch { }
+} catch (e39) { }
 
 let isToxic = null,
   handleToxicMessage = null;
 try {
-  const m = await import("../plugins/group/antitoxic.js");
+  const m = _interopRequireWildcard(require("../plugins/group/antitoxic.js"));
   isToxic = m.isToxic;
   handleToxicMessage = m.handleToxicMessage;
-} catch { }
+} catch (e40) { }
 
 const spamDelayTracker = new Map();
 setInterval(() => {
@@ -291,19 +291,19 @@ let _smartTriggerThumb = undefined;
 async function getSmartTriggerThumb() {
   if (_smartTriggerThumb !== undefined) return _smartTriggerThumb;
   try {
-    const url = config.assets["ourin2"];
+    const url = _configjs2.default.assets["ourin2"];
     if (url) {
-      _smartTriggerThumb = fs.readFileSync(url)
+      _smartTriggerThumb = _fs2.default.readFileSync(url)
     } else {
       _smartTriggerThumb = null;
     }
-  } catch {
+  } catch (e41) {
     _smartTriggerThumb = null;
   }
   return _smartTriggerThumb;
 }
 
-const globalRateLimiter = new RateLimiterMemory({
+const globalRateLimiter = new (0, _ratelimiterflexible.RateLimiterMemory)({
   points: 8,
   duration: 3,
   blockDuration: 2,
@@ -312,44 +312,44 @@ const globalRateLimiter = new RateLimiterMemory({
 const cachedGamePlugins = new Map();
 
 try {
-  const gameDir = path.join(process.cwd(), "plugins", "game");
-  const gameFiles = fs
+  const gameDir = _path2.default.join(process.cwd(), "plugins", "game");
+  const gameFiles = _fs2.default
     .readdirSync(gameDir)
     .filter((f) => f.endsWith(".js") && !f.startsWith("_"));
   for (const file of gameFiles) {
     try {
-      const plugin = await import(`../plugins/game/${file}`);
+      const plugin = _interopRequireWildcard(require(`../plugins/game/${file}`));
       const name = file.replace(".js", "");
       if (plugin.answerHandler) cachedGamePlugins.set(name, plugin);
-    } catch { }
+    } catch (e42) { }
   }
-} catch { }
+} catch (e43) { }
 
 async function handleGameAnswer(m, sock) {
   try {
-    if (sulapPlugin?.answerHandler) {
+    if (_optionalChain([sulapPlugin, 'optionalAccess', _ => _.answerHandler])) {
       const handled = await sulapPlugin.answerHandler(m, sock);
       if (handled) return true;
     }
 
     const utPlugin = cachedGamePlugins.get('ulartangga');
-    if (utPlugin?.answerHandler) {
+    if (_optionalChain([utPlugin, 'optionalAccess', _2 => _2.answerHandler])) {
       if (await utPlugin.answerHandler(m, sock)) return true;
     }
 
     const tttPlugin = cachedGamePlugins.get('tictactoe');
-    if (tttPlugin?.answerHandler) {
+    if (_optionalChain([tttPlugin, 'optionalAccess', _3 => _3.answerHandler])) {
       if (await tttPlugin.answerHandler(m, sock)) return true;
     }
 
     const suitPlugin = cachedGamePlugins.get('suitpvp');
-    if (suitPlugin?.answerHandler) {
+    if (_optionalChain([suitPlugin, 'optionalAccess', _4 => _4.answerHandler])) {
       if (await suitPlugin.answerHandler(m, sock)) return true;
     }
 
-    if (!hasActiveSession(m.chat)) return false;
+    if (!_ouringamedatajs.hasActiveSession.call(void 0, m.chat)) return false;
 
-    const session = getSession(m.chat);
+    const session = _ouringamedatajs.getSession.call(void 0, m.chat);
     if (!session) return false;
 
     const targeted = cachedGamePlugins.get(session.gameType);
@@ -357,7 +357,7 @@ async function handleGameAnswer(m, sock) {
       const handled = await targeted.answerHandler(m, sock);
       if (handled) return true;
     }
-  } catch { }
+  } catch (e44) { }
   return false;
 }
 
@@ -392,12 +392,12 @@ async function handleSmartTriggers(m, sock, db) {
   }
 
   const globalSmartTriggers =
-    db.setting("smartTriggers") ?? config.features?.smartTriggers ?? false;
+    _nullishCoalesce(_nullishCoalesce(db.setting("smartTriggers"), () => ( _optionalChain([_configjs2.default, 'access', _5 => _5.features, 'optionalAccess', _6 => _6.smartTriggers]))), () => ( false));
 
   try {
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
-    const botName = config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _7 => _7.saluran, 'optionalAccess', _8 => _8.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _9 => _9.saluran, 'optionalAccess', _10 => _10.name]) || _optionalChain([_configjs2.default, 'access', _11 => _11.bot, 'optionalAccess', _12 => _12.name]) || "Ourin-AI";
+    const botName = _optionalChain([_configjs2.default, 'access', _13 => _13.bot, 'optionalAccess', _14 => _14.name]) || "Ourin-AI";
 
     let isAutoreplyEnabled = globalSmartTriggers;
 
@@ -406,7 +406,7 @@ async function handleSmartTriggers(m, sock, db) {
         .replace(/{name}/g, m.pushName || "User")
         .replace(/{tag}/g, `@${m.sender.split("@")[0]}`)
         .replace(/{sender}/g, m.sender.split("@")[0])
-        .replace(/{botname}/g, config.bot?.name || "Bot")
+        .replace(/{botname}/g, _optionalChain([_configjs2.default, 'access', _15 => _15.bot, 'optionalAccess', _16 => _16.name]) || "Bot")
         .replace(/{time}/g, timeHelper.formatTime("HH:mm:ss"))
         .replace(/{date}/g, timeHelper.formatDate("DD MMMM YYYY"));
 
@@ -414,8 +414,8 @@ async function handleSmartTriggers(m, sock, db) {
         ? [m.sender]
         : [];
 
-      if (replyItem.image && fs.existsSync(replyItem.image)) {
-        const imageBuffer = fs.readFileSync(replyItem.image);
+      if (replyItem.image && _fs2.default.existsSync(replyItem.image)) {
+        const imageBuffer = _fs2.default.readFileSync(replyItem.image);
         await sock.sendMedia(m.chat, imageBuffer, replyText, m, {
           mentions: mentions,
           type: "image",
@@ -428,7 +428,7 @@ async function handleSmartTriggers(m, sock, db) {
 
     if (m.isGroup) {
       const groupData = db.getGroup(m.chat) || {};
-      isAutoreplyEnabled = groupData.autoreply ?? globalSmartTriggers;
+      isAutoreplyEnabled = _nullishCoalesce(groupData.autoreply, () => ( globalSmartTriggers));
 
       if (isAutoreplyEnabled) {
         let customReplies = groupData.customReplies || [];
@@ -437,7 +437,7 @@ async function handleSmartTriggers(m, sock, db) {
           db.setGroup(m.chat, { customReplies });
         }
         for (const replyItem of customReplies) {
-          if (!replyItem?.trigger) continue;
+          if (!_optionalChain([replyItem, 'optionalAccess', _17 => _17.trigger])) continue;
           if (text === replyItem.trigger || text.includes(replyItem.trigger)) {
             return await processCustomReply(replyItem);
           }
@@ -445,21 +445,21 @@ async function handleSmartTriggers(m, sock, db) {
 
         const globalCustomReplies = db.setting("globalCustomReplies") || [];
         for (const replyItem of globalCustomReplies) {
-          if (!replyItem?.trigger) continue;
+          if (!_optionalChain([replyItem, 'optionalAccess', _18 => _18.trigger])) continue;
           if (text === replyItem.trigger || text.includes(replyItem.trigger)) {
             return await processCustomReply(replyItem);
           }
         }
       }
     } else {
-      const privateAutoreply = db.setting("autoreplyPrivate") ?? false;
+      const privateAutoreply = _nullishCoalesce(db.setting("autoreplyPrivate"), () => ( false));
       if (!privateAutoreply && !globalSmartTriggers) return false;
       isAutoreplyEnabled = privateAutoreply || globalSmartTriggers;
 
       if (isAutoreplyEnabled) {
         const globalCustomReplies = db.setting("globalCustomReplies") || [];
         for (const replyItem of globalCustomReplies) {
-          if (!replyItem?.trigger) continue;
+          if (!_optionalChain([replyItem, 'optionalAccess', _19 => _19.trigger])) continue;
           if (text === replyItem.trigger || text.includes(replyItem.trigger)) {
             return await processCustomReply(replyItem);
           }
@@ -469,14 +469,14 @@ async function handleSmartTriggers(m, sock, db) {
 
     if (!isAutoreplyEnabled) return false;
 
-    const botJid = sock.user?.id;
-    const isMentioned = m.mentionedJid?.some(
-      (jid) => jid === botJid || jid?.includes(sock.user?.id?.split(":")[0]),
-    );
+    const botJid = _optionalChain([sock, 'access', _20 => _20.user, 'optionalAccess', _21 => _21.id]);
+    const isMentioned = _optionalChain([m, 'access', _22 => _22.mentionedJid, 'optionalAccess', _23 => _23.some, 'call', _24 => _24(
+      (jid) => jid === botJid || _optionalChain([jid, 'optionalAccess', _25 => _25.includes, 'call', _26 => _26(_optionalChain([sock, 'access', _27 => _27.user, 'optionalAccess', _28 => _28.id, 'optionalAccess', _29 => _29.split, 'call', _30 => _30(":"), 'access', _31 => _31[0]]))]),
+    )]);
 
     const thumbBuffer = await getSmartTriggerThumb();
 
-    const contextInfos = saluranCtx();
+    const contextInfos = _ourincontextjs.saluranCtx.call(void 0, );
 
     if (isMentioned) {
       await m.reply(
@@ -488,7 +488,7 @@ Ada apa manggil aku @${m.sender.split("@")[0]}?`,
       return true;
     }
 
-    if (text?.toLowerCase() === "p") {
+    if (_optionalChain([text, 'optionalAccess', _32 => _32.toLowerCase, 'call', _33 => _33()]) === "p") {
       await m.reply(
         `Hai @${m.sender.split("@")[0]}, utamakan salam dulu yahh`,
         { mentions: [m.sender] },
@@ -496,21 +496,21 @@ Ada apa manggil aku @${m.sender.split("@")[0]}?`,
       return true;
     }
 
-    if (text?.toLowerCase() === "bot") {
+    if (_optionalChain([text, 'optionalAccess', _34 => _34.toLowerCase, 'call', _35 => _35()]) === "bot") {
       await m.reply(`Hai @${m.sender.split("@")[0]}, ${botName} Aktif ✅`, {
         mentions: [m.sender],
       });
       return true;
     }
 
-    if (text?.toLowerCase()?.includes("assalamualaikum")) {
+    if (_optionalChain([text, 'optionalAccess', _36 => _36.toLowerCase, 'call', _37 => _37(), 'optionalAccess', _38 => _38.includes, 'call', _39 => _39("assalamualaikum")])) {
       await m.reply(`Waaalaikumssalam @${m.sender.split("@")[0]}`, {
         mentions: [m.sender],
       });
       return true;
     }
 
-    if (text?.toLowerCase()?.includes("hallo")) {
+    if (_optionalChain([text, 'optionalAccess', _40 => _40.toLowerCase, 'call', _41 => _41(), 'optionalAccess', _42 => _42.includes, 'call', _43 => _43("hallo")])) {
       await m.reply(`Halo juga kak @${m.sender.split("@")[0]}`, {
         mentions: [m.sender],
       });
@@ -529,12 +529,12 @@ Ada apa manggil aku @${m.sender.split("@")[0]}?`,
  * @returns {boolean} True jika sedang spam
  */
 async function isSpamming(jid) {
-  if (!config.features?.antiSpam) return false;
+  if (!_optionalChain([_configjs2.default, 'access', _44 => _44.features, 'optionalAccess', _45 => _45.antiSpam])) return false;
 
   try {
     await globalRateLimiter.consume(jid);
     return false;
-  } catch {
+  } catch (e45) {
     return true;
   }
 }
@@ -554,7 +554,7 @@ async function messageHandler(msg, sock, options = {}) {
   try {
     let m;
     try {
-      m = await serialize(sock, msg);
+      m = await _ourinserializejs.serialize.call(void 0, sock, msg);
     } catch (serializeErr) {
       return;
     }
@@ -563,16 +563,16 @@ async function messageHandler(msg, sock, options = {}) {
     if (!m.message) return;
     if (!m.sender) m.sender = m.chat || "";
 
-    if (global.giveawaySessions?.has(m.sender)) {
+    if (_optionalChain([global, 'access', _46 => _46.giveawaySessions, 'optionalAccess', _47 => _47.has, 'call', _48 => _48(m.sender)])) {
       try {
         const { handleSession: gaHandler } =
-          await import("../plugins/group/giveaway.js");
+          _interopRequireWildcard(require("../plugins/group/giveaway.js"));
         const gaHandled = await gaHandler(m, sock);
         if (gaHandled) return;
       } catch (e) { }
     }
 
-    if (m.message?.stickerPackMessage && sock.saveStickerPack) {
+    if (_optionalChain([m, 'access', _49 => _49.message, 'optionalAccess', _50 => _50.stickerPackMessage]) && sock.saveStickerPack) {
       try {
         const packMsg = m.message.stickerPackMessage;
         const packId = packMsg.stickerPackId || m.id;
@@ -581,8 +581,8 @@ async function messageHandler(msg, sock, options = {}) {
       } catch (e) { }
     }
 
-    const db = getDatabase();
-    if (!db?.ready) {
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
+    if (!_optionalChain([db, 'optionalAccess', _51 => _51.ready])) {
       return;
     }
 
@@ -607,7 +607,7 @@ async function messageHandler(msg, sock, options = {}) {
         const groupData = db.getGroup(m.chat);
         if (groupData && groupData.autoSambut && groupData.autoSambut.enabled) {
           const ownerId = m.sender;
-          const lastChat = groupData.autoSambut.lastChats?.[ownerId] || 0;
+          const lastChat = _optionalChain([groupData, 'access', _52 => _52.autoSambut, 'access', _53 => _53.lastChats, 'optionalAccess', _54 => _54[ownerId]]) || 0;
           const delayMs = groupData.autoSambut.delayMs || (groupData.autoSambut.delay ? groupData.autoSambut.delay * 3600000 : 7200000);
           const now = Date.now();
 
@@ -635,23 +635,23 @@ async function messageHandler(msg, sock, options = {}) {
 
     const jadibotId = options.jadibotId || null;
     if (isJadibot && jadibotId) {
-      const botJid = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
-      const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
+      const botJid = _optionalChain([sock, 'access', _55 => _55.user, 'optionalAccess', _56 => _56.id, 'optionalAccess', _57 => _57.split, 'call', _58 => _58(":"), 'access', _59 => _59[0]]) + "@s.whatsapp.net";
+      const senderNum = _optionalChain([m, 'access', _60 => _60.sender, 'optionalAccess', _61 => _61.replace, 'call', _62 => _62(/[^0-9]/g, "")]) || "";
       const botNum = botJid.replace(/[^0-9]/g, "");
-      m.isOwner = isJadibotOwner(jadibotId, m.sender) || senderNum === botNum;
-      m.isPremium = isJadibotPremium(jadibotId, m.sender) || m.isOwner;
+      m.isOwner = _ourinjadibotdatabasejs.isJadibotOwner.call(void 0, jadibotId, m.sender) || senderNum === botNum;
+      m.isPremium = _ourinjadibotdatabasejs.isJadibotPremium.call(void 0, jadibotId, m.sender) || m.isOwner;
     }
 
-    if (config.features?.logMessage) {
+    if (_optionalChain([_configjs2.default, 'access', _63 => _63.features, 'optionalAccess', _64 => _64.logMessage])) {
       let groupName = "PRIVATE";
       if (m.isGroup) {
         const groupData = db.getGroup(m.chat);
-        groupName = groupData?.name || "Unknown Group";
+        groupName = _optionalChain([groupData, 'optionalAccess', _65 => _65.name]) || "Unknown Group";
         if (groupName === "Unknown Group" || groupName === "Unknown") {
           sock
             .groupMetadata(m.chat)
             .then((meta) => {
-              if (meta?.subject) db.setGroup(m.chat, { name: meta.subject });
+              if (_optionalChain([meta, 'optionalAccess', _66 => _66.subject])) db.setGroup(m.chat, { name: meta.subject });
             })
             .catch(() => { });
         }
@@ -659,14 +659,14 @@ async function messageHandler(msg, sock, options = {}) {
 
       if (!isJadibot) {
         const deviceHint =
-          m.key?.id?.length > 22
+          _optionalChain([m, 'access', _67 => _67.key, 'optionalAccess', _68 => _68.id, 'optionalAccess', _69 => _69.length]) > 22
             ? "Android"
-            : m.key?.id?.startsWith("3EB0")
+            : _optionalChain([m, 'access', _70 => _70.key, 'optionalAccess', _71 => _71.id, 'optionalAccess', _72 => _72.startsWith, 'call', _73 => _73("3EB0")])
               ? "iPhone"
-              : m.key?.id?.startsWith("BAE5")
+              : _optionalChain([m, 'access', _74 => _74.key, 'optionalAccess', _75 => _75.id, 'optionalAccess', _76 => _76.startsWith, 'call', _77 => _77("BAE5")])
                 ? "Web"
                 : null;
-        logMessage({
+        _ourinloggerjs.logMessage.call(void 0, {
           chatType: m.isNewsletter
             ? "newsletter"
             : m.isGroup
@@ -678,10 +678,10 @@ async function messageHandler(msg, sock, options = {}) {
           message: m.body,
           messageType: m.type,
           device: deviceHint || "Unknown",
-          isForwarded: m.message?.[m.type]?.contextInfo?.isForwarded || false,
+          isForwarded: _optionalChain([m, 'access', _78 => _78.message, 'optionalAccess', _79 => _79[m.type], 'optionalAccess', _80 => _80.contextInfo, 'optionalAccess', _81 => _81.isForwarded]) || false,
           isNewsletter:
             m.isNewsletter ||
-            !!m.message?.[m.type]?.contextInfo?.forwardedNewsletterMessageInfo,
+            !!_optionalChain([m, 'access', _82 => _82.message, 'optionalAccess', _83 => _83[m.type], 'optionalAccess', _84 => _84.contextInfo, 'optionalAccess', _85 => _85.forwardedNewsletterMessageInfo]),
           isOwner: m.isOwner,
           isPremium: m.isPremium,
           isPartner: m.isPartner,
@@ -696,30 +696,30 @@ async function messageHandler(msg, sock, options = {}) {
     }
 
     if (m.isGroup && !m.isNewsletter) {
-      cacheMessageForAntiRemove(m, sock, db);
+      _ouringroupprotectionjs.cacheMessageForAntiRemove.call(void 0, m, sock, db);
 
-      const antiJudolTriggered = await handleAntiJudol(m, sock, db);
+      const antiJudolTriggered = await _ouringroupprotectionjs.handleAntiJudol.call(void 0, m, sock, db);
       if (antiJudolTriggered) return;
 
-      const antiPhisingTriggered = await handleAntiPhising(m, sock, db);
+      const antiPhisingTriggered = await _ouringroupprotectionjs.handleAntiPhising.call(void 0, m, sock, db);
       if (antiPhisingTriggered) return;
 
-      const antiCustomTriggered = await handleAntiCustom(m, sock, db);
+      const antiCustomTriggered = await _ouringroupprotectionjs.handleAntiCustom.call(void 0, m, sock, db);
       if (antiCustomTriggered) return;
 
-      const antilinkTriggered = await handleAntilink(m, sock, db);
+      const antilinkTriggered = await _ouringroupprotectionjs.handleAntilink.call(void 0, m, sock, db);
       if (antilinkTriggered) return;
 
-      const antilinkGcTriggered = await handleAntilinkGc(m, sock, db);
+      const antilinkGcTriggered = await _ouringroupprotectionjs.handleAntilinkGc.call(void 0, m, sock, db);
       if (antilinkGcTriggered) return;
 
-      const antilinkAllTriggered = await handleAntilinkAll(m, sock, db);
+      const antilinkAllTriggered = await _ouringroupprotectionjs.handleAntilinkAll.call(void 0, m, sock, db);
       if (antilinkAllTriggered) return;
 
-      const antiHidetagTriggered = await handleAntiHidetag(m, sock, db);
+      const antiHidetagTriggered = await _ouringroupprotectionjs.handleAntiHidetag.call(void 0, m, sock, db);
       if (antiHidetagTriggered) return;
 
-      const antiSwGcTriggered = await handleAntiSwGc(m, sock, db);
+      const antiSwGcTriggered = await _ouringroupprotectionjs.handleAntiSwGc.call(void 0, m, sock, db);
       if (antiSwGcTriggered) return;
 
       if (checkAntidocument) {
@@ -804,7 +804,7 @@ async function messageHandler(msg, sock, options = {}) {
       } catch (e) { }
     }
 
-    const modeCheck = checkMode(m, getActiveJadibots);
+    const modeCheck = _ourinmiddlewarejs.checkMode.call(void 0, m, _ourinjadibotmanagerjs.getActiveJadibots);
     if (!modeCheck.allowed) {
       if (modeCheck.isAfk && m.isCommand) {
         await m.reply(modeCheck.afkMessage);
@@ -814,7 +814,7 @@ async function messageHandler(msg, sock, options = {}) {
           {
             text: modeCheck.jadibotMessage,
             contextInfo: {
-              ...saluranCtx(),
+              ..._ourincontextjs.saluranCtx.call(void 0, ),
               mentionedJid: modeCheck.jadibotMentions,
             },
           },
@@ -830,12 +830,12 @@ async function messageHandler(msg, sock, options = {}) {
       if (m.isCommand) {
         await m
           .reply(
-            config.messages?.banned ||
+            _optionalChain([_configjs2.default, 'access', _86 => _86.messages, 'optionalAccess', _87 => _87.banned]) ||
             "🚫 *Kamu dibanned dari menggunakan bot ini.*",
           )
           .catch(() => { });
       }
-      logger.warn("Banned user", m.sender);
+      _ourinloggerjs.logger.warn("Banned user", m.sender);
       return;
     }
 
@@ -847,13 +847,13 @@ async function messageHandler(msg, sock, options = {}) {
       }
     }
 
-    const botId = sock.user?.id?.split(":")[0] || "unknown";
+    const botId = _optionalChain([sock, 'access', _88 => _88.user, 'optionalAccess', _89 => _89.id, 'optionalAccess', _90 => _90.split, 'call', _91 => _91(":"), 'access', _92 => _92[0]]) || "unknown";
     const msgKey = `${botId}_${m.chat}_${m.sender}_${m.id}`;
-    if (debounceMessage(msgKey)) {
+    if (_ourinperformancejs.debounceMessage.call(void 0, msgKey)) {
       return;
     }
 
-    if (db.setting("autoRead") ?? config.features?.autoRead) {
+    if (_nullishCoalesce(db.setting("autoRead"), () => ( _optionalChain([_configjs2.default, 'access', _93 => _93.features, 'optionalAccess', _94 => _94.autoRead])))) {
       sock.readMessages([m.key]).catch(() => { });
     }
     if (!m.pushName || m.pushName === "Unknown" || m.pushName.trim() === "") {
@@ -862,18 +862,18 @@ async function messageHandler(msg, sock, options = {}) {
       }
       m.pushName = m.isNewsletter
         ? "Channel"
-        : m.sender?.split("@")[0] || "User";
+        : _optionalChain([m, 'access', _95 => _95.sender, 'optionalAccess', _96 => _96.split, 'call', _97 => _97("@"), 'access', _98 => _98[0]]) || "User";
     }
 
     const registrationNameRequired =
-      db.setting("registrationRequired") ??
-      config.registration?.enabled ??
-      false;
+      _nullishCoalesce(_nullishCoalesce(db.setting("registrationRequired"), () => (
+      _optionalChain([_configjs2.default, 'access', _99 => _99.registration, 'optionalAccess', _100 => _100.enabled]))), () => (
+      false));
     const registrationNameUser = db.getUser(m.sender);
     if (
       registrationNameRequired &&
-      registrationNameUser?.isRegistered &&
-      registrationNameUser?.regName
+      _optionalChain([registrationNameUser, 'optionalAccess', _101 => _101.isRegistered]) &&
+      _optionalChain([registrationNameUser, 'optionalAccess', _102 => _102.regName])
     ) {
       m.originalPushName = m.pushName;
       m.pushName = registrationNameUser.regName;
@@ -891,7 +891,7 @@ async function messageHandler(msg, sock, options = {}) {
       cmdVnEnabled &&
       m.type === "audioMessage" &&
       !m.isCommand &&
-      config.APIkey?.groq
+      _optionalChain([_configjs2.default, 'access', _103 => _103.APIkey, 'optionalAccess', _104 => _104.groq])
     ) {
       let inputFile = null;
       let wavFile = null;
@@ -899,12 +899,12 @@ async function messageHandler(msg, sock, options = {}) {
         [inputFile, wavFile].forEach((filePath) => {
           if (!filePath) return;
           try {
-            if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-          } catch { }
+            if (_fs2.default.existsSync(filePath)) _fs2.default.unlinkSync(filePath);
+          } catch (e46) { }
         });
       };
       try {
-        const audioMsg = m.message?.audioMessage;
+        const audioMsg = _optionalChain([m, 'access', _105 => _105.message, 'optionalAccess', _106 => _106.audioMessage]);
         const maxSize = 500 * 1024;
         if (
           audioMsg &&
@@ -912,24 +912,24 @@ async function messageHandler(msg, sock, options = {}) {
         ) {
           const buffer = await m.download();
           if (buffer && buffer.length > 1000) {
-            const tmpDir = path.join(process.cwd(), "tmp");
-            if (!fs.existsSync(tmpDir))
-              fs.mkdirSync(tmpDir, { recursive: true });
+            const tmpDir = _path2.default.join(process.cwd(), "tmp");
+            if (!_fs2.default.existsSync(tmpDir))
+              _fs2.default.mkdirSync(tmpDir, { recursive: true });
 
-            inputFile = path.join(tmpDir, `vncmd_${Date.now()}.ogg`);
-            wavFile = path.join(tmpDir, `vncmd_${Date.now()}.wav`);
+            inputFile = _path2.default.join(tmpDir, `vncmd_${Date.now()}.ogg`);
+            wavFile = _path2.default.join(tmpDir, `vncmd_${Date.now()}.wav`);
 
-            fs.writeFileSync(inputFile, buffer);
+            _fs2.default.writeFileSync(inputFile, buffer);
 
             await new Promise((resolve, reject) => {
-              exec(
+              _child_process.exec.call(void 0, 
                 `ffmpeg -y -i "${inputFile}" -ar 16000 -ac 1 -f wav "${wavFile}"`,
                 { timeout: 15000 },
                 (err) => (err ? reject(err) : resolve()),
               );
             });
 
-            const wavBuffer = fs.readFileSync(wavFile);
+            const wavBuffer = _fs2.default.readFileSync(wavFile);
             const form = new FormData();
             form.append("file", wavBuffer, {
               filename: "audio.wav",
@@ -939,13 +939,13 @@ async function messageHandler(msg, sock, options = {}) {
             form.append("language", "id");
             form.append("response_format", "json");
 
-            const { data } = await axios.post(
+            const { data } = await _axios2.default.post(
               "https://api.groq.com/openai/v1/audio/transcriptions",
               form,
               {
                 headers: {
                   ...form.getHeaders(),
-                  Authorization: `Bearer ${config.APIkey.groq}`,
+                  Authorization: `Bearer ${_configjs2.default.APIkey.groq}`,
                 },
                 timeout: 30000,
                 maxContentLength: Infinity,
@@ -965,14 +965,14 @@ async function messageHandler(msg, sock, options = {}) {
             if (transcript) {
               const words = transcript.split(/\s+/);
               const rawWord = words[0];
-              const prefix = config.command?.prefix || ".";
+              const prefix = _optionalChain([_configjs2.default, 'access', _107 => _107.command, 'optionalAccess', _108 => _108.prefix]) || ".";
 
-              const allPlugins = getAllPlugins();
+              const allPlugins = _ourinpluginsjs.getAllPlugins.call(void 0, );
               const allNames = [];
               for (const p of allPlugins) {
-                if (p.config?.name && typeof p.config.name === "string")
+                if (_optionalChain([p, 'access', _109 => _109.config, 'optionalAccess', _110 => _110.name]) && typeof p.config.name === "string")
                   allNames.push(p.config.name.toLowerCase());
-                if (Array.isArray(p.config?.alias)) {
+                if (Array.isArray(_optionalChain([p, 'access', _111 => _111.config, 'optionalAccess', _112 => _112.alias]))) {
                   for (const a of p.config.alias) {
                     if (a && typeof a === "string")
                       allNames.push(a.toLowerCase());
@@ -996,7 +996,7 @@ async function messageHandler(msg, sock, options = {}) {
                     bestMatch = cmd;
                   }
                 }
-                const dist = levenshtein(rawWord, cmd);
+                const dist = _ourinmiddlewarejs.levenshtein.call(void 0, rawWord, cmd);
                 if (dist <= 3 && dist < bestScore) {
                   bestScore = dist;
                   bestMatch = cmd;
@@ -1007,7 +1007,7 @@ async function messageHandler(msg, sock, options = {}) {
                 const commandArgs = words.slice(1).join(" ");
                 m.body = `${prefix}${bestMatch}${commandArgs ? " " + commandArgs : ""}`;
                 const { parseCommand } =
-                  await import("./lib/ourin-serialize.js");
+                  _interopRequireWildcard(require("./lib/ourin-serialize.js"));
                 const parsed = parseCommand(m.body, prefix);
                 m.isCommand = parsed.isCommand;
                 m.command = parsed.command;
@@ -1063,7 +1063,7 @@ async function messageHandler(msg, sock, options = {}) {
       } catch (e) { }
     }
 
-    if (m.body?.startsWith(">>") && m.isOwner) {
+    if (_optionalChain([m, 'access', _113 => _113.body, 'optionalAccess', _114 => _114.startsWith, 'call', _115 => _115(">>")]) && m.isOwner) {
       const code = m.body.slice(2).trim();
       if (!code) return;
 
@@ -1098,8 +1098,8 @@ async function messageHandler(msg, sock, options = {}) {
           m,
           sock,
           db,
-          config,
-          getDatabase,
+          _configjs2.default,
+          _ourindatabasejs.getDatabase,
           console,
         );
 
@@ -1117,13 +1117,13 @@ async function messageHandler(msg, sock, options = {}) {
         }
       } catch (execError) {
         await m.reply(
-          `❌ *ᴇxᴇᴄ ᴇʀʀᴏʀ*\n\n\`\`\`\n${execError.message}\n\nStack:\n${execError.stack?.substring(0, 1000) || "N/A"}\n\`\`\``,
+          `❌ *ᴇxᴇᴄ ᴇʀʀᴏʀ*\n\n\`\`\`\n${execError.message}\n\nStack:\n${_optionalChain([execError, 'access', _116 => _116.stack, 'optionalAccess', _117 => _117.substring, 'call', _118 => _118(0, 1000)]) || "N/A"}\n\`\`\``,
         );
       }
       return;
     }
 
-    if (m.body?.startsWith("!!") && m.isOwner) {
+    if (_optionalChain([m, 'access', _119 => _119.body, 'optionalAccess', _120 => _120.startsWith, 'call', _121 => _121("!!")]) && m.isOwner) {
       const expr = m.body.slice(2).trim();
       if (!expr) return;
 
@@ -1163,8 +1163,8 @@ async function messageHandler(msg, sock, options = {}) {
           m,
           sock,
           db,
-          config,
-          getDatabase,
+          _configjs2.default,
+          _ourindatabasejs.getDatabase,
           console,
         );
 
@@ -1198,11 +1198,11 @@ async function messageHandler(msg, sock, options = {}) {
           [r.game.playerX, r.game.playerO].filter(Boolean).includes(m.sender),
       );
 
-    const hasUTGame = global.ulartanggaGames?.[m.chat]?.status === "PLAYING";
+    const hasUTGame = _optionalChain([global, 'access', _122 => _122.ulartanggaGames, 'optionalAccess', _123 => _123[m.chat], 'optionalAccess', _124 => _124.status]) === "PLAYING";
 
     let gameEvaluated = false;
     if (
-      (hasActiveSession(m.chat) && m.quoted) ||
+      (_ouringamedatajs.hasActiveSession.call(void 0, m.chat) && m.quoted) ||
       hasSuitGame ||
       hasTTTGame ||
       hasUTGame
@@ -1321,7 +1321,7 @@ async function messageHandler(msg, sock, options = {}) {
     }
 
     if (!m.isCommand) {
-      if (hasActiveSession(m.chat) && !gameEvaluated) {
+      if (_ouringamedatajs.hasActiveSession.call(void 0, m.chat) && !gameEvaluated) {
         gameEvaluated = true;
         const gameHandled = await handleGameAnswer(m, sock);
         if (gameHandled) return;
@@ -1330,27 +1330,27 @@ async function messageHandler(msg, sock, options = {}) {
       const smartHandled = await handleSmartTriggers(m, sock, db);
       if (smartHandled) return;
 
-      if (m.quoted?.id || m.quoted?.key?.id) {
+      if (_optionalChain([m, 'access', _125 => _125.quoted, 'optionalAccess', _126 => _126.id]) || _optionalChain([m, 'access', _127 => _127.quoted, 'optionalAccess', _128 => _128.key, 'optionalAccess', _129 => _129.id])) {
         try {
           if (anticustomReplyHandler) {
             const handled = await anticustomReplyHandler(m, { sock });
             if (handled) return;
           }
           if (
-            global.confessData?.has(m.quoted.id) &&
-            confessPlugin?.replyHandler
+            _optionalChain([global, 'access', _130 => _130.confessData, 'optionalAccess', _131 => _131.has, 'call', _132 => _132(m.quoted.id)]) &&
+            _optionalChain([confessPlugin, 'optionalAccess', _133 => _133.replyHandler])
           ) {
             const handled = await confessPlugin.replyHandler(m, { sock });
             if (handled) return;
           }
           if (
-            global.sulapSessions?.has(m.quoted.id) &&
-            sulapPlugin?.replyHandler
+            _optionalChain([global, 'access', _134 => _134.sulapSessions, 'optionalAccess', _135 => _135.has, 'call', _136 => _136(m.quoted.id)]) &&
+            _optionalChain([sulapPlugin, 'optionalAccess', _137 => _137.replyHandler])
           ) {
             const handled = await sulapPlugin.replyHandler(m, sock);
             if (handled) return;
           }
-        } catch { }
+        } catch (e47) { }
       }
 
       if (autoStickerHandler && m.isGroup) {
@@ -1380,9 +1380,9 @@ async function messageHandler(msg, sock, options = {}) {
         try {
           const stickerCmd = checkStickerCommand(m);
           if (stickerCmd) {
-            const prefix = m.prefix || config.command?.prefix || ".";
+            const prefix = m.prefix || _optionalChain([_configjs2.default, 'access', _138 => _138.command, 'optionalAccess', _139 => _139.prefix]) || ".";
             m.body = `${prefix}${stickerCmd}`;
-            const { parseCommand } = await import("./lib/ourin-serialize.js");
+            const { parseCommand } = _interopRequireWildcard(require("./lib/ourin-serialize.js"));
             const parsed = parseCommand(m.body, prefix);
             m.isCommand = parsed.isCommand;
             m.command = parsed.command;
@@ -1436,7 +1436,7 @@ async function messageHandler(msg, sock, options = {}) {
 
         if (storeCommand.hasImage && storeCommand.imagePath) {
           try {
-            const imageBuffer = await getCachedThumb(storeCommand.imagePath);
+            const imageBuffer = await _ourinserializejs.getCachedThumb.call(void 0, storeCommand.imagePath);
             if (imageBuffer) {
               await sock.sendMessage(
                 m.chat,
@@ -1458,22 +1458,29 @@ async function messageHandler(msg, sock, options = {}) {
       }
     }
 
+    // Centralized WhatsApp Channel Security Check (Wajib Follow 2 Channel)
+    const { checkChannelSecurity } = require("./lib/ourin-channel-security.js");
+    const channelSecurityPassed = await checkChannelSecurity(m, sock, db, _configjs2.default);
+    if (!channelSecurityPassed) {
+      return;
+    }
+
     try {
-      const caseResult = await handleCaseCommand(m, sock);
+      const caseResult = await _ourinjs.handleCommand.call(void 0, m, sock);
       if (caseResult && caseResult.handled) {
-        if (config.dev?.debugLog) {
-          logger.success("Case", `Handled: ${m.command}`);
+        if (_optionalChain([_configjs2.default, 'access', _140 => _140.dev, 'optionalAccess', _141 => _141.debugLog])) {
+          _ourinloggerjs.logger.success("Case", `Handled: ${m.command}`);
         }
         return;
       }
     } catch (caseError) {
-      logger.error("Case System", caseError.message);
-      if (config.dev?.debugLog) {
+      _ourinloggerjs.logger.error("Case System", caseError.message);
+      if (_optionalChain([_configjs2.default, 'access', _142 => _142.dev, 'optionalAccess', _143 => _143.debugLog])) {
         console.error("[CaseSystem] Stack:", caseError.stack);
       }
     }
 
-    let plugin = getPlugin(m.command);
+    let plugin = _ourinpluginsjs.getPlugin.call(void 0, m.command);
 
     if (!plugin) {
       if (storeCommand) {
@@ -1490,7 +1497,7 @@ async function messageHandler(msg, sock, options = {}) {
 
         if (storeCommand.hasImage && storeCommand.imagePath) {
           try {
-            const imageBuffer = await getCachedThumb(storeCommand.imagePath);
+            const imageBuffer = await _ourinserializejs.getCachedThumb.call(void 0, storeCommand.imagePath);
             if (imageBuffer) {
               await sock.sendMessage(
                 m.chat,
@@ -1512,12 +1519,12 @@ async function messageHandler(msg, sock, options = {}) {
       }
 
       const storeCommands = Object.keys(storeData);
-      const allCommands = [...getAllCommandNames(), ...storeCommands];
+      const allCommands = [..._ourinpluginsjs.getAllCommandNames.call(void 0, ), ...storeCommands];
 
       const similarityEnabled = db.setting("similarity") !== false;
 
       if (similarityEnabled) {
-        const suggestions = findSimilarCommands(m.command, allCommands, {
+        const suggestions = _ourinsimilarityjs.findSimilarCommands.call(void 0, m.command, allCommands, {
           maxResults: 1,
           minSimilarity: 0.8,
           maxDistance: 2,
@@ -1531,11 +1538,11 @@ async function messageHandler(msg, sock, options = {}) {
             await sock.sendPreview(
               m.chat,
               {
-                caption: config.info.website + "\n" + simpleMessage,
-                url: config.info.website,
+                caption: _configjs2.default.info.website + "\n" + simpleMessage,
+                url: _configjs2.default.info.website,
                 title: "Command not found",
-                description: `Suggestions Command | ${config.bot.name}`,
-                jpegThumbnail: await sharp(fs.readFileSync(config.assets["ourin2"])).resize(300, 300).toBuffer(),
+                description: `Suggestions Command | ${_configjs2.default.bot.name}`,
+                jpegThumbnail: await _sharp2.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin2"])).resize(300, 300).toBuffer(),
                 previewType: 1,
               },
               { quoted: m }
@@ -1556,7 +1563,7 @@ async function messageHandler(msg, sock, options = {}) {
     if (m.isGroup) {
       const groupData = db.getGroup(m.chat) || {};
       let botMode = groupData.botMode || "all";
-      const pluginCategory = plugin.config.category?.toLowerCase();
+      const pluginCategory = _optionalChain([plugin, 'access', _144 => _144.config, 'access', _145 => _145.category, 'optionalAccess', _146 => _146.toLowerCase, 'call', _147 => _147()]);
       const baseAllowed = ["main", "group", "sticker", "owner"];
 
       if (isJadibot) {
@@ -1667,7 +1674,7 @@ async function messageHandler(msg, sock, options = {}) {
         if (isBlocked) {
           const suggestedMode = categoryModeMap[pluginCategory] || "all";
           const suggestedModeName =
-            modeConfig[suggestedMode]?.name || "Multi Device";
+            _optionalChain([modeConfig, 'access', _148 => _148[suggestedMode], 'optionalAccess', _149 => _149.name]) || "Multi Device";
 
           await m.reply(
             `🔒 *ᴄᴏᴍᴍᴀɴᴅ ᴛɪᴅᴀᴋ ᴛᴇʀsᴇᴅɪᴀ*\n\n` +
@@ -1681,7 +1688,7 @@ async function messageHandler(msg, sock, options = {}) {
       }
 
       if (!m.isAdmin && !m.isOwner) {
-        const pluginCat = plugin.config.category?.toLowerCase();
+        const pluginCat = _optionalChain([plugin, 'access', _150 => _150.config, 'access', _151 => _151.category, 'optionalAccess', _152 => _152.toLowerCase, 'call', _153 => _153()]);
         const grpData = db.getGroup(m.chat) || {};
 
         if (pluginCat === "game" && grpData.game === false) {
@@ -1700,19 +1707,19 @@ async function messageHandler(msg, sock, options = {}) {
       }
     }
 
-    const permission = checkPermission(m, plugin.config);
+    const permission = _ourinmiddlewarejs.checkPermission.call(void 0, m, plugin.config);
     if (!permission.allowed) {
       await m.reply(permission.reason);
       return;
     }
 
     const registrationRequired =
-      db.setting("registrationRequired") ??
-      config.registration?.enabled ??
-      false;
+      _nullishCoalesce(_nullishCoalesce(db.setting("registrationRequired"), () => (
+      _optionalChain([_configjs2.default, 'access', _154 => _154.registration, 'optionalAccess', _155 => _155.enabled]))), () => (
+      false));
     if (registrationRequired && !plugin.config.skipRegistration) {
       const user = db.getUser(m.sender);
-      if (!m.isOwner && !m.isPartner && !m.isPremium && !user?.isRegistered) {
+      if (!m.isOwner && !m.isPartner && !m.isPremium && !_optionalChain([user, 'optionalAccess', _156 => _156.isRegistered])) {
         await m.reply(
           `📝 *ᴡᴀᴊɪʙ ᴅᴀꜰᴛᴀʀ*\n\n` +
           `Kamu harus daftar terlebih dahulu!\n\n` +
@@ -1740,45 +1747,45 @@ async function messageHandler(msg, sock, options = {}) {
     const energiEnabled =
       db.setting("energi") !== undefined
         ? db.setting("energi")
-        : config.energi?.enabled !== false;
+        : _optionalChain([_configjs2.default, 'access', _157 => _157.energi, 'optionalAccess', _158 => _158.enabled]) !== false;
 
     const capEnergiOverrides = db.setting("capenergi") || {};
     const pluginEnergiCost = capEnergiOverrides[plugin.config.name] !== undefined ? capEnergiOverrides[plugin.config.name] : (plugin.config.energi || 0);
 
     if (energiEnabled && pluginEnergiCost > 0) {
-      const ownerEnergi = config.energi?.owner ?? -1;
-      const premiumEnergi = config.energi?.premium ?? -1;
-      const defaultEnergi = config.energi?.default ?? 0;
+      const ownerEnergi = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _159 => _159.energi, 'optionalAccess', _160 => _160.owner]), () => ( -1));
+      const premiumEnergi = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _161 => _161.energi, 'optionalAccess', _162 => _162.premium]), () => ( -1));
+      const defaultEnergi = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _163 => _163.energi, 'optionalAccess', _164 => _164.default]), () => ( 0));
 
       let currentEnergi;
       if (
         (m.isOwner || m.isPartner) &&
-        (ownerEnergi === -1 || user?.energi === -1)
+        (ownerEnergi === -1 || _optionalChain([user, 'optionalAccess', _165 => _165.energi]) === -1)
       ) {
-      } else if (m.isPremium && (premiumEnergi === -1 || user?.energi === -1)) {
+      } else if (m.isPremium && (premiumEnergi === -1 || _optionalChain([user, 'optionalAccess', _166 => _166.energi]) === -1)) {
       } else {
         currentEnergi =
-          user?.energi ??
+          _nullishCoalesce(_optionalChain([user, 'optionalAccess', _167 => _167.energi]), () => (
           (m.isOwner || m.isPartner
             ? ownerEnergi
             : m.isPremium
               ? premiumEnergi
-              : defaultEnergi);
+              : defaultEnergi)));
         if (currentEnergi < pluginEnergiCost) {
-          await m.reply(config.messages?.energiExceeded || "⚡ Energi habis!");
+          await m.reply(_optionalChain([_configjs2.default, 'access', _168 => _168.messages, 'optionalAccess', _169 => _169.energiExceeded]) || "⚡ Energi habis!");
           return;
         }
         db.updateEnergi(m.sender, -pluginEnergiCost);
 
         if (db.setting("notiflimit")) {
-          let limitMsg = config.messages?.limitDeducted || "🔋 Limit kau berkurang sebanyak {amount}. Sisa limit: {sisa}";
+          let limitMsg = _optionalChain([_configjs2.default, 'access', _170 => _170.messages, 'optionalAccess', _171 => _171.limitDeducted]) || "🔋 Limit kau berkurang sebanyak {amount}. Sisa limit: {sisa}";
           limitMsg = limitMsg.replace("{amount}", pluginEnergiCost.toString()).replace("{sisa}", (currentEnergi - pluginEnergiCost).toString());
           await m.reply(limitMsg);
         }
       }
     }
 
-    if (db.setting("autoTyping") ?? config.features?.autoTyping) {
+    if (_nullishCoalesce(db.setting("autoTyping"), () => ( _optionalChain([_configjs2.default, 'access', _172 => _172.features, 'optionalAccess', _173 => _173.autoTyping])))) {
       sock.sendPresenceUpdate("composing", m.chat).catch(() => { });
     }
 
@@ -1788,15 +1795,21 @@ async function messageHandler(msg, sock, options = {}) {
       args: m.args || [],
       text: m.text || "",
       command: m.command || "",
-      prefix: m.prefix || config.command?.prefix || ".",
-      config,
+      prefix: m.prefix || _optionalChain([_configjs2.default, 'access', _174 => _174.command, 'optionalAccess', _175 => _175.prefix]) || ".",
+      config: _configjs2.default,
       db,
-      uptime: getUptime(),
+      uptime: _connectionjs.getUptime.call(void 0, ),
       plugins: {
-        count: getPluginCount(),
+        count: _ourinpluginsjs.getPluginCount.call(void 0, ),
       },
       jadibotId: jadibotId,
       isJadibot: isJadibot,
+      reply: (t, o) => m.reply(t, o),
+      conn: sock,
+      isOwner: m.isOwner,
+      isPremium: m.isPremium,
+      isAdmin: m.isAdmin,
+      isBotAdmin: m.isBotAdmin,
     };
 
     await plugin.handler(m, context);
@@ -1816,35 +1829,35 @@ async function messageHandler(msg, sock, options = {}) {
       }
     }
 
-    if (db.setting("autoTyping") ?? config.features?.autoTyping) {
+    if (_nullishCoalesce(db.setting("autoTyping"), () => ( _optionalChain([_configjs2.default, 'access', _176 => _176.features, 'optionalAccess', _177 => _177.autoTyping])))) {
       sock.sendPresenceUpdate("paused", m.chat).catch(() => { });
     }
   } catch (error) {
-    logger.error("handler", `${error.message}`);
+    _ourinloggerjs.logger.error("handler", `${error.message}`);
     console.error("[Handler Stack]", error.stack);
 
     try {
-      const db = getDatabase();
+      const db = _ourindatabasejs.getDatabase.call(void 0, );
       if (db) {
         db.incrementStat("commandErrors");
         const errorLog = db.setting("errorLog") || [];
         errorLog.unshift({
           cmd: "unknown",
-          err: error.message?.substring(0, 200),
+          err: _optionalChain([error, 'access', _178 => _178.message, 'optionalAccess', _179 => _179.substring, 'call', _180 => _180(0, 200)]),
           at: Date.now(),
         });
         if (errorLog.length > 50) errorLog.splice(50);
         db.setting("errorLog", errorLog);
       }
-    } catch { }
+    } catch (e48) { }
 
     try {
-      const m = await serialize(sock, msg);
+      const m = await _ourinserializejs.serialize.call(void 0, sock, msg);
       if (m) {
         await m.reply(`Sepertinya ada kendala, coba hubungi owner`);
       }
-    } catch {
-      logger.error("Failed to send error message");
+    } catch (e49) {
+      _ourinloggerjs.logger.error("Failed to send error message");
     }
   }
 }
@@ -1869,21 +1882,21 @@ async function groupHandler(update, sock) {
       return;
     }
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
     let groupData = db.getGroup(groupJid);
     if (!groupData) {
       db.setGroup(groupJid, {
-        welcome: config.welcome?.defaultEnabled ?? true,
-        goodbye: config.goodbye?.defaultEnabled ?? true,
-        leave: config.goodbye?.defaultEnabled ?? true,
+        welcome: _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _181 => _181.welcome, 'optionalAccess', _182 => _182.defaultEnabled]), () => ( true)),
+        goodbye: _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _183 => _183.goodbye, 'optionalAccess', _184 => _184.defaultEnabled]), () => ( true)),
+        leave: _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _185 => _185.goodbye, 'optionalAccess', _186 => _186.defaultEnabled]), () => ( true)),
       });
       groupData = db.getGroup(groupJid);
     }
 
     let groupMeta;
     try {
-      const cached = global.groupMetadataCache?.get(groupJid);
+      const cached = _optionalChain([global, 'access', _187 => _187.groupMetadataCache, 'optionalAccess', _188 => _188.get, 'call', _189 => _189(groupJid)]);
       if (cached && Date.now() - (cached._ts || 0) < 30000) {
         groupMeta = cached;
       } else {
@@ -1894,22 +1907,22 @@ async function groupHandler(update, sock) {
         }
       }
 
-      if (groupMeta?.participants) {
-        cacheParticipantLids(groupMeta.participants);
+      if (_optionalChain([groupMeta, 'optionalAccess', _190 => _190.participants])) {
+        _ourinlidjs.cacheParticipantLids.call(void 0, groupMeta.participants);
       }
     } catch (e) {
       if (
-        e.message?.includes("forbidden") ||
-        e.message?.includes("401") ||
-        e.message?.includes("403")
+        _optionalChain([e, 'access', _191 => _191.message, 'optionalAccess', _192 => _192.includes, 'call', _193 => _193("forbidden")]) ||
+        _optionalChain([e, 'access', _194 => _194.message, 'optionalAccess', _195 => _195.includes, 'call', _196 => _196("401")]) ||
+        _optionalChain([e, 'access', _197 => _197.message, 'optionalAccess', _198 => _198.includes, 'call', _199 => _199("403")])
       ) {
         return;
       }
       if (
-        e.message?.includes("rate-overlimit") ||
-        e?.output?.statusCode === 429
+        _optionalChain([e, 'access', _200 => _200.message, 'optionalAccess', _201 => _201.includes, 'call', _202 => _202("rate-overlimit")]) ||
+        _optionalChain([e, 'optionalAccess', _203 => _203.output, 'optionalAccess', _204 => _204.statusCode]) === 429
       ) {
-        logger.warn("GroupHandler", "rate-limited, skipping event");
+        _ourinloggerjs.logger.warn("GroupHandler", "rate-limited, skipping event");
         return;
       }
       throw e;
@@ -1927,26 +1940,26 @@ async function groupHandler(update, sock) {
 
       if (!participantJid || typeof participantJid !== "string") continue;
 
-      if (isLid(participantJid) || isLidConverted(participantJid)) {
-        const found = groupMeta.participants?.find(
+      if (_ourinlidjs.isLid.call(void 0, participantJid) || _ourinlidjs.isLidConverted.call(void 0, participantJid)) {
+        const found = _optionalChain([groupMeta, 'access', _205 => _205.participants, 'optionalAccess', _206 => _206.find, 'call', _207 => _207(
           (p) =>
             p.id === participantJid ||
             p.lid === participantJid ||
             p.lid === participantJid.replace("@s.whatsapp.net", "@lid"),
-        );
+        )]);
         if (found) {
           participantJid =
             found.jid &&
               !found.jid.endsWith("@lid") &&
-              !isLidConverted(found.jid)
+              !_ourinlidjs.isLidConverted.call(void 0, found.jid)
               ? found.jid
               : found.id &&
                 !found.id.endsWith("@lid") &&
-                !isLidConverted(found.id)
+                !_ourinlidjs.isLidConverted.call(void 0, found.id)
                 ? found.id
-                : lidToJid(participantJid);
+                : _ourinlidjs.lidToJid.call(void 0, participantJid);
         } else {
-          participantJid = lidToJid(participantJid);
+          participantJid = _ourinlidjs.lidToJid.call(void 0, participantJid);
         }
       }
 
@@ -1960,20 +1973,20 @@ async function groupHandler(update, sock) {
         await sendGoodbyeMessage(sock, groupJid, participant, groupMeta);
       }
 
-      const saluranId = config.saluran?.id || "120363400911374213@newsletter";
+      const saluranId = _optionalChain([_configjs2.default, 'access', _208 => _208.saluran, 'optionalAccess', _209 => _209.id]) || "120363400911374213@newsletter";
       const saluranName =
-        config.saluran?.name || config.bot?.name || "Ourin-AI";
+        _optionalChain([_configjs2.default, 'access', _210 => _210.saluran, 'optionalAccess', _211 => _211.name]) || _optionalChain([_configjs2.default, 'access', _212 => _212.bot, 'optionalAccess', _213 => _213.name]) || "Ourin-AI";
 
       let groupPpUrl = null;
       try {
         groupPpUrl = await sock.profilePictureUrl(groupJid, "image");
-      } catch { }
+      } catch (e50) { }
 
       const rankActions = {
         promote: {
           notifKey: "notifPromote",
           imgKey: "_promoteImg",
-          imgPath: config.assets["ourin-promote"],
+          imgPath: _configjs2.default.assets["ourin-promote"],
           emoji: "🎉",
           label: "PROMOTE",
           text: (p, a) =>
@@ -1982,7 +1995,7 @@ async function groupHandler(update, sock) {
         demote: {
           notifKey: "notifDemote",
           imgKey: "_demoteImg",
-          imgPath: config.assets["ourin-demote"],
+          imgPath: _configjs2.default.assets["ourin-demote"],
           emoji: "📉",
           label: "DEMOTE",
           text: (p, a) =>
@@ -1995,14 +2008,14 @@ async function groupHandler(update, sock) {
         const author = update.author || null;
         if (!groupHandler[rankCfg.imgKey]) {
           try {
-            groupHandler[rankCfg.imgKey] = fs.readFileSync(rankCfg.imgPath);
-          } catch {
+            groupHandler[rankCfg.imgKey] = _fs2.default.readFileSync(rankCfg.imgPath);
+          } catch (e51) {
             groupHandler[rankCfg.imgKey] = null;
           }
         }
         if (groupHandler[rankCfg.imgKey]) {
           const pNum = participant.split("@")[0];
-          const aNum = author?.split("@")[0] || "Unknown";
+          const aNum = _optionalChain([author, 'optionalAccess', _214 => _214.split, 'call', _215 => _215("@"), 'access', _216 => _216[0]]) || "Unknown";
           const mentions = author ? [participant, author] : [participant];
 
           const fakeQuoted = {
@@ -2018,7 +2031,7 @@ async function groupHandler(update, sock) {
             }
           };
 
-          const media4 = await prepareWAMessageMedia({ image: groupHandler[rankCfg.imgKey] }, { upload: sock.waUploadToServer });
+          const media4 = await _ourin.prepareWAMessageMedia.call(void 0, { image: groupHandler[rankCfg.imgKey] }, { upload: sock.waUploadToServer });
 
           const promoteButtons = [
             {
@@ -2048,21 +2061,21 @@ async function groupHandler(update, sock) {
             }
           ];
 
-          const msg4 = generateWAMessageFromContent(groupJid, {
+          const msg4 = _ourin.generateWAMessageFromContent.call(void 0, groupJid, {
             viewOnceMessage: {
               message: {
                 messageContextInfo: {},
                 interactiveMessage: {
                   header: { title: "", subtitle: "", hasMediaAttachment: true, imageMessage: media4.imageMessage },
-                  footer: { text: config.bot?.name || "Ourin-AI" },
+                  footer: { text: _optionalChain([_configjs2.default, 'access', _217 => _217.bot, 'optionalAccess', _218 => _218.name]) || "Ourin-AI" },
                   body: { text: rankCfg.text(pNum, aNum) },
                   contextInfo: {
                     mentionedJid: mentions,
                     isForwarded: true,
                     forwardingScore: 9999,
                     forwardedNewsletterMessageInfo: {
-                      newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                      newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                      newsletterJid: _optionalChain([_configjs2.default, 'access', _219 => _219.saluran, 'optionalAccess', _220 => _220.id]) || "120363400911374213@newsletter",
+                      newsletterName: _optionalChain([_configjs2.default, 'access', _221 => _221.saluran, 'optionalAccess', _222 => _222.name]) || _optionalChain([_configjs2.default, 'access', _223 => _223.bot, 'optionalAccess', _224 => _224.name]) || "Ourin-AI",
                       serverMessageId: 127,
                     },
                   },
@@ -2093,18 +2106,18 @@ async function groupHandler(update, sock) {
 }
 
 async function messageUpdateHandler(updates, sock) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   for (const update of updates) {
     try {
-      await handleAntiRemove(update, sock, db);
+      await _ouringroupprotectionjs.handleAntiRemove.call(void 0, update, sock, db);
     } catch (error) {
       continue;
     }
 
     try {
-      const editedMsg = update.update?.message?.editedMessage?.message;
-      const regularMsg = update.update?.message;
+      const editedMsg = _optionalChain([update, 'access', _225 => _225.update, 'optionalAccess', _226 => _226.message, 'optionalAccess', _227 => _227.editedMessage, 'optionalAccess', _228 => _228.message]);
+      const regularMsg = _optionalChain([update, 'access', _229 => _229.update, 'optionalAccess', _230 => _230.message]);
 
       const resolvedMessage =
         editedMsg ||
@@ -2166,17 +2179,17 @@ async function groupSettingsHandler(update, sock) {
     let groupPpUrl = null;
     try {
       const meta = await sock.groupMetadata(groupId);
-      groupName = meta?.subject || groupId;
-    } catch { }
+      groupName = _optionalChain([meta, 'optionalAccess', _231 => _231.subject]) || groupId;
+    } catch (e52) { }
     try {
       groupPpUrl = await sock.profilePictureUrl(groupId, "image");
-    } catch { }
+    } catch (e53) { }
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const groupData = db.getGroup(groupId) || {};
 
     const zannContext = {
-      contextInfo: saluranCtx(),
+      contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
     };
 
     if (update.announce !== undefined) {
@@ -2242,13 +2255,22 @@ async function groupSettingsHandler(update, sock) {
   }
 }
 
-export {
-  messageHandler,
-  groupHandler,
-  messageUpdateHandler,
-  groupSettingsHandler,
-  checkPermission,
-  checkMode,
-  isSpamming,
-  handleAntiRemoveFromUpsert,
-};
+
+
+
+
+
+
+
+
+
+exports.messageHandler = messageHandler; exports.groupHandler = groupHandler; exports.messageUpdateHandler = messageUpdateHandler; exports.groupSettingsHandler = groupSettingsHandler; exports.checkPermission = _ourinmiddlewarejs.checkPermission; exports.checkMode = _ourinmiddlewarejs.checkMode; exports.isSpamming = isSpamming; exports.handleAntiRemoveFromUpsert = _ouringroupprotectionjs.handleAntiRemoveFromUpsert;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

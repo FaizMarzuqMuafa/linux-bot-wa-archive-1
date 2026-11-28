@@ -1,5 +1,5 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "gag2",
@@ -17,7 +17,7 @@ const API = "https://api.rifkyshre.biz.id";
 const ROUTE = "/scrape/gag2-stock";
 
 async function gag2Fetch() {
-  const res = await axios.get(`${API}${ROUTE}`, {
+  const res = await _axios2.default.get(`${API}${ROUTE}`, {
     timeout: 30000,
     validateStatus: () => true,
     headers: {
@@ -26,10 +26,10 @@ async function gag2Fetch() {
       Referer: "https://code.rifkyshre.biz.id/",
     },
   });
-  if (!res.data?.status) {
+  if (!_optionalChain([res, 'access', _ => _.data, 'optionalAccess', _2 => _2.status])) {
     return {
       ok: false,
-      error: res.data?.error ?? `HTTP ${res.status}`,
+      error: _nullishCoalesce(_optionalChain([res, 'access', _3 => _3.data, 'optionalAccess', _4 => _4.error]), () => ( `HTTP ${res.status}`)),
     };
   }
   return { ok: true, data: res.data.data };
@@ -53,24 +53,24 @@ function formatStock(d) {
   lines.push(`- 📊 Status     : *${d.status} (${d.staleness})*`);
   lines.push(`- 💾 Cache      : *${d.cache.servedFromCache ? "HIT" : "MISS"} (age ${d.cache.ageSec}s/${d.cache.ttlSec}s)*`);
   lines.push("");
-  if (d.weather?.active) {
+  if (_optionalChain([d, 'access', _5 => _5.weather, 'optionalAccess', _6 => _6.active])) {
     lines.push(`- ⛅ *WEATHER: ${d.weather.type.toUpperCase()}*`);
     if (Array.isArray(d.weather.effects)) {
       for (const eff of d.weather.effects) lines.push(`   - ✨ ${eff}`);
     }
     lines.push("");
   }
-  if (d.seeds?.length) {
+  if (_optionalChain([d, 'access', _7 => _7.seeds, 'optionalAccess', _8 => _8.length])) {
     lines.push(`- 🌱 *SEEDS (${d.seeds.length}):*`);
     for (const s of d.seeds) lines.push(`   - ${s.name} × ${s.quantity}`);
     lines.push("");
   }
-  if (d.gear?.length) {
+  if (_optionalChain([d, 'access', _9 => _9.gear, 'optionalAccess', _10 => _10.length])) {
     lines.push(`- ⚙️ *GEAR (${d.gear.length}):*`);
     for (const g of d.gear) lines.push(`   - ${g.name} × ${g.quantity}`);
     lines.push("");
   }
-  if (d.crates?.length) {
+  if (_optionalChain([d, 'access', _11 => _11.crates, 'optionalAccess', _12 => _12.length])) {
     lines.push(`- 📦 *CRATES (${d.crates.length}):*`);
     for (const c of d.crates) lines.push(`   - ${c.name} × ${c.quantity}`);
   }
@@ -96,7 +96,7 @@ async function modeWatch(watchItems, m, sock) {
       continue;
     }
     const d = r.data;
-    const allItems = [...(d.seeds ?? []), ...(d.gear ?? []), ...(d.crates ?? [])];
+    const allItems = [...(_nullishCoalesce(d.seeds, () => ( []))), ...(_nullishCoalesce(d.gear, () => ( []))), ...(_nullishCoalesce(d.crates, () => ( [])))];
     const hits = allItems.filter((item) =>
       wants.some((w) => item.name.toLowerCase().includes(w)),
     );
@@ -120,7 +120,7 @@ async function modeWatch(watchItems, m, sock) {
 async function handler(m, { sock, args }) {
   m.react("🕕");
   try {
-    const isWatch = args[0]?.toLowerCase() === "watch";
+    const isWatch = _optionalChain([args, 'access', _13 => _13[0], 'optionalAccess', _14 => _14.toLowerCase, 'call', _15 => _15()]) === "watch";
     if (isWatch) {
       const items = args.slice(1);
       if (items.length === 0) {
@@ -135,8 +135,13 @@ async function handler(m, { sock, args }) {
   } catch (err) {
     console.error("[Gag2]", err.message);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

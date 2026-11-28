@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "delsewa",
   alias: ["sewadel", "hapussewa", "removesewa"],
@@ -18,19 +18,19 @@ const pluginConfig = {
 
 async function resolveGroupId(sock, input) {
   if (input.includes("chat.whatsapp.com/")) {
-    const inviteCode = input.split("chat.whatsapp.com/")[1]?.split(/[\s?]/)[0];
+    const inviteCode = _optionalChain([input, 'access', _ => _.split, 'call', _2 => _2("chat.whatsapp.com/"), 'access', _3 => _3[1], 'optionalAccess', _4 => _4.split, 'call', _5 => _5(/[\s?]/), 'access', _6 => _6[0]]);
     try {
       const metadata = await sock.groupGetInviteInfo(inviteCode);
-      if (metadata?.id) return { id: metadata.id, name: metadata.subject };
-    } catch {}
+      if (_optionalChain([metadata, 'optionalAccess', _7 => _7.id])) return { id: metadata.id, name: metadata.subject };
+    } catch (e) {}
     return null;
   }
   return { id: input.includes("@g.us") ? input : input + "@g.us", name: null };
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
-  const input = m.text?.trim();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const input = _optionalChain([m, 'access', _8 => _8.text, 'optionalAccess', _9 => _9.trim, 'call', _10 => _10()]);
 
   if (!db.db.data.sewa) {
     db.db.data.sewa = { enabled: false, groups: {} };
@@ -86,13 +86,18 @@ async function handler(m, { sock }) {
         `⛔ Grup ini telah dihapus dari whitelist sewa.\nBot akan meninggalkan grup.\n\nHubungi owner untuk sewa ulang.`,
         null,
         {
-          contextInfo: saluranCtx(),
+          contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
         },
       );
       await new Promise((r) => setTimeout(r, 2000));
       await sock.groupLeave(groupId);
-    } catch {}
+    } catch (e2) {}
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

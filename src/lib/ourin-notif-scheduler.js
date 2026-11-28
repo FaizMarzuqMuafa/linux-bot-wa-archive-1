@@ -1,6 +1,6 @@
-import { getDatabase } from './ourin-database.js'
-import { logger } from './ourin-logger.js'
-import { CronJob } from 'cron'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('./ourin-database.js');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _cron = require('cron');
 
 const TZ = 'Asia/Jakarta'
 
@@ -50,7 +50,7 @@ function buildCronJobs() {
     clearNotifCronJobs()
     if (!sock) return
 
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const makanData = db.setting('notifMakan') || {}
     const tidurData = db.setting('notifTidur') || {}
     const todayStr = new Date(new Date().toLocaleString('en-US', { timeZone: TZ })).toISOString().slice(0, 10)
@@ -62,7 +62,7 @@ function buildCronJobs() {
             const cronKey = `makan_${key}_${jam}`
             if (notifCronJobs.has(cronKey)) continue
 
-            const job = new CronJob(`${m} ${h} * * *`, async () => {
+            const job = new (0, _cron.CronJob)(`${m} ${h} * * *`, async () => {
                 await processEntry(entry, jam, 'makan', key, db, todayStr)
             }, null, true, TZ)
 
@@ -77,7 +77,7 @@ function buildCronJobs() {
             const cronKey = `tidur_${key}_${jam}`
             if (notifCronJobs.has(cronKey)) continue
 
-            const job = new CronJob(`${m} ${h} * * *`, async () => {
+            const job = new (0, _cron.CronJob)(`${m} ${h} * * *`, async () => {
                 await processEntry(entry, jam, 'tidur', key, db, todayStr)
             }, null, true, TZ)
 
@@ -85,7 +85,7 @@ function buildCronJobs() {
         }
     }
 
-    logger.info('NotifScheduler', `Ada ${notifCronJobs.size} alarm notifikasi yang lagi jalan nih (${TZ})`)
+    _ourinloggerjs.logger.info('NotifScheduler', `Ada ${notifCronJobs.size} alarm notifikasi yang lagi jalan nih (${TZ})`)
 }
 
 async function processEntry(entry, jam, type, key, db, dateStr) {
@@ -107,7 +107,7 @@ async function processEntry(entry, jam, type, key, db, dateStr) {
                 const meta = await sock.groupMetadata(entry.chatJid)
                 const participants = (meta.participants || []).map(p => p.id)
                 mentions = [...new Set([entry.sender, ...participants])]
-            } catch {}
+            } catch (e) {}
         }
 
         await sock.sendMessage(entry.chatJid, { text, mentions })
@@ -121,11 +121,11 @@ async function processEntry(entry, jam, type, key, db, dateStr) {
         db.setting(settingKey, allData)
 
         cleanOldSentKeys(lastSent)
-        logger.info('NotifScheduler', `Sukses ngirim alarm ${type} ke ${entry.chatJid} (${jam})`)
+        _ourinloggerjs.logger.info('NotifScheduler', `Sukses ngirim alarm ${type} ke ${entry.chatJid} (${jam})`)
 
         await new Promise(r => setTimeout(r, 300))
     } catch (err) {
-        logger.error('NotifScheduler', `Gagal ngirim alarm ${type} ke ${entry.chatJid}: ${err.message}`)
+        _ourinloggerjs.logger.error('NotifScheduler', `Gagal ngirim alarm ${type} ke ${entry.chatJid}: ${err.message}`)
     }
 }
 
@@ -142,15 +142,15 @@ function getNotifKey(sender, chatJid) {
 }
 
 function setNotifMakan(sender, chatJid, jadwal, menu) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const data = db.setting('notifMakan') || {}
     const key = getNotifKey(sender, chatJid)
     data[key] = {
         sender, chatJid, jadwal,
         menu: menu || '',
         enabled: true,
-        lastSent: data[key]?.lastSent || {},
-        createdAt: data[key]?.createdAt || Date.now()
+        lastSent: _optionalChain([data, 'access', _ => _[key], 'optionalAccess', _2 => _2.lastSent]) || {},
+        createdAt: _optionalChain([data, 'access', _3 => _3[key], 'optionalAccess', _4 => _4.createdAt]) || Date.now()
     }
     db.setting('notifMakan', data)
     buildCronJobs()
@@ -158,14 +158,14 @@ function setNotifMakan(sender, chatJid, jadwal, menu) {
 }
 
 function setNotifTidur(sender, chatJid, jadwal) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const data = db.setting('notifTidur') || {}
     const key = getNotifKey(sender, chatJid)
     data[key] = {
         sender, chatJid, jadwal,
         enabled: true,
-        lastSent: data[key]?.lastSent || {},
-        createdAt: data[key]?.createdAt || Date.now()
+        lastSent: _optionalChain([data, 'access', _5 => _5[key], 'optionalAccess', _6 => _6.lastSent]) || {},
+        createdAt: _optionalChain([data, 'access', _7 => _7[key], 'optionalAccess', _8 => _8.createdAt]) || Date.now()
     }
     db.setting('notifTidur', data)
     buildCronJobs()
@@ -173,7 +173,7 @@ function setNotifTidur(sender, chatJid, jadwal) {
 }
 
 function toggleNotif(type, sender, chatJid, enabled) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const settingKey = type === 'makan' ? 'notifMakan' : 'notifTidur'
     const data = db.setting(settingKey) || {}
     const key = getNotifKey(sender, chatJid)
@@ -185,14 +185,14 @@ function toggleNotif(type, sender, chatJid, enabled) {
 }
 
 function getNotif(type, sender, chatJid) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const settingKey = type === 'makan' ? 'notifMakan' : 'notifTidur'
     const data = db.setting(settingKey) || {}
     return data[getNotifKey(sender, chatJid)] || null
 }
 
 function deleteNotif(type, sender, chatJid) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const settingKey = type === 'makan' ? 'notifMakan' : 'notifTidur'
     const data = db.setting(settingKey) || {}
     const key = getNotifKey(sender, chatJid)
@@ -221,12 +221,12 @@ function initNotifScheduler(socketInstance) {
     sock = socketInstance
 
     if (refreshJob) refreshJob.stop()
-    refreshJob = new CronJob('1 0 * * *', () => {
+    refreshJob = new (0, _cron.CronJob)('1 0 * * *', () => {
         buildCronJobs()
     }, null, true, TZ)
 
     buildCronJobs()
-    logger.info('NotifScheduler', 'Sistem alarm makan & tidur otomatis udah jalan mantap')
+    _ourinloggerjs.logger.info('NotifScheduler', 'Sistem alarm makan & tidur otomatis udah jalan mantap')
 }
 
 function stopNotifScheduler() {
@@ -235,11 +235,20 @@ function stopNotifScheduler() {
         refreshJob.stop()
         refreshJob = null
     }
-    logger.info('NotifScheduler', 'Sistem alarm udah dimatiin')
+    _ourinloggerjs.logger.info('NotifScheduler', 'Sistem alarm udah dimatiin')
 }
 
-export {
-    initNotifScheduler, stopNotifScheduler,
-    setNotifMakan, setNotifTidur,
-    toggleNotif, getNotif, deleteNotif, parseJadwal
+
+
+
+
+exports.initNotifScheduler = initNotifScheduler; exports.stopNotifScheduler = stopNotifScheduler; exports.setNotifMakan = setNotifMakan; exports.setNotifTidur = setNotifTidur; exports.toggleNotif = toggleNotif; exports.getNotif = getNotif; exports.deleteNotif = deleteNotif; exports.parseJadwal = parseJadwal;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

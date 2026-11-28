@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
   name: "antimedia",
   alias: ["am", "nomedia"],
@@ -22,7 +22,7 @@ function gpMsg(key, replacements = {}) {
   const defaults = {
     antimedia: "⚠ *AntiMedia* — Media dari @%user% dihapus.",
   };
-  let text = config.groupProtection?.[key] || defaults[key] || "";
+  let text = _optionalChain([_configjs2.default, 'access', _ => _.groupProtection, 'optionalAccess', _2 => _2[key]]) || defaults[key] || "";
   for (const [k, v] of Object.entries(replacements)) {
     text = text.replace(new RegExp(`%${k}%`, "g"), v);
   }
@@ -42,7 +42,7 @@ async function checkAntimedia(m, sock, db) {
 
   try {
     await sock.sendMessage(m.chat, { delete: m.key });
-  } catch {}
+  } catch (e) {}
 
   await sock.sendMessage(m.chat, {
     text: gpMsg("antimedia", { user: m.sender.split("@")[0] }),
@@ -53,8 +53,8 @@ async function checkAntimedia(m, sock, db) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
-  const action = (m.args || [])[0]?.toLowerCase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const action = _optionalChain([(m.args || []), 'access', _3 => _3[0], 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]);
   const groupData = db.getGroup(m.chat) || {};
 
   if (!action) {
@@ -82,4 +82,9 @@ async function handler(m, { sock }) {
   await m.reply(`❌ Gunakan \`.antimedia on\` atau \`.antimedia off\``);
 }
 
-export { pluginConfig as config, handler, checkAntimedia };
+exports.config = pluginConfig; exports.handler = handler; exports.checkAntimedia = checkAntimedia;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

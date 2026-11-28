@@ -1,5 +1,5 @@
-import { getPlugin } from "../../src/lib/ourin-plugins.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const config = {
   name: "howmuchenergy",
@@ -33,14 +33,14 @@ async function handler(m, { sock }) {
 
   await m.react("🕕");
   
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const overrides = db.setting("capenergi") || {};
   
   let responseText = `🔋 *DETAIL ENERGI FITUR*\n\n`;
   
   for (const cmd of m.args) {
     const targetCommand = cmd.toLowerCase();
-    const plugin = getPlugin(targetCommand);
+    const plugin = _ourinpluginsjs.getPlugin.call(void 0, targetCommand);
     
     if (!plugin) {
       responseText += `❌ *${targetCommand}* : Tidak ditemukan!\n\n`;
@@ -58,4 +58,9 @@ async function handler(m, { sock }) {
   return m.reply(responseText.trim());
 }
 
-export { config, handler };
+exports.config = config; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

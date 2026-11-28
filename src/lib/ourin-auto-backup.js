@@ -1,13 +1,13 @@
-import fs from "fs";
-import path from "path";
-import archiver from "archiver";
-import { CronJob } from "cron";
-import config from "../../config.js";
-import { getDatabase } from "./ourin-database.js";
-import * as timeHelper from "./ourin-time.js";
-import { logger } from "./ourin-logger.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _archiver = require('archiver'); var _archiver2 = _interopRequireDefault(_archiver);
+var _cron = require('cron');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('./ourin-database.js');
+var _ourintimejs = require('./ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _ourinloggerjs = require('./ourin-logger.js');
 
-const BACKUP_STATE_FILE = path.join(
+const BACKUP_STATE_FILE = _path2.default.join(
   process.cwd(),
   "database",
   "autobackup.json",
@@ -94,18 +94,18 @@ const EXCLUDE_FILES = new Set([
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function shouldExclude(filePath) {
-  const relativePath = path.relative(process.cwd(), filePath);
-  const parts = relativePath.split(path.sep);
+  const relativePath = _path2.default.relative(process.cwd(), filePath);
+  const parts = relativePath.split(_path2.default.sep);
   for (const part of parts) {
     if (EXCLUDE_DIRS.has(part)) return true;
   }
-  const fileName = path.basename(filePath);
+  const fileName = _path2.default.basename(filePath);
   if (EXCLUDE_FILES.has(fileName)) return true;
-  const ext = path.extname(fileName).toLowerCase();
+  const ext = _path2.default.extname(fileName).toLowerCase();
   if (EXCLUDE_EXTENSIONS.has(ext)) {
     const isAsset =
-      relativePath.startsWith("assets" + path.sep) ||
-      relativePath.startsWith("database" + path.sep);
+      relativePath.startsWith("assets" + _path2.default.sep) ||
+      relativePath.startsWith("database" + _path2.default.sep);
     if (!isAsset) return true;
   }
   if (fileName.endsWith(".tar.gz")) return true;
@@ -114,10 +114,10 @@ function shouldExclude(filePath) {
 
 function loadBackupState() {
   try {
-    if (fs.existsSync(BACKUP_STATE_FILE)) {
-      return JSON.parse(fs.readFileSync(BACKUP_STATE_FILE, "utf8"));
+    if (_fs2.default.existsSync(BACKUP_STATE_FILE)) {
+      return JSON.parse(_fs2.default.readFileSync(BACKUP_STATE_FILE, "utf8"));
     }
-  } catch {}
+  } catch (e2) {}
   return {
     enabled: false,
     intervalMs: 3600000,
@@ -129,11 +129,11 @@ function loadBackupState() {
 
 function saveBackupState(state) {
   try {
-    const dir = path.dirname(BACKUP_STATE_FILE);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(BACKUP_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
+    const dir = _path2.default.dirname(BACKUP_STATE_FILE);
+    if (!_fs2.default.existsSync(dir)) _fs2.default.mkdirSync(dir, { recursive: true });
+    _fs2.default.writeFileSync(BACKUP_STATE_FILE, JSON.stringify(state, null, 2), "utf8");
   } catch (e) {
-    logger.error("AutoBackup", `Save state failed: ${e.message}`);
+    _ourinloggerjs.logger.error("AutoBackup", `Save state failed: ${e.message}`);
   }
 }
 
@@ -186,12 +186,12 @@ async function createBackup() {
       .toISOString()
       .replace(/[:.]/g, "-")
       .slice(0, 19);
-    const tmpDir = path.join(process.cwd(), "tmp");
-    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
-    const backupPath = path.join(tmpDir, `backup_${timestamp}.zip`);
+    const tmpDir = _path2.default.join(process.cwd(), "tmp");
+    if (!_fs2.default.existsSync(tmpDir)) _fs2.default.mkdirSync(tmpDir, { recursive: true });
+    const backupPath = _path2.default.join(tmpDir, `backup_${timestamp}.zip`);
 
-    const output = fs.createWriteStream(backupPath);
-    const archive = archiver("zip", { zlib: { level: 9 } });
+    const output = _fs2.default.createWriteStream(backupPath);
+    const archive = _archiver2.default.call(void 0, "zip", { zlib: { level: 9 } });
     let fileCount = 0;
 
     output.on("close", () => {
@@ -209,24 +209,24 @@ async function createBackup() {
 
     async function addDirectory(dirPath) {
       try {
-        const entries = await fs.promises.readdir(dirPath, { withFileTypes: true });
+        const entries = await _fs2.default.promises.readdir(dirPath, { withFileTypes: true });
         for (const entry of entries) {
-          const fullPath = path.join(dirPath, entry.name);
+          const fullPath = _path2.default.join(dirPath, entry.name);
           if (shouldExclude(fullPath)) continue;
           if (entry.isDirectory()) {
             await addDirectory(fullPath);
           } else if (entry.isFile()) {
             try {
-              const stat = await fs.promises.stat(fullPath);
+              const stat = await _fs2.default.promises.stat(fullPath);
               if (stat.size < MAX_FILE_SIZE) {
-                const relativePath = path.relative(rootDir, fullPath);
+                const relativePath = _path2.default.relative(rootDir, fullPath);
                 archive.file(fullPath, { name: relativePath });
                 fileCount++;
               }
-            } catch {}
+            } catch (e3) {}
           }
         }
-      } catch {}
+      } catch (e4) {}
     }
 
     addDirectory(rootDir).then(() => {
@@ -237,19 +237,19 @@ async function createBackup() {
 
 async function sendBackupToOwner(backupInfo) {
   if (!sockInstance) {
-    logger.error("AutoBackup", "Socket not initialized");
+    _ourinloggerjs.logger.error("AutoBackup", "Socket not initialized");
     return false;
   }
 
-  const ownerNumbers = config.owner?.number || [];
+  const ownerNumbers = _optionalChain([_configjs2.default, 'access', _ => _.owner, 'optionalAccess', _2 => _2.number]) || [];
   if (ownerNumbers.length === 0) {
-    logger.error("AutoBackup", "No owner number configured");
+    _ourinloggerjs.logger.error("AutoBackup", "No owner number configured");
     return false;
   }
 
   const ownerNumber = String(ownerNumbers[0]).replace(/[^0-9]/g, "");
   if (!ownerNumber) {
-    logger.error("AutoBackup", "Invalid owner number");
+    _ourinloggerjs.logger.error("AutoBackup", "Invalid owner number");
     return false;
   }
 
@@ -268,12 +268,12 @@ async function sendBackupToOwner(backupInfo) {
       `┃ ⏱️ Interval: ${formatInterval(state.intervalMs)}\n` +
       `┃ #️⃣ Backup ke-${state.backupCount + 1}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
-      `> ${config.bot?.name || "Ourin-AI"} Auto Backup System`;
+      `> ${_optionalChain([_configjs2.default, 'access', _3 => _3.bot, 'optionalAccess', _4 => _4.name]) || "Ourin-AI"} Auto Backup System`;
 
     await sockInstance.sendMessage(ownerJid, {
       document: { url: backupInfo.path },
       mimetype: "application/zip",
-      fileName: path.basename(backupInfo.path),
+      fileName: _path2.default.basename(backupInfo.path),
       caption,
     });
 
@@ -282,24 +282,24 @@ async function sendBackupToOwner(backupInfo) {
     saveBackupState(state);
 
     try {
-      await fs.promises.unlink(backupInfo.path);
-    } catch {}
+      await _fs2.default.promises.unlink(backupInfo.path);
+    } catch (e5) {}
 
-    logger.success("AutoBackup", `Backup sent to owner (${sizeInMB} MB)`);
+    _ourinloggerjs.logger.success("AutoBackup", `Backup sent to owner (${sizeInMB} MB)`);
     return true;
   } catch (error) {
-    logger.error("AutoBackup", `Send failed: ${error.message}`);
+    _ourinloggerjs.logger.error("AutoBackup", `Send failed: ${error.message}`);
     return false;
   }
 }
 
 async function doBackup() {
   try {
-    logger.info("AutoBackup", "Starting backup...");
+    _ourinloggerjs.logger.info("AutoBackup", "Starting backup...");
     const backupInfo = await createBackup();
     await sendBackupToOwner(backupInfo);
   } catch (error) {
-    logger.error("AutoBackup", `Backup failed: ${error.message}`);
+    _ourinloggerjs.logger.error("AutoBackup", `Backup failed: ${error.message}`);
   }
 }
 
@@ -308,15 +308,15 @@ function startAutoBackup(sock) {
   const state = loadBackupState();
 
   if (!state.enabled) {
-    logger.info("AutoBackup", "Auto backup is disabled");
+    _ourinloggerjs.logger.info("AutoBackup", "Auto backup is disabled");
     return;
   }
 
   stopAutoBackup();
 
   const cronExp = intervalToCron(state.intervalMs);
-  activeCronJob = new CronJob(cronExp, doBackup, null, true, "Asia/Jakarta");
-  logger.info(
+  activeCronJob = new (0, _cron.CronJob)(cronExp, doBackup, null, true, "Asia/Jakarta");
+  _ourinloggerjs.logger.info(
     "AutoBackup",
     `Started with interval: ${formatInterval(state.intervalMs)} (cron: ${cronExp})`,
   );
@@ -326,7 +326,7 @@ function stopAutoBackup() {
   if (activeCronJob) {
     activeCronJob.stop();
     activeCronJob = null;
-    logger.info("AutoBackup", "Stopped");
+    _ourinloggerjs.logger.info("AutoBackup", "Stopped");
   }
 }
 
@@ -387,15 +387,24 @@ function initAutoBackup(sock) {
   startAutoBackup(sock);
 }
 
-export {
-  initAutoBackup,
-  startAutoBackup,
-  stopAutoBackup,
-  enableAutoBackup,
-  disableAutoBackup,
-  getBackupStatus,
-  triggerManualBackup,
-  createBackup,
-  parseInterval,
-  formatInterval,
-};
+
+
+
+
+
+
+
+
+
+
+
+exports.initAutoBackup = initAutoBackup; exports.startAutoBackup = startAutoBackup; exports.stopAutoBackup = stopAutoBackup; exports.enableAutoBackup = enableAutoBackup; exports.disableAutoBackup = disableAutoBackup; exports.getBackupStatus = getBackupStatus; exports.triggerManualBackup = triggerManualBackup; exports.createBackup = createBackup; exports.parseInterval = parseInterval; exports.formatInterval = formatInterval;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

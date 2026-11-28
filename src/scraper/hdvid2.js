@@ -1,10 +1,10 @@
-import axios from "axios";
-import FormData from "form-data";
-import crypto from "node:crypto";
-import fs from "node:fs";
-import fsp from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
+var _nodefs = require('node:fs'); var _nodefs2 = _interopRequireDefault(_nodefs);
+var _promises = require('node:fs/promises'); var _promises2 = _interopRequireDefault(_promises);
+var _nodeos = require('node:os'); var _nodeos2 = _interopRequireDefault(_nodeos);
+var _nodepath = require('node:path'); var _nodepath2 = _interopRequireDefault(_nodepath);
 
 const API = "https://api.unwatermark.ai";
 const WEB = "https://unblurimage.ai";
@@ -20,14 +20,14 @@ function randomProductSerial() {
   let out = "";
 
   for (let i = 0; i < 6; i++) {
-    out += chars[crypto.randomInt(chars.length)];
+    out += chars[_nodecrypto2.default.randomInt(chars.length)];
   }
 
   return out;
 }
 
 function extToMime(file) {
-  const ext = path.extname(file).toLowerCase();
+  const ext = _nodepath2.default.extname(file).toLowerCase();
 
   if (ext === ".mp4") return "video/mp4";
   if (ext === ".mov") return "video/quicktime";
@@ -45,7 +45,7 @@ function baseHeaders(extra = {}) {
     "user-agent": UA,
     "product-code": "067003",
     "product-serial": randomProductSerial(),
-    "x-request-id": crypto.randomUUID(),
+    "x-request-id": _nodecrypto2.default.randomUUID(),
     "sec-ch-ua-platform": '"Android"',
     "sec-ch-ua":
       '"Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"',
@@ -55,13 +55,13 @@ function baseHeaders(extra = {}) {
 }
 
 async function postForm(endpoint, fields) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
 
   for (const [key, value] of Object.entries(fields)) {
     form.append(key, value);
   }
 
-  const res = await axios.post(`${API}${endpoint}`, form, {
+  const res = await _axios2.default.post(`${API}${endpoint}`, form, {
     headers: baseHeaders(form.getHeaders()),
     validateStatus: () => true,
   });
@@ -73,7 +73,7 @@ async function postForm(endpoint, fields) {
 }
 
 async function getJson(endpoint) {
-  const res = await axios.get(`${API}${endpoint}`, {
+  const res = await _axios2.default.get(`${API}${endpoint}`, {
     headers: baseHeaders({
       "content-type": "application/json; charset=UTF-8",
     }),
@@ -87,10 +87,10 @@ async function getJson(endpoint) {
 }
 
 async function putFileToSignedUrl(uploadUrl, filePath) {
-  const stat = await fsp.stat(filePath);
+  const stat = await _promises2.default.stat(filePath);
   const mime = extToMime(filePath);
 
-  const res = await axios.put(uploadUrl, fs.createReadStream(filePath), {
+  const res = await _axios2.default.put(uploadUrl, _nodefs2.default.createReadStream(filePath), {
     headers: {
       "content-type": mime,
       "content-length": stat.size,
@@ -115,13 +115,13 @@ function sleep(ms) {
 }
 
 async function createUploadUrl(filePath) {
-  const videoFileName = path.basename(filePath);
+  const videoFileName = _nodepath2.default.basename(filePath);
 
   const result = await postForm("/api/web/common/upload/video", {
     video_file_name: videoFileName,
   });
 
-  if (result.status >= 400 || result.data?.code !== 100000) {
+  if (result.status >= 400 || _optionalChain([result, 'access', _ => _.data, 'optionalAccess', _2 => _2.code]) !== 100000) {
     throw new Error(`Gagal ambil upload url: ${JSON.stringify(result.data)}`);
   }
 
@@ -138,7 +138,7 @@ async function createJob(originalVideoUrl) {
     },
   );
 
-  if (result.status >= 400 || !result.data?.result?.job_id) {
+  if (result.status >= 400 || !_optionalChain([result, 'access', _3 => _3.data, 'optionalAccess', _4 => _4.result, 'optionalAccess', _5 => _5.job_id])) {
     throw new Error(`Gagal create job: ${JSON.stringify(result.data)}`);
   }
 
@@ -158,8 +158,8 @@ async function waitJob(jobId, maxTry = 80, delayMs = 5000) {
     const result = await getJob(jobId);
     last = result.data;
 
-    const status = result.data?.result?.status;
-    const outputUrl = result.data?.result?.output_url;
+    const status = _optionalChain([result, 'access', _6 => _6.data, 'optionalAccess', _7 => _7.result, 'optionalAccess', _8 => _8.status]);
+    const outputUrl = _optionalChain([result, 'access', _9 => _9.data, 'optionalAccess', _10 => _10.result, 'optionalAccess', _11 => _11.output_url]);
 
     if (Array.isArray(outputUrl) && outputUrl.length > 0) {
       return result.data;
@@ -178,17 +178,17 @@ async function waitJob(jobId, maxTry = 80, delayMs = 5000) {
 async function videoEnhancer(video, { filename } = {}) {
   if (!video) throw new Error("video is required");
 
-  const safeName = filename || `hdvid2-${crypto.randomUUID()}.mp4`;
+  const safeName = filename || `hdvid2-${_nodecrypto2.default.randomUUID()}.mp4`;
   const filePath = Buffer.isBuffer(video)
-    ? path.join(os.tmpdir(), safeName)
+    ? _nodepath2.default.join(_nodeos2.default.tmpdir(), safeName)
     : video;
   const shouldCleanup = Buffer.isBuffer(video);
 
   if (shouldCleanup) {
-    await fsp.writeFile(filePath, video);
+    await _promises2.default.writeFile(filePath, video);
   }
 
-  if (!fs.existsSync(filePath)) {
+  if (!_nodefs2.default.existsSync(filePath)) {
     throw new Error(`File tidak ditemukan: ${filePath}`);
   }
 
@@ -208,7 +208,7 @@ async function videoEnhancer(video, { filename } = {}) {
     const job = await createJob(publicUrl);
     const done = await waitJob(job.job_id);
 
-    const resultUrl = done.result?.output_url?.[0] || "";
+    const resultUrl = _optionalChain([done, 'access', _12 => _12.result, 'optionalAccess', _13 => _13.output_url, 'optionalAccess', _14 => _14[0]]) || "";
 
     return {
       jobId: job.job_id,
@@ -217,10 +217,19 @@ async function videoEnhancer(video, { filename } = {}) {
   } finally {
     if (shouldCleanup) {
       try {
-        await fsp.unlink(filePath);
-      } catch {}
+        await _promises2.default.unlink(filePath);
+      } catch (e) {}
     }
   }
 }
 
-export default videoEnhancer;
+exports. default = videoEnhancer;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

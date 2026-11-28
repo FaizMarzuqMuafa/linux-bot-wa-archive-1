@@ -1,17 +1,17 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import { fileTypeFromBuffer } from "file-type";
-import fs from "fs";
-import path from "path";
-import { config } from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { handleAntiSwGc } from "../../src/lib/ourin-group-protection.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
-import { generateWAMessage } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _filetype = require('file-type');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ouringroupprotectionjs = require('../../src/lib/ourin-group-protection.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
+var _ourin = require('ourin');
 
-const botConfig = config;
+const botConfig = _configjs.config;
 
 function buildSyntheticSwGcRawMessage(sock, remoteJid, innerMessage, messageId) {
-  const botJid = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botJid = _optionalChain([sock, 'access', _ => _.user, 'optionalAccess', _2 => _2.id, 'optionalAccess', _3 => _3.split, 'call', _4 => _4(":"), 'access', _5 => _5[0]]) + "@s.whatsapp.net";
   return {
     key: {
       remoteJid,
@@ -83,7 +83,7 @@ async function handler(m, { sock, db }) {
         baseContent = { text: rawContent.text };
       }
 
-      const genMsg = await generateWAMessage(targetGroupId, baseContent, {
+      const genMsg = await _ourin.generateWAMessage.call(void 0, targetGroupId, baseContent, {
         userJid: sock.user.id,
         upload: sock.waUploadToServer
       });
@@ -128,7 +128,7 @@ async function handler(m, { sock, db }) {
       await sock.relayMessage(targetGroupId, payload, { messageId });
 
       const syntheticRawMsg = buildSyntheticSwGcRawMessage(sock, targetGroupId, mediaMessage, messageId);
-      await handleAntiSwGc(syntheticRawMsg, sock, db);
+      await _ouringroupprotectionjs.handleAntiSwGc.call(void 0, syntheticRawMsg, sock, db);
 
       const mediaType = pendingData.rawContent.text
         ? "Teks"
@@ -145,10 +145,10 @@ async function handler(m, { sock, db }) {
       await m.reply(successMsg);
       pendingSwgcV2.delete(m.sender);
 
-      if (pendingData.tempFile && fs.existsSync(pendingData.tempFile)) {
+      if (pendingData.tempFile && _fs2.default.existsSync(pendingData.tempFile)) {
         setTimeout(() => {
           try {
-            fs.unlinkSync(pendingData.tempFile);
+            _fs2.default.unlinkSync(pendingData.tempFile);
           } catch (e) { }
         }, 5000);
       }
@@ -162,15 +162,15 @@ async function handler(m, { sock, db }) {
 
   let rawContent = {};
   let buffer, ext, tempFile;
-  const tempDir = path.join(process.cwd(), "temp");
-  if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
+  const tempDir = _path2.default.join(process.cwd(), "temp");
+  if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true });
 
   if (
     m.quoted &&
     (m.quoted.isImage ||
       m.quoted.isVideo ||
       m.quoted.isAudio ||
-      m.quoted.mimetype?.startsWith("audio"))
+      _optionalChain([m, 'access', _6 => _6.quoted, 'access', _7 => _7.mimetype, 'optionalAccess', _8 => _8.startsWith, 'call', _9 => _9("audio")]))
   ) {
     try {
       buffer = await m.quoted.download();
@@ -178,10 +178,10 @@ async function handler(m, { sock, db }) {
         await m.reply(`❌ Gagal mengambil media.`);
         return;
       }
-      const fileType = await fileTypeFromBuffer(buffer);
-      ext = fileType?.ext || "bin";
-      tempFile = path.join(tempDir, `swgcv2_${Date.now()}.${ext}`);
-      fs.writeFileSync(tempFile, buffer);
+      const fileType = await _filetype.fileTypeFromBuffer.call(void 0, buffer);
+      ext = _optionalChain([fileType, 'optionalAccess', _10 => _10.ext]) || "bin";
+      tempFile = _path2.default.join(tempDir, `swgcv2_${Date.now()}.${ext}`);
+      _fs2.default.writeFileSync(tempFile, buffer);
 
       if (m.quoted.isImage) {
         rawContent.image = buffer;
@@ -189,21 +189,21 @@ async function handler(m, { sock, db }) {
       } else if (m.quoted.isVideo) {
         rawContent.video = buffer;
         rawContent.caption = text || "";
-      } else if (m.quoted.isAudio || m.quoted.mimetype?.startsWith("audio")) {
+      } else if (m.quoted.isAudio || _optionalChain([m, 'access', _11 => _11.quoted, 'access', _12 => _12.mimetype, 'optionalAccess', _13 => _13.startsWith, 'call', _14 => _14("audio")])) {
         rawContent.audio = buffer;
         rawContent.mimetype =
-          fileType?.mime || m.quoted.mimetype || "audio/mpeg";
-        rawContent.ptt = m.quoted.msg?.ptt || false;
+          _optionalChain([fileType, 'optionalAccess', _15 => _15.mime]) || m.quoted.mimetype || "audio/mpeg";
+        rawContent.ptt = _optionalChain([m, 'access', _16 => _16.quoted, 'access', _17 => _17.msg, 'optionalAccess', _18 => _18.ptt]) || false;
       }
     } catch (e) {
-      await m.reply(te(m.prefix, m.command, m.pushName));
+      await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
       return;
     }
   } else if (
     m.isImage ||
     m.isVideo ||
     m.isAudio ||
-    m.mimetype?.startsWith("audio")
+    _optionalChain([m, 'access', _19 => _19.mimetype, 'optionalAccess', _20 => _20.startsWith, 'call', _21 => _21("audio")])
   ) {
     try {
       buffer = await m.download();
@@ -211,10 +211,10 @@ async function handler(m, { sock, db }) {
         await m.reply(`❌ Gagal mengambil media.`);
         return;
       }
-      const fileType = await fileTypeFromBuffer(buffer);
-      ext = fileType?.ext || "bin";
-      tempFile = path.join(tempDir, `swgcv2_${Date.now()}.${ext}`);
-      fs.writeFileSync(tempFile, buffer);
+      const fileType = await _filetype.fileTypeFromBuffer.call(void 0, buffer);
+      ext = _optionalChain([fileType, 'optionalAccess', _22 => _22.ext]) || "bin";
+      tempFile = _path2.default.join(tempDir, `swgcv2_${Date.now()}.${ext}`);
+      _fs2.default.writeFileSync(tempFile, buffer);
 
       if (m.isImage) {
         rawContent.image = buffer;
@@ -222,13 +222,13 @@ async function handler(m, { sock, db }) {
       } else if (m.isVideo) {
         rawContent.video = buffer;
         rawContent.caption = text || "";
-      } else if (m.isAudio || m.mimetype?.startsWith("audio")) {
+      } else if (m.isAudio || _optionalChain([m, 'access', _23 => _23.mimetype, 'optionalAccess', _24 => _24.startsWith, 'call', _25 => _25("audio")])) {
         rawContent.audio = buffer;
-        rawContent.mimetype = fileType?.mime || m.mimetype || "audio/mpeg";
-        rawContent.ptt = m.msg?.ptt || false;
+        rawContent.mimetype = _optionalChain([fileType, 'optionalAccess', _26 => _26.mime]) || m.mimetype || "audio/mpeg";
+        rawContent.ptt = _optionalChain([m, 'access', _27 => _27.msg, 'optionalAccess', _28 => _28.ptt]) || false;
       }
     } catch (e) {
-      await m.reply(te(m.prefix, m.command, m.pushName));
+      await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
       return;
     }
   } else if (text && text.trim()) {
@@ -281,7 +281,7 @@ async function handler(m, { sock, db }) {
 
     let thumbnail = null;
     try {
-      thumbnail = getAssetBuffer("ourin2");
+      thumbnail = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2");
     } catch (e) { }
 
     await sock.sendMessage(m.chat, {
@@ -291,10 +291,10 @@ async function handler(m, { sock, db }) {
         `> Total Grup: *${groupList.length}*\n\n` +
         `_Pilih grup dari daftar di bawah:_`,
       contextInfo: {
-        ...saluranCtx(),
+        ..._ourincontextjs.saluranCtx.call(void 0, ),
         forwardedNewsletterMessageInfo: {
-          newsletterJid: botConfig?.saluran?.id,
-          newsletterName: botConfig?.saluran?.name,
+          newsletterJid: _optionalChain([botConfig, 'optionalAccess', _29 => _29.saluran, 'optionalAccess', _30 => _30.id]),
+          newsletterName: _optionalChain([botConfig, 'optionalAccess', _31 => _31.saluran, 'optionalAccess', _32 => _32.name]),
         },
       },
       footer: "OURIN MD",
@@ -326,13 +326,18 @@ async function handler(m, { sock, db }) {
       `> Gagal mengambil daftar grup.\n` +
       `> _${error.message}_`,
     );
-    if (tempFile && fs.existsSync(tempFile)) {
+    if (tempFile && _fs2.default.existsSync(tempFile)) {
       try {
-        fs.unlinkSync(tempFile);
+        _fs2.default.unlinkSync(tempFile);
       } catch (e) { }
     }
     pendingSwgcV2.delete(m.sender);
   }
 }
 
-export { pluginConfig as config, handler, pendingSwgcV2 };
+exports.config = pluginConfig; exports.handler = handler; exports.pendingSwgcV2 = pendingSwgcV2;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

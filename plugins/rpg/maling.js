@@ -1,6 +1,6 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
-import { sendRpgPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "maling",
@@ -19,7 +19,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
@@ -29,7 +29,7 @@ async function handler(m, { sock }) {
     return m.reply(`Napas lu aja udah ngos-ngosan nyuruh nyopet! 🤒\nMinimal *40 HP* ya bos, darah lu sekarang *${user.rpg.health} HP*. Tidur dulu gih!`);
   }
 
-  await sendRpgPreview(sock, m.chat, "Nyempil di keramaian pasar... Mengincar tas emak-emak... 🦹‍♂️🤏", "🦹 COPET", "Beraksi!", { quoted: m });
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, "Nyempil di keramaian pasar... Mengincar tas emak-emak... 🦹‍♂️🤏", "🦹 COPET", "Beraksi!", { quoted: m });
   await new Promise((r) => setTimeout(r, 2500));
 
   const outcomes = [
@@ -58,7 +58,7 @@ async function handler(m, { sock }) {
 
   if (outcome.success) {
     user.koin = (user.koin || 0) + outcome.money;
-    await addExpWithLevelCheck(sock, m, db, user, outcome.exp);
+    await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, outcome.exp);
 
     txt = `OPERASI BERSIH! 🦹‍♂️✨\n\n`;
     txt += `${outcome.msg}\n\n`;
@@ -82,7 +82,12 @@ async function handler(m, { sock }) {
   }
 
   db.save();
-  await sendRpgPreview(sock, m.chat, txt, "🦹 HASIL NYOPET", "Result!", { quoted: m });
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, txt, "🦹 HASIL NYOPET", "Result!", { quoted: m });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

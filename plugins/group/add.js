@@ -1,4 +1,4 @@
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'add',
     alias: ['addmember', 'invite'],
@@ -72,9 +72,9 @@ async function handler(m, { sock }) {
     
     try {
         const groupMeta = await sock.groupMetadata(targetGroup)
-        const botId = sock.user?.id?.split(':')[0] + '@s.whatsapp.net'
+        const botId = _optionalChain([sock, 'access', _ => _.user, 'optionalAccess', _2 => _2.id, 'optionalAccess', _3 => _3.split, 'call', _4 => _4(':'), 'access', _5 => _5[0]]) + '@s.whatsapp.net'
         const botParticipant = groupMeta.participants.find(p => 
-            p.id === botId || p.jid === botId || p.id?.includes(sock.user?.id?.split(':')[0])
+            p.id === botId || p.jid === botId || _optionalChain([p, 'access', _6 => _6.id, 'optionalAccess', _7 => _7.includes, 'call', _8 => _8(_optionalChain([sock, 'access', _9 => _9.user, 'optionalAccess', _10 => _10.id, 'optionalAccess', _11 => _11.split, 'call', _12 => _12(':'), 'access', _13 => _13[0]]))])
         )
         
         if (!botParticipant || !['admin', 'superadmin'].includes(botParticipant.admin)) {
@@ -82,9 +82,9 @@ async function handler(m, { sock }) {
         }
         
         if (!m.isGroup) {
-            const senderId = m.sender?.split('@')[0]
+            const senderId = _optionalChain([m, 'access', _14 => _14.sender, 'optionalAccess', _15 => _15.split, 'call', _16 => _16('@'), 'access', _17 => _17[0]])
             const senderParticipant = groupMeta.participants.find(p => 
-                p.id?.includes(senderId) || p.jid?.includes(senderId)
+                _optionalChain([p, 'access', _18 => _18.id, 'optionalAccess', _19 => _19.includes, 'call', _20 => _20(senderId)]) || _optionalChain([p, 'access', _21 => _21.jid, 'optionalAccess', _22 => _22.includes, 'call', _23 => _23(senderId)])
             )
             
             if (!senderParticipant || !['admin', 'superadmin'].includes(senderParticipant.admin)) {
@@ -97,7 +97,7 @@ async function handler(m, { sock }) {
         
         for (const num of targetNumbers) {
             const existingMember = groupMeta.participants.find(p => 
-                p.id?.includes(num) || p.jid?.includes(num)
+                _optionalChain([p, 'access', _24 => _24.id, 'optionalAccess', _25 => _25.includes, 'call', _26 => _26(num)]) || _optionalChain([p, 'access', _27 => _27.jid, 'optionalAccess', _28 => _28.includes, 'call', _29 => _29(num)])
             )
             
             if (existingMember) {
@@ -120,7 +120,7 @@ async function handler(m, { sock }) {
         let failedList = []
         
         for (const res of results) {
-            const num = res.content?.attrs?.phone_number?.replace('@s.whatsapp.net', '') || ''
+            const num = _optionalChain([res, 'access', _30 => _30.content, 'optionalAccess', _31 => _31.attrs, 'optionalAccess', _32 => _32.phone_number, 'optionalAccess', _33 => _33.replace, 'call', _34 => _34('@s.whatsapp.net', '')]) || ''
             
             if (res.status === '200') {
                 successList.push(num)
@@ -162,14 +162,18 @@ async function handler(m, { sock }) {
     } catch (error) {
         m.react('❌')
         
-        if (error.message?.includes('not-authorized')) {
+        if (_optionalChain([error, 'access', _35 => _35.message, 'optionalAccess', _36 => _36.includes, 'call', _37 => _37('not-authorized')])) {
             await m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Bot tidak memiliki izin untuk menambah member!`)
-        } else if (error.message?.includes('forbidden')) {
+        } else if (_optionalChain([error, 'access', _38 => _38.message, 'optionalAccess', _39 => _39.includes, 'call', _40 => _40('forbidden')])) {
             await m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Bot tidak memiliki akses ke grup ini!`)
         } else {
-            m.reply(te(m.prefix, m.command, m.pushName))
+            m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
         }
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,41 +1,41 @@
-import {
-  downloadContentFromMessage,
-  getContentType,
-  jidDecode,
-  proto,
-  generateWAMessageFromContent,
-  generateWAMessage,
-  areJidsSameUser,
-  normalizeMessageContent,
-} from "ourin";
-import { writeFileSync, mkdirSync, existsSync, unlinkSync } from "fs";
-import { join } from "path";
-import config, {
-  isBanned,
-  isOwner,
-  isPartner,
-  isPremium,
-} from "../../config.js";
-import {
-  isLid,
-  isLidConverted,
-  lidToJid,
-  convertLidArray,
-  decodeAndNormalize,
-  resolveLidFromParticipants,
-  resolveAnyLidToJid,
-  getCachedJid,
-  cacheParticipantLids,
-  cacheLidJid,
-  resolveFromSock,
-} from "./ourin-lid.js";
-import util from "util";
-import axios from "axios";
-import sharp from "sharp";
-import fsc from "fs";
-import { getDatabase } from "./ourin-database.js";
-import { saluranCtx } from "./ourin-context.js";
-import { getAssetBuffer } from "./ourin-asset-manager.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+
+
+
+
+
+var _ourin = require('ourin');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path');
+
+
+
+
+
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+
+
+
+
+
+
+
+
+
+
+
+
+var _ourinlidjs = require('./ourin-lid.js');
+var _util = require('util'); var _util2 = _interopRequireDefault(_util);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+
+var _ourindatabasejs = require('./ourin-database.js');
+var _ourincontextjs = require('./ourin-context.js');
+var _ourinassetmanagerjs = require('./ourin-asset-manager.js');
 let _prefixCache = null;
 let _prefixCacheTime = 0;
 const PREFIX_CACHE_TTL = 30000;
@@ -44,17 +44,17 @@ function getCachedPrefixes() {
   const now = Date.now();
   if (_prefixCache && now - _prefixCacheTime < PREFIX_CACHE_TTL)
     return _prefixCache;
-  const configPrefix = config.command?.prefix || ".";
+  const configPrefix = _optionalChain([_configjs2.default, 'access', _ => _.command, 'optionalAccess', _2 => _2.prefix]) || ".";
   let prefixList = [configPrefix];
   let isNoPrefix = false;
   try {
-    const prefixDbPath = join(process.cwd(), "database", "prefix.json");
-    if (existsSync(prefixDbPath)) {
-      const prefixData = JSON.parse(fsc.readFileSync(prefixDbPath, "utf8"));
+    const prefixDbPath = _path.join.call(void 0, process.cwd(), "database", "prefix.json");
+    if (_fs.existsSync.call(void 0, prefixDbPath)) {
+      const prefixData = JSON.parse(_fs2.default.readFileSync(prefixDbPath, "utf8"));
       prefixList = [configPrefix, ...(prefixData.prefixes || [])];
       isNoPrefix = prefixData.noprefix === true;
     }
-  } catch { }
+  } catch (e2) { }
   _prefixCache = { list: [...new Set(prefixList)], noprefix: isNoPrefix };
   _prefixCacheTime = now;
   return _prefixCache;
@@ -72,20 +72,20 @@ async function getCachedThumb(filePath) {
   // Try AssetManager first if it's a known file name
   const basename = filePath ? filePath.split('/').pop().split('.')[0] : null;
   if (basename) {
-    const assetBuf = getAssetBuffer(basename);
+    const assetBuf = _ourinassetmanagerjs.getAssetBuffer.call(void 0, basename);
     if (assetBuf) return assetBuf;
   }
 
   try {
     if (filePath && filePath.startsWith("http")) {
-      const res = await axios.get(filePath, { responseType: "arraybuffer", timeout: 5000 });
+      const res = await _axios2.default.get(filePath, { responseType: "arraybuffer", timeout: 5000 });
       _thumbCache[filePath] = Buffer.from(res.data);
-    } else if (fsc.existsSync(filePath)) {
-      _thumbCache[filePath] = fsc.readFileSync(filePath);
+    } else if (_fs2.default.existsSync(filePath)) {
+      _thumbCache[filePath] = _fs2.default.readFileSync(filePath);
     } else {
       _thumbCache[filePath] = null;
     }
-  } catch {
+  } catch (e3) {
     _thumbCache[filePath] = null;
   }
   return _thumbCache[filePath];
@@ -94,7 +94,7 @@ async function getCachedThumb(filePath) {
 let _sharpThumbCache = {};
 let _sharpInstance = null;
 async function _getSharp() {
-  if (!_sharpInstance) _sharpInstance = (await import("sharp")).default;
+  if (!_sharpInstance) _sharpInstance = (await Promise.resolve().then(() => _interopRequireWildcard(require("sharp")))).default;
   return _sharpInstance;
 }
 async function getCachedSharpThumb(filePath, w, h) {
@@ -108,7 +108,7 @@ async function getCachedSharpThumb(filePath, w, h) {
     } else {
       _sharpThumbCache[key] = null;
     }
-  } catch {
+  } catch (e4) {
     _sharpThumbCache[key] = null;
   }
   return _sharpThumbCache[key];
@@ -186,7 +186,7 @@ const PP_CACHE_TTL = 5 * 60 * 1000;
 function decodeJid(jid) {
   if (!jid) return null;
   if (/:\d+@/gi.test(jid)) {
-    const decoded = jidDecode(jid) || {};
+    const decoded = _ourin.jidDecode.call(void 0, jid) || {};
     return (
       (decoded.user && decoded.server && decoded.user + "@" + decoded.server) ||
       jid
@@ -197,7 +197,7 @@ function decodeJid(jid) {
 
 function getMessageType(message) {
   if (!message) return null;
-  const contentType = getContentType(message);
+  const contentType = _ourin.getContentType.call(void 0, message);
   if (
     contentType === "messageContextInfo" &&
     message.interactiveResponseMessage
@@ -231,13 +231,13 @@ function getMessageBody(message, type) {
     case "buttonsResponseMessage":
       return messageContent.selectedButtonId || "";
     case "listResponseMessage":
-      return messageContent.singleSelectReply?.selectedRowId || "";
+      return _optionalChain([messageContent, 'access', _3 => _3.singleSelectReply, 'optionalAccess', _4 => _4.selectedRowId]) || "";
     case "templateButtonReplyMessage":
       return messageContent.selectedId || "";
     case "interactiveResponseMessage":
       try {
         const paramsJson =
-          messageContent.nativeFlowResponseMessage?.paramsJson || "{}";
+          _optionalChain([messageContent, 'access', _5 => _5.nativeFlowResponseMessage, 'optionalAccess', _6 => _6.paramsJson]) || "{}";
         const parsed = JSON.parse(paramsJson);
         if (parsed.id) return parsed.id;
         if (parsed.response_json) {
@@ -248,7 +248,7 @@ function getMessageBody(message, type) {
         if (parsed.selectedRowId) return parsed.selectedRowId;
         if (parsed.selected_row_id) return parsed.selected_row_id;
         return "";
-      } catch {
+      } catch (e5) {
         return "";
       }
     case "pollCreationMessage":
@@ -289,7 +289,7 @@ function parseCommand(body, prefix) {
       const withoutPrefix = body.slice(p.length).trim();
       const parts = withoutPrefix.split(/\s+/);
 
-      result.command = config.command?.caseSensitive
+      result.command = _optionalChain([_configjs2.default, 'access', _7 => _7.command, 'optionalAccess', _8 => _8.caseSensitive])
         ? parts[0]
         : parts[0].toLowerCase();
       result.args = parts.slice(1);
@@ -302,7 +302,7 @@ function parseCommand(body, prefix) {
 
   if (cached.noprefix) {
     const parts = body.trim().split(/\s+/);
-    const potentialCommand = config.command?.caseSensitive
+    const potentialCommand = _optionalChain([_configjs2.default, 'access', _9 => _9.command, 'optionalAccess', _10 => _10.caseSensitive])
       ? parts[0]
       : parts[0].toLowerCase();
 
@@ -349,36 +349,36 @@ async function serializeQuotedMessage(
 
   const rawQuotedMessage = contextInfo.quotedMessage;
   const quotedMessage =
-    normalizeMessageContent(rawQuotedMessage) || rawQuotedMessage;
+    _ourin.normalizeMessageContent.call(void 0, rawQuotedMessage) || rawQuotedMessage;
   const quotedType = getMessageType(quotedMessage);
   const isViewOnce = !!(
-    rawQuotedMessage?.viewOnceMessage ||
-    rawQuotedMessage?.viewOnceMessageV2 ||
-    rawQuotedMessage?.viewOnceMessageV2Extension
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _11 => _11.viewOnceMessage]) ||
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _12 => _12.viewOnceMessageV2]) ||
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _13 => _13.viewOnceMessageV2Extension])
   );
 
   let quotedParticipant = contextInfo.participant || "";
 
-  if (isLid(quotedParticipant) || isLidConverted(quotedParticipant)) {
-    const cached = getCachedJid(quotedParticipant);
-    if (cached && !isLidConverted(cached)) {
+  if (_ourinlidjs.isLid.call(void 0, quotedParticipant) || _ourinlidjs.isLidConverted.call(void 0, quotedParticipant)) {
+    const cached = _ourinlidjs.getCachedJid.call(void 0, quotedParticipant);
+    if (cached && !_ourinlidjs.isLidConverted.call(void 0, cached)) {
       quotedParticipant = cached;
     } else if (participants && participants.length > 0) {
-      quotedParticipant = resolveAnyLidToJid(quotedParticipant, participants);
+      quotedParticipant = _ourinlidjs.resolveAnyLidToJid.call(void 0, quotedParticipant, participants);
     } else {
-      quotedParticipant = lidToJid(quotedParticipant);
+      quotedParticipant = _ourinlidjs.lidToJid.call(void 0, quotedParticipant);
     }
   }
 
   quotedParticipant = decodeJid(quotedParticipant);
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const contacts = db.setting("contacts") || {};
   let qPushName = "~ User";
 
-  if (sock?.store) {
+  if (_optionalChain([sock, 'optionalAccess', _14 => _14.store])) {
     try {
-      const jid = originalMsgKey?.remoteJid || message.key?.remoteJid;
+      const jid = _optionalChain([originalMsgKey, 'optionalAccess', _15 => _15.remoteJid]) || _optionalChain([message, 'access', _16 => _16.key, 'optionalAccess', _17 => _17.remoteJid]);
       const stanzaId = contextInfo.stanzaId;
       if (jid && stanzaId) {
         const rawMsg = await sock.store.loadMessage(jid, stanzaId);
@@ -396,8 +396,8 @@ async function serializeQuotedMessage(
   const quoted = {
     pushName: qPushName,
     key: {
-      remoteJid: message.key?.remoteJid || "",
-      fromMe: quotedParticipant === decodeJid(sock?.user?.id),
+      remoteJid: _optionalChain([message, 'access', _18 => _18.key, 'optionalAccess', _19 => _19.remoteJid]) || "",
+      fromMe: quotedParticipant === decodeJid(_optionalChain([sock, 'optionalAccess', _20 => _20.user, 'optionalAccess', _21 => _21.id])),
       id: contextInfo.stanzaId || "",
       participant: quotedParticipant,
     },
@@ -407,7 +407,7 @@ async function serializeQuotedMessage(
     type: quotedType,
     body: getMessageBody(quotedMessage, quotedType),
     message: quotedMessage,
-    mentionedJid: convertLidArray(contextInfo.mentionedJid || [], participants),
+    mentionedJid: _ourinlidjs.convertLidArray.call(void 0, contextInfo.mentionedJid || [], participants),
     isMedia: [
       "imageMessage",
       "videoMessage",
@@ -426,7 +426,7 @@ async function serializeQuotedMessage(
   quoted.download = async (filename = null) => {
     if (!quoted.isMedia) return null;
 
-    const stream = await downloadContentFromMessage(
+    const stream = await _ourin.downloadContentFromMessage.call(void 0, 
       quotedMessage[quotedType],
       quotedType.replace("Message", ""),
     );
@@ -437,12 +437,12 @@ async function serializeQuotedMessage(
     }
 
     if (filename) {
-      const tempDir = join(process.cwd(), "storage", "temp");
-      if (!existsSync(tempDir)) {
-        mkdirSync(tempDir, { recursive: true });
+      const tempDir = _path.join.call(void 0, process.cwd(), "storage", "temp");
+      if (!_fs.existsSync.call(void 0, tempDir)) {
+        _fs.mkdirSync.call(void 0, tempDir, { recursive: true });
       }
-      const filepath = join(tempDir, filename);
-      writeFileSync(filepath, buffer);
+      const filepath = _path.join.call(void 0, tempDir, filename);
+      _fs.writeFileSync.call(void 0, filepath, buffer);
       return filepath;
     }
 
@@ -494,38 +494,38 @@ async function serialize(sock, msg, store = {}) {
   const m = {};
 
   m.key = msg.key;
-  m.id = msg.key?.id || "";
-  m.chat = decodeJid(msg.key?.remoteJid || "");
+  m.id = _optionalChain([msg, 'access', _22 => _22.key, 'optionalAccess', _23 => _23.id]) || "";
+  m.chat = decodeJid(_optionalChain([msg, 'access', _24 => _24.key, 'optionalAccess', _25 => _25.remoteJid]) || "");
   m.fromMe = (msg.key && msg.key.fromMe) || false;
-  m.isNewsletter = m.chat?.endsWith("@newsletter") || false;
+  m.isNewsletter = _optionalChain([m, 'access', _26 => _26.chat, 'optionalAccess', _27 => _27.endsWith, 'call', _28 => _28("@newsletter")]) || false;
   m.isChannel = m.isNewsletter;
-  m.isGroup = m.chat?.endsWith("@g.us") || false;
+  m.isGroup = _optionalChain([m, 'access', _29 => _29.chat, 'optionalAccess', _30 => _30.endsWith, 'call', _31 => _31("@g.us")]) || false;
 
-  const remoteJidAlt = msg.key?.remoteJidAlt
-    ? decodeAndNormalize(msg.key.remoteJidAlt)
+  const remoteJidAlt = _optionalChain([msg, 'access', _32 => _32.key, 'optionalAccess', _33 => _33.remoteJidAlt])
+    ? _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.remoteJidAlt)
     : null;
-  const participantAlt = msg.key?.participantAlt
-    ? decodeAndNormalize(msg.key.participantAlt)
+  const participantAlt = _optionalChain([msg, 'access', _34 => _34.key, 'optionalAccess', _35 => _35.participantAlt])
+    ? _ourinlidjs.decodeAndNormalize.call(void 0, msg.key.participantAlt)
     : null;
 
   if (
     !m.isGroup &&
     !m.isNewsletter &&
-    (isLid(m.chat) || isLidConverted(m.chat))
+    (_ourinlidjs.isLid.call(void 0, m.chat) || _ourinlidjs.isLidConverted.call(void 0, m.chat))
   ) {
-    if (remoteJidAlt && !isLid(remoteJidAlt) && !isLidConverted(remoteJidAlt)) {
+    if (remoteJidAlt && !_ourinlidjs.isLid.call(void 0, remoteJidAlt) && !_ourinlidjs.isLidConverted.call(void 0, remoteJidAlt)) {
       const lidKey = m.chat.endsWith("@lid")
         ? m.chat
         : m.chat.replace("@s.whatsapp.net", "@lid");
-      cacheLidJid(lidKey, remoteJidAlt);
-      cacheLidJid(m.chat, remoteJidAlt);
+      _ourinlidjs.cacheLidJid.call(void 0, lidKey, remoteJidAlt);
+      _ourinlidjs.cacheLidJid.call(void 0, m.chat, remoteJidAlt);
       m.chat = remoteJidAlt;
     } else {
-      const resolved = resolveAnyLidToJid(m.chat, []);
-      if (resolved && !isLidConverted(resolved)) {
+      const resolved = _ourinlidjs.resolveAnyLidToJid.call(void 0, m.chat, []);
+      if (resolved && !_ourinlidjs.isLidConverted.call(void 0, resolved)) {
         m.chat = resolved;
       } else if (m.fromMe) {
-        m.chat = decodeAndNormalize(sock.user.id);
+        m.chat = _ourinlidjs.decodeAndNormalize.call(void 0, sock.user.id);
       }
     }
     m.key.remoteJid = m.chat;
@@ -539,51 +539,51 @@ async function serialize(sock, msg, store = {}) {
   } else {
     senderJid = m.fromMe ? sock.user.id : m.chat;
   }
-  senderJid = decodeAndNormalize(senderJid);
+  senderJid = _ourinlidjs.decodeAndNormalize.call(void 0, senderJid);
 
-  if (!senderJid || isLid(senderJid) || isLidConverted(senderJid)) {
+  if (!senderJid || _ourinlidjs.isLid.call(void 0, senderJid) || _ourinlidjs.isLidConverted.call(void 0, senderJid)) {
     const altJid = m.isGroup ? participantAlt : remoteJidAlt;
-    if (altJid && !isLid(altJid) && !isLidConverted(altJid)) {
+    if (altJid && !_ourinlidjs.isLid.call(void 0, altJid) && !_ourinlidjs.isLidConverted.call(void 0, altJid)) {
       if (senderJid) {
         const lidKey = senderJid.endsWith("@lid")
           ? senderJid
           : senderJid.replace("@s.whatsapp.net", "@lid");
-        cacheLidJid(lidKey, altJid);
-        cacheLidJid(senderJid, altJid);
+        _ourinlidjs.cacheLidJid.call(void 0, lidKey, altJid);
+        _ourinlidjs.cacheLidJid.call(void 0, senderJid, altJid);
       }
       senderJid = altJid;
     } else if (msg.participantPn) {
       senderJid = msg.participantPn;
     } else if (m.isGroup) {
-      const sockResolved = await resolveFromSock(senderJid, sock);
+      const sockResolved = await _ourinlidjs.resolveFromSock.call(void 0, senderJid, sock);
       if (
         sockResolved &&
-        !isLid(sockResolved) &&
-        !isLidConverted(sockResolved)
+        !_ourinlidjs.isLid.call(void 0, sockResolved) &&
+        !_ourinlidjs.isLidConverted.call(void 0, sockResolved)
       ) {
         senderJid = sockResolved;
       } else {
         try {
           const metadata = await sock.groupMetadata(m.chat);
-          if (metadata?.participants) {
-            cacheParticipantLids(metadata.participants);
+          if (_optionalChain([metadata, 'optionalAccess', _36 => _36.participants])) {
+            _ourinlidjs.cacheParticipantLids.call(void 0, metadata.participants);
           }
           const fallback = msg.key.participant;
-          senderJid = resolveAnyLidToJid(
+          senderJid = _ourinlidjs.resolveAnyLidToJid.call(void 0, 
             senderJid || fallback,
-            metadata?.participants || [],
+            _optionalChain([metadata, 'optionalAccess', _37 => _37.participants]) || [],
           );
-        } catch {
+        } catch (e6) {
           const fallback = msg.key.participant;
-          senderJid = resolveAnyLidToJid(senderJid || fallback, []);
+          senderJid = _ourinlidjs.resolveAnyLidToJid.call(void 0, senderJid || fallback, []);
         }
       }
     } else {
-      const fromCache = resolveAnyLidToJid(senderJid || m.chat, []);
-      if (fromCache && !isLidConverted(fromCache)) {
+      const fromCache = _ourinlidjs.resolveAnyLidToJid.call(void 0, senderJid || m.chat, []);
+      if (fromCache && !_ourinlidjs.isLidConverted.call(void 0, fromCache)) {
         senderJid = fromCache;
       } else {
-        senderJid = await resolveFromSock(senderJid || m.chat, sock);
+        senderJid = await _ourinlidjs.resolveFromSock.call(void 0, senderJid || m.chat, sock);
       }
     }
   }
@@ -593,27 +593,27 @@ async function serialize(sock, msg, store = {}) {
   if (m.isGroup && m.sender) {
     m.key.participant = m.sender;
   }
-  const dbContacts = getDatabase().setting("contacts") || {};
+  const dbContacts = _ourindatabasejs.getDatabase.call(void 0, ).setting("contacts") || {};
   let finalPushName = msg.pushName || (m.isNewsletter ? "Channel" : "Unknown");
   if ((finalPushName === "Unknown" || finalPushName === "~ User") && dbContacts[m.sender]) {
     finalPushName = dbContacts[m.sender].name;
   }
   m.pushName = finalPushName;
   m.isBot = m.fromMe;
-  m.isOwner = m.isNewsletter || m.fromMe ? true : isOwner(m.sender);
-  m.isPartner = m.isNewsletter || m.fromMe ? true : isPartner(m.sender);
-  m.isPremium = m.isNewsletter || m.fromMe ? true : isPremium(m.sender);
-  m.isBanned = m.isNewsletter || m.fromMe ? false : isBanned(m.sender);
-  let messageData = normalizeMessageContent(msg.message);
+  m.isOwner = m.isNewsletter || m.fromMe ? true : _configjs.isOwner.call(void 0, m.sender);
+  m.isPartner = m.isNewsletter || m.fromMe ? true : _configjs.isPartner.call(void 0, m.sender);
+  m.isPremium = m.isNewsletter || m.fromMe ? true : _configjs.isPremium.call(void 0, m.sender);
+  m.isBanned = m.isNewsletter || m.fromMe ? false : _configjs.isBanned.call(void 0, m.sender);
+  let messageData = _ourin.normalizeMessageContent.call(void 0, msg.message);
   m.isViewOnce = !!(
-    msg.message?.viewOnceMessage ||
-    msg.message?.viewOnceMessageV2 ||
-    msg.message?.viewOnceMessageV2Extension
+    _optionalChain([msg, 'access', _38 => _38.message, 'optionalAccess', _39 => _39.viewOnceMessage]) ||
+    _optionalChain([msg, 'access', _40 => _40.message, 'optionalAccess', _41 => _41.viewOnceMessageV2]) ||
+    _optionalChain([msg, 'access', _42 => _42.message, 'optionalAccess', _43 => _43.viewOnceMessageV2Extension])
   );
   m.type = getMessageType(messageData);
   m.message = messageData;
   m.body = getMessageBody(messageData, m.type);
-  const parsed = parseCommand(m.body, config.command?.prefix || ".");
+  const parsed = parseCommand(m.body, _optionalChain([_configjs2.default, 'access', _44 => _44.command, 'optionalAccess', _45 => _45.prefix]) || ".");
   m.isCommand = parsed.isCommand;
   m.command = parsed.command;
   m.prefix = parsed.prefix;
@@ -626,8 +626,8 @@ async function serialize(sock, msg, store = {}) {
   m._pendingQuotedMessage = { messageData, type: m.type, sock };
 
   const messageContent = messageData[m.type];
-  m.mentionedJid = convertLidArray(
-    messageContent?.contextInfo?.mentionedJid || [],
+  m.mentionedJid = _ourinlidjs.convertLidArray.call(void 0, 
+    _optionalChain([messageContent, 'optionalAccess', _46 => _46.contextInfo, 'optionalAccess', _47 => _47.mentionedJid]) || [],
   );
 
   m.isMedia = [
@@ -659,16 +659,16 @@ async function serialize(sock, msg, store = {}) {
   if (m.isGroup) {
     try {
       m.groupMetadata =
-        store.groupMetadata?.[m.chat] || (await sock.groupMetadata(m.chat));
-      m.groupName = m.groupMetadata?.subject || "";
-      m.groupDesc = m.groupMetadata?.desc || "";
-      m.groupMembers = m.groupMetadata?.participants || [];
-      m.groupAdmins = m.groupMembers
-        ?.filter((p) => p.admin)
-        .map((p) => p.jid || p.id || p.lid || "");
+        _optionalChain([store, 'access', _48 => _48.groupMetadata, 'optionalAccess', _49 => _49[m.chat]]) || (await sock.groupMetadata(m.chat));
+      m.groupName = _optionalChain([m, 'access', _50 => _50.groupMetadata, 'optionalAccess', _51 => _51.subject]) || "";
+      m.groupDesc = _optionalChain([m, 'access', _52 => _52.groupMetadata, 'optionalAccess', _53 => _53.desc]) || "";
+      m.groupMembers = _optionalChain([m, 'access', _54 => _54.groupMetadata, 'optionalAccess', _55 => _55.participants]) || [];
+      m.groupAdmins = _optionalChain([m, 'access', _56 => _56.groupMembers
+, 'optionalAccess', _57 => _57.filter, 'call', _58 => _58((p) => p.admin)
+, 'access', _59 => _59.map, 'call', _60 => _60((p) => p.jid || p.id || p.lid || "")]);
 
-      const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-      const botNum = decodeJid(sock.user.id)?.replace(/[^0-9]/g, "") || "";
+      const senderNum = _optionalChain([m, 'access', _61 => _61.sender, 'optionalAccess', _62 => _62.replace, 'call', _63 => _63(/[^0-9]/g, "")]) || "";
+      const botNum = _optionalChain([decodeJid, 'call', _64 => _64(sock.user.id), 'optionalAccess', _65 => _65.replace, 'call', _66 => _66(/[^0-9]/g, "")]) || "";
 
       m.isAdmin = m.groupMembers.some((p) => {
         if (!p.admin) return false;
@@ -676,8 +676,8 @@ async function serialize(sock, msg, store = {}) {
         const pLid = p.lid || "";
         let pNum = pJid.replace(/[^0-9]/g, "");
         const pLidNum = pLid.replace(/[^0-9]/g, "");
-        if (isLid(pJid) || isLidConverted(pJid)) {
-          const resolved = getCachedJid(pJid) || getCachedJid(pLid);
+        if (_ourinlidjs.isLid.call(void 0, pJid) || _ourinlidjs.isLidConverted.call(void 0, pJid)) {
+          const resolved = _ourinlidjs.getCachedJid.call(void 0, pJid) || _ourinlidjs.getCachedJid.call(void 0, pLid);
           if (resolved) pNum = resolved.replace(/[^0-9]/g, "");
         }
         return (
@@ -693,8 +693,8 @@ async function serialize(sock, msg, store = {}) {
         if (!p.admin) return false;
         const pJid = p.jid || p.id || "";
         let pNum = pJid.replace(/[^0-9]/g, "");
-        if (isLid(pJid) || isLidConverted(pJid)) {
-          const resolved = getCachedJid(pJid) || getCachedJid(p.lid || "");
+        if (_ourinlidjs.isLid.call(void 0, pJid) || _ourinlidjs.isLidConverted.call(void 0, pJid)) {
+          const resolved = _ourinlidjs.getCachedJid.call(void 0, pJid) || _ourinlidjs.getCachedJid.call(void 0, p.lid || "");
           if (resolved) pNum = resolved.replace(/[^0-9]/g, "");
         }
         return (
@@ -705,7 +705,7 @@ async function serialize(sock, msg, store = {}) {
         );
       });
 
-      cacheParticipantLids(m.groupMembers);
+      _ourinlidjs.cacheParticipantLids.call(void 0, m.groupMembers);
 
       if (m._pendingQuotedMessage) {
         const { messageData, type, sock } = m._pendingQuotedMessage;
@@ -721,20 +721,20 @@ async function serialize(sock, msg, store = {}) {
         delete m._pendingQuotedMessage;
       }
 
-      if (isLid(m.sender) || isLidConverted(m.sender)) {
-        m.sender = resolveAnyLidToJid(m.sender, m.groupMembers);
+      if (_ourinlidjs.isLid.call(void 0, m.sender) || _ourinlidjs.isLidConverted.call(void 0, m.sender)) {
+        m.sender = _ourinlidjs.resolveAnyLidToJid.call(void 0, m.sender, m.groupMembers);
         m.senderNumber = m.sender ? m.sender.replace(/@.+/g, "") : "";
       }
 
       if (m.mentionedJid && m.mentionedJid.length > 0) {
-        m.mentionedJid = convertLidArray(m.mentionedJid, m.groupMembers);
+        m.mentionedJid = _ourinlidjs.convertLidArray.call(void 0, m.mentionedJid, m.groupMembers);
       }
 
       if (
         m.quoted &&
-        (isLid(m.quoted.sender) || isLidConverted(m.quoted.sender))
+        (_ourinlidjs.isLid.call(void 0, m.quoted.sender) || _ourinlidjs.isLidConverted.call(void 0, m.quoted.sender))
       ) {
-        m.quoted.sender = resolveAnyLidToJid(m.quoted.sender, m.groupMembers);
+        m.quoted.sender = _ourinlidjs.resolveAnyLidToJid.call(void 0, m.quoted.sender, m.groupMembers);
         m.quoted.senderNumber = m.quoted.sender
           ? m.quoted.sender.replace(/@.+/g, "")
           : "";
@@ -756,9 +756,9 @@ async function serialize(sock, msg, store = {}) {
   m.jid = m.chat;
   m.from = m.chat;
   m.to = m.chat;
-  m.botNumber = decodeJid(sock.user?.id)?.replace(/@.+/g, "") || "";
-  m.botJid = decodeJid(sock.user?.id) || "";
-  m.botName = sock.user?.name || config.bot?.name || "Ourin-AI";
+  m.botNumber = _optionalChain([decodeJid, 'call', _67 => _67(_optionalChain([sock, 'access', _68 => _68.user, 'optionalAccess', _69 => _69.id])), 'optionalAccess', _70 => _70.replace, 'call', _71 => _71(/@.+/g, "")]) || "";
+  m.botJid = decodeJid(_optionalChain([sock, 'access', _72 => _72.user, 'optionalAccess', _73 => _73.id])) || "";
+  m.botName = _optionalChain([sock, 'access', _74 => _74.user, 'optionalAccess', _75 => _75.name]) || _optionalChain([_configjs2.default, 'access', _76 => _76.bot, 'optionalAccess', _77 => _77.name]) || "Ourin-AI";
   m.messageId = m.id;
   m.chatId = m.chat;
   m.senderId = m.sender;
@@ -767,34 +767,34 @@ async function serialize(sock, msg, store = {}) {
   m.isGroupChat = m.isGroup;
   m.mediaType = m.type;
   m.hasMedia = m.isMedia;
-  m.mimetype = messageData[m.type]?.mimetype || "";
-  m.fileLength = messageData[m.type]?.fileLength || 0;
-  m.fileName = messageData[m.type]?.fileName || "";
-  m.seconds = messageData[m.type]?.seconds || 0;
-  m.ptt = messageData[m.type]?.ptt || false;
-  m.isAnimated = messageData[m.type]?.isAnimated || false;
+  m.mimetype = _optionalChain([messageData, 'access', _78 => _78[m.type], 'optionalAccess', _79 => _79.mimetype]) || "";
+  m.fileLength = _optionalChain([messageData, 'access', _80 => _80[m.type], 'optionalAccess', _81 => _81.fileLength]) || 0;
+  m.fileName = _optionalChain([messageData, 'access', _82 => _82[m.type], 'optionalAccess', _83 => _83.fileName]) || "";
+  m.seconds = _optionalChain([messageData, 'access', _84 => _84[m.type], 'optionalAccess', _85 => _85.seconds]) || 0;
+  m.ptt = _optionalChain([messageData, 'access', _86 => _86[m.type], 'optionalAccess', _87 => _87.ptt]) || false;
+  m.isAnimated = _optionalChain([messageData, 'access', _88 => _88[m.type], 'optionalAccess', _89 => _89.isAnimated]) || false;
   m.quotedMsg = m.quoted;
-  m.quotedBody = m.quoted?.body || "";
-  m.quotedSender = m.quoted?.sender || "";
-  m.quotedType = m.quoted?.type || "";
-  m.hasQuotedMedia = m.quoted?.isMedia || false;
-  m.hasQuotedImage = m.quoted?.isImage || false;
-  m.hasQuotedVideo = m.quoted?.isVideo || false;
-  m.hasQuotedSticker = m.quoted?.isSticker || false;
-  m.hasQuotedAudio = m.quoted?.isAudio || false;
-  m.hasQuotedDocument = m.quoted?.isDocument || false;
+  m.quotedBody = _optionalChain([m, 'access', _90 => _90.quoted, 'optionalAccess', _91 => _91.body]) || "";
+  m.quotedSender = _optionalChain([m, 'access', _92 => _92.quoted, 'optionalAccess', _93 => _93.sender]) || "";
+  m.quotedType = _optionalChain([m, 'access', _94 => _94.quoted, 'optionalAccess', _95 => _95.type]) || "";
+  m.hasQuotedMedia = _optionalChain([m, 'access', _96 => _96.quoted, 'optionalAccess', _97 => _97.isMedia]) || false;
+  m.hasQuotedImage = _optionalChain([m, 'access', _98 => _98.quoted, 'optionalAccess', _99 => _99.isImage]) || false;
+  m.hasQuotedVideo = _optionalChain([m, 'access', _100 => _100.quoted, 'optionalAccess', _101 => _101.isVideo]) || false;
+  m.hasQuotedSticker = _optionalChain([m, 'access', _102 => _102.quoted, 'optionalAccess', _103 => _103.isSticker]) || false;
+  m.hasQuotedAudio = _optionalChain([m, 'access', _104 => _104.quoted, 'optionalAccess', _105 => _105.isAudio]) || false;
+  m.hasQuotedDocument = _optionalChain([m, 'access', _106 => _106.quoted, 'optionalAccess', _107 => _107.isDocument]) || false;
   m.isReply = m.isQuoted;
   m.hasMentions = m.mentionedJid.length > 0;
-  m.isForwarded = messageData[m.type]?.contextInfo?.isForwarded || false;
-  m.forwardingScore = messageData[m.type]?.contextInfo?.forwardingScore || 0;
-  m.expiration = messageData[m.type]?.contextInfo?.expiration || 0;
+  m.isForwarded = _optionalChain([messageData, 'access', _108 => _108[m.type], 'optionalAccess', _109 => _109.contextInfo, 'optionalAccess', _110 => _110.isForwarded]) || false;
+  m.forwardingScore = _optionalChain([messageData, 'access', _111 => _111[m.type], 'optionalAccess', _112 => _112.contextInfo, 'optionalAccess', _113 => _113.forwardingScore]) || 0;
+  m.expiration = _optionalChain([messageData, 'access', _114 => _114[m.type], 'optionalAccess', _115 => _115.contextInfo, 'optionalAccess', _116 => _116.expiration]) || 0;
   m.ephemeralSettingTimestamp = msg.messageTimestamp || 0;
   m.ephemeralSettingTimestamp = msg.messageTimestamp || 0;
 
   const ensureResolved = async (jid) => {
-    if (isLidConverted(jid) || isLid(jid)) {
-      const pn = await resolveFromSock(jid, sock);
-      if (pn && !isLidConverted(pn) && !isLid(pn)) {
+    if (_ourinlidjs.isLidConverted.call(void 0, jid) || _ourinlidjs.isLid.call(void 0, jid)) {
+      const pn = await _ourinlidjs.resolveFromSock.call(void 0, jid, sock);
+      if (pn && !_ourinlidjs.isLidConverted.call(void 0, pn) && !_ourinlidjs.isLid.call(void 0, pn)) {
         return pn;
       }
     }
@@ -816,17 +816,17 @@ async function serialize(sock, msg, store = {}) {
       return `${hours} JAM ${minutes} MENIT`;
     };
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
     let srtImage = null;
     try {
-      if (db?.setting?.('srtEnabled')) {
-        const shuffleDir = join(process.cwd(), 'assets', 'image', 'shuffle');
-        if (existsSync(shuffleDir)) {
-          const files = fsc.readdirSync(shuffleDir).filter(f => f.endsWith('.jpg') || f.endsWith('.png') || f.endsWith('.jpeg'));
+      if (_optionalChain([db, 'optionalAccess', _117 => _117.setting, 'optionalCall', _118 => _118('srtEnabled')])) {
+        const shuffleDir = _path.join.call(void 0, process.cwd(), 'assets', 'image', 'shuffle');
+        if (_fs.existsSync.call(void 0, shuffleDir)) {
+          const files = _fs2.default.readdirSync(shuffleDir).filter(f => f.endsWith('.jpg') || f.endsWith('.png') || f.endsWith('.jpeg'));
           if (files.length > 0) {
             const randFile = files[Math.floor(Math.random() * files.length)];
-            srtImage = fsc.readFileSync(join(shuffleDir, randFile));
+            srtImage = _fs2.default.readFileSync(_path.join.call(void 0, shuffleDir, randFile));
           }
         }
       }
@@ -835,15 +835,15 @@ async function serialize(sock, msg, store = {}) {
     let replyVariant = 1;
     try {
       replyVariant =
-        db?.setting?.("replyVariant") ||
-        db?.db?.data?.settings?.replyVariant ||
+        _optionalChain([db, 'optionalAccess', _119 => _119.setting, 'optionalCall', _120 => _120("replyVariant")]) ||
+        _optionalChain([db, 'optionalAccess', _121 => _121.db, 'optionalAccess', _122 => _122.data, 'optionalAccess', _123 => _123.settings, 'optionalAccess', _124 => _124.replyVariant]) ||
         1;
     } catch (e) {
       replyVariant = 1;
     }
 
     let contextInfo = {
-      mentionedJid: options?.mentions || [m?.sender] || [],
+      mentionedJid: _optionalChain([options, 'optionalAccess', _125 => _125.mentions]) || [_optionalChain([m, 'optionalAccess', _126 => _126.sender])] || [],
       ...options.contextInfo,
     };
 
@@ -860,7 +860,7 @@ async function serialize(sock, msg, store = {}) {
         },
         message: {
           contactMessage: {
-            displayName: `🪸 ${config.bot?.name}`,
+            displayName: `🪸 ${_optionalChain([_configjs2.default, 'access', _127 => _127.bot, 'optionalAccess', _128 => _128.name])}`,
             vcard: `BEGIN:VCARD\nVERSION:3.0\nN:XL;ttname,;;;\nFN:ttname\nitem1.TEL;waid=13135550002:+1 (313) 555-0002\nitem1.X-ABLabel:Ponsel\nEND:VCARD`,
             sendEphemeral: true,
           },
@@ -871,12 +871,12 @@ async function serialize(sock, msg, store = {}) {
         await ensureResolved(m.chat),
         {
           document:
-            await getCachedThumb(join(process.cwd(), "package.json")) ||
-            fsc.readFileSync(join(process.cwd(), "package.json")),
+            await getCachedThumb(_path.join.call(void 0, process.cwd(), "package.json")) ||
+            _fs2.default.readFileSync(_path.join.call(void 0, process.cwd(), "package.json")),
           mimetype: "image/png",
-          fileName: config.bot.name,
+          fileName: _configjs2.default.bot.name,
           fileLength: 99999999999999,
-          jpegThumbnail: srtImage ? await sharp(srtImage).resize(300, 300).toBuffer() : await sharp(getAssetBuffer("ourin2"))
+          jpegThumbnail: srtImage ? await _sharp2.default.call(void 0, srtImage).resize(300, 300).toBuffer() : await _sharp2.default.call(void 0, _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2"))
             .resize(300, 300)
             .toBuffer(),
           caption: text,
@@ -889,11 +889,11 @@ async function serialize(sock, msg, store = {}) {
       );
     } else if (replyVariant === 3) {
       const uptime = process.uptime();
-      const sss = getAssetBuffer("ourin3");
+      const sss = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin3");
       return sock.sendMessage(
         await ensureResolved(m.chat),
         {
-          video: getAssetBuffer("ourin-mp4"),
+          video: _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin-mp4"),
           caption: text,
           gifPlayback: true,
           contextInfo: {
@@ -905,15 +905,15 @@ async function serialize(sock, msg, store = {}) {
         },
       );
     } else if (replyVariant === 4) {
-      const thumbnail = srtImage || getAssetBuffer("ourin");
+      const thumbnail = srtImage || _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
       return sock.sendPreview(
         m.chat,
         {
-          caption: `${config.info?.website}\n\n${text}`,
-          url: config.info?.website || "https://github.com",
-          title: config.bot?.name || "Ourin-AI",
+          caption: `${_optionalChain([_configjs2.default, 'access', _129 => _129.info, 'optionalAccess', _130 => _130.website])}\n\n${text}`,
+          url: _optionalChain([_configjs2.default, 'access', _131 => _131.info, 'optionalAccess', _132 => _132.website]) || "https://github.com",
+          title: _optionalChain([_configjs2.default, 'access', _133 => _133.bot, 'optionalAccess', _134 => _134.name]) || "Ourin-AI",
           description:
-            `Pengembang: ${config.bot.developer} | Versi: ${config.bot.version}` ||
+            `Pengembang: ${_configjs2.default.bot.developer} | Versi: ${_configjs2.default.bot.version}` ||
             "WhatsApp Bot",
           image: thumbnail,
           previewType: 0,
@@ -921,19 +921,19 @@ async function serialize(sock, msg, store = {}) {
         {
           quoted: m,
           contextInfo: {
-            mentionedJid: options?.mentions || [m?.sender] || [],
+            mentionedJid: _optionalChain([options, 'optionalAccess', _135 => _135.mentions]) || [_optionalChain([m, 'optionalAccess', _136 => _136.sender])] || [],
             isForwarded: true,
             forwardingScore: 9,
             forwardedNewsletterMessageInfo: {
-              newsletterJid: config.saluran?.id,
-              newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+              newsletterJid: _optionalChain([_configjs2.default, 'access', _137 => _137.saluran, 'optionalAccess', _138 => _138.id]),
+              newsletterName: _optionalChain([_configjs2.default, 'access', _139 => _139.saluran, 'optionalAccess', _140 => _140.name]) || _optionalChain([_configjs2.default, 'access', _141 => _141.bot, 'optionalAccess', _142 => _142.name]) || "Ourin-AI",
               serverMessageId: Math.floor(Math.random() * 1000000),
             },
           },
         },
       );
     } else if (replyVariant === 5) {
-      const thumbnailBuf = srtImage || getAssetBuffer("ourin");
+      const thumbnailBuf = srtImage || _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
       const fakeOrder = {
         key: {
           participant: "0@s.whatsapp.net",
@@ -946,13 +946,13 @@ async function serialize(sock, msg, store = {}) {
             itemCount: 999,
             status: 1,
             surface: 1,
-            message: config.bot?.name || "Ourin-AI",
+            message: _optionalChain([_configjs2.default, 'access', _143 => _143.bot, 'optionalAccess', _144 => _144.name]) || "Ourin-AI",
             orderTitle: "System Notification",
             sellerJid: "0@s.whatsapp.net",
             token: "ARU1+",
             totalAmount1000: "1000000",
             totalCurrencyCode: "IDR",
-            thumbnail: await sharp(thumbnailBuf).resize(300, 300).toBuffer(),
+            thumbnail: await _sharp2.default.call(void 0, thumbnailBuf).resize(300, 300).toBuffer(),
           }
         }
       };
@@ -973,12 +973,12 @@ async function serialize(sock, msg, store = {}) {
         await ensureResolved(m.chat),
         {
           document:
-            await getCachedThumb(join(process.cwd(), "package.json")) ||
-            fsc.readFileSync(join(process.cwd(), "package.json")),
+            await getCachedThumb(_path.join.call(void 0, process.cwd(), "package.json")) ||
+            _fs2.default.readFileSync(_path.join.call(void 0, process.cwd(), "package.json")),
           mimetype: "image/png",
-          fileName: config.bot.name,
+          fileName: _configjs2.default.bot.name,
           fileLength: 99999999999999,
-          jpegThumbnail: srtImage ? await sharp(srtImage).resize(300, 300).toBuffer() : await sharp(getAssetBuffer("ourin2"))
+          jpegThumbnail: srtImage ? await _sharp2.default.call(void 0, srtImage).resize(300, 300).toBuffer() : await _sharp2.default.call(void 0, _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin2"))
             .resize(300, 300)
             .toBuffer(),
           caption: text,
@@ -990,9 +990,9 @@ async function serialize(sock, msg, store = {}) {
         },
       );
     } else if (replyVariant === 7) {
-      const thumbnailBuf = srtImage || getAssetBuffer("ourin");
+      const thumbnailBuf = srtImage || _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
 
-      const msg = generateWAMessageFromContent(m.chat, {
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
         viewOnceMessage: {
           message: {
             messageContextInfo: {},
@@ -1002,16 +1002,16 @@ async function serialize(sock, msg, store = {}) {
                 locationMessage: {
                   degreesLatitude: 0,
                   degreesLongitude: 0,
-                  name: config.bot?.name || "Ourin-AI",
+                  name: _optionalChain([_configjs2.default, 'access', _145 => _145.bot, 'optionalAccess', _146 => _146.name]) || "Ourin-AI",
                   address: "Bot Wa Multi Device",
-                  jpegThumbnail: await sharp(thumbnailBuf).resize(300, 300).toBuffer(),
+                  jpegThumbnail: await _sharp2.default.call(void 0, thumbnailBuf).resize(300, 300).toBuffer(),
                 }
               },
               body: {
                 text: text,
               },
               contextInfo: {
-                mentionedJid: options?.mentions || [m?.sender] || [],
+                mentionedJid: _optionalChain([options, 'optionalAccess', _147 => _147.mentions]) || [_optionalChain([m, 'optionalAccess', _148 => _148.sender])] || [],
                 isForwarded: true,
                 forwardingScore: 9,
                 ...options.contextInfo
@@ -1028,14 +1028,14 @@ async function serialize(sock, msg, store = {}) {
         messageId: msg.key.id,
       });
     } else if (replyVariant === 8) {
-      const thumbnailBuf = srtImage || getAssetBuffer("ourin");
+      const thumbnailBuf = srtImage || _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
 
       return await sock.relayMessage(m.chat, {
         viewOnceMessage: {
           message: {
             interactiveMessage: {
               header: {
-                title: config?.bot?.name
+                title: _optionalChain([_configjs2.default, 'optionalAccess', _149 => _149.bot, 'optionalAccess', _150 => _150.name])
               },
               body: {
                 text
@@ -1049,18 +1049,18 @@ async function serialize(sock, msg, store = {}) {
                 ]
               },
               contextInfo: {
-                mentionedJid: options?.mentions || [m?.sender] || [],
+                mentionedJid: _optionalChain([options, 'optionalAccess', _151 => _151.mentions]) || [_optionalChain([m, 'optionalAccess', _152 => _152.sender])] || [],
                 groupMentions: [],
                 statusAttributions: [],
-                participant: m?.sender,
+                participant: _optionalChain([m, 'optionalAccess', _153 => _153.sender]),
                 quotedMessage: {
                   orderMessage: {
                     orderId: "8999999999999",
-                    thumbnail: await sharp(thumbnailBuf).resize(300, 300).toBuffer(),
+                    thumbnail: await _sharp2.default.call(void 0, thumbnailBuf).resize(300, 300).toBuffer(),
                     itemCount: 999,
                     status: 1,
                     surface: 1,
-                    message: m?.body,
+                    message: _optionalChain([m, 'optionalAccess', _154 => _154.body]),
                     orderTitle: "blablabla",
                     sellerJid: "0@s.whatsapp.net",
                     totalAmount1000: 0,
@@ -1077,7 +1077,7 @@ async function serialize(sock, msg, store = {}) {
       }, {
       })
     } else if (replyVariant === 9) {
-      const thumbnailBuf = srtImage || getAssetBuffer("ourin");
+      const thumbnailBuf = srtImage || _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
 
       return await sock.relayMessage(
         m.chat,
@@ -1095,10 +1095,10 @@ async function serialize(sock, msg, store = {}) {
             "totalCurrencyCode": "IDR",
             "messageVersion": 1,
             "contextInfo": {
-              "mentionedJid": options?.mentions || [m?.sender] || [],
-              "participant": m?.sender,
-              "quotedMessage": m?.message || {
-                "conversation": m?.text || ""
+              "mentionedJid": _optionalChain([options, 'optionalAccess', _155 => _155.mentions]) || [_optionalChain([m, 'optionalAccess', _156 => _156.sender])] || [],
+              "participant": _optionalChain([m, 'optionalAccess', _157 => _157.sender]),
+              "quotedMessage": _optionalChain([m, 'optionalAccess', _158 => _158.message]) || {
+                "conversation": _optionalChain([m, 'optionalAccess', _159 => _159.text]) || ""
               }
             }
           }
@@ -1112,15 +1112,15 @@ async function serialize(sock, msg, store = {}) {
           "requestPaymentMessage": {
             "currencyCodeIso4217": "IDR",
             "amount1000": "75000000",
-            "requestFrom": m?.sender || "0@s.whatsapp.net",
+            "requestFrom": _optionalChain([m, 'optionalAccess', _160 => _160.sender]) || "0@s.whatsapp.net",
             "noteMessage": {
               "extendedTextMessage": {
                 "text": text,
                 "contextInfo": {
-                  "mentionedJid": options?.mentions || [m?.sender] || [],
-                  "participant": m?.sender,
-                  "quotedMessage": m?.message || {
-                    "conversation": m?.text || ""
+                  "mentionedJid": _optionalChain([options, 'optionalAccess', _161 => _161.mentions]) || [_optionalChain([m, 'optionalAccess', _162 => _162.sender])] || [],
+                  "participant": _optionalChain([m, 'optionalAccess', _163 => _163.sender]),
+                  "quotedMessage": _optionalChain([m, 'optionalAccess', _164 => _164.message]) || {
+                    "conversation": _optionalChain([m, 'optionalAccess', _165 => _165.text]) || ""
                   }
                 }
               }
@@ -1132,13 +1132,13 @@ async function serialize(sock, msg, store = {}) {
     } else if (replyVariant === 11) {
       const getRandomSrtImage = () => {
         try {
-          if (db?.setting?.('srtEnabled')) {
-            const shuffleDir = join(process.cwd(), 'assets', 'image', 'shuffle');
-            if (existsSync(shuffleDir)) {
-              const files = fsc.readdirSync(shuffleDir).filter(f => f.match(/\.(jpg|jpeg|png)$/i));
+          if (_optionalChain([db, 'optionalAccess', _166 => _166.setting, 'optionalCall', _167 => _167('srtEnabled')])) {
+            const shuffleDir = _path.join.call(void 0, process.cwd(), 'assets', 'image', 'shuffle');
+            if (_fs.existsSync.call(void 0, shuffleDir)) {
+              const files = _fs2.default.readdirSync(shuffleDir).filter(f => f.match(/\.(jpg|jpeg|png)$/i));
               if (files.length > 0) {
                 const randFile = files[Math.floor(Math.random() * files.length)];
-                return fsc.readFileSync(join(shuffleDir, randFile));
+                return _fs2.default.readFileSync(_path.join.call(void 0, shuffleDir, randFile));
               }
             }
           }
@@ -1147,25 +1147,25 @@ async function serialize(sock, msg, store = {}) {
       };
 
       const randomImg = getRandomSrtImage();
-      const thumbnailBuf = randomImg || srtImage || await getAssetBuffer("ourin");
-      const { prepareWAMessageMedia } = await import("ourin");
+      const thumbnailBuf = randomImg || srtImage || await _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin");
+      const { prepareWAMessageMedia } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
 
-      const thumbBuf1280 = await sharp(thumbnailBuf).resize(300, 300).jpeg().toBuffer();
-      const favBuf512 = await sharp(thumbnailBuf).resize(512, 512).jpeg().toBuffer();
+      const thumbBuf1280 = await _sharp2.default.call(void 0, thumbnailBuf).resize(300, 300).jpeg().toBuffer();
+      const favBuf512 = await _sharp2.default.call(void 0, thumbnailBuf).resize(512, 512).jpeg().toBuffer();
 
       const uploadMedia = await prepareWAMessageMedia({ image: thumbBuf1280 }, { upload: sock.waUploadToServer, mediaTypeOverride: "thumbnail-link" });
       const uploadFav = await prepareWAMessageMedia({ image: favBuf512 }, { upload: sock.waUploadToServer, mediaTypeOverride: "thumbnail-link" });
 
-      const botName = config.bot?.name || "Ourin-AI";
+      const botName = _optionalChain([_configjs2.default, 'access', _168 => _168.bot, 'optionalAccess', _169 => _169.name]) || "Ourin-AI";
       const senderNum = m.sender.split('@')[0];
 
-      const msg = generateWAMessageFromContent(m.chat, {
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
         extendedTextMessage: {
-          text: config.info.website + "\n" + text,
-          matchedText: config.info.website,
+          text: _configjs2.default.info.website + "\n" + text,
+          matchedText: _configjs2.default.info.website,
           title: botName,
           description: `Hello ${m.pushName || "User"}`,
-          jpegThumbnail: await sharp(thumbnailBuf).resize(256, 256).jpeg({ quality: 80 }).toBuffer(),
+          jpegThumbnail: await _sharp2.default.call(void 0, thumbnailBuf).resize(256, 256).jpeg({ quality: 80 }).toBuffer(),
           previewType: 1,
           faviconMMSMetadata: {
             thumbnailDirectPath: uploadFav.imageMessage.directPath,
@@ -1177,12 +1177,12 @@ async function serialize(sock, msg, store = {}) {
             thumbnailWidth: uploadFav.imageMessage.width || 512
           },
           contextInfo: {
-            mentionedJid: options?.mentions || [m?.sender] || [],
+            mentionedJid: _optionalChain([options, 'optionalAccess', _170 => _170.mentions]) || [_optionalChain([m, 'optionalAccess', _171 => _171.sender])] || [],
             isForwarded: true,
             forwardingScore: 999,
             forwardedNewsletterMessageInfo: {
-              newsletterJid: config.saluran?.id,
-              newsletterName: config.saluran?.name
+              newsletterJid: _optionalChain([_configjs2.default, 'access', _172 => _172.saluran, 'optionalAccess', _173 => _173.id]),
+              newsletterName: _optionalChain([_configjs2.default, 'access', _174 => _174.saluran, 'optionalAccess', _175 => _175.name])
             }
           }
         }
@@ -1240,7 +1240,7 @@ async function serialize(sock, msg, store = {}) {
   m.replyImage = async (image, caption = "", options = {}) => {
     let buffer = image;
     if (typeof image === "string" && image.startsWith("http")) {
-      const response = await axios.get(image, { responseType: "arraybuffer" });
+      const response = await _axios2.default.get(image, { responseType: "arraybuffer" });
       buffer = Buffer.from(response.data);
     }
 
@@ -1268,7 +1268,7 @@ async function serialize(sock, msg, store = {}) {
   m.replyVideo = async (video, caption = "", options = {}) => {
     let buffer = video;
     if (typeof video === "string" && video.startsWith("http")) {
-      const response = await axios.get(video, { responseType: "arraybuffer" });
+      const response = await _axios2.default.get(video, { responseType: "arraybuffer" });
       buffer = Buffer.from(response.data);
     }
 
@@ -1297,7 +1297,7 @@ async function serialize(sock, msg, store = {}) {
   m.replyAudio = async (audio, ptt = false, options = {}) => {
     let buffer = audio;
     if (typeof audio === "string" && audio.startsWith("http")) {
-      const response = await axios.get(audio, { responseType: "arraybuffer" });
+      const response = await _axios2.default.get(audio, { responseType: "arraybuffer" });
       buffer = Buffer.from(response.data);
     }
 
@@ -1323,7 +1323,7 @@ async function serialize(sock, msg, store = {}) {
   m.replySticker = async (sticker, options = {}) => {
     let buffer = sticker;
     if (typeof sticker === "string" && sticker.startsWith("http")) {
-      const response = await axios.get(sticker, {
+      const response = await _axios2.default.get(sticker, {
         responseType: "arraybuffer",
       });
       buffer = Buffer.from(response.data);
@@ -1356,7 +1356,7 @@ async function serialize(sock, msg, store = {}) {
   ) => {
     let buffer = document;
     if (typeof document === "string" && document.startsWith("http")) {
-      const response = await axios.get(document, {
+      const response = await _axios2.default.get(document, {
         responseType: "arraybuffer",
       });
       buffer = Buffer.from(response.data);
@@ -1484,7 +1484,7 @@ END:VCARD`;
    * @returns {Promise<Object>} Sent message
    */
   m.replyWithPreview = async (text, preview, options = {}) => {
-    const ctx = saluranCtx();
+    const ctx = _ourincontextjs.saluranCtx.call(void 0, );
     ctx.mentionedJid = options.mentions || [];
     return sock.sendMessage(
       await ensureResolved(m.chat),
@@ -1524,7 +1524,7 @@ END:VCARD`;
   m.download = async (filename = null) => {
     if (!m.isMedia) return null;
 
-    const stream = await downloadContentFromMessage(
+    const stream = await _ourin.downloadContentFromMessage.call(void 0, 
       messageData[m.type],
       m.type.replace("Message", ""),
     );
@@ -1535,12 +1535,12 @@ END:VCARD`;
     }
 
     if (filename) {
-      const tempDir = join(process.cwd(), "storage", "temp");
-      if (!existsSync(tempDir)) {
-        mkdirSync(tempDir, { recursive: true });
+      const tempDir = _path.join.call(void 0, process.cwd(), "storage", "temp");
+      if (!_fs.existsSync.call(void 0, tempDir)) {
+        _fs.mkdirSync.call(void 0, tempDir, { recursive: true });
       }
-      const filepath = join(tempDir, filename);
-      writeFileSync(filepath, buffer);
+      const filepath = _path.join.call(void 0, tempDir, filename);
+      _fs.writeFileSync.call(void 0, filepath, buffer);
       return filepath;
     }
 
@@ -1591,8 +1591,8 @@ END:VCARD`;
       content.sticker = await m.download();
     } else if (m.isDocument) {
       content.document = await m.download();
-      content.fileName = messageData[m.type]?.fileName || "file";
-      content.mimetype = messageData[m.type]?.mimetype;
+      content.fileName = _optionalChain([messageData, 'access', _176 => _176[m.type], 'optionalAccess', _177 => _177.fileName]) || "file";
+      content.mimetype = _optionalChain([messageData, 'access', _178 => _178[m.type], 'optionalAccess', _179 => _179.mimetype]);
     } else {
       content.text = m.body;
     }
@@ -1604,9 +1604,9 @@ END:VCARD`;
   m.raw = msg;
 
   // Final safeguard: jika chat belum ter-resolve dengan baik, coba resolve saat object terbuat (background fallback).
-  if (m.chat && (isLidConverted(m.chat) || isLid(m.chat))) {
-    resolveFromSock(m.chat, sock).then((resolved) => {
-      if (resolved && !isLidConverted(resolved) && !isLid(resolved)) {
+  if (m.chat && (_ourinlidjs.isLidConverted.call(void 0, m.chat) || _ourinlidjs.isLid.call(void 0, m.chat))) {
+    _ourinlidjs.resolveFromSock.call(void 0, m.chat, sock).then((resolved) => {
+      if (resolved && !_ourinlidjs.isLidConverted.call(void 0, resolved) && !_ourinlidjs.isLid.call(void 0, resolved)) {
         m.chat = resolved;
         m.from = resolved;
         m.jid = resolved;
@@ -1639,17 +1639,26 @@ function createJid(number) {
   return cleaned + "@s.whatsapp.net";
 }
 
-export {
-  serialize,
-  decodeJid,
-  getMessageType,
-  getMessageBody,
-  parseCommand,
-  serializeQuotedMessage,
-  createContextInfo,
-  getNumber,
-  createJid,
-  getCachedThumb,
-  getCachedSharpThumb,
-  invalidatePrefixCache,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.serialize = serialize; exports.decodeJid = decodeJid; exports.getMessageType = getMessageType; exports.getMessageBody = getMessageBody; exports.parseCommand = parseCommand; exports.serializeQuotedMessage = serializeQuotedMessage; exports.createContextInfo = createContextInfo; exports.getNumber = getNumber; exports.createJid = createJid; exports.getCachedThumb = getCachedThumb; exports.getCachedSharpThumb = getCachedSharpThumb; exports.invalidatePrefixCache = invalidatePrefixCache;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const EXP_PER_LEVEL = 10000;
 
@@ -22,7 +22,7 @@ function getRole(level) {
 
 async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
   const { createCanvas, loadImage, GlobalFonts } =
-    await import("@napi-rs/canvas");
+    await Promise.resolve().then(() => _interopRequireWildcard(require("@napi-rs/canvas")));
   /**
    * Fungsi untuk membuat gambar Level Up bertema Anime
    * @param {Object} data - Data user
@@ -126,7 +126,7 @@ async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
     ctx.fillText(xpInfo, barX + 15, barY + 21);
     ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
     ctx.font = "12px sans-serif";
-    ctx.fillText(config.bot.name, 230, 245);
+    ctx.fillText(_configjs2.default.bot.name, 230, 245);
     return canvas.toBuffer("image/png");
   }
   const oldLevel = calculateLevel(oldExp);
@@ -143,19 +143,19 @@ async function checkAndNotifyLevelUp(sock, m, db, user, oldExp, newExp) {
 
     db.save();
 
-    if (user.settings?.levelupNotif === false) {
+    if (_optionalChain([user, 'access', _ => _.settings, 'optionalAccess', _2 => _2.levelupNotif]) === false) {
       return { leveledUp: true, notified: false, oldLevel, newLevel };
     }
 
     const role = getRole(newLevel);
-    const botName = config.bot?.name || "Ourin-AI";
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || botName;
+    const botName = _optionalChain([_configjs2.default, 'access', _3 => _3.bot, 'optionalAccess', _4 => _4.name]) || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _5 => _5.saluran, 'optionalAccess', _6 => _6.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _7 => _7.saluran, 'optionalAccess', _8 => _8.name]) || botName;
 
     let ppBuffer = null;
     try {
       ppBuffer = await sock.profilePictureUrl(m.sender, "image");
-    } catch {}
+    } catch (e2) {}
 
     const txt = `🎊 *SELAMAT @${m.sender.split("@")[0]}!*
 
@@ -230,10 +230,19 @@ async function addExpWithLevelCheck(sock, m, db, user, expAmount) {
   return result;
 }
 
-export {
-  calculateLevel,
-  expForLevel,
-  getRole,
-  checkAndNotifyLevelUp,
-  addExpWithLevelCheck,
-};
+
+
+
+
+
+
+exports.calculateLevel = calculateLevel; exports.expForLevel = expForLevel; exports.getRole = getRole; exports.checkAndNotifyLevelUp = checkAndNotifyLevelUp; exports.addExpWithLevelCheck = addExpWithLevelCheck;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

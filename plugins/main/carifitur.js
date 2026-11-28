@@ -1,12 +1,12 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import { getCaseCommands } from "../../case/ourin.js";
-import fs from "fs";
-import path from "path";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { fileURLToPath } from "url";
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _ourinjs = require('../../case/ourin.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _url = require('url');
+// __filename provided by CJS
+// __dirname provided by CJS
 const pluginConfig = {
   name: "carifitur",
   alias: ["searchcmd", "findcmd", "cari", "search", "cf"],
@@ -65,22 +65,22 @@ function matchesKeyword(text, keyword) {
 }
 async function loadAllPlugins() {
   const plugins = [];
-  const pluginsDir = path.join(__dirname, "..");
+  const pluginsDir = _path2.default.join(__dirname, "..");
   try {
-    const categories = fs.readdirSync(pluginsDir).filter((f) => {
-      const stat = fs.statSync(path.join(pluginsDir, f));
+    const categories = _fs2.default.readdirSync(pluginsDir).filter((f) => {
+      const stat = _fs2.default.statSync(_path2.default.join(pluginsDir, f));
       return stat.isDirectory();
     });
     for (const category of categories) {
-      const categoryPath = path.join(pluginsDir, category);
-      const files = fs
+      const categoryPath = _path2.default.join(pluginsDir, category);
+      const files = _fs2.default
         .readdirSync(categoryPath)
         .filter((f) => f.endsWith(".js"));
       for (const file of files) {
         try {
-          const plugin = await import(
-            `file://${path.join(categoryPath, file).replace(/\\/g, "/")}`
-          );
+          const plugin = await Promise.resolve().then(() => _interopRequireWildcard(require(
+            `file://${_path2.default.join(categoryPath, file).replace(/\\/g, "/")}`
+          )));
           if (plugin.config && plugin.config.name) {
             plugins.push({
               name: Array.isArray(plugin.config.name)
@@ -99,12 +99,12 @@ async function loadAllPlugins() {
               isCase: false,
             });
           }
-        } catch { }
+        } catch (e) { }
       }
     }
-  } catch { }
+  } catch (e2) { }
   try {
-    const caseCommands = getCaseCommands();
+    const caseCommands = _ourinjs.getCaseCommands.call(void 0, );
     const caseAliases = {
       cping: ["cspeed", "clatency"],
       listallcase: ["lcase", "caselist", "allcase"],
@@ -133,7 +133,7 @@ async function loadAllPlugins() {
         });
       }
     }
-  } catch { }
+  } catch (e3) { }
   return plugins;
 }
 async function handler(m, { sock }) {
@@ -204,8 +204,8 @@ async function handler(m, { sock }) {
         `🔍 *ʜᴀsɪʟ ᴘᴇɴᴄᴀʀɪᴀɴ*\n\n> Tidak ditemukan fitur dengan keyword \`${keyword}\``,
       );
     }
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
     let text = `🔍 *ʜᴀsɪʟ ᴘᴇɴᴄᴀʀɪᴀɴ: "${keyword}"*\n`;
     text += `> Ditemukan *${matches.length}* fitur\n`;
     text += `> Pilih salah satu command di bawah:\n\n`;
@@ -233,7 +233,7 @@ async function handler(m, { sock }) {
     m.react("✅");
     await sock.sendButton(
       m.chat,
-      getAssetBuffer("ourin"),
+      _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin"),
       text,
       m,
       {
@@ -255,7 +255,12 @@ async function handler(m, { sock }) {
     );
   } catch (error) {
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

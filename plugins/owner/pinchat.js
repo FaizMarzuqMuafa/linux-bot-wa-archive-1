@@ -1,4 +1,4 @@
-const pluginConfig = {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const pluginConfig = {
     name: ['pinchat', 'pin'],
     alias: [],
     category: 'owner',
@@ -12,7 +12,7 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const action = m.args[0]?.toLowerCase()
+    const action = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()])
     let targetJid = null
     let pin = true
 
@@ -23,7 +23,7 @@ async function handler(m, { sock }) {
         else if (m.quoted) targetJid = m.quoted.sender || m.quoted.participant
         else if (!m.isGroup) targetJid = m.chat
     } else {
-        if (m.mentionedJid?.length > 0) {
+        if (_optionalChain([m, 'access', _5 => _5.mentionedJid, 'optionalAccess', _6 => _6.length]) > 0) {
             targetJid = m.mentionedJid[0]
         } else if (m.quoted) {
             targetJid = m.quoted.sender || m.quoted.participant
@@ -58,4 +58,9 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,8 +1,8 @@
-import config from "../../config.js";
-import * as timeHelper from "../../src/lib/ourin-time.js";
-import { CronJob } from "cron";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { fetchGroupsSafe } from "../../src/lib/ourin-jpm-helper.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _cron = require('cron');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinjpmhelperjs = require('../../src/lib/ourin-jpm-helper.js');
 
 function generateGiveawayId() {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -30,8 +30,8 @@ function formatDuration(ms) {
 }
 
 function getCtx() {
-  const saluranId = config.saluran?.id || "";
-  const saluranName = config.saluran?.name || config.bot?.name || "";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "";
   const ctx = { forwardingScore: 1, isForwarded: true };
   if (saluranId && saluranId !== "-@newsletter") {
     ctx.forwardedNewsletterMessageInfo = {
@@ -78,7 +78,7 @@ async function handleSession(m, sock) {
     );
 
     try {
-      const rawGroups = await fetchGroupsSafe(sock);
+      const rawGroups = await _ourinjpmhelperjs.fetchGroupsSafe.call(void 0, sock);
       const groups = Array.isArray(rawGroups)
         ? rawGroups
         : Object.values(rawGroups);
@@ -170,7 +170,7 @@ async function askPrizeDetails(m, sock, session) {
 }
 
 async function createGiveaway(session, sock, m) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const giveaways = db.setting("giveaways") || {};
   const giveawayId = generateGiveawayId();
 
@@ -235,7 +235,7 @@ async function createGiveaway(session, sock, m) {
       },
     );
 
-    giveaway.giveawayMsgId = sentMsg?.key?.id || null;
+    giveaway.giveawayMsgId = _optionalChain([sentMsg, 'optionalAccess', _7 => _7.key, 'optionalAccess', _8 => _8.id]) || null;
     giveaways[giveawayId] = giveaway;
     db.setting("giveaways", giveaways);
   } catch (e) {
@@ -359,13 +359,13 @@ async function endGiveaway(giveawayId, sock, db) {
 }
 
 function startGiveawayChecker(sock, db) {
-  new CronJob(
+  new (0, _cron.CronJob)(
     "* * * * *",
     async () => {
       try {
-        const { getDatabase } = await import("../../src/lib/ourin-database.js");
+        const { getDatabase } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-database.js")));
         const currentDb = getDatabase();
-        const { getSocket } = await import("../../src/connection.js");
+        const { getSocket } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/connection.js")));
         const currentSock = getSocket();
         if (!currentSock) return;
 
@@ -398,8 +398,8 @@ const plugin = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
-  const cmd = m.command?.toLowerCase() || "";
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const cmd = _optionalChain([m, 'access', _9 => _9.command, 'optionalAccess', _10 => _10.toLowerCase, 'call', _11 => _11()]) || "";
   const prefix = m.prefix || ".";
   const args = m.args || [];
 
@@ -433,7 +433,7 @@ async function handler(m, { sock }) {
     return;
   }
 
-  if (cmd === "giveaway" && args[0]?.toLowerCase() === "selectgroup") {
+  if (cmd === "giveaway" && _optionalChain([args, 'access', _12 => _12[0], 'optionalAccess', _13 => _13.toLowerCase, 'call', _14 => _14()]) === "selectgroup") {
     const session = createSessions.get(m.sender);
     if (!session || session.step !== "q2") return;
 
@@ -450,7 +450,7 @@ async function handler(m, { sock }) {
     return;
   }
 
-  if (cmd === "giveaway" && args[0]?.toLowerCase() === "join") {
+  if (cmd === "giveaway" && _optionalChain([args, 'access', _15 => _15[0], 'optionalAccess', _16 => _16.toLowerCase, 'call', _17 => _17()]) === "join") {
     const giveawayId = args[1];
     if (!giveawayId) return;
 
@@ -492,7 +492,7 @@ async function handler(m, { sock }) {
     if (ended.length > 0) {
       text += "🔴 *Berakhir:*\n";
       for (const g of ended.slice(-5)) {
-        text += `┃ 🆔 \`${g.giveawayId}\` — ${g.title} (${g.winnerList?.length || 0} pemenang)\n`;
+        text += `┃ 🆔 \`${g.giveawayId}\` — ${g.title} (${_optionalChain([g, 'access', _18 => _18.winnerList, 'optionalAccess', _19 => _19.length]) || 0} pemenang)\n`;
       }
     }
 
@@ -589,10 +589,15 @@ async function handler(m, { sock }) {
   }
 }
 
-export {
-  plugin as config,
-  handler,
-  startGiveawayChecker,
-  hasActiveSession,
-  handleSession,
-};
+
+
+
+
+
+
+exports.config = plugin; exports.handler = handler; exports.startGiveawayChecker = startGiveawayChecker; exports.hasActiveSession = hasActiveSession; exports.handleSession = handleSession;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

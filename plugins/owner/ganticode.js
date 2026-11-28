@@ -1,7 +1,7 @@
-import fs from "fs";
-import path from "path";
-import { hotReloadPlugin } from "../../src/lib/ourin-plugins.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "ganticode",
@@ -29,19 +29,19 @@ function extractPluginInfo(code) {
 }
 
 function findPluginFile(pluginsDir, name) {
-  const folders = fs
+  const folders = _fs2.default
     .readdirSync(pluginsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
   for (const folder of folders) {
-    const folderPath = path.join(pluginsDir, folder);
-    const files = fs.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
+    const folderPath = _path2.default.join(pluginsDir, folder);
+    const files = _fs2.default.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
       const baseName = file.replace(".js", "");
       if (baseName.toLowerCase() === name.toLowerCase()) {
-        return { folder, file, path: path.join(folderPath, file) };
+        return { folder, file, path: _path2.default.join(folderPath, file) };
       }
     }
   }
@@ -67,7 +67,7 @@ async function handler(m, { sock }) {
 
   if (
     quoted.mimetype === "application/javascript" ||
-    quoted.filename?.endsWith(".js")
+    _optionalChain([quoted, 'access', _ => _.filename, 'optionalAccess', _2 => _2.endsWith, 'call', _3 => _3(".js")])
   ) {
     try {
       code = (await quoted.download()).toString();
@@ -109,7 +109,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const pluginsDir = path.join(process.cwd(), "plugins");
+    const pluginsDir = _path2.default.join(process.cwd(), "plugins");
     const existing = findPluginFile(pluginsDir, fileName);
 
     let filePath;
@@ -121,40 +121,40 @@ async function handler(m, { sock }) {
     if (existing) {
       filePath = existing.path;
       targetFolder = existing.folder;
-      oldSize = fs.statSync(filePath).size;
+      oldSize = _fs2.default.statSync(filePath).size;
 
-      const backupDir = path.join(process.cwd(), "backup", "plugins");
-      if (!fs.existsSync(backupDir)) {
-        fs.mkdirSync(backupDir, { recursive: true });
+      const backupDir = _path2.default.join(process.cwd(), "backup", "plugins");
+      if (!_fs2.default.existsSync(backupDir)) {
+        _fs2.default.mkdirSync(backupDir, { recursive: true });
       }
 
       const timestamp = new Date()
         .toISOString()
         .replace(/[:.]/g, "-")
         .slice(0, 19);
-      backupPath = path.join(backupDir, `${fileName}_${timestamp}.js`);
-      fs.copyFileSync(filePath, backupPath);
+      backupPath = _path2.default.join(backupDir, `${fileName}_${timestamp}.js`);
+      _fs2.default.copyFileSync(filePath, backupPath);
     } else {
       if (!folderName) folderName = "other";
       folderName = folderName.toLowerCase().replace(/[^a-z0-9\-_]/g, "");
 
       targetFolder = folderName;
-      const folderPath = path.join(pluginsDir, targetFolder);
+      const folderPath = _path2.default.join(pluginsDir, targetFolder);
 
-      if (!fs.existsSync(folderPath)) {
-        fs.mkdirSync(folderPath, { recursive: true });
+      if (!_fs2.default.existsSync(folderPath)) {
+        _fs2.default.mkdirSync(folderPath, { recursive: true });
       }
 
-      filePath = path.join(folderPath, `${fileName}.js`);
+      filePath = _path2.default.join(folderPath, `${fileName}.js`);
       isNewFile = true;
     }
 
-    fs.writeFileSync(filePath, code);
+    _fs2.default.writeFileSync(filePath, code);
 
     let reloadResult = { success: false };
     try {
-      reloadResult = (await hotReloadPlugin(filePath)) || { success: true };
-    } catch {}
+      reloadResult = (await _ourinpluginsjs.hotReloadPlugin.call(void 0, filePath)) || { success: true };
+    } catch (e2) {}
 
     await m.react("✅");
 
@@ -172,7 +172,7 @@ async function handler(m, { sock }) {
       `- Status Reload: ${reloadResult.success ? "Berhasil" : "Pending"}\n\n`;
 
     if (backupPath) {
-      const relBackup = path.relative(process.cwd(), backupPath);
+      const relBackup = _path2.default.relative(process.cwd(), backupPath);
       replyText += `File lama sudah dibackup dengan aman di lokasi berikut:\n${relBackup}\n\n`;
     }
 
@@ -181,8 +181,13 @@ async function handler(m, { sock }) {
     return m.reply(replyText);
   } catch (error) {
     await m.react("☢");
-    await m.reply(te(m.prefix, m.command, m.pushName));
+    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

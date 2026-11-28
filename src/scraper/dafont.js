@@ -1,10 +1,10 @@
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 async function DaFont(query) {
   try {
     const url = "https://www.dafont.com/search.php?q=" + encodeURIComponent(query);
-    const res = await axios.get(url, {
+    const res = await _axios2.default.get(url, {
       timeout: 15000,
       headers: {
         "User-Agent":
@@ -26,8 +26,8 @@ async function DaFont(query) {
       const name = raw.replace(/\s*by\s*.+$/i, "").trim();
 
       const info = lv2.find(".light").text().trim();
-      const downloads = info.match(/[\d,]+ downloads/)?.[0] || null;
-      const yesterday = info.match(/\((.*?)\)/)?.[1] || null;
+      const downloads = _optionalChain([info, 'access', _ => _.match, 'call', _2 => _2(/[\d,]+ downloads/), 'optionalAccess', _3 => _3[0]]) || null;
+      const yesterday = _optionalChain([info, 'access', _4 => _4.match, 'call', _5 => _5(/\((.*?)\)/), 'optionalAccess', _6 => _6[1]]) || null;
       const license = lv2.find("a.help").first().text().trim();
 
       const dl = dlbox.find("a.dl").attr("href");
@@ -35,7 +35,7 @@ async function DaFont(query) {
 
       const style = previewBox.attr("style");
       const preview = style
-        ? "https://www.dafont.com" + (style.match(/url\((.*?)\)/)?.[1] || "")
+        ? "https://www.dafont.com" + (_optionalChain([style, 'access', _7 => _7.match, 'call', _8 => _8(/url\((.*?)\)/), 'optionalAccess', _9 => _9[1]]) || "")
         : null;
 
       results.push({ name, author, downloads, yesterday, license, download, preview });
@@ -51,4 +51,13 @@ async function DaFont(query) {
   }
 }
 
-export { DaFont };
+exports.DaFont = DaFont;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

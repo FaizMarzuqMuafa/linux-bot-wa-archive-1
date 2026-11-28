@@ -1,6 +1,6 @@
-import fs from 'fs'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'sampah',
     alias: ['clearsampah', 'cleartemp', 'deltemp'],
@@ -18,16 +18,16 @@ const pluginConfig = {
 }
 
 async function handler(m) {
-    const tempPath = path.join(process.cwd(), 'temp')
+    const tempPath = _path2.default.join(process.cwd(), 'temp')
 
-    if (!fs.existsSync(tempPath)) {
+    if (!_fs2.default.existsSync(tempPath)) {
         return m.reply('❌ Folder temp tidak ditemukan!')
     }
 
     await m.react('🗑️')
 
     try {
-        const files = fs.readdirSync(tempPath)
+        const files = _fs2.default.readdirSync(tempPath)
 
         if (!files.length) {
             return m.reply('📁 Folder temp sudah kosong!')
@@ -36,9 +36,9 @@ async function handler(m) {
         let deleted = 0
 
         for (const file of files) {
-            const filePath = path.join(tempPath, file)
+            const filePath = _path2.default.join(tempPath, file)
 
-            fs.rmSync(filePath, { recursive: true, force: true })
+            _fs2.default.rmSync(filePath, { recursive: true, force: true })
             deleted++
         }
 
@@ -50,8 +50,12 @@ async function handler(m) {
 
     } catch (error) {
         await m.react('☢')
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import { getRandomItem } from '../../src/lib/ourin-game-data.js'
-import { fetchBuffer } from '../../src/lib/ourin-utils.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ouringamedatajs = require('../../src/lib/ourin-game-data.js');
+var _ourinutilsjs = require('../../src/lib/ourin-utils.js');
 const pluginConfig = {
     name: 'renungan',
     alias: ['motivasi', 'mutiara'],
@@ -19,7 +19,7 @@ const pluginConfig = {
 async function handler(m, { sock }) {
     m.react('🕕')
     try {
-        await sock.sendMedia(m.chat, getRandomItem('renungan.json'), null, m, {
+        await sock.sendMedia(m.chat, _ouringamedatajs.getRandomItem.call(void 0, 'renungan.json'), null, m, {
             type: 'image'
         })
         m.react('✅')
@@ -29,4 +29,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

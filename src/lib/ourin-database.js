@@ -1,7 +1,7 @@
-import fs from "fs";
-import path from "path";
-import config from "../../config.js";
-import { logger } from "./ourin-logger.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinloggerjs = require('./ourin-logger.js');
 const FLUSH_INTERVAL_MS = 5000;
 
 const defaultUsers = {};
@@ -12,7 +12,7 @@ const defaultSewa = { enabled: false, groups: {} };
 
 class Database {
   constructor(dbPath) {
-    this.dbPath = dbPath;
+    this.dbPath = dbPath || _path2.default.join(process.cwd(), "database");
     this.stores = {};
     this.dirty = {
       users: false,
@@ -36,46 +36,46 @@ class Database {
   }
 
   ensureDir() {
-    if (!fs.existsSync(this.dbPath)) {
-      fs.mkdirSync(this.dbPath, { recursive: true });
+    if (!_fs2.default.existsSync(this.dbPath)) {
+      _fs2.default.mkdirSync(this.dbPath, { recursive: true });
     }
   }
 
   migrateFromOldPath() {
-    const oldPath = path.join(process.cwd(), "src", "database");
+    const oldPath = _path2.default.join(process.cwd(), "src", "database");
     if (oldPath === this.dbPath) return;
-    if (!fs.existsSync(oldPath)) return;
+    if (!_fs2.default.existsSync(oldPath)) return;
 
-    const oldFiles = fs.readdirSync(oldPath).filter((f) => f.endsWith(".json"));
+    const oldFiles = _fs2.default.readdirSync(oldPath).filter((f) => f.endsWith(".json"));
     if (oldFiles.length === 0) return;
 
-    const newFiles = fs.existsSync(this.dbPath)
-      ? fs.readdirSync(this.dbPath).filter((f) => f.endsWith(".json"))
+    const newFiles = _fs2.default.existsSync(this.dbPath)
+      ? _fs2.default.readdirSync(this.dbPath).filter((f) => f.endsWith(".json"))
       : [];
     if (newFiles.length > 0) return;
 
-    logger.info(
+    _ourinloggerjs.logger.info(
       "database",
-      `migrasi ${oldFiles.length} file dari src/database ke ${path.relative(process.cwd(), this.dbPath)}/`,
+      `migrasi ${oldFiles.length} file dari src/database ke ${_path2.default.relative(process.cwd(), this.dbPath)}/`,
     );
     this.ensureDir();
 
     for (const file of oldFiles) {
-      const src = path.join(oldPath, file);
-      const dest = path.join(this.dbPath, file);
+      const src = _path2.default.join(oldPath, file);
+      const dest = _path2.default.join(this.dbPath, file);
       try {
-        fs.copyFileSync(src, dest);
+        _fs2.default.copyFileSync(src, dest);
       } catch (e) {
-        logger.error("database", `gagal migrasi ${file}: ${e.message}`);
+        _ourinloggerjs.logger.error("database", `gagal migrasi ${file}: ${e.message}`);
       }
     }
-    logger.success("database", "migrasi path selesai");
+    _ourinloggerjs.logger.success("database", "migrasi path selesai");
   }
 
   async init() {
     try {
-      const { LowSync } = await import("lowdb");
-      const { JSONFileSync } = await import("lowdb/node");
+      const { LowSync } = await Promise.resolve().then(() => _interopRequireWildcard(require("lowdb")));
+      const { JSONFileSync } = await Promise.resolve().then(() => _interopRequireWildcard(require("lowdb/node")));
 
       this.migrateFromOldPath();
       await this.migrateFromSingleFile();
@@ -92,7 +92,7 @@ class Database {
       };
 
       for (const [key, { file, defaults }] of Object.entries(fileMap)) {
-        const filePath = path.join(this.dbPath, file);
+        const filePath = _path2.default.join(this.dbPath, file);
         this.validateJsonFile(filePath, defaults, file);
         const adapter = new JSONFileSync(filePath);
         const store = new LowSync(adapter, defaults);
@@ -124,8 +124,8 @@ class Database {
       this.startFlushTimer();
       this.registerShutdownHooks();
 
-      const currentDefault = config.energi?.default ?? 25;
-      const currentPremium = config.energi?.premium ?? 100;
+      const currentDefault = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _ => _.energi, 'optionalAccess', _2 => _2.default]), () => ( 25));
+      const currentPremium = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _3 => _3.energi, 'optionalAccess', _4 => _4.premium]), () => ( 100));
       const lastDefault = this.db.data.settings._lastEnergiDefault;
       const lastPremium = this.db.data.settings._lastEnergiPremium;
 
@@ -147,7 +147,7 @@ class Database {
         this.markDirty("users");
         this.markDirty("settings");
         if (synced > 0) {
-          logger.info(
+          _ourinloggerjs.logger.info(
             "database",
             `energi sync ${synced} user di-update (default: ${currentDefault}, premium: ${currentPremium})`,
           );
@@ -155,13 +155,13 @@ class Database {
       }
 
       this.ready = true;
-      logger.success(
+      _ourinloggerjs.logger.success(
         "database",
         "Database siap dipakai (autosave 5s)",
       );
       return this;
     } catch (error) {
-      logger.error("database", `gagal inisialisasi: ${error.message}`);
+      _ourinloggerjs.logger.error("database", `gagal inisialisasi: ${error.message}`);
       this.db = {
         data: {
           users: {},
@@ -188,7 +188,7 @@ class Database {
     const flush = () => {
       try {
         this.flushAll();
-      } catch { }
+      } catch (e2) { }
     };
     process.on("exit", flush);
     process.on("beforeExit", flush);
@@ -208,8 +208,8 @@ class Database {
 
   async _asyncWrite(key) {
     if (!this.stores[key]) return;
-    if (this._writing?.has(key)) {
-      this._pendingWrite?.add(key);
+    if (_optionalChain([this, 'access', _5 => _5._writing, 'optionalAccess', _6 => _6.has, 'call', _7 => _7(key)])) {
+      _optionalChain([this, 'access', _8 => _8._pendingWrite, 'optionalAccess', _9 => _9.add, 'call', _10 => _10(key)]);
       return;
     }
     if (!this._writing) this._writing = new Set();
@@ -217,15 +217,15 @@ class Database {
     this._writing.add(key);
     try {
       const filePath =
-        this.stores[key].adapter?.filename ||
-        path.join(this.dbPath, `${key}.json`);
+        _optionalChain([this, 'access', _11 => _11.stores, 'access', _12 => _12[key], 'access', _13 => _13.adapter, 'optionalAccess', _14 => _14.filename]) ||
+        _path2.default.join(this.dbPath, `${key}.json`);
       const data = this.stores[key].data;
       const json = JSON.stringify(data, null, 2);
       const temp = filePath + ".tmp";
-      await fs.promises.writeFile(temp, json, "utf-8");
-      await fs.promises.rename(temp, filePath);
+      await _fs2.default.promises.writeFile(temp, json, "utf-8");
+      await _fs2.default.promises.rename(temp, filePath);
       this.dirty[key] = false;
-    } catch { }
+    } catch (e3) { }
     this._writing.delete(key);
     if (this._pendingWrite.has(key)) {
       this._pendingWrite.delete(key);
@@ -238,7 +238,7 @@ class Database {
       try {
         this.stores[key].write();
         this.dirty[key] = false;
-      } catch { }
+      } catch (e4) { }
     }
   }
 
@@ -246,46 +246,46 @@ class Database {
     for (const store of Object.values(this.stores)) {
       try {
         store.read();
-      } catch { }
+      } catch (e5) { }
     }
   }
 
   validateJsonFile(filePath, defaults, fileName) {
-    if (fs.existsSync(filePath)) {
-      const content = fs.readFileSync(filePath, "utf-8").trim();
+    if (_fs2.default.existsSync(filePath)) {
+      const content = _fs2.default.readFileSync(filePath, "utf-8").trim();
       if (!content || content === "" || content === "{}") {
-        fs.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
+        _fs2.default.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
       } else {
         try {
           JSON.parse(content);
-        } catch {
-          const backup = path.join(
+        } catch (e6) {
+          const backup = _path2.default.join(
             this.dbPath,
             `${fileName}.corrupted.${Date.now()}.bak`,
           );
-          fs.copyFileSync(filePath, backup);
-          fs.writeFileSync(
+          _fs2.default.copyFileSync(filePath, backup);
+          _fs2.default.writeFileSync(
             filePath,
             JSON.stringify(defaults, null, 2),
             "utf-8",
           );
-          logger.warn(
+          _ourinloggerjs.logger.warn(
             "database",
             `${fileName} rusak, backup disimpan: ${backup}`,
           );
         }
       }
     } else {
-      fs.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
+      _fs2.default.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
     }
   }
 
   async migrateFromSingleFile() {
-    const oldFile = path.join(this.dbPath, "energis.json");
-    if (!fs.existsSync(oldFile)) return;
+    const oldFile = _path2.default.join(this.dbPath, "energis.json");
+    if (!_fs2.default.existsSync(oldFile)) return;
 
     try {
-      const content = fs.readFileSync(oldFile, "utf-8").trim();
+      const content = _fs2.default.readFileSync(oldFile, "utf-8").trim();
       if (!content) return;
       const data = JSON.parse(content);
 
@@ -298,23 +298,23 @@ class Database {
       };
 
       for (const [file, fileData] of Object.entries(files)) {
-        const target = path.join(this.dbPath, file);
-        if (!fs.existsSync(target)) {
-          fs.writeFileSync(target, JSON.stringify(fileData, null, 2), "utf-8");
+        const target = _path2.default.join(this.dbPath, file);
+        if (!_fs2.default.existsSync(target)) {
+          _fs2.default.writeFileSync(target, JSON.stringify(fileData, null, 2), "utf-8");
         }
       }
 
-      const backupPath = path.join(
+      const backupPath = _path2.default.join(
         this.dbPath,
         `energis.json.migrated.${Date.now()}.bak`,
       );
-      fs.renameSync(oldFile, backupPath);
-      logger.success(
+      _fs2.default.renameSync(oldFile, backupPath);
+      _ourinloggerjs.logger.success(
         "database",
-        `migrasi dari energis.json selesai, backup: ${path.basename(backupPath)}`,
+        `migrasi dari energis.json selesai, backup: ${_path2.default.basename(backupPath)}`,
       );
     } catch (e) {
-      logger.error("database", `gagal migrasi energis.json: ${e.message}`);
+      _ourinloggerjs.logger.error("database", `gagal migrasi energis.json: ${e.message}`);
     }
   }
 
@@ -323,7 +323,7 @@ class Database {
       this.flushAll();
       return true;
     } catch (error) {
-      logger.error("database", `gagal menyimpan: ${error.message}`);
+      _ourinloggerjs.logger.error("database", `gagal menyimpan: ${error.message}`);
       return false;
     }
   }
@@ -347,7 +347,7 @@ class Database {
     const existingLimit =
       existing.limit !== undefined
         ? existing.limit
-        : config.energi?.default || 25;
+        : _optionalChain([_configjs2.default, 'access', _15 => _15.energi, 'optionalAccess', _16 => _16.default]) || 25;
     if (existing.limit !== undefined) delete existing.limit;
 
     this.db.data.users[cleanJid] = {
@@ -356,32 +356,32 @@ class Database {
       jid: cleanJid,
       name: data.name || existing.name || "Unknown",
       number: cleanJid,
-      energi: data.energi ?? existing.energi ?? existingLimit,
-      isPremium: data.isPremium ?? existing.isPremium ?? false,
-      isBanned: data.isBanned ?? existing.isBanned ?? false,
-      exp: data.exp ?? existing.exp ?? 0,
-      level: data.level ?? existing.level ?? 1,
-      koin: data.koin ?? existing.koin ?? existingBalance,
-      saldo: data.saldo ?? existing.saldo ?? 0,
+      energi: _nullishCoalesce(_nullishCoalesce(data.energi, () => ( existing.energi)), () => ( existingLimit)),
+      isPremium: _nullishCoalesce(_nullishCoalesce(data.isPremium, () => ( existing.isPremium)), () => ( false)),
+      isBanned: _nullishCoalesce(_nullishCoalesce(data.isBanned, () => ( existing.isBanned)), () => ( false)),
+      exp: _nullishCoalesce(_nullishCoalesce(data.exp, () => ( existing.exp)), () => ( 0)),
+      level: _nullishCoalesce(_nullishCoalesce(data.level, () => ( existing.level)), () => ( 1)),
+      koin: _nullishCoalesce(_nullishCoalesce(data.koin, () => ( existing.koin)), () => ( existingBalance)),
+      saldo: _nullishCoalesce(_nullishCoalesce(data.saldo, () => ( existing.saldo)), () => ( 0)),
       unlockedFeatures:
-        data.unlockedFeatures ?? existing.unlockedFeatures ?? [],
-      registeredAt: data.registeredAt ?? existing.registeredAt ?? null,
+        _nullishCoalesce(_nullishCoalesce(data.unlockedFeatures, () => ( existing.unlockedFeatures)), () => ( [])),
+      registeredAt: _nullishCoalesce(_nullishCoalesce(data.registeredAt, () => ( existing.registeredAt)), () => ( null)),
       lastRegisteredAt:
-        data.lastRegisteredAt ?? existing.lastRegisteredAt ?? null,
+        _nullishCoalesce(_nullishCoalesce(data.lastRegisteredAt, () => ( existing.lastRegisteredAt)), () => ( null)),
       registrationCount:
-        data.registrationCount ?? existing.registrationCount ?? 0,
+        _nullishCoalesce(_nullishCoalesce(data.registrationCount, () => ( existing.registrationCount)), () => ( 0)),
       hasClaimedRegisterReward:
-        data.hasClaimedRegisterReward ??
-        existing.hasClaimedRegisterReward ??
-        false,
-      unregisteredAt: data.unregisteredAt ?? existing.unregisteredAt ?? null,
+        _nullishCoalesce(_nullishCoalesce(data.hasClaimedRegisterReward, () => (
+        existing.hasClaimedRegisterReward)), () => (
+        false)),
+      unregisteredAt: _nullishCoalesce(_nullishCoalesce(data.unregisteredAt, () => ( existing.unregisteredAt)), () => ( null)),
       lastSeen: new Date().toISOString(),
-      cooldowns: data.cooldowns ?? existing.cooldowns ?? {},
-      clanId: data.clanId ?? existing.clanId ?? null,
-      isRegistered: data.isRegistered ?? existing.isRegistered ?? false,
-      regName: data.regName ?? existing.regName ?? null,
-      regAge: data.regAge ?? existing.regAge ?? null,
-      regGender: data.regGender ?? existing.regGender ?? null,
+      cooldowns: _nullishCoalesce(_nullishCoalesce(data.cooldowns, () => ( existing.cooldowns)), () => ( {})),
+      clanId: _nullishCoalesce(_nullishCoalesce(data.clanId, () => ( existing.clanId)), () => ( null)),
+      isRegistered: _nullishCoalesce(_nullishCoalesce(data.isRegistered, () => ( existing.isRegistered)), () => ( false)),
+      regName: _nullishCoalesce(_nullishCoalesce(data.regName, () => ( existing.regName)), () => ( null)),
+      regAge: _nullishCoalesce(_nullishCoalesce(data.regAge, () => ( existing.regAge)), () => ( null)),
+      regGender: _nullishCoalesce(_nullishCoalesce(data.regGender, () => ( existing.regGender)), () => ( null)),
       rpg: { ...(existing.rpg || {}), ...(data.rpg || {}) },
       inventory: { ...(existing.inventory || {}), ...(data.inventory || {}) },
       access: data.access || existing.access || [],
@@ -416,15 +416,15 @@ class Database {
     if (user.energi === -1) return -1;
 
     try {
-      const ownerEnergi = config.energi?.owner ?? -1;
-      const premiumEnergi = config.energi?.premium ?? -1;
-      const isOwnerUser = config.isOwner(jid);
-      const isPremiumUser = config.isPremium(jid);
+      const ownerEnergi = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _17 => _17.energi, 'optionalAccess', _18 => _18.owner]), () => ( -1));
+      const premiumEnergi = _nullishCoalesce(_optionalChain([_configjs2.default, 'access', _19 => _19.energi, 'optionalAccess', _20 => _20.premium]), () => ( -1));
+      const isOwnerUser = _configjs2.default.isOwner(jid);
+      const isPremiumUser = _configjs2.default.isPremium(jid);
       if (isOwnerUser && ownerEnergi === -1) return -1;
       if (isPremiumUser && premiumEnergi === -1) return -1;
-    } catch { }
+    } catch (e7) { }
 
-    user.energi = Math.max(0, (user.energi ?? 0) + amount);
+    user.energi = Math.max(0, (_nullishCoalesce(user.energi, () => ( 0))) + amount);
     this.setUser(jid, user);
     return user.energi;
   }
@@ -434,7 +434,7 @@ class Database {
     if (!user) return 0;
     if (user.koin === -1) return -1;
     const MAX_KOIN = 9000000000000;
-    user.koin = Math.max(0, Math.min(MAX_KOIN, (user.koin ?? 0) + amount));
+    user.koin = Math.max(0, Math.min(MAX_KOIN, (_nullishCoalesce(user.koin, () => ( 0))) + amount));
     this.setUser(jid, user);
     return user.koin;
   }
@@ -442,7 +442,7 @@ class Database {
   updateSaldo(jid, amount) {
     const user = this.getUser(jid) || this.setUser(jid);
     if (!user) return 0;
-    user.saldo = Math.max(0, (user.saldo ?? 0) + amount);
+    user.saldo = Math.max(0, (_nullishCoalesce(user.saldo, () => ( 0))) + amount);
     this.setUser(jid, user);
     return user.saldo;
   }
@@ -452,7 +452,7 @@ class Database {
     if (!user) return 0;
     if (user.exp === -1) return -1;
     const MAX_EXP = 9000000000;
-    user.exp = Math.max(0, Math.min(MAX_EXP, (user.exp ?? 0) + amount));
+    user.exp = Math.max(0, Math.min(MAX_EXP, (_nullishCoalesce(user.exp, () => ( 0))) + amount));
     this.setUser(jid, user);
     return user.exp;
   }
@@ -504,28 +504,28 @@ class Database {
     const existing = this.db.data.groups[jid] || {};
 
     let cfg;
-    cfg = config;
-    const welcomeDefault = cfg.welcome?.defaultEnabled ?? false;
-    const goodbyeDefault = cfg.goodbye?.defaultEnabled ?? false;
+    cfg = _configjs2.default;
+    const welcomeDefault = _nullishCoalesce(_optionalChain([cfg, 'access', _21 => _21.welcome, 'optionalAccess', _22 => _22.defaultEnabled]), () => ( false));
+    const goodbyeDefault = _nullishCoalesce(_optionalChain([cfg, 'access', _23 => _23.goodbye, 'optionalAccess', _24 => _24.defaultEnabled]), () => ( false));
 
     this.db.data.groups[jid] = {
       ...existing,
       ...data,
       jid,
       name: data.name || existing.name || "Unknown Group",
-      welcome: data.welcome ?? existing.welcome ?? welcomeDefault,
-      leave: data.leave ?? existing.leave ?? goodbyeDefault,
-      goodbye: data.goodbye ?? existing.goodbye ?? goodbyeDefault,
-      antilink: data.antilink ?? existing.antilink ?? false,
-      antitoxic: data.antitoxic ?? existing.antitoxic ?? false,
-      mute: data.mute ?? existing.mute ?? false,
-      game: data.game ?? existing.game ?? true,
-      rpg: data.rpg ?? existing.rpg ?? true,
-      warnings: data.warnings ?? existing.warnings ?? [],
-      welcomeMsg: data.welcomeMsg ?? existing.welcomeMsg,
-      goodbyeMsg: data.goodbyeMsg ?? existing.goodbyeMsg,
-      intro: data.intro ?? existing.intro,
-      chat: existing.chat ?? {},
+      welcome: _nullishCoalesce(_nullishCoalesce(data.welcome, () => ( existing.welcome)), () => ( welcomeDefault)),
+      leave: _nullishCoalesce(_nullishCoalesce(data.leave, () => ( existing.leave)), () => ( goodbyeDefault)),
+      goodbye: _nullishCoalesce(_nullishCoalesce(data.goodbye, () => ( existing.goodbye)), () => ( goodbyeDefault)),
+      antilink: _nullishCoalesce(_nullishCoalesce(data.antilink, () => ( existing.antilink)), () => ( false)),
+      antitoxic: _nullishCoalesce(_nullishCoalesce(data.antitoxic, () => ( existing.antitoxic)), () => ( false)),
+      mute: _nullishCoalesce(_nullishCoalesce(data.mute, () => ( existing.mute)), () => ( false)),
+      game: _nullishCoalesce(_nullishCoalesce(data.game, () => ( existing.game)), () => ( true)),
+      rpg: _nullishCoalesce(_nullishCoalesce(data.rpg, () => ( existing.rpg)), () => ( true)),
+      warnings: _nullishCoalesce(_nullishCoalesce(data.warnings, () => ( existing.warnings)), () => ( [])),
+      welcomeMsg: _nullishCoalesce(data.welcomeMsg, () => ( existing.welcomeMsg)),
+      goodbyeMsg: _nullishCoalesce(data.goodbyeMsg, () => ( existing.goodbyeMsg)),
+      intro: _nullishCoalesce(data.intro, () => ( existing.intro)),
+      chat: _nullishCoalesce(existing.chat, () => ( {})),
     };
 
     this.markDirty("groups");
@@ -574,11 +574,11 @@ class Database {
   resetToDefaults() {
     this.flushAll();
 
-    const backupDir = path.join(this.dbPath, "backups");
-    if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+    const backupDir = _path2.default.join(this.dbPath, "backups");
+    if (!_fs2.default.existsSync(backupDir)) _fs2.default.mkdirSync(backupDir, { recursive: true });
     const ts = new Date().toISOString().replace(/[:.]/g, "-");
-    const backupFolder = path.join(backupDir, `pre-reset-${ts}`);
-    fs.mkdirSync(backupFolder, { recursive: true });
+    const backupFolder = _path2.default.join(backupDir, `pre-reset-${ts}`);
+    _fs2.default.mkdirSync(backupFolder, { recursive: true });
 
     const fileMap = {
       users: { file: "users.json", defaults: defaultUsers },
@@ -593,15 +593,15 @@ class Database {
 
     let resetCount = 0;
     for (const [key, { file, defaults }] of Object.entries(fileMap)) {
-      const filePath = path.join(this.dbPath, file);
-      if (!fs.existsSync(filePath)) continue;
+      const filePath = _path2.default.join(this.dbPath, file);
+      if (!_fs2.default.existsSync(filePath)) continue;
       try {
-        fs.copyFileSync(filePath, path.join(backupFolder, file));
-      } catch { }
+        _fs2.default.copyFileSync(filePath, _path2.default.join(backupFolder, file));
+      } catch (e8) { }
       try {
-        fs.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
+        _fs2.default.writeFileSync(filePath, JSON.stringify(defaults, null, 2), "utf-8");
         resetCount++;
-      } catch { }
+      } catch (e9) { }
     }
 
     for (const [key, { defaults }] of Object.entries(fileMap)) {
@@ -648,8 +648,8 @@ class Database {
 
   backup() {
     this.flushAll();
-    const backupDir = path.join(this.dbPath, "backups");
-    if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+    const backupDir = _path2.default.join(this.dbPath, "backups");
+    if (!_fs2.default.existsSync(backupDir)) _fs2.default.mkdirSync(backupDir, { recursive: true });
 
     const ts = new Date().toISOString().replace(/[:.]/g, "-");
     const combined = {
@@ -661,8 +661,8 @@ class Database {
       premium: this.db.data.premium,
       owner: this.db.data.owner,
     };
-    const backupPath = path.join(backupDir, `backup-${ts}.json`);
-    fs.writeFileSync(backupPath, JSON.stringify(combined, null, 2), "utf-8");
+    const backupPath = _path2.default.join(backupDir, `backup-${ts}.json`);
+    _fs2.default.writeFileSync(backupPath, JSON.stringify(combined, null, 2), "utf-8");
     return backupPath;
   }
   get users() {
@@ -718,4 +718,13 @@ function getDatabase() {
   return dbInstance;
 }
 
-export { Database, initDatabase, getDatabase };
+exports.Database = Database; exports.initDatabase = initDatabase; exports.getDatabase = getDatabase;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

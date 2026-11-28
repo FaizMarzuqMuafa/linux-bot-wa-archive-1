@@ -1,4 +1,4 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
     name: 'jedacreate',
     alias: ['setjeda', 'paneljeda', 'jedapanel'],
@@ -45,13 +45,13 @@ function formatTime(ms) {
 }
 
 function handler(m, { sock }) {
-    const db = getDatabase()
-    const input = m.text?.trim()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const input = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()])
     
     const DEFAULT_JEDA = 5 * 60 * 1000
     
     if (!input) {
-        const currentJeda = db.setting('panelCreateJeda') ?? DEFAULT_JEDA
+        const currentJeda = _nullishCoalesce(db.setting('panelCreateJeda'), () => ( DEFAULT_JEDA))
         return m.reply(
             `⏱️ *ᴊᴇᴅᴀ ᴘᴀɴᴇʟ ᴄʀᴇᴀᴛᴇ*\n\n` +
             `╭┈┈⬡「 📋 *ɪɴꜰᴏ* 」\n` +
@@ -95,4 +95,8 @@ function handler(m, { sock }) {
     )
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

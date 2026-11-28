@@ -1,14 +1,14 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import { prepareWAMessageMedia, generateWAMessageFromContent, proto } from "ourin";
-import axios from 'axios'
-import crypto from 'crypto'
-import config from '../../config.js'
-import { isLid, lidToJid } from '../../src/lib/ourin-lid.js'
-import { checkPanelJeda, setPanelLastUsed } from '../../src/lib/ourin-panel-jeda.js'
-import { hasAccessToServer, getUserRole, VALID_SERVERS } from '../../src/lib/ourin-roles-cpanel.js'
-import { isGcSeller } from './gcseller.js'
-import * as timeHelper from '../../src/lib/ourin-time.js'
-import fs from 'fs'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _ourin = require('ourin');
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+var _ourinpaneljedajs = require('../../src/lib/ourin-panel-jeda.js');
+var _ourinrolescpaneljs = require('../../src/lib/ourin-roles-cpanel.js');
+var _gcsellerjs = require('./gcseller.js');
+var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
 const RAM_OPTIONS = [
   "1gb",
   "2gb",
@@ -64,7 +64,7 @@ const RAM_SPECS = {
 
 function cleanJid(jid) {
   if (!jid) return null;
-  if (isLid(jid)) jid = lidToJid(jid);
+  if (_ourinlidjs.isLid.call(void 0, jid)) jid = _ourinlidjs.lidToJid.call(void 0, jid);
   return jid.includes("@") ? jid : jid + "@s.whatsapp.net";
 }
 
@@ -99,28 +99,28 @@ function getServerConfig(pteroConfig, serverKey) {
 
 function validateServerConfig(serverConfig) {
   const missing = [];
-  if (!serverConfig?.domain) missing.push("domain");
-  if (!serverConfig?.apikey) missing.push("apikey (PTLA)");
+  if (!_optionalChain([serverConfig, 'optionalAccess', _ => _.domain])) missing.push("domain");
+  if (!_optionalChain([serverConfig, 'optionalAccess', _2 => _2.apikey])) missing.push("apikey (PTLA)");
   return missing;
 }
 
 function getAvailableServers(pteroConfig) {
   const available = [];
-  if (pteroConfig.server1?.domain && pteroConfig.server1?.apikey)
+  if (_optionalChain([pteroConfig, 'access', _3 => _3.server1, 'optionalAccess', _4 => _4.domain]) && _optionalChain([pteroConfig, 'access', _5 => _5.server1, 'optionalAccess', _6 => _6.apikey]))
     available.push("v1");
-  if (pteroConfig.server2?.domain && pteroConfig.server2?.apikey)
+  if (_optionalChain([pteroConfig, 'access', _7 => _7.server2, 'optionalAccess', _8 => _8.domain]) && _optionalChain([pteroConfig, 'access', _9 => _9.server2, 'optionalAccess', _10 => _10.apikey]))
     available.push("v2");
-  if (pteroConfig.server3?.domain && pteroConfig.server3?.apikey)
+  if (_optionalChain([pteroConfig, 'access', _11 => _11.server3, 'optionalAccess', _12 => _12.domain]) && _optionalChain([pteroConfig, 'access', _13 => _13.server3, 'optionalAccess', _14 => _14.apikey]))
     available.push("v3");
-  if (pteroConfig.server4?.domain && pteroConfig.server4?.apikey)
+  if (_optionalChain([pteroConfig, 'access', _15 => _15.server4, 'optionalAccess', _16 => _16.domain]) && _optionalChain([pteroConfig, 'access', _17 => _17.server4, 'optionalAccess', _18 => _18.apikey]))
     available.push("v4");
-  if (pteroConfig.server5?.domain && pteroConfig.server5?.apikey)
+  if (_optionalChain([pteroConfig, 'access', _19 => _19.server5, 'optionalAccess', _20 => _20.domain]) && _optionalChain([pteroConfig, 'access', _21 => _21.server5, 'optionalAccess', _22 => _22.apikey]))
     available.push("v5");
   return available;
 }
 
 async function handler(m, { sock }) {
-  const pteroConfig = config.pterodactyl;
+  const pteroConfig = _configjs2.default.pterodactyl;
 
   const parsed = parseCommand(m.command);
   if (!parsed) {
@@ -129,9 +129,9 @@ async function handler(m, { sock }) {
 
   const { ram, server: serverVersion, serverKey } = parsed;
 
-  const gcSellerAccess = isGcSeller(m.chat, serverVersion)
-  if (!gcSellerAccess && !hasAccessToServer(m.sender, serverVersion, m.isOwner)) {
-    const userRole = getUserRole(m.sender, serverVersion);
+  const gcSellerAccess = _gcsellerjs.isGcSeller.call(void 0, m.chat, serverVersion)
+  if (!gcSellerAccess && !_ourinrolescpaneljs.hasAccessToServer.call(void 0, m.sender, serverVersion, m.isOwner)) {
+    const userRole = _ourinrolescpaneljs.getUserRole.call(void 0, m.sender, serverVersion);
     return m.reply(
       `❌ *ᴀᴋsᴇs ᴅɪᴛᴏʟᴀᴋ*\n\n` +
       `> Kamu tidak punya akses ke *${serverVersion.toUpperCase()}*\n` +
@@ -140,7 +140,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  const jedaCheck = checkPanelJeda(m);
+  const jedaCheck = _ourinpaneljedajs.checkPanelJeda.call(void 0, m);
   if (!jedaCheck.allowed) {
     return m.reply(jedaCheck.message);
   }
@@ -162,12 +162,12 @@ async function handler(m, { sock }) {
 
   let targetUser = null;
   let username = null;
-  const argStr = m.text?.trim() || "";
+  const argStr = _optionalChain([m, 'access', _23 => _23.text, 'optionalAccess', _24 => _24.trim, 'call', _25 => _25()]) || "";
 
   if (argStr.includes(",")) {
     const parts = argStr.split(",");
-    username = parts[0]?.trim().toLowerCase();
-    let nomor = parts[1]?.trim().replace(/[^0-9]/g, "");
+    username = _optionalChain([parts, 'access', _26 => _26[0], 'optionalAccess', _27 => _27.trim, 'call', _28 => _28(), 'access', _29 => _29.toLowerCase, 'call', _30 => _30()]);
+    let nomor = _optionalChain([parts, 'access', _31 => _31[1], 'optionalAccess', _32 => _32.trim, 'call', _33 => _33(), 'access', _34 => _34.replace, 'call', _35 => _35(/[^0-9]/g, "")]);
     if (nomor) targetUser = nomor + "@s.whatsapp.net";
   } else if (argStr) {
     username = argStr.trim().toLowerCase();
@@ -175,7 +175,7 @@ async function handler(m, { sock }) {
 
   if (!username) {
     const available = getAvailableServers(pteroConfig);
-    const userRole = getUserRole(m.sender, serverVersion) || "Guest";
+    const userRole = _ourinrolescpaneljs.getUserRole.call(void 0, m.sender, serverVersion) || "Guest";
     return m.reply(
       `⚠️ *ᴄᴀʀᴀ ᴘᴀᴋᴀɪ*\n\n` +
       `> \`${m.prefix}${m.command} username\`\n` +
@@ -194,9 +194,9 @@ async function handler(m, { sock }) {
   }
 
   if (!targetUser) {
-    if (m.quoted?.sender) {
+    if (_optionalChain([m, 'access', _36 => _36.quoted, 'optionalAccess', _37 => _37.sender])) {
       targetUser = cleanJid(m.quoted.sender);
-    } else if (m.mentionedJid?.length > 0) {
+    } else if (_optionalChain([m, 'access', _38 => _38.mentionedJid, 'optionalAccess', _39 => _39.length]) > 0) {
       targetUser = cleanJid(m.mentionedJid[0]);
     } else {
       targetUser = cleanJid(m.sender);
@@ -209,7 +209,7 @@ async function handler(m, { sock }) {
 
   try {
     const [onWa] = await sock.onWhatsApp(targetUser.split("@")[0]);
-    if (!onWa?.exists) {
+    if (!_optionalChain([onWa, 'optionalAccess', _40 => _40.exists])) {
       return m.reply(
         `❌ Nomor \`${targetUser.split("@")[0]}\` tidak terdaftar di WhatsApp!`,
       );
@@ -225,7 +225,7 @@ async function handler(m, { sock }) {
 
   const email = `${username}@ourin.md`;
   const name = capitalize(username) + " Server";
-  const password = username + crypto.randomBytes(3).toString("hex");
+  const password = username + _crypto2.default.randomBytes(3).toString("hex");
   const serverLabel = serverVersion.toUpperCase();
 
   await m.reply(`🕕 Membuat panel *${serverLabel}* untuk \`${targetUser.split("@")[0]}\`...`);
@@ -233,7 +233,7 @@ async function handler(m, { sock }) {
   try {
     let userRes;
     try {
-      userRes = await axios.post(
+      userRes = await _axios2.default.post(
         `${serverConfig.domain}/api/application/users`,
         {
           email,
@@ -257,7 +257,7 @@ async function handler(m, { sock }) {
 
     let eggRes;
     try {
-      eggRes = await axios.get(
+      eggRes = await _axios2.default.get(
         `${serverConfig.domain}/api/application/nests/${serverConfig.nestid}/eggs/${serverConfig.egg}`,
         {
           headers: {
@@ -273,7 +273,7 @@ async function handler(m, { sock }) {
 
     let serverRes;
     try {
-      serverRes = await axios.post(
+      serverRes = await _axios2.default.post(
         `${serverConfig.domain}/api/application/servers`,
         {
           name,
@@ -330,30 +330,30 @@ async function handler(m, { sock }) {
     detailTxt += `🌐 Panel: ${serverConfig.domain}\n\n`;
     detailTxt += `⚠️ Simpan data ini, jangan bagikan ke siapapun!`;
 
-    const headerMedia = await prepareWAMessageMedia(
-      { image: getAssetBuffer("ourin-v8") },
+    const headerMedia = await _ourin.prepareWAMessageMedia.call(void 0, 
+      { image: _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin-v8") },
       { upload: sock.waUploadToServer }
     );
 
-    const msg = generateWAMessageFromContent(
+    const msg = _ourin.generateWAMessageFromContent.call(void 0, 
       targetUser,
       {
         viewOnceMessage: {
           message: {
             messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
-            interactiveMessage: proto.Message.InteractiveMessage.fromObject({
+            interactiveMessage: _ourin.proto.Message.InteractiveMessage.fromObject({
               contextInfo: {
                 mentionedJid: [targetUser],
                 isForwarded: true,
                 forwardingScore: 999,
               },
-              body: proto.Message.InteractiveMessage.Body.fromObject({ text: detailTxt }),
-              footer: proto.Message.InteractiveMessage.Footer.fromObject({ text: `Panel Pterodactyl - ${serverConfig.domain}` }),
-              header: proto.Message.InteractiveMessage.Header.fromObject({
+              body: _ourin.proto.Message.InteractiveMessage.Body.fromObject({ text: detailTxt }),
+              footer: _ourin.proto.Message.InteractiveMessage.Footer.fromObject({ text: `Panel Pterodactyl - ${serverConfig.domain}` }),
+              header: _ourin.proto.Message.InteractiveMessage.Header.fromObject({
                 hasMediaAttachment: true,
                 imageMessage: headerMedia.imageMessage,
               }),
-              nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.fromObject({
+              nativeFlowMessage: _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.fromObject({
                 buttons: [
                   {
                     name: "cta_copy",
@@ -378,13 +378,13 @@ async function handler(m, { sock }) {
 
     await sock.relayMessage(targetUser, msg.message, { messageId: msg.key.id });
 
-    await setPanelLastUsed();
+    await _ourinpaneljedajs.setPanelLastUsed.call(void 0, );
 
     if (targetUser !== m.sender) {
       await m.reply(`✅ Panel *${serverLabel}* berhasil dibuat untuk \`${targetUser.split("@")[0]}\``);
     }
   } catch (err) {
-    const rawMsg = err?.response?.data?.errors?.[0]?.detail || err?.response?.data?.message || err.message;
+    const rawMsg = _optionalChain([err, 'optionalAccess', _41 => _41.response, 'optionalAccess', _42 => _42.data, 'optionalAccess', _43 => _43.errors, 'optionalAccess', _44 => _44[0], 'optionalAccess', _45 => _45.detail]) || _optionalChain([err, 'optionalAccess', _46 => _46.response, 'optionalAccess', _47 => _47.data, 'optionalAccess', _48 => _48.message]) || err.message;
     const errorMap = {
       'has already been taken': `Username/email *${username}* sudah dipakai, coba username lain`,
       'could not find': 'Egg atau nest tidak ditemukan, cek config egg/nestid',
@@ -396,4 +396,8 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

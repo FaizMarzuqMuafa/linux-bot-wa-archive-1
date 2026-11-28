@@ -1,7 +1,7 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
-import { prepareWAMessageMedia, generateWAMessageFromContent } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
+var _ourin = require('ourin');
 
 const nexrayTypes = [
   "waifu", "neko", "shinobu", "megumin", "bully", "cuddle", "cry", "hug",
@@ -43,18 +43,18 @@ async function handler(m, { sock }) {
 
     if (nexrayTypes.includes(cmd)) {
       m.react("🖼️");
-      const res = await axios.get(`https://api.nexray.eu.cc/random/anime?type=${cmd}`, {
+      const res = await _axios2.default.get(`https://api.nexray.eu.cc/random/anime?type=${cmd}`, {
         responseType: "arraybuffer"
       });
       const buffer = Buffer.from(res.data);
       const isGif = buffer.length > 3 && buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46; // "GIF"
       
-      const media = await prepareWAMessageMedia(
+      const media = await _ourin.prepareWAMessageMedia.call(void 0, 
         isGif ? { video: buffer, gifPlayback: true } : { image: buffer },
         { upload: sock.waUploadToServer }
       );
       
-      const msg = generateWAMessageFromContent(m.chat, {
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
         viewOnceMessage: {
           message: {
             messageContextInfo: {
@@ -89,8 +89,13 @@ async function handler(m, { sock }) {
 
   } catch (err) {
     m.react("☢");
-    return m.reply(te(m.prefix, m.command, m.pushName));
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

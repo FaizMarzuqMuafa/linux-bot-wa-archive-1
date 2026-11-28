@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { parseMention, delay } from '../../src/lib/ourin-utils.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinutilsjs = require('../../src/lib/ourin-utils.js');
 const pluginConfig = {
   name: "tictactoe",
   alias: ["ttt", "xo"],
@@ -103,7 +103,7 @@ class TicTacToe {
 if (!global.tictactoeGames) global.tictactoeGames = {};
 
 function isRateLimitError(error) {
-  const message = String(error?.message || "").toLowerCase();
+  const message = String(_optionalChain([error, 'optionalAccess', _ => _.message]) || "").toLowerCase();
   return (
     message.includes("rate-overlimit") ||
     message.includes("rate overlimit") ||
@@ -113,7 +113,7 @@ function isRateLimitError(error) {
 }
 
 function normalizeMentions(text, extraMentions = []) {
-  const parsed = parseMention(text).map((number) => `${number}@s.whatsapp.net`);
+  const parsed = _ourinutilsjs.parseMention.call(void 0, text).map((number) => `${number}@s.whatsapp.net`);
   const all = [...parsed, ...(extraMentions || [])].filter(Boolean);
   return [...new Set(all)];
 }
@@ -128,7 +128,7 @@ async function sendWithRetry(action) {
       if (!isRateLimitError(error) || attempt === 2) {
         throw error;
       }
-      await delay(1200 * Math.pow(2, attempt));
+      await _ourinutilsjs.delay.call(void 0, 1200 * Math.pow(2, attempt));
     }
   }
   throw lastError;
@@ -151,7 +151,7 @@ async function safeReact(m, emoji) {
   } catch (error) {}
 }
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const args = m.args || [];
   const roomName = args.join(" ").trim();
 
@@ -223,7 +223,7 @@ async function handler(m, { sock }) {
 
     // Auto delete after 5 min
     setTimeout(() => {
-      if (global.tictactoeGames[roomId]?.state === "WAITING") {
+      if (_optionalChain([global, 'access', _2 => _2.tictactoeGames, 'access', _3 => _3[roomId], 'optionalAccess', _4 => _4.state]) === "WAITING") {
         delete global.tictactoeGames[roomId];
       }
     }, 300000);
@@ -246,7 +246,7 @@ async function answerHandler(m, sock) {
 
   if (!room) return false;
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   // Handle surrender
   if (text === "nyerah" || text === "surrender" || text === "give up") {
@@ -358,4 +358,8 @@ function renderBoard(arr) {
 └───┴───┴───┘`;
 }
 
-export { pluginConfig as config, handler, answerHandler }
+exports.config = pluginConfig; exports.handler = handler; exports.answerHandler = answerHandler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

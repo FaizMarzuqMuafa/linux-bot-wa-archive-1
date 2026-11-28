@@ -1,6 +1,6 @@
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import ourinApi from "../../src/lib/ourin-apimanager.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinapimanagerjs = require('../../src/lib/ourin-apimanager.js'); var _ourinapimanagerjs2 = _interopRequireDefault(_ourinapimanagerjs);
 
 const pluginConfig = {
   name: "melolo",
@@ -35,11 +35,11 @@ function normalizeResults(data) {
     for (const item of items) {
       groups.push({
         section,
-        title: item?.title || "-",
-        url: item?.url || "-",
-        image: item?.image || "",
-        rating: item?.rating || "-",
-        episodes: item?.episodes || "-",
+        title: _optionalChain([item, 'optionalAccess', _ => _.title]) || "-",
+        url: _optionalChain([item, 'optionalAccess', _2 => _2.url]) || "-",
+        image: _optionalChain([item, 'optionalAccess', _3 => _3.image]) || "",
+        rating: _optionalChain([item, 'optionalAccess', _4 => _4.rating]) || "-",
+        episodes: _optionalChain([item, 'optionalAccess', _5 => _5.episodes]) || "-",
       });
     }
   }
@@ -48,19 +48,19 @@ function normalizeResults(data) {
 }
 
 async function fetchMelolo(category) {
-  const data = await ourinApi.covenant.meloloCategory(category, {
+  const data = await _ourinapimanagerjs2.default.covenant.meloloCategory(category, {
     timeout: 30000,
   });
 
-  if (!data?.status || !data?.data) {
-    throw new Error(data?.message || "Hasil Melolo tidak ditemukan");
+  if (!_optionalChain([data, 'optionalAccess', _6 => _6.status]) || !_optionalChain([data, 'optionalAccess', _7 => _7.data])) {
+    throw new Error(_optionalChain([data, 'optionalAccess', _8 => _8.message]) || "Hasil Melolo tidak ditemukan");
   }
 
   return data;
 }
 
 async function handler(m, { sock }) {
-  const category = m.text?.trim();
+  const category = _optionalChain([m, 'access', _9 => _9.text, 'optionalAccess', _10 => _10.trim, 'call', _11 => _11()]);
 
   if (!category) {
     return m.reply(
@@ -68,7 +68,7 @@ async function handler(m, { sock }) {
     );
   }
 
-  if (!config.APIkey?.covenant) {
+  if (!_optionalChain([_configjs2.default, 'access', _12 => _12.APIkey, 'optionalAccess', _13 => _13.covenant])) {
     return m.reply("❌ API key covenant tidak dikonfigurasi!");
   }
 
@@ -88,8 +88,8 @@ async function handler(m, { sock }) {
     let caption = "🎭 *MELOLO DRAMA*\n\n";
     caption += `🌿 *Category:* ${category}\n`;
     caption += `📦 *Total:* ${items.length}\n`;
-    caption += `💳 *Cost:* ${result?.usage?.cost ?? "-"}\n`;
-    caption += `🔋 *Sisa Credit:* ${result?.usage?.remaining ?? "-"}\n\n`;
+    caption += `💳 *Cost:* ${_nullishCoalesce(_optionalChain([result, 'optionalAccess', _14 => _14.usage, 'optionalAccess', _15 => _15.cost]), () => ( "-"))}\n`;
+    caption += `🔋 *Sisa Credit:* ${_nullishCoalesce(_optionalChain([result, 'optionalAccess', _16 => _16.usage, 'optionalAccess', _17 => _17.remaining]), () => ( "-"))}\n\n`;
 
     items.forEach((item, index) => {
       caption += `*${index + 1}.* ${trimText(item.title, 70)}\n`;
@@ -99,7 +99,7 @@ async function handler(m, { sock }) {
       caption += `   └ ${item.url}\n\n`;
     });
 
-    const cover = items.find((item) => item.image)?.image;
+    const cover = _optionalChain([items, 'access', _18 => _18.find, 'call', _19 => _19((item) => item.image), 'optionalAccess', _20 => _20.image]);
     if (cover) {
       await sock.sendMedia(m.chat, cover, caption.trim(), m, {
         type: "image",
@@ -111,12 +111,17 @@ async function handler(m, { sock }) {
     m.react("✅");
   } catch (error) {
     m.react("☢");
-    const message = error?.response?.data?.message || error?.message;
+    const message = _optionalChain([error, 'optionalAccess', _21 => _21.response, 'optionalAccess', _22 => _22.data, 'optionalAccess', _23 => _23.message]) || _optionalChain([error, 'optionalAccess', _24 => _24.message]);
     if (message) {
       return m.reply(`❌ ${message}`);
     }
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

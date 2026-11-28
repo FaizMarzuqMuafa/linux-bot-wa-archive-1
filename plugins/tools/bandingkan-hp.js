@@ -1,7 +1,7 @@
-import axios from "axios";
-import * as cheerio from "cheerio";
-import crypto from "crypto";
-import { generateWAMessageFromContent, generateWAMessage, jidNormalizedUser } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _ourin = require('ourin');
 
 const pluginConfig = {
     name: 'bandingkan-hp',
@@ -20,7 +20,7 @@ const pluginConfig = {
 };
 
 async function request(url) {
-    const { data } = await axios.get(url, {
+    const { data } = await _axios2.default.get(url, {
         headers: { "User-Agent": "Mozilla/5.0" }
     });
     return data;
@@ -192,17 +192,17 @@ async function handler(m, { sock, text }) {
         await m.reply(caption);
 
         if (images.length > 0) {
-            const opener = generateWAMessageFromContent(
+            const opener = _ourin.generateWAMessageFromContent.call(void 0, 
                 m.chat,
                 {
-                    messageContextInfo: { messageSecret: crypto.randomBytes(32) },
+                    messageContextInfo: { messageSecret: _crypto2.default.randomBytes(32) },
                     albumMessage: {
                         expectedImageCount: images.length,
                         expectedVideoCount: 0,
                     },
                 },
                 {
-                    userJid: jidNormalizedUser(sock.user.id),
+                    userJid: _ourin.jidNormalizedUser.call(void 0, sock.user.id),
                     quoted: m,
                     upload: sock.waUploadToServer,
                 }
@@ -213,12 +213,12 @@ async function handler(m, { sock, text }) {
             });
 
             for (const imgUrl of images) {
-                const msg = await generateWAMessage(opener.key.remoteJid, { image: { url: imgUrl } }, {
+                const msg = await _ourin.generateWAMessage.call(void 0, opener.key.remoteJid, { image: { url: imgUrl } }, {
                     upload: sock.waUploadToServer,
                 });
 
                 msg.message.messageContextInfo = {
-                    messageSecret: crypto.randomBytes(32),
+                    messageSecret: _crypto2.default.randomBytes(32),
                     messageAssociation: {
                         associationType: 1,
                         parentMessageKey: opener.key,
@@ -240,4 +240,9 @@ async function handler(m, { sock, text }) {
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

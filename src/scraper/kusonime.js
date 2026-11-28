@@ -1,5 +1,5 @@
-import axios from 'axios'
-import * as cheerio from 'cheerio'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 /* penguna esm
 import axios from "axios";
 import * as cheerio from "cheerio";
@@ -8,7 +8,7 @@ import * as cheerio from "cheerio";
 const kusonime = {
     latest: async () => {
         try {
-            const html = (await axios.get('https://kusonime.com/')).data;
+            const html = (await _axios2.default.get('https://kusonime.com/')).data;
             const $ = cheerio.load(html);
 
             const result = [];
@@ -52,7 +52,7 @@ const kusonime = {
     },
     search: async (q, page = 1) => {
         try {
-            const html = (await axios.get(`https://kusonime.com/page/${page}/?s=${encodeURIComponent(q)}`)).data;
+            const html = (await _axios2.default.get(`https://kusonime.com/page/${page}/?s=${encodeURIComponent(q)}`)).data;
             const $ = cheerio.load(html);
 
             const result = [];
@@ -96,7 +96,7 @@ const kusonime = {
     },
     genre: async (genres, page = 1) => {
         try {
-            const html = (await axios.get(`https://kusonime.com/genres/${encodeURIComponent(genres)}/page/${page}`)).data;
+            const html = (await _axios2.default.get(`https://kusonime.com/genres/${encodeURIComponent(genres)}/page/${page}`)).data;
             const $ = cheerio.load(html);
 
             const result = [];
@@ -140,12 +140,12 @@ const kusonime = {
     },
     detail: async (url) => {
         try {
-            const response = await axios.get(url);
+            const response = await _axios2.default.get(url);
             const $ = cheerio.load(response.data);
 
             const metadata = async (url) => {
                 try {
-                    const response = await axios.get(url);
+                    const response = await _axios2.default.get(url);
                     const $ = cheerio.load(response.data);
 
                     const met = {};
@@ -253,4 +253,12 @@ const kusonime = {
     },
 }
 
-export { kusonime }
+exports.kusonime = kusonime;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

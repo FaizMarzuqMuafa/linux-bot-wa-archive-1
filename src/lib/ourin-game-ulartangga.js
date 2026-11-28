@@ -1,5 +1,5 @@
-import { createCanvas, loadImage } from '@napi-rs/canvas'
-import axios from 'axios'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _canvas = require('@napi-rs/canvas');
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const BOARD_MAPS = [
     {
@@ -41,9 +41,9 @@ const DICE_STICKERS = [
  */
 async function drawBoard(boardImageURL, user1 = null, user2 = null, user3 = null, user4 = null, stabil_x = 20, stabil_y = 20) {
     try {
-        const boardImgRes = await axios.get(boardImageURL, { responseType: 'arraybuffer', timeout: 15000 });
-        const boardImg = await loadImage(boardImgRes.data);
-        const canvas = createCanvas(boardImg.width, boardImg.height);
+        const boardImgRes = await _axios2.default.get(boardImageURL, { responseType: 'arraybuffer', timeout: 15000 });
+        const boardImg = await _canvas.loadImage.call(void 0, boardImgRes.data);
+        const canvas = _canvas.createCanvas.call(void 0, boardImg.width, boardImg.height);
         const ctx = canvas.getContext('2d');
         
         ctx.drawImage(boardImg, 0, 0);
@@ -61,8 +61,8 @@ async function drawBoard(boardImageURL, user1 = null, user2 = null, user3 = null
             const y = (9 - row) * 60 + stabil_y;
 
             try {
-                const playerImgRes = await axios.get(PLAYER_IMAGES[player.index], { responseType: 'arraybuffer', timeout: 15000 });
-                const playerImg = await loadImage(playerImgRes.data);
+                const playerImgRes = await _axios2.default.get(PLAYER_IMAGES[player.index], { responseType: 'arraybuffer', timeout: 15000 });
+                const playerImg = await _canvas.loadImage.call(void 0, playerImgRes.data);
                 ctx.drawImage(playerImg, x - 4, y - 4, 50, 50);
             } catch (e) {
                 console.log(`[ULARTANGGA] Failed to load player ${player.index} image:`, e.message);
@@ -84,4 +84,12 @@ function getRandomMap() {
     return BOARD_MAPS[Math.floor(Math.random() * BOARD_MAPS.length)];
 }
 
-export { drawBoard, getRandomMap, BOARD_MAPS, PLAYER_IMAGES, DICE_STICKERS }
+exports.drawBoard = drawBoard; exports.getRandomMap = getRandomMap; exports.BOARD_MAPS = BOARD_MAPS; exports.PLAYER_IMAGES = PLAYER_IMAGES; exports.DICE_STICKERS = DICE_STICKERS;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

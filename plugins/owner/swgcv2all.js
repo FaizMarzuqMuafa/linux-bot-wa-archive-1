@@ -1,14 +1,14 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import { fileTypeFromBuffer } from "file-type";
-import { config } from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
-import { generateWAMessage } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _filetype = require('file-type');
+var _configjs = require('../../config.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
+var _ourin = require('ourin');
 
-const botConfig = config;
+const botConfig = _configjs.config;
 
 function buildSyntheticSwGcRawMessage(sock, remoteJid, innerMessage, messageId) {
-  const botJid = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botJid = _optionalChain([sock, 'access', _ => _.user, 'optionalAccess', _2 => _2.id, 'optionalAccess', _3 => _3.split, 'call', _4 => _4(":"), 'access', _5 => _5[0]]) + "@s.whatsapp.net";
   return {
     key: {
       remoteJid,
@@ -58,7 +58,7 @@ async function handler(m, { sock }) {
       return m.reply("❌ Gagal mengunduh media. Silakan coba lagi.");
     }
 
-    const fileType = await fileTypeFromBuffer(buffer);
+    const fileType = await _filetype.fileTypeFromBuffer.call(void 0, buffer);
     const mime = fileType ? fileType.mime : "application/octet-stream";
 
     if (mime.startsWith("image/")) {
@@ -69,7 +69,7 @@ async function handler(m, { sock }) {
       rawContent = {
         audio: buffer,
         mimetype: "audio/mpeg",
-        ptt: m.quoted?.ptt || m.ptt || false,
+        ptt: _optionalChain([m, 'access', _6 => _6.quoted, 'optionalAccess', _7 => _7.ptt]) || m.ptt || false,
       };
     } else {
       return m.reply("❌ Format media tidak didukung untuk SW GC.");
@@ -116,7 +116,7 @@ async function handler(m, { sock }) {
           baseContent = { text: rawContent.text };
         }
 
-        const genMsg = await generateWAMessage(targetGroupId, baseContent, {
+        const genMsg = await _ourin.generateWAMessage.call(void 0, targetGroupId, baseContent, {
           userJid: sock.user.id,
           upload: sock.waUploadToServer
         });
@@ -182,8 +182,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[SwgcV2All] Error:", error.message);
     await m.react("☢");
-    await m.reply(te(m.prefix, m.command, m.pushName));
+    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

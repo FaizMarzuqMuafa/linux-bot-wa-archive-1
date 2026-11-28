@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
     name: "notiflimit",
@@ -17,9 +17,9 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
-    const currentStatus = db.setting("notiflimit") ?? false;
+    const currentStatus = _nullishCoalesce(db.setting("notiflimit"), () => ( false));
     db.setting("notiflimit", !currentStatus);
 
     const newStatus = db.setting("notiflimit") ? "AKTIF ✅" : "MATI ❌";
@@ -27,4 +27,9 @@ async function handler(m, { sock }) {
     await m.reply(`*NOTIFIKASI LIMIT (GLOBAL)*\n\nStatus saat ini: *${newStatus}*\n\n> Ketika aktif, bot akan selalu memberitahu sisa limit SEMUA PENGGUNA setiap kali ada pemotongan saat menggunakan fitur bot.`);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

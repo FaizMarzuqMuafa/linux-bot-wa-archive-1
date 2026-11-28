@@ -1,4 +1,4 @@
-import { createCanvas, loadImage } from "@napi-rs/canvas";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _canvas = require('@napi-rs/canvas');
 
 function getTokenWidth(ctx, token, fontSize) {
   if (token.type === "space") return ctx.measureText(" ").width;
@@ -48,7 +48,7 @@ function buildLines(ctx, tokens, fontSize, maxW) {
   return lines;
 }
 
-export function tokenize(text) {
+ function tokenize(text) {
   const emojiRegex = /\p{Emoji_Presentation}|\p{Extended_Pictographic}/gu;
   const raw = [];
   let lastIndex = 0;
@@ -80,9 +80,9 @@ export function tokenize(text) {
     }
   }
   return tokens;
-}
+} exports.tokenize = tokenize;
 
-export async function drawBrat({
+ async function drawBrat({
   text,
   bgUrl,
   bgColor,
@@ -103,12 +103,12 @@ export async function drawBrat({
 }) {
   let bg = null;
   if (bgUrl) {
-    bg = await loadImage(bgUrl);
+    bg = await _canvas.loadImage.call(void 0, bgUrl);
     width = width || bg.width;
     height = height || bg.height;
   }
   
-  const canvas = createCanvas(width || 512, height || 512);
+  const canvas = _canvas.createCanvas.call(void 0, width || 512, height || 512);
   const ctx = canvas.getContext("2d");
 
   if (bg) {
@@ -162,4 +162,13 @@ export async function drawBrat({
 
   ctx.restore();
   return canvas.encode("png");
+} exports.drawBrat = drawBrat;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

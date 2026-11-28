@@ -1,5 +1,5 @@
-import config from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
   name: "checkban",
@@ -11,7 +11,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const target = "628979985621@s.whatsapp.net";
 
   // Test logic from config.js directly
@@ -19,7 +19,7 @@ async function handler(m, { sock }) {
     .split(":")[0]
     .split("@")[0]
     .replace(/[^0-9]/g, "");
-  let bannedList = config.bannedUsers || [];
+  let bannedList = _configjs2.default.bannedUsers || [];
   const savedBanned = db.setting("bannedUsers") || [];
 
   const combined = [...new Set([...bannedList, ...savedBanned])];
@@ -37,7 +37,7 @@ async function handler(m, { sock }) {
   });
 
   // Evaluate fully:
-  const finalResult = config.isBanned(target);
+  const finalResult = _configjs2.default.isBanned(target);
 
   let dbStatus = db.setting("bannedUsers");
 
@@ -47,7 +47,12 @@ bannedList (config): ${JSON.stringify(bannedList)}
 savedBanned (db): ${JSON.stringify(savedBanned)}
 isBannedDirect: ${isBannedDirect}
 config.isBanned(): ${finalResult}
-isOwner(): ${config.isOwner(target)}`);
+isOwner(): ${_configjs2.default.isOwner(target)}`);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

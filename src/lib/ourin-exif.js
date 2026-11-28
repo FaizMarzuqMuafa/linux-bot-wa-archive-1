@@ -1,4 +1,4 @@
-/**
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }/**
  * Credits & Thanks to
  * Developer = Lucky Archz ( Zann )
  * Lead owner = HyuuSATAN
@@ -15,18 +15,18 @@
  * https://whatsapp.com/channel/0029VbB37bgBfxoAmAlsgE0t 
  * 
  */
-import fs from 'fs'
-import path from 'path'
-import Crypto from 'crypto'
-import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
-import ffmpeg from 'fluent-ffmpeg'
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _ffmpeg = require('@ffmpeg-installer/ffmpeg'); var _ffmpeg2 = _interopRequireDefault(_ffmpeg);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+_fluentffmpeg2.default.setFfmpegPath(_ffmpeg2.default.path);
 let webpmux;
 
 async function initWebpmux() {
     if (!webpmux) {
         try {
-            const mod = await import('node-webpmux');
+            const mod = await Promise.resolve().then(() => _interopRequireWildcard(require('node-webpmux')));
             webpmux = mod.default || mod;
         } catch (e) {
             console.error('[EXIF] Failed to load node-webpmux:', e.message);
@@ -36,9 +36,9 @@ async function initWebpmux() {
 }
 
 function getTempDir() {
-    const tmpDir = path.join(process.cwd(), 'tmp');
-    if (!fs.existsSync(tmpDir)) {
-        fs.mkdirSync(tmpDir, { recursive: true });
+    const tmpDir = _path2.default.join(process.cwd(), 'tmp');
+    if (!_fs2.default.existsSync(tmpDir)) {
+        _fs2.default.mkdirSync(tmpDir, { recursive: true });
     }
     return tmpDir;
 }
@@ -51,10 +51,10 @@ const DEFAULT_METADATA = {
 };
 
 function createExif(options = {}) {
-    const packname = options.packname ?? DEFAULT_METADATA.packname;
-    const author = options.author ?? DEFAULT_METADATA.author;
-    const packId = options.packId ?? DEFAULT_METADATA.packId;
-    const emojis = options.emojis ?? DEFAULT_METADATA.emojis;
+    const packname = _nullishCoalesce(options.packname, () => ( DEFAULT_METADATA.packname));
+    const author = _nullishCoalesce(options.author, () => ( DEFAULT_METADATA.author));
+    const packId = _nullishCoalesce(options.packId, () => ( DEFAULT_METADATA.packId));
+    const emojis = _nullishCoalesce(options.emojis, () => ( DEFAULT_METADATA.emojis));
     
     const json = {
         'sticker-pack-id': packId,
@@ -86,12 +86,12 @@ function createExif(options = {}) {
 function imageToWebpFFmpeg(buffer) {
     return new Promise((resolve, reject) => {
         const tmpDir = getTempDir();
-        const inputPath = path.join(tmpDir, `img_${Date.now()}_${Crypto.randomBytes(4).toString('hex')}.png`);
-        const outputPath = path.join(tmpDir, `sticker_${Date.now()}_${Crypto.randomBytes(4).toString('hex')}.webp`);
+        const inputPath = _path2.default.join(tmpDir, `img_${Date.now()}_${_crypto2.default.randomBytes(4).toString('hex')}.png`);
+        const outputPath = _path2.default.join(tmpDir, `sticker_${Date.now()}_${_crypto2.default.randomBytes(4).toString('hex')}.webp`);
         
-        fs.writeFileSync(inputPath, buffer);
+        _fs2.default.writeFileSync(inputPath, buffer);
         
-        ffmpeg(inputPath)
+        _fluentffmpeg2.default.call(void 0, inputPath)
             .outputOptions([
                 '-vcodec', 'libwebp',
                 '-vf', "scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000,setsar=1",
@@ -104,17 +104,17 @@ function imageToWebpFFmpeg(buffer) {
             .toFormat('webp')
             .on('end', () => {
                 try {
-                    const webpBuffer = fs.readFileSync(outputPath);
-                    if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-                    if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+                    const webpBuffer = _fs2.default.readFileSync(outputPath);
+                    if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+                    if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
                     resolve(webpBuffer);
                 } catch (err) {
                     reject(err);
                 }
             })
             .on('error', (err) => {
-                if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-                if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+                if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+                if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
                 reject(err);
             })
             .save(outputPath);
@@ -126,15 +126,15 @@ function videoToWebpFFmpeg(buffer, options = {}) {
         const tmpDir = getTempDir();
         const isGif = buffer.slice(0, 4).toString("hex") === "47494638";
         const ext = isGif ? "gif" : "mp4";
-        const inputPath = path.join(tmpDir, `vid_${Date.now()}_${Crypto.randomBytes(4).toString('hex')}.${ext}`);
-        const outputPath = path.join(tmpDir, `animated_${Date.now()}_${Crypto.randomBytes(4).toString('hex')}.webp`);
+        const inputPath = _path2.default.join(tmpDir, `vid_${Date.now()}_${_crypto2.default.randomBytes(4).toString('hex')}.${ext}`);
+        const outputPath = _path2.default.join(tmpDir, `animated_${Date.now()}_${_crypto2.default.randomBytes(4).toString('hex')}.webp`);
         
-        fs.writeFileSync(inputPath, buffer);
+        _fs2.default.writeFileSync(inputPath, buffer);
         
         const duration = options.duration || 5;
         const fps = options.fps || 15;
         
-        ffmpeg(inputPath)
+        _fluentffmpeg2.default.call(void 0, inputPath)
             .inputOptions(['-y'])
             .outputOptions([
                 '-vcodec', 'libwebp',
@@ -149,17 +149,17 @@ function videoToWebpFFmpeg(buffer, options = {}) {
             .toFormat('webp')
             .on('end', () => {
                 try {
-                    const webpBuffer = fs.readFileSync(outputPath);
-                    if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-                    if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+                    const webpBuffer = _fs2.default.readFileSync(outputPath);
+                    if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+                    if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
                     resolve(webpBuffer);
                 } catch (err) {
                     reject(err);
                 }
             })
             .on('error', (err) => {
-                if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-                if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+                if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+                if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
                 reject(err);
             })
             .save(outputPath);
@@ -276,7 +276,7 @@ function readExifFromWebp(webpBuffer) {
         const jsonStart = 22;
         const jsonData = exifData.slice(jsonStart);
         return JSON.parse(jsonData.toString('utf8'));
-    } catch {
+    } catch (e2) {
         return null;
     }
 }
@@ -328,37 +328,37 @@ function getWebpDimensions(buffer) {
         }
         
         return null;
-    } catch {
+    } catch (e3) {
         return null;
     }
 }
 
 function generateStickerId() {
-    return `sticker_${Date.now()}_${Crypto.randomBytes(4).toString('hex')}`;
+    return `sticker_${Date.now()}_${_crypto2.default.randomBytes(4).toString('hex')}`;
 }
 
 function cleanTempFiles(maxAge = 3600000) {
-    const tmpDir = path.join(process.cwd(), 'tmp');
+    const tmpDir = _path2.default.join(process.cwd(), 'tmp');
     
-    if (!fs.existsSync(tmpDir)) {
+    if (!_fs2.default.existsSync(tmpDir)) {
         return;
     }
     
     const now = Date.now();
-    const files = fs.readdirSync(tmpDir);
+    const files = _fs2.default.readdirSync(tmpDir);
     
     for (const file of files) {
         if (file.startsWith('exif_') || file.startsWith('input_') || 
             file.startsWith('output_') || file.startsWith('img_') || 
             file.startsWith('vid_') || file.startsWith('sticker_') ||
             file.startsWith('animated_')) {
-            const filePath = path.join(tmpDir, file);
+            const filePath = _path2.default.join(tmpDir, file);
             try {
-                const stat = fs.statSync(filePath);
+                const stat = _fs2.default.statSync(filePath);
                 if (now - stat.mtimeMs > maxAge) {
-                    fs.unlinkSync(filePath);
+                    _fs2.default.unlinkSync(filePath);
                 }
-            } catch {
+            } catch (e4) {
             }
         }
     }
@@ -392,12 +392,20 @@ const PRESETS = {
     }
 };
 
-export {
-    createExif, addExifToWebp, addExifToWebpFallback, replaceExifInWebp, readExifFromWebp, initWebpmux,
-    imageToWebpFFmpeg, videoToWebpFFmpeg,
-    createStickerFromImage, createStickerFromVideo,
-    isValidWebp, isAnimatedWebp, getWebpDimensions,
-    generateStickerId, cleanTempFiles, getTempDir,
-    ffmpeg,
-    DEFAULT_METADATA, PRESETS
+
+
+
+
+
+
+
+
+exports.createExif = createExif; exports.addExifToWebp = addExifToWebp; exports.addExifToWebpFallback = addExifToWebpFallback; exports.replaceExifInWebp = replaceExifInWebp; exports.readExifFromWebp = readExifFromWebp; exports.initWebpmux = initWebpmux; exports.imageToWebpFFmpeg = imageToWebpFFmpeg; exports.videoToWebpFFmpeg = videoToWebpFFmpeg; exports.createStickerFromImage = createStickerFromImage; exports.createStickerFromVideo = createStickerFromVideo; exports.isValidWebp = isValidWebp; exports.isAnimatedWebp = isAnimatedWebp; exports.getWebpDimensions = getWebpDimensions; exports.generateStickerId = generateStickerId; exports.cleanTempFiles = cleanTempFiles; exports.getTempDir = getTempDir; exports.ffmpeg = _fluentffmpeg2.default; exports.DEFAULT_METADATA = DEFAULT_METADATA; exports.PRESETS = PRESETS;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

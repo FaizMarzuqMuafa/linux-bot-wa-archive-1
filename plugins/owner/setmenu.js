@@ -1,7 +1,7 @@
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import fs from "fs";
-import config from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
   name: "setmenu",
   alias: ["menuvariant", "menustyle"],
@@ -77,7 +77,7 @@ const VARIANTS = {
 
 async function handler(m, { sock, db }) {
   const args = m.args || [];
-  const variant = args[0]?.toLowerCase();
+  const variant = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
   if (variant) {
     const selected = VARIANTS[variant];
     if (!selected) {
@@ -94,7 +94,7 @@ async function handler(m, { sock, db }) {
     return;
   }
 
-  const current = db.setting("menuVariant") || config.ui?.menuVariant || 2;
+  const current = db.setting("menuVariant") || _optionalChain([_configjs2.default, 'access', _4 => _4.ui, 'optionalAccess', _5 => _5.menuVariant]) || 2;
 
   const rows = [];
   for (const [key, val] of Object.entries(VARIANTS)) {
@@ -118,16 +118,21 @@ async function handler(m, { sock, db }) {
   const bodyText =
     `🎨🖼️ *MENU VARIANT*\n\n` +
     `Atur tampilan menu utama bot ketika user mengetik perintah menu 📋✨\n` +
-    `Variant aktif saat ini: *V${current} — ${VARIANTS[`v${current}`]?.name || "Unknown"}* 🎯\n\n` +
+    `Variant aktif saat ini: *V${current} — ${_optionalChain([VARIANTS, 'access', _6 => _6[`v${current}`], 'optionalAccess', _7 => _7.name]) || "Unknown"}* 🎯\n\n` +
     `> Pilih variant menu dari tombol di bawah 👇`;
 
   await sock.sendButton(
     m.chat,
-    getAssetBuffer("ourin"),
+    _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin"),
     bodyText,
     m,
     { buttons },
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

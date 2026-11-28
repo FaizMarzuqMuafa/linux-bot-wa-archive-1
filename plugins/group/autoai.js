@@ -1,11 +1,11 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import config from "../../config.js";
-import axios from "axios";
-import { exec } from "child_process";
-import { promisify } from "util";
-import fs from "fs";
-import path from "path";
-const execAsync = promisify(exec);
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _child_process = require('child_process');
+var _util = require('util');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+const execAsync = _util.promisify.call(void 0, _child_process.exec);
 
 const pluginConfig = {
   name: "autoai",
@@ -53,7 +53,7 @@ const characters = {
   },
   bell409: {
     name: "Bell409",
-    instruction: config.autoaiPersonas?.Bell409 || "",
+    instruction: _optionalChain([_configjs2.default, 'access', _ => _.autoaiPersonas, 'optionalAccess', _2 => _2.Bell409]) || "",
   },
 };
 async function convertToOggOpus(inputPath) {
@@ -62,7 +62,7 @@ async function convertToOggOpus(inputPath) {
 
   try {
     await execAsync(cmd, { timeout: 60000 });
-    if (fs.existsSync(outputPath)) {
+    if (_fs2.default.existsSync(outputPath)) {
       return outputPath;
     }
   } catch (e) {
@@ -72,7 +72,7 @@ async function convertToOggOpus(inputPath) {
 }
 
 async function handler(m) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const args = m.args || [];
   const fullArgs = m.fullArgs || "";
 
@@ -88,7 +88,7 @@ async function handler(m) {
   if (!db.db.data.autoai_personas) db.db.data.autoai_personas = {};
   if (!db.db.data.autoai_global) db.db.data.autoai_global = { enabled: false };
 
-  const subcmd = args[0]?.toLowerCase();
+  const subcmd = _optionalChain([args, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]);
 
   if (subcmd === "tambahpersona") {
     if (!m.isOwner)
@@ -140,7 +140,7 @@ async function handler(m) {
     if (!m.isAdmin && !m.isOwner)
       return m.reply(`❌ Hanya admin yang bisa mengatur ini!`);
     const cfg = db.db.data.autoai[m.chat];
-    if (!cfg?.enabled) return m.reply(`❌ AutoAI belum aktif di grup ini!`);
+    if (!_optionalChain([cfg, 'optionalAccess', _6 => _6.enabled])) return m.reply(`❌ AutoAI belum aktif di grup ini!`);
     if (cfg.enableCommands)
       return m.reply(`ℹ️ *Command sudah di-enable*
 
@@ -164,7 +164,7 @@ async function handler(m) {
     if (!m.isAdmin && !m.isOwner)
       return m.reply(`❌ Hanya admin yang bisa mengatur ini!`);
     const cfg = db.db.data.autoai[m.chat];
-    if (!cfg?.enabled) return m.reply(`❌ AutoAI belum aktif di grup ini!`);
+    if (!_optionalChain([cfg, 'optionalAccess', _7 => _7.enabled])) return m.reply(`❌ AutoAI belum aktif di grup ini!`);
     if (!cfg.enableCommands)
       return m.reply(`ℹ️ *Command sudah di-disable*
 
@@ -341,7 +341,7 @@ async function handler(m) {
   if (mode === "off") {
     db.db.data.autoai[m.chat] = { enabled: false };
     db.save();
-    const globalStatus = db.db.data.autoai_global?.enabled
+    const globalStatus = _optionalChain([db, 'access', _8 => _8.db, 'access', _9 => _9.data, 'access', _10 => _10.autoai_global, 'optionalAccess', _11 => _11.enabled])
       ? `\n\n> ℹ️ Global masih aktif, tapi grup ini opted-out\n> ℹ️ Ketik *.autoai global off* untuk matikan global`
       : "";
     return m.reply(
@@ -464,32 +464,32 @@ async function handler(m) {
 }
 
 async function generateVoiceResponse(text, sock, chatId, quotedMsg) {
-  const tempDir = path.join(process.cwd(), "temp");
-  if (!fs.existsSync(tempDir)) {
-    fs.mkdirSync(tempDir, { recursive: true });
+  const tempDir = _path2.default.join(process.cwd(), "temp");
+  if (!_fs2.default.existsSync(tempDir)) {
+    _fs2.default.mkdirSync(tempDir, { recursive: true });
   }
 
   try {
-    const mp3Path = path.join(tempDir, `tts_${Date.now()}.mp3`);
+    const mp3Path = _path2.default.join(tempDir, `tts_${Date.now()}.mp3`);
     
-    const apiUrl = `https://firefly.maiku.my.id/api/crikk?apikey=${config.APIkey.firefly}&text=${encodeURIComponent(text)}&voice=id-ID-ArdiNeural`;
-    const response = await axios.get(apiUrl);
+    const apiUrl = `https://firefly.maiku.my.id/api/crikk?apikey=${_configjs2.default.APIkey.firefly}&text=${encodeURIComponent(text)}&voice=id-ID-ArdiNeural`;
+    const response = await _axios2.default.get(apiUrl);
     
-    if (!response.data?.status || !response.data?.data?.audio) {
+    if (!_optionalChain([response, 'access', _12 => _12.data, 'optionalAccess', _13 => _13.status]) || !_optionalChain([response, 'access', _14 => _14.data, 'optionalAccess', _15 => _15.data, 'optionalAccess', _16 => _16.audio])) {
       throw new Error("Gagal generate audio dari API Firefly");
     }
     
-    const audioRes = await axios.get(response.data.data.audio, {
+    const audioRes = await _axios2.default.get(response.data.data.audio, {
       responseType: "arraybuffer",
       timeout: 30000
     });
     
-    fs.writeFileSync(mp3Path, Buffer.from(audioRes.data));
+    _fs2.default.writeFileSync(mp3Path, Buffer.from(audioRes.data));
 
     const oggPath = await convertToOggOpus(mp3Path);
 
-    if (oggPath && fs.existsSync(oggPath)) {
-      const audioBuffer = fs.readFileSync(oggPath);
+    if (oggPath && _fs2.default.existsSync(oggPath)) {
+      const audioBuffer = _fs2.default.readFileSync(oggPath);
 
       await sock.sendMessage(
         chatId,
@@ -501,12 +501,12 @@ async function generateVoiceResponse(text, sock, chatId, quotedMsg) {
         { quoted: quotedMsg },
       );
 
-      fs.unlinkSync(mp3Path);
-      fs.unlinkSync(oggPath);
+      _fs2.default.unlinkSync(mp3Path);
+      _fs2.default.unlinkSync(oggPath);
 
       return true;
     } else {
-      const audioBuffer = fs.readFileSync(mp3Path);
+      const audioBuffer = _fs2.default.readFileSync(mp3Path);
 
       await sock.sendMessage(
         chatId,
@@ -518,7 +518,7 @@ async function generateVoiceResponse(text, sock, chatId, quotedMsg) {
         { quoted: quotedMsg },
       );
 
-      fs.unlinkSync(mp3Path);
+      _fs2.default.unlinkSync(mp3Path);
 
       return true;
     }
@@ -528,4 +528,9 @@ async function generateVoiceResponse(text, sock, chatId, quotedMsg) {
   }
 }
 
-export { pluginConfig as config, handler, characters, generateVoiceResponse };
+exports.config = pluginConfig; exports.handler = handler; exports.characters = characters; exports.generateVoiceResponse = generateVoiceResponse;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,8 +1,8 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import * as timeHelper from "../../src/lib/ourin-time.js";
-import fs from "fs";
-import te from "../../src/lib/ourin-error.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "renewsewa",
   alias: ["perpanjangsewa", "extendsewa"],
@@ -55,13 +55,13 @@ function formatDuration(str) {
 
 async function resolveGroupId(sock, input) {
   if (input.includes("chat.whatsapp.com/")) {
-    const inviteCode = input.split("chat.whatsapp.com/")[1]?.split(/[\s?]/)[0];
+    const inviteCode = _optionalChain([input, 'access', _ => _.split, 'call', _2 => _2("chat.whatsapp.com/"), 'access', _3 => _3[1], 'optionalAccess', _4 => _4.split, 'call', _5 => _5(/[\s?]/), 'access', _6 => _6[0]]);
     if (!inviteCode) return null;
     try {
       const metadata = await sock.groupGetInviteInfo(inviteCode);
-      if (!metadata?.id) return null;
+      if (!_optionalChain([metadata, 'optionalAccess', _7 => _7.id])) return null;
       return { id: metadata.id, name: metadata.subject || "Unknown" };
-    } catch {
+    } catch (e) {
       return null;
     }
   }
@@ -70,7 +70,7 @@ async function resolveGroupId(sock, input) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   if (!db.db.data.sewa) {
     db.db.data.sewa = { enabled: false, groups: {} };
     db.db.write();
@@ -160,16 +160,21 @@ async function handler(m, { sock }) {
         `📢 Sewa bot telah diperpanjang!\n\nTambahan: *${formatDuration(durationStr)}*\nExpired baru: *${expiredStr}*`,
         null,
         {
-          contextInfo: saluranCtx(),
+          contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
         },
       );
-    } catch {}
+    } catch (e2) {}
 
     return m.reply(text);
   } catch (error) {
     await m.react("☢");
-    await m.reply(te(m.prefix, m.command, m.pushName));
+    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

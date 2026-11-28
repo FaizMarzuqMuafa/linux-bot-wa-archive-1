@@ -1,33 +1,33 @@
-import {
-  getRandomItem,
-  createSession,
-  getSession,
-  endSession,
-  checkAnswerAdvanced,
-  getHint,
-  hasActiveSession,
-  setSessionTimer,
-  getRemainingTime,
-  formatRemainingTime,
-  isSurrender,
-  isReplyToGame,
-  getRandomReward,
-  getProgressiveHint,
-} from "./ourin-game-data.js";
-import { getDatabase } from "./ourin-database.js";
-import { addExpWithLevelCheck } from "./ourin-level.js";
-import {
-  getGameContextInfo,
-  sendGamePreview,
-  checkFastAnswer,
-} from "./ourin-context.js";
-import config from "../../config.js";
-import fs from "fs";
-import sharp from "sharp";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _ouringamedatajs = require('./ourin-game-data.js');
+var _ourindatabasejs = require('./ourin-database.js');
+var _ourinleveljs = require('./ourin-level.js');
+
+
+
+
+var _ourincontextjs = require('./ourin-context.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
 let fetchBuffer;
 try {
-  fetchBuffer = (await import("./ourin-utils.js")).fetchBuffer;
-} catch { }
+  fetchBuffer = require("./ourin-utils.js").fetchBuffer;
+} catch (e) { }
 
 const WIN_MESSAGES = [
   "🌟 *GG WP! Otakmu encer!*",
@@ -88,26 +88,26 @@ class OurinGames {
     const handler = async (m, { sock }) => {
       const chatId = m.chat;
 
-      if (hasActiveSession(chatId)) {
-        const session = getSession(chatId);
+      if (_ouringamedatajs.hasActiveSession.call(void 0, chatId)) {
+        const session = _ouringamedatajs.getSession.call(void 0, chatId);
         if (session && session.gameType === gameType) {
-          const remaining = getRemainingTime(chatId);
+          const remaining = _ouringamedatajs.getRemainingTime.call(void 0, chatId);
           const answer = session.question[cfg.answerField];
           let text = `⚠️ *Eh ada game jalan nih, jawab dulu!*\n\n`;
           if (cfg.questionField && session.question[cfg.questionField]) {
             text += `\`\`\`${session.question[cfg.questionField]}\`\`\`\n\n`;
           }
-          text += `💡 Hint: *${getHint(answer, cfg.hintCount)}*\n`;
-          text += `⏱️ Sisa: *${formatRemainingTime(remaining)}*\n\n`;
+          text += `💡 Hint: *${_ouringamedatajs.getHint.call(void 0, answer, cfg.hintCount)}*\n`;
+          text += `⏱️ Sisa: *${_ouringamedatajs.formatRemainingTime.call(void 0, remaining)}*\n\n`;
           text += `_Jawab langsung atau ketik "nyerah"\nSetiap salah, hint akan bertambah_`;
           await sock.sendPreview(
             m.chat,
             {
-              caption: `${config.info.website}\n\n${text}`,
-              url: `${config.info.website}`,
+              caption: `${_configjs2.default.info.website}\n\n${text}`,
+              url: `${_configjs2.default.info.website}`,
               title: cfg.title,
               description: cfg.description,
-              jpegThumbnail: await sharp(fs.readFileSync(config.assets["ourin2"])).resize(300, 300).toBuffer(),
+              jpegThumbnail: await _sharp2.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin2"])).resize(300, 300).toBuffer(),
               previewType: 0,
             },
           );
@@ -115,7 +115,7 @@ class OurinGames {
         }
       }
 
-      const question = getRandomItem(cfg.dataFile);
+      const question = _ouringamedatajs.getRandomItem.call(void 0, cfg.dataFile);
       if (!question) {
         await m.reply(
           "❌ *ᴅᴀᴛᴀ ᴛɪᴅᴀᴋ ᴛᴇʀsᴇᴅɪᴀ*\n\n> Data game tidak tersedia!",
@@ -130,7 +130,7 @@ class OurinGames {
         let imageBuffer;
         try {
           imageBuffer = await fetchBuffer(question[cfg.imageField]);
-        } catch {
+        } catch (e2) {
           await m.reply("❌ *ɢᴀɢᴀʟ ᴍᴇᴍᴜᴀᴛ ɢᴀᴍʙᴀʀ*\n\n> Coba lagi nanti!");
           return;
         }
@@ -139,7 +139,7 @@ class OurinGames {
         if (cfg.questionField && question[cfg.questionField]) {
           caption += `> ${question[cfg.questionField]}\n`;
         }
-        caption += `💡 Hint: *${getHint(answer, cfg.hintCount)}*\n`;
+        caption += `💡 Hint: *${_ouringamedatajs.getHint.call(void 0, answer, cfg.hintCount)}*\n`;
         caption += `⏱️ Waktu: *${cfg.timeout / 1000} detik*\n`;
         caption += `🎁 Hadiah: *Limit, Koin, EXP (random)*\n\n`;
         caption += `_Jawab langsung atau ketik "nyerah"\nSetiap salah, hint akan bertambah_`;
@@ -149,7 +149,7 @@ class OurinGames {
           {
             image: imageBuffer,
             caption,
-            contextInfo: getGameContextInfo(),
+            contextInfo: _ourincontextjs.getGameContextInfo.call(void 0, ),
           },
           { quoted: m },
         );
@@ -158,12 +158,12 @@ class OurinGames {
         if (cfg.questionField && question[cfg.questionField]) {
           text += `\`\`\`${question[cfg.questionField]}\`\`\`\n\n`;
         }
-        text += `💡 Hint: *${getHint(answer, cfg.hintCount)}*\n`;
+        text += `💡 Hint: *${_ouringamedatajs.getHint.call(void 0, answer, cfg.hintCount)}*\n`;
         text += `⏱️ Waktu: *${cfg.timeout / 1000} detik*\n`;
         text += `🎁 Hadiah: *Limit, Koin, EXP (random)*\n\n`;
         text += `_Jawab langsung atau ketik "nyerah"\nSetiap salah, hint akan bertambah_`;
 
-        sentMsg = await sendGamePreview(
+        sentMsg = await _ourincontextjs.sendGamePreview.call(void 0, 
           sock,
           chatId,
           text,
@@ -173,9 +173,9 @@ class OurinGames {
         );
       }
 
-      createSession(chatId, gameType, question, sentMsg.key, cfg.timeout);
+      _ouringamedatajs.createSession.call(void 0, chatId, gameType, question, sentMsg.key, cfg.timeout);
 
-      setSessionTimer(chatId, async () => {
+      _ouringamedatajs.setSessionTimer.call(void 0, chatId, async () => {
         let text = `${pick(TIMEOUT_MESSAGES)}\n\n`;
         text += `Jawaban: *${answer}*\n\n`;
         text += `_Gak ada yang bisa jawab nih~_`;
@@ -185,15 +185,15 @@ class OurinGames {
 
     const answerHandler = async (m, sock) => {
       const chatId = m.chat;
-      const session = getSession(chatId);
+      const session = _ouringamedatajs.getSession.call(void 0, chatId);
 
       if (!session || session.gameType !== gameType) return false;
 
       const userAnswer = (m.body || "").trim();
       if (!userAnswer || userAnswer.startsWith(".")) return false;
 
-      if (isSurrender(userAnswer)) {
-        endSession(chatId);
+      if (_ouringamedatajs.isSurrender.call(void 0, userAnswer)) {
+        _ouringamedatajs.endSession.call(void 0, chatId);
         const answer = session.question[cfg.answerField];
         let text = `${pick(SURRENDER_MESSAGES)}\n\n`;
         text += `Jawaban: *${answer}*\n\n`;
@@ -202,17 +202,17 @@ class OurinGames {
         return true;
       }
 
-      if (!isReplyToGame(m, session)) return false;
+      if (!_ouringamedatajs.isReplyToGame.call(void 0, m, session)) return false;
 
       session.attempts++;
 
       const answer = session.question[cfg.answerField];
-      const result = checkAnswerAdvanced(answer, userAnswer);
+      const result = _ouringamedatajs.checkAnswerAdvanced.call(void 0, answer, userAnswer);
 
       if (result.status === "correct") {
-        endSession(chatId);
+        _ouringamedatajs.endSession.call(void 0, chatId);
 
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const user = db.getUser(m.sender);
 
         let totalLimit = 0;
@@ -226,7 +226,7 @@ class OurinGames {
           totalBalance = cfg.rewards.koin || cfg.rewards.balance || 0;
           totalExp = cfg.rewards.exp || 0;
         } else {
-          const reward = getRandomReward();
+          const reward = _ouringamedatajs.getRandomReward.call(void 0, );
           totalLimit = reward.limit;
           totalBalance = reward.koin;
           totalExp = reward.exp;
@@ -234,7 +234,7 @@ class OurinGames {
 
         let bonusText = "";
 
-        const fastResult = checkFastAnswer(session);
+        const fastResult = _ourincontextjs.checkFastAnswer.call(void 0, session);
         if (
           fastResult.isFast &&
           cfg.rewards !== false &&
@@ -251,7 +251,7 @@ class OurinGames {
 
         if (totalExp > 0) {
           if (!user.rpg) user.rpg = {};
-          await addExpWithLevelCheck(sock, m, db, user, totalExp);
+          await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, totalExp);
         }
         db.save();
 
@@ -274,21 +274,21 @@ class OurinGames {
       }
 
       if (result.status === "close") {
-        const remaining = getRemainingTime(chatId);
+        const remaining = _ouringamedatajs.getRemainingTime.call(void 0, chatId);
         const percent = Math.round(result.similarity * 100);
         await m.react("🔥");
         await m.reply(
-          `🔥 *Hampir!* Jawabanmu *${percent}%* mirip!\n_Sisa waktu: *${formatRemainingTime(remaining)}*_`,
+          `🔥 *Hampir!* Jawabanmu *${percent}%* mirip!\n_Sisa waktu: *${_ouringamedatajs.formatRemainingTime.call(void 0, remaining)}*_`,
         );
         return false;
       }
 
-      const remaining = getRemainingTime(chatId);
+      const remaining = _ouringamedatajs.getRemainingTime.call(void 0, chatId);
       if (remaining > 0 && session.attempts < 10) {
         await m.react("❌");
-        const hint = getProgressiveHint(answer, session.attempts);
+        const hint = _ouringamedatajs.getProgressiveHint.call(void 0, answer, session.attempts);
         await m.reply(
-          `❌ Belum bener! Hint: *${hint}*\n_Sisa: *${formatRemainingTime(remaining)}*_`,
+          `❌ Belum bener! Hint: *${hint}*\n_Sisa: *${_ouringamedatajs.formatRemainingTime.call(void 0, remaining)}*_`,
         );
       }
 
@@ -329,4 +329,13 @@ class OurinGames {
 
 const games = new OurinGames();
 
-export { OurinGames, games };
+exports.OurinGames = OurinGames; exports.games = games;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

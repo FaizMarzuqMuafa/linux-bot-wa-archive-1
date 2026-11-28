@@ -1,15 +1,15 @@
-import axios from 'axios'
-import NodeCache from 'node-cache'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _nodecache = require('node-cache'); var _nodecache2 = _interopRequireDefault(_nodecache);
 const BASE_URL = 'https://api.myquran.com/v2/sholat';
-const cache = new NodeCache({ stdTTL: 86400 });
+const cache = new (0, _nodecache2.default)({ stdTTL: 86400 });
 
 async function searchKota(query) {
     const key = `kota_${query.toLowerCase()}`;
     const cached = cache.get(key);
     if (cached) return cached;
 
-    const { data } = await axios.get(`${BASE_URL}/kota/cari/${encodeURIComponent(query)}`, { timeout: 10000 });
-    if (data?.status && Array.isArray(data.data) && data.data.length > 0) {
+    const { data } = await _axios2.default.get(`${BASE_URL}/kota/cari/${encodeURIComponent(query)}`, { timeout: 10000 });
+    if (_optionalChain([data, 'optionalAccess', _ => _.status]) && Array.isArray(data.data) && data.data.length > 0) {
         const result = data.data[0];
         cache.set(key, result);
         return result;
@@ -21,8 +21,8 @@ async function fetchAllKota() {
     const cached = cache.get('all_kota');
     if (cached) return cached;
 
-    const { data } = await axios.get(`${BASE_URL}/kota/semua`, { timeout: 15000 });
-    if (data?.status && Array.isArray(data.data)) {
+    const { data } = await _axios2.default.get(`${BASE_URL}/kota/semua`, { timeout: 15000 });
+    if (_optionalChain([data, 'optionalAccess', _2 => _2.status]) && Array.isArray(data.data)) {
         cache.set('all_kota', data.data);
         return data.data;
     }
@@ -39,8 +39,8 @@ async function getTodaySchedule(kotaId) {
     const cached = cache.get(key);
     if (cached) return cached;
 
-    const { data } = await axios.get(`${BASE_URL}/jadwal/${kotaId}/${year}/${month}/${day}`, { timeout: 10000 });
-    if (data?.status && data.data) {
+    const { data } = await _axios2.default.get(`${BASE_URL}/jadwal/${kotaId}/${year}/${month}/${day}`, { timeout: 10000 });
+    if (_optionalChain([data, 'optionalAccess', _3 => _3.status]) && data.data) {
         cache.set(key, data.data);
         return data.data;
     }
@@ -65,4 +65,12 @@ function clearCache() {
     cache.flushAll();
 }
 
-export { searchKota, fetchAllKota, getTodaySchedule, extractPrayerTimes, clearCache }
+exports.searchKota = searchKota; exports.fetchAllKota = fetchAllKota; exports.getTodaySchedule = getTodaySchedule; exports.extractPrayerTimes = extractPrayerTimes; exports.clearCache = clearCache;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

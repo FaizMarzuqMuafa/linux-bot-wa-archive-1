@@ -1,4 +1,4 @@
-import instagramDownloader from "../../src/scraper/ig.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _igjs = require('../../src/scraper/ig.js'); var _igjs2 = _interopRequireDefault(_igjs);
 const pluginConfig = {
   name: "instagramdl",
   alias: ["igdl", "ig", "instagram"],
@@ -18,7 +18,7 @@ const pluginConfig = {
 const IG_REGEX = /instagram\.com\/(p|reel|reels|stories|tv)\//i;
 
 async function handler(m, { sock }) {
-  const url = m.text?.trim();
+  const url = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
 
   if (!url) {
     return m.reply(
@@ -39,9 +39,9 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const result = await instagramDownloader(url);
+    const result = await _igjs2.default.call(void 0, url);
 
-    if (!result?.media?.length) {
+    if (!_optionalChain([result, 'optionalAccess', _4 => _4.media, 'optionalAccess', _5 => _5.length])) {
       await m.react("❌");
       return m.reply(`❌ Gagal mengambil media. Coba link lain.`);
     }
@@ -80,4 +80,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

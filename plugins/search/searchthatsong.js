@@ -1,6 +1,6 @@
-import http from "http";
-import https from "https";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _http = require('http'); var _http2 = _interopRequireDefault(_http);
+var _https = require('https'); var _https2 = _interopRequireDefault(_https);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "searchthatsong",
@@ -25,7 +25,7 @@ function _vyrRequest(method, url, body, headers = {}) {
   return new Promise((resolve, reject) => {
     const parsed = new URL(url);
     const isHttps = parsed.protocol === "https:";
-    const lib = isHttps ? https : http;
+    const lib = isHttps ? _https2.default : _http2.default;
     const payload = body ? JSON.stringify(body) : null;
     const options = {
       hostname: parsed.hostname,
@@ -50,7 +50,7 @@ function _vyrRequest(method, url, body, headers = {}) {
         const raw = Buffer.concat(chunks).toString();
         try {
           resolve({ status: res.statusCode, headers: res.headers, data: JSON.parse(raw) });
-        } catch {
+        } catch (e) {
           resolve({ status: res.statusCode, headers: res.headers, data: raw });
         }
       });
@@ -89,30 +89,30 @@ async function _fullSearch(query, routePreview, sessionId = "") {
 function _buildResult(raw) {
   const a = raw.answer || raw;
   return {
-    song: a.song ?? null,
-    artist: a.artist ?? null,
-    album: a.album ?? null,
-    year: a.year_song_released ?? a.year ?? null,
-    genre: a.genre ?? null,
-    confidence: a.router_confidence ?? null,
+    song: _nullishCoalesce(a.song, () => ( null)),
+    artist: _nullishCoalesce(a.artist, () => ( null)),
+    album: _nullishCoalesce(a.album, () => ( null)),
+    year: _nullishCoalesce(_nullishCoalesce(a.year_song_released, () => ( a.year)), () => ( null)),
+    genre: _nullishCoalesce(a.genre, () => ( null)),
+    confidence: _nullishCoalesce(a.router_confidence, () => ( null)),
     lyrics: (a.plain_lyrics && a.plain_lyrics !== "n/a") ? a.plain_lyrics : null,
     relevantChunk: (a.most_relevant_chunk && a.most_relevant_chunk !== "n/a") ? a.most_relevant_chunk : null,
-    previewUrl: a.preview_audio_url ?? null,
-    albumArtwork: a.album_artwork_url ?? a.album_artwork ?? null,
-    youtubeUrl: a.Youtube_URL ?? a.youtube_url ?? null,
+    previewUrl: _nullishCoalesce(a.preview_audio_url, () => ( null)),
+    albumArtwork: _nullishCoalesce(_nullishCoalesce(a.album_artwork_url, () => ( a.album_artwork)), () => ( null)),
+    youtubeUrl: _nullishCoalesce(_nullishCoalesce(a.Youtube_URL, () => ( a.youtube_url)), () => ( null)),
   };
 }
 
 async function search(query) {
   const { route: routeData, sessionId } = await _routePreview(query, "");
   const sid = sessionId || routeData.session_id;
-  const routePreview = routeData.route ?? routeData;
+  const routePreview = _nullishCoalesce(routeData.route, () => ( routeData));
   const fullData = await _fullSearch(query, routePreview, sid);
   return _buildResult(fullData);
 }
 
 async function handler(m, { sock }) {
-  const query = m.args.join(" ") || m.text?.trim();
+  const query = m.args.join(" ") || _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
 
   if (!query) {
     return m.reply("❌ Masukkan potongan lirik atau nama lagu yang ingin dicari.\n\nContoh: `.sts ku menangis membayangkan`");
@@ -167,4 +167,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

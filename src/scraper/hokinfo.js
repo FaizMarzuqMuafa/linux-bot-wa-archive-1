@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 async function scrapeHokCharacter(name) {
     if (!name) throw new Error("Nama karakter kosong");
 
@@ -17,7 +17,7 @@ async function scrapeHokCharacter(name) {
     const html = await res.text();
     const $ = cheerio.load(html);
 
-    const clean = (str) => str?.replace(/\s+/g, " ").trim();
+    const clean = (str) => _optionalChain([str, 'optionalAccess', _2 => _2.replace, 'call', _3 => _3(/\s+/g, " "), 'access', _4 => _4.trim, 'call', _5 => _5()]);
 
     const title = clean($("#firstHeading").text());
     if (!title) {
@@ -76,4 +76,12 @@ async function scrapeHokCharacter(name) {
     };
 }
 
-export default scrapeHokCharacter
+exports. default = scrapeHokCharacter
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

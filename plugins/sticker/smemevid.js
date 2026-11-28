@@ -1,12 +1,12 @@
-import fs from 'fs'
-import path from 'path'
-import os from 'os'
-import ffmpeg from 'fluent-ffmpeg'
-import ffmpegInstaller from '@ffmpeg-installer/ffmpeg'
-import { createCanvas } from '@napi-rs/canvas'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+var _ffmpeg = require('@ffmpeg-installer/ffmpeg'); var _ffmpeg2 = _interopRequireDefault(_ffmpeg);
+var _canvas = require('@napi-rs/canvas');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
-ffmpeg.setFfmpegPath(ffmpegInstaller.path)
+_fluentffmpeg2.default.setFfmpegPath(_ffmpeg2.default.path)
 
 const pluginConfig = {
     name: 'smemevid',
@@ -53,15 +53,15 @@ async function handler(m, { sock }) {
         }
 
         const tempId = Date.now()
-        const inputVideo = path.join(os.tmpdir(), `vid-${tempId}.mp4`)
-        const outputVideo = path.join(os.tmpdir(), `vid-out-${tempId}.mp4`)
-        const overlayImage = path.join(os.tmpdir(), `overlay-${tempId}.png`)
+        const inputVideo = _path2.default.join(_os2.default.tmpdir(), `vid-${tempId}.mp4`)
+        const outputVideo = _path2.default.join(_os2.default.tmpdir(), `vid-out-${tempId}.mp4`)
+        const overlayImage = _path2.default.join(_os2.default.tmpdir(), `overlay-${tempId}.png`)
 
-        fs.writeFileSync(inputVideo, mediaBuffer)
+        _fs2.default.writeFileSync(inputVideo, mediaBuffer)
 
         const getMetadata = (file) => {
             return new Promise((resolve, reject) => {
-                ffmpeg.ffprobe(file, (err, metadata) => {
+                _fluentffmpeg2.default.ffprobe(file, (err, metadata) => {
                     if (err) reject(err)
                     else resolve(metadata)
                 })
@@ -74,7 +74,7 @@ async function handler(m, { sock }) {
 
         const size = 512
 
-        const canvas = createCanvas(size, size)
+        const canvas = _canvas.createCanvas.call(void 0, size, size)
         const ctx = canvas.getContext('2d')
 
         const drawMemeText = (ctx, text, x, y, width, isBottom) => {
@@ -104,10 +104,10 @@ async function handler(m, { sock }) {
         drawMemeText(ctx, bottom, size / 2, size - 10, size, true)
 
         const bufferImage = canvas.toBuffer('image/png')
-        fs.writeFileSync(overlayImage, bufferImage)
+        _fs2.default.writeFileSync(overlayImage, bufferImage)
 
         await new Promise((resolve, reject) => {
-            ffmpeg(inputVideo)
+            _fluentffmpeg2.default.call(void 0, inputVideo)
                 .input(overlayImage)
                 .complexFilter([
                     `[0:v]crop='min(iw,ih)':'min(iw,ih)',scale=${size}:${size},fps=8[vid]`,
@@ -126,7 +126,7 @@ async function handler(m, { sock }) {
                 .on('error', (err) => reject(err))
         })
 
-        const stickerConfig = config.sticker || { packname: 'Ourin-AI', author: 'Bot' }
+        const stickerConfig = _configjs2.default.sticker || { packname: 'Ourin-AI', author: 'Bot' }
 
         await sock.sendVideoAsSticker(m.chat, outputVideo, m, {
             packname: stickerConfig.packname,
@@ -136,9 +136,9 @@ async function handler(m, { sock }) {
         m.react('✅')
 
         try {
-            fs.unlinkSync(inputVideo)
-            fs.unlinkSync(outputVideo)
-            fs.unlinkSync(overlayImage)
+            _fs2.default.unlinkSync(inputVideo)
+            _fs2.default.unlinkSync(outputVideo)
+            _fs2.default.unlinkSync(overlayImage)
         } catch (e) { }
 
     } catch (error) {
@@ -147,4 +147,9 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

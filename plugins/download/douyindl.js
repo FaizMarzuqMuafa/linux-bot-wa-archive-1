@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
   name: "douyindl",
@@ -19,8 +19,8 @@ const pluginConfig = {
 async function douyinFetch(url, retries = 3) {
   for (let i = 0; i < retries; i++) {
     try {
-      const res = await axios.get(`https://api.azbry.com/api/downloader/douyin?url=${encodeURIComponent(url)}`, { timeout: 30000 });
-      if (res.data?.status && res.data?.result) {
+      const res = await _axios2.default.get(`https://api.azbry.com/api/downloader/douyin?url=${encodeURIComponent(url)}`, { timeout: 30000 });
+      if (_optionalChain([res, 'access', _ => _.data, 'optionalAccess', _2 => _2.status]) && _optionalChain([res, 'access', _3 => _3.data, 'optionalAccess', _4 => _4.result])) {
         return res.data;
       }
     } catch (e) {
@@ -32,7 +32,7 @@ async function douyinFetch(url, retries = 3) {
 }
 
 async function handler(m, { sock }) {
-  const text = m.text?.trim();
+  const text = _optionalChain([m, 'access', _5 => _5.text, 'optionalAccess', _6 => _6.trim, 'call', _7 => _7()]);
   if (!text) {
     m.react("❌");
     return m.reply(
@@ -73,4 +73,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
-import { addExifToWebp, isAnimatedWebp, DEFAULT_METADATA } from '../../src/lib/ourin-exif.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinexifjs = require('../../src/lib/ourin-exif.js');
 
 const pluginConfig = {
     name: 'swm',
@@ -34,10 +34,10 @@ async function handler(m, { sock, config: botConfig }) {
     
     const isSticker = quoted.type === 'stickerMessage' || quoted.isSticker
     if (!isSticker) {
-        return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Reply pesan sticker, bukan ${quoted.type?.replace('Message', '') || 'media lain'}`)
+        return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Reply pesan sticker, bukan ${_optionalChain([quoted, 'access', _ => _.type, 'optionalAccess', _2 => _2.replace, 'call', _3 => _3('Message', '')]) || 'media lain'}`)
     }
     
-    const input = m.text?.trim()
+    const input = _optionalChain([m, 'access', _4 => _4.text, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()])
     if (!input) {
         return m.reply(
             `❌ *ɢᴀɢᴀʟ*\n\n` +
@@ -52,8 +52,8 @@ async function handler(m, { sock, config: botConfig }) {
     
     if (input.includes('|')) {
         const parts = input.split('|')
-        packname = parts[0]?.trim() || ''
-        author = parts[1]?.trim() || ''
+        packname = _optionalChain([parts, 'access', _7 => _7[0], 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]) || ''
+        author = _optionalChain([parts, 'access', _10 => _10[1], 'optionalAccess', _11 => _11.trim, 'call', _12 => _12()]) || ''
     } else {
         packname = input
         author = ''
@@ -75,7 +75,7 @@ async function handler(m, { sock, config: botConfig }) {
         const isWebp = riff === 'RIFF' && webpSig === 'WEBP'
         
         if (isWebp) {
-            const stickerBuffer = await addExifToWebp(buffer, exifOpts)
+            const stickerBuffer = await _ourinexifjs.addExifToWebp.call(void 0, buffer, exifOpts)
             await sock.sendMessage(m.chat, {
                 sticker: stickerBuffer,
                 contextInfo: { isForwarded: true, forwardingScore: 1 }
@@ -96,8 +96,12 @@ async function handler(m, { sock, config: botConfig }) {
     } catch (error) {
         console.error('[SWM] Error:', error.message)
         m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

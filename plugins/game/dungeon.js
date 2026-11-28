@@ -1,6 +1,6 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: "dungeon",
@@ -143,7 +143,7 @@ const LOOT_TABLE = [
 
 async function handler(m, { sock }) {
     try {
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const user = db.getUser(m.sender);
 
         if (!user.rpg) user.rpg = {};
@@ -187,7 +187,7 @@ async function handler(m, { sock }) {
         let txt = `🏰 *LOBI DUNGEON*\n\n`;
         txt += `📊 *Statistik Kamu:*\n`;
         txt += `> Level: *${userLevel}*\n`;
-        txt += `> Stamina: *${user.rpg.stamina ?? 100}/100*\n\n`;
+        txt += `> Stamina: *${_nullishCoalesce(user.rpg.stamina, () => ( 100))}/100*\n\n`;
         txt += `Pilih lokasi yang ingin kamu jelajahi:\n\n`;
 
         for (const d of DUNGEONS) {
@@ -202,14 +202,14 @@ async function handler(m, { sock }) {
         return m.reply(txt);
     } catch (error) {
         console.error(error);
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
 async function dungeonAnswerHandler(m, sock) {
     if (!m.body || m.isCommand) return false;
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const user = db.getUser(m.sender);
 
     if (!user || !user.rpg || !user.rpg.dungeon_session) return false;
@@ -256,7 +256,7 @@ async function dungeonAnswerHandler(m, sock) {
         }
 
         const staminaCost = 30;
-        user.rpg.stamina = user.rpg.stamina ?? 100;
+        user.rpg.stamina = _nullishCoalesce(user.rpg.stamina, () => ( 100));
 
         if (user.rpg.stamina < staminaCost) {
             await m.reply(
@@ -330,7 +330,7 @@ async function dungeonAnswerHandler(m, sock) {
                 }
 
                 user.koin = (user.koin || 0) + goldReward;
-                await addExpWithLevelCheck(sock, m, db, user, expReward);
+                await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, expReward);
 
                 reportText += `🎉 *KEMENANGAN GEMILANG!*\n\n`;
                 reportText += `Dengan serangan mematikan, kamu berhasil menebas *${session.monster}*!\n\n`;
@@ -401,4 +401,9 @@ async function dungeonAnswerHandler(m, sock) {
     return false;
 }
 
-export { pluginConfig as config, handler, dungeonAnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.dungeonAnswerHandler = dungeonAnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,8 +1,8 @@
-import config from "../../config.js";
-import axios from "axios";
-import fs from "fs";
-import path from "path";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "get",
   alias: ["fetch", "http", "request", "curl"],
@@ -94,11 +94,11 @@ function parseHeaders(headerArgs) {
 }
 
 async function handler(m, { sock }) {
-  if (!config.isOwner(m.sender)) {
+  if (!_configjs2.default.isOwner(m.sender)) {
     return m.reply("❌ *Owner Only!*");
   }
 
-  let input = m.fullArgs?.trim() || m.text?.trim();
+  let input = _optionalChain([m, 'access', _ => _.fullArgs, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || _optionalChain([m, 'access', _4 => _4.text, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()]);
   if (!input) {
     return m.reply(
       `🌐 *HTTP REQUEST TOOL*\n\n` +
@@ -190,7 +190,7 @@ async function handler(m, { sock }) {
 
   try {
     new URL(url);
-  } catch {
+  } catch (e2) {
     return m.reply("❌ Invalid URL");
   }
 
@@ -220,7 +220,7 @@ async function handler(m, { sock }) {
         : {}),
     };
 
-    const response = await axios({
+    const response = await _axios2.default.call(void 0, {
       method: method.toLowerCase(),
       url,
       data: jsonBody,
@@ -309,7 +309,7 @@ async function handler(m, { sock }) {
               formatSize(size) +
               ")";
           }
-        } catch {}
+        } catch (e3) {}
       }
       await m.reply(header + `\n\n\`\`\`${text}\`\`\``);
     } else if (category === "text" && buffer.length > MAX_CHAT_LENGTH) {
@@ -331,7 +331,7 @@ async function handler(m, { sock }) {
             },
             { quoted: m },
           );
-        } catch {
+        } catch (e4) {
           const fileName = `response_${Date.now()}.${ext}`;
           await sock.sendMessage(
             m.chat,
@@ -375,4 +375,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

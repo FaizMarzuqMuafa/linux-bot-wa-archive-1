@@ -1,6 +1,6 @@
-import { FeelBetter } from "../../src/scraper/feeb.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _feebjs = require('../../src/scraper/feeb.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "feelbetter",
@@ -36,7 +36,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const result = await FeelBetter(text);
+    const result = await _feebjs.FeelBetter.call(void 0, text);
 
     if (!result.status) {
       await m.react("☢");
@@ -49,13 +49,18 @@ async function handler(m, { sock }) {
 
     const reply = `${result.answer}`;
     await m.reply(reply.length > 4096 ? reply.slice(0, 4096) + "..." : reply, {
-      contextInfo: saluranCtx(),
+      contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
     });
   } catch (e) {
     console.error(e);
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

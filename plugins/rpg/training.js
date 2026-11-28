@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 const pluginConfig = {
   name: "training",
   alias: ["train", "latihan", "workout"],
@@ -25,13 +25,13 @@ const TRAINING_TYPES = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
 
   const args = m.args || [];
-  const trainType = args[0]?.toLowerCase();
+  const trainType = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
 
   if (!trainType) {
     let txt = `🏋️ *ᴛʀᴀɪɴɪɴɢ sʏsᴛᴇᴍ*\n\n`;
@@ -43,7 +43,7 @@ async function handler(m, { sock }) {
     txt += `> ❤️ Health: *${user.rpg.health || 100}*\n`;
     txt += `> 💨 Speed: *${user.rpg.speed || 10}*\n`;
     txt += `> 🍀 Luck: *${user.rpg.luck || 5}*\n`;
-    txt += `> ⚡ Stamina: *${user.rpg.stamina ?? 100}*\n`;
+    txt += `> ⚡ Stamina: *${_nullishCoalesce(user.rpg.stamina, () => ( 100))}*\n`;
     txt += `\n\n`;
     txt += `*🏋️ *ᴛʀᴀɪɴɪɴɢ:*
 \n`;
@@ -61,7 +61,7 @@ async function handler(m, { sock }) {
     return m.reply(`❌ Training tidak ditemukan!\n\n> Ketik \`${m.prefix}training\` untuk melihat daftar.`);
   }
 
-  user.rpg.stamina = user.rpg.stamina ?? 100;
+  user.rpg.stamina = _nullishCoalesce(user.rpg.stamina, () => ( 100));
 
   if (user.rpg.stamina < training.staminaCost) {
     return m.reply(`⚡ *sᴛᴀᴍɪɴᴀ ᴋᴜʀᴀɴɢ*\n\n` + `> Butuh: ${training.staminaCost}\n` + `> Punya: ${user.rpg.stamina}\n\n` + `💡 Gunakan \`${m.prefix}rest\` atau makan makanan`);
@@ -77,7 +77,7 @@ async function handler(m, { sock }) {
   const currentStat = user.rpg[training.stat] || (training.stat === "health" ? 100 : training.stat === "attack" ? 10 : 5);
   user.rpg[training.stat] = currentStat + statBonus;
 
-  await addExpWithLevelCheck(sock, m, db, user, training.exp);
+  await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, training.exp);
   db.save();
 
   await m.react("💪");
@@ -93,4 +93,9 @@ async function handler(m, { sock }) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'birthday',
     alias: ['bday', 'ultah', 'ulangtahun'],
@@ -17,12 +17,12 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const target = m.mentionedJid?.[0] || m.quoted?.sender || m.sender
+    const target = _optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]]) || _optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.sender]) || m.sender
     const cleanJid = target.replace(/@.+/g, '')
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const user = db.getUser(target)
     
-    if (!user?.birthday) {
+    if (!_optionalChain([user, 'optionalAccess', _5 => _5.birthday])) {
         if (target === m.sender) {
             return m.reply(
                 `❌ Kamu belum set birthday!\n\n` +
@@ -71,4 +71,8 @@ async function handler(m, { sock }) {
     await m.reply(text, { mentions: [target] })
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

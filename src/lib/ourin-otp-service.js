@@ -1,5 +1,5 @@
-import axios from 'axios'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const BASE_URL = 'https://api.jasaotp.id/v1'
 const CACHE_TTL = 300000
 
@@ -9,25 +9,25 @@ let serviceCache = {}
 let serviceCacheTime = {}
 
 function getApiKey() {
-    const key = config.jasaotp?.apiKey
+    const key = _optionalChain([_configjs2.default, 'access', _ => _.jasaotp, 'optionalAccess', _2 => _2.apiKey])
     if (!key) throw new Error('JasaOTP API key belum dikonfigurasi di config.js')
     return key
 }
 
 function isEnabled() {
-    return !!config.jasaotp?.apiKey
+    return !!_optionalChain([_configjs2.default, 'access', _3 => _3.jasaotp, 'optionalAccess', _4 => _4.apiKey])
 }
 
 function getMarkup() {
-    return config.jasaotp?.markup || 2000
+    return _optionalChain([_configjs2.default, 'access', _5 => _5.jasaotp, 'optionalAccess', _6 => _6.markup]) || 2000
 }
 
 function getTimeout() {
-    return config.jasaotp?.timeout || 300
+    return _optionalChain([_configjs2.default, 'access', _7 => _7.jasaotp, 'optionalAccess', _8 => _8.timeout]) || 300
 }
 
 async function getBalance() {
-    const { data } = await axios.get(`${BASE_URL}/balance.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/balance.php`, {
         params: { api_key: getApiKey() },
         timeout: 15000
     })
@@ -42,7 +42,7 @@ async function getCountries() {
         return countryCache
     }
 
-    const { data } = await axios.get(`${BASE_URL}/negara.php`, { timeout: 15000 })
+    const { data } = await _axios2.default.get(`${BASE_URL}/negara.php`, { timeout: 15000 })
 
     if (!data.success) throw new Error(data.message || 'Gagal ambil daftar negara')
 
@@ -59,12 +59,12 @@ async function getServices(countryId) {
         return serviceCache[cacheKey]
     }
 
-    const { data } = await axios.get(`${BASE_URL}/layanan.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/layanan.php`, {
         params: { negara: countryId },
         timeout: 15000
     })
 
-    const services = data[cacheKey] || data.data?.[cacheKey] || data[countryId] || {}
+    const services = data[cacheKey] || _optionalChain([data, 'access', _9 => _9.data, 'optionalAccess', _10 => _10[cacheKey]]) || data[countryId] || {}
 
     if (Object.keys(services).length === 0) {
         throw new Error('Tidak ada layanan tersedia untuk negara ini')
@@ -76,19 +76,19 @@ async function getServices(countryId) {
 }
 
 async function getOperators(countryId) {
-    const { data } = await axios.get(`${BASE_URL}/operator.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/operator.php`, {
         params: { negara: countryId },
         timeout: 15000
     })
 
     if (!data.success) throw new Error(data.message || 'Gagal ambil daftar operator')
 
-    const operators = data.data?.[String(countryId)] || data.data || []
+    const operators = _optionalChain([data, 'access', _11 => _11.data, 'optionalAccess', _12 => _12[String(countryId)]]) || data.data || []
     return Array.isArray(operators) ? operators : Object.values(operators)
 }
 
 async function createOrder(countryId, service, operator) {
-    const { data } = await axios.get(`${BASE_URL}/order.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/order.php`, {
         params: {
             api_key: getApiKey(),
             negara: countryId,
@@ -107,7 +107,7 @@ async function createOrder(countryId, service, operator) {
 }
 
 async function checkSms(orderId) {
-    const { data } = await axios.get(`${BASE_URL}/sms.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/sms.php`, {
         params: {
             api_key: getApiKey(),
             id: orderId
@@ -116,11 +116,11 @@ async function checkSms(orderId) {
     })
 
     if (!data.success) return null
-    return data.data?.otp || null
+    return _optionalChain([data, 'access', _13 => _13.data, 'optionalAccess', _14 => _14.otp]) || null
 }
 
 async function cancelOrder(orderId) {
-    const { data } = await axios.get(`${BASE_URL}/cancel.php`, {
+    const { data } = await _axios2.default.get(`${BASE_URL}/cancel.php`, {
         params: {
             api_key: getApiKey(),
             id: orderId
@@ -131,8 +131,8 @@ async function cancelOrder(orderId) {
     if (!data.success) throw new Error(data.message || 'Gagal membatalkan pesanan')
 
     return {
-        orderId: data.data?.order_id,
-        refundedAmount: data.data?.refunded_amount || 0
+        orderId: _optionalChain([data, 'access', _15 => _15.data, 'optionalAccess', _16 => _16.order_id]),
+        refundedAmount: _optionalChain([data, 'access', _17 => _17.data, 'optionalAccess', _18 => _18.refunded_amount]) || 0
     }
 }
 
@@ -140,4 +140,12 @@ function formatPrice(num) {
     return num.toLocaleString('id-ID')
 }
 
-export { isEnabled, getApiKey, getMarkup, getTimeout, getBalance, getCountries, getServices, getOperators, createOrder, checkSms, cancelOrder, formatPrice }
+exports.isEnabled = isEnabled; exports.getApiKey = getApiKey; exports.getMarkup = getMarkup; exports.getTimeout = getTimeout; exports.getBalance = getBalance; exports.getCountries = getCountries; exports.getServices = getServices; exports.getOperators = getOperators; exports.createOrder = createOrder; exports.checkSms = checkSms; exports.cancelOrder = cancelOrder; exports.formatPrice = formatPrice;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import config from '../../config.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
     name: 'listban',
     alias: ['listbanned', 'banlist'],
@@ -17,8 +17,8 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = getDatabase()
-    const bannedUsers = config.bannedUsers && config.bannedUsers.length > 0 ? config.bannedUsers : (db.setting('bannedUsers') || [])
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const bannedUsers = _configjs2.default.bannedUsers && _configjs2.default.bannedUsers.length > 0 ? _configjs2.default.bannedUsers : (db.setting('bannedUsers') || [])
     
     if (bannedUsers.length === 0) {
         return m.reply(`🚫 *ʟɪsᴛ ʙᴀɴɴᴇᴅ*\n\n> Tidak ada user yang dibanned\n\n\`Gunakan: ${m.prefix}ban <nomor>\``)
@@ -37,4 +37,8 @@ async function handler(m, { sock }) {
     await m.reply(caption)
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

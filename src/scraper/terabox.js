@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const CONFIG = {
   base: "https://flowvideoplayer.com",
@@ -7,21 +7,21 @@ const CONFIG = {
 
 async function TeraBoxDL(url) {
   try {
-    const session = await axios.get(CONFIG.base, {
+    const session = await _axios2.default.get(CONFIG.base, {
       headers: { "User-Agent": CONFIG.ua },
     });
 
     const rawCookies = session.headers["set-cookie"] || [];
     const cookieStr = rawCookies.map((c) => c.split(";")[0]).join("; ");
-    const token = session.data.match(
+    const token = _optionalChain([session, 'access', _ => _.data, 'access', _2 => _2.match, 'call', _3 => _3(
       /name=["']csrf-token["']\s+content=["']([^"']+)["']/i,
-    )?.[1];
+    ), 'optionalAccess', _4 => _4[1]]);
 
     if (!token) {
       return { status: false, error: "CSRF Token not found" };
     }
 
-    const response = await axios.post(
+    const response = await _axios2.default.post(
       `${CONFIG.base}/telegram/bot/search/video`,
       { url },
       {
@@ -60,4 +60,13 @@ async function TeraBoxDL(url) {
   }
 }
 
-export { TeraBoxDL };
+exports.TeraBoxDL = TeraBoxDL;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

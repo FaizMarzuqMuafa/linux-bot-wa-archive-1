@@ -1,50 +1,50 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; } function _optionalChainDelete(ops) { const result = _optionalChain(ops); return result == null ? true : result; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 let _sharp = null;
 async function getSharp() {
-  if (!_sharp) _sharp = (await import("sharp")).default;
+  if (!_sharp) _sharp = (await Promise.resolve().then(() => _interopRequireWildcard(require("sharp")))).default;
   return _sharp;
 }
-import crypto from "crypto";
-import archiver from "archiver";
-import {
-  prepareWAMessageMedia,
-  generateWAMessageFromContent,
-  generateWAMessage,
-  generateMessageID,
-  proto,
-  areJidsSameUser,
-  generateForwardMessageContent,
-} from "ourin";
-import {
-  isLid,
-  isLidConverted,
-  resolveAnyLidToJid,
-  getCachedJid,
-} from "./ourin-lid.js";
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _archiver = require('archiver'); var _archiver2 = _interopRequireDefault(_archiver);
 
-import fs from "fs";
-import path from "path";
-import { downloadMediaMessage, getContentType } from "ourin";
-import { addExifToWebp, DEFAULT_METADATA } from "./ourin-exif.js";
-import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
-import ffmpeg from "fluent-ffmpeg";
-ffmpeg.setFfmpegPath(ffmpegInstaller.path);
-import { config } from "./../../config.js";
-import mime from "mime-types";
-import sharp from "sharp";
-import {
-  getProfilePicture,
-  getProfileBuffer,
-} from "./ourin-profile-picture.js";
+
+
+
+
+
+
+
+var _ourin = require('ourin');
+
+
+
+
+
+var _ourinlidjs = require('./ourin-lid.js');
+
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+
+var _ourinexifjs = require('./ourin-exif.js');
+var _ffmpeg = require('@ffmpeg-installer/ffmpeg'); var _ffmpeg2 = _interopRequireDefault(_ffmpeg);
+var _fluentffmpeg = require('fluent-ffmpeg'); var _fluentffmpeg2 = _interopRequireDefault(_fluentffmpeg);
+_fluentffmpeg2.default.setFfmpegPath(_ffmpeg2.default.path);
+var _configjs = require('./../../config.js');
+var _mimetypes = require('mime-types'); var _mimetypes2 = _interopRequireDefault(_mimetypes);
+var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+
+
+
+var _ourinprofilepicturejs = require('./ourin-profile-picture.js');
 
 function getTempDir() {
-  const tmpDir = path.join(process.cwd(), "tmp");
-  if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
+  const tmpDir = _path2.default.join(process.cwd(), "tmp");
+  if (!_fs2.default.existsSync(tmpDir)) _fs2.default.mkdirSync(tmpDir, { recursive: true });
   return tmpDir;
 }
 
 async function downloadBuffer(url) {
-  const response = await axios.get(url, {
+  const response = await _axios2.default.get(url, {
     responseType: "arraybuffer",
     timeout: 60000,
     headers: {
@@ -59,7 +59,7 @@ async function resolveInput(input) {
   if (Buffer.isBuffer(input)) return input;
   if (typeof input === "string") {
     if (/^https?:\/\//.test(input)) return await downloadBuffer(input);
-    if (fs.existsSync(input)) return fs.readFileSync(input);
+    if (_fs2.default.existsSync(input)) return _fs2.default.readFileSync(input);
   }
   throw new Error("Invalid input: expected Buffer, URL string, or file path");
 }
@@ -85,24 +85,24 @@ function videoToWebp(buffer) {
     const tmpDir = getTempDir();
     const isGif = buffer.slice(0, 4).toString("hex") === "47494638";
     const ext = isGif ? "gif" : "mp4";
-    const inputPath = path.join(tmpDir, `input_${Date.now()}.${ext}`);
-    const outputPath = path.join(tmpDir, `output_${Date.now()}.webp`);
+    const inputPath = _path2.default.join(tmpDir, `input_${Date.now()}.${ext}`);
+    const outputPath = _path2.default.join(tmpDir, `output_${Date.now()}.webp`);
     if (!buffer || buffer.length < 1000)
       return reject(new Error("Invalid video buffer"));
-    fs.writeFileSync(inputPath, buffer);
+    _fs2.default.writeFileSync(inputPath, buffer);
     const cleanup = () => {
       try {
-        if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-      } catch {}
+        if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+      } catch (e2) {}
       try {
-        if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
-      } catch {}
+        if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
+      } catch (e3) {}
     };
     const timeout = setTimeout(() => {
       cleanup();
       reject(new Error("Video conversion timeout"));
     }, 60000);
-    ffmpeg(inputPath)
+    _fluentffmpeg2.default.call(void 0, inputPath)
       .inputOptions(["-y", "-t", "6"])
       .outputOptions([
         "-vcodec",
@@ -124,13 +124,13 @@ function videoToWebp(buffer) {
         clearTimeout(timeout);
         try {
           if (
-            !fs.existsSync(outputPath) ||
-            fs.statSync(outputPath).size < 100
+            !_fs2.default.existsSync(outputPath) ||
+            _fs2.default.statSync(outputPath).size < 100
           ) {
             cleanup();
             return reject(new Error("Output file is empty or invalid"));
           }
-          const webpBuffer = fs.readFileSync(outputPath);
+          const webpBuffer = _fs2.default.readFileSync(outputPath);
           cleanup();
           resolve(webpBuffer);
         } catch (err) {
@@ -149,11 +149,11 @@ function videoToWebp(buffer) {
 
 async function simpleImageToWebp(buffer) {
   const tmpDir = getTempDir();
-  const inputPath = path.join(tmpDir, `img_${Date.now()}.png`);
-  const outputPath = path.join(tmpDir, `sticker_${Date.now()}.webp`);
-  fs.writeFileSync(inputPath, buffer);
+  const inputPath = _path2.default.join(tmpDir, `img_${Date.now()}.png`);
+  const outputPath = _path2.default.join(tmpDir, `sticker_${Date.now()}.webp`);
+  _fs2.default.writeFileSync(inputPath, buffer);
   return new Promise((resolve, reject) => {
-    ffmpeg(inputPath)
+    _fluentffmpeg2.default.call(void 0, inputPath)
       .outputOptions([
         "-vcodec",
         "libwebp",
@@ -170,17 +170,17 @@ async function simpleImageToWebp(buffer) {
       .toFormat("webp")
       .on("end", () => {
         try {
-          const webpBuffer = fs.readFileSync(outputPath);
-          if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-          if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+          const webpBuffer = _fs2.default.readFileSync(outputPath);
+          if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+          if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
           resolve(webpBuffer);
         } catch (err) {
           reject(err);
         }
       })
       .on("error", (err) => {
-        if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath);
-        if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
+        if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath);
+        if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath);
         reject(err);
       })
       .save(outputPath);
@@ -199,11 +199,11 @@ async function extendSocket(sock) {
         !jid.endsWith("@broadcast") &&
         !jid.endsWith("@newsletter");
       const isSessionError =
-        err?.message?.includes("encrypt") ||
-        err?.message?.includes("session") ||
-        err?.message?.includes("pkmsg") ||
-        err?.message?.includes("No Signal") ||
-        err?.output?.statusCode === 500;
+        _optionalChain([err, 'optionalAccess', _ => _.message, 'optionalAccess', _2 => _2.includes, 'call', _3 => _3("encrypt")]) ||
+        _optionalChain([err, 'optionalAccess', _4 => _4.message, 'optionalAccess', _5 => _5.includes, 'call', _6 => _6("session")]) ||
+        _optionalChain([err, 'optionalAccess', _7 => _7.message, 'optionalAccess', _8 => _8.includes, 'call', _9 => _9("pkmsg")]) ||
+        _optionalChain([err, 'optionalAccess', _10 => _10.message, 'optionalAccess', _11 => _11.includes, 'call', _12 => _12("No Signal")]) ||
+        _optionalChain([err, 'optionalAccess', _13 => _13.output, 'optionalAccess', _14 => _14.statusCode]) === 500;
 
       if (isPrivate && isSessionError) {
         try {
@@ -214,7 +214,7 @@ async function extendSocket(sock) {
             await sock.uploadPreKeys(5);
           }
           return await _originalSendMessage(jid, content, options);
-        } catch {
+        } catch (e4) {
           throw err;
         }
       }
@@ -245,10 +245,10 @@ async function extendSocket(sock) {
       }
     }
     try {
-      webpBuffer = await addExifToWebp(webpBuffer, {
-        packname: options.packname ?? DEFAULT_METADATA.packname,
-        author: options.author ?? DEFAULT_METADATA.author,
-        emojis: options.emojis || DEFAULT_METADATA.emojis,
+      webpBuffer = await _ourinexifjs.addExifToWebp.call(void 0, webpBuffer, {
+        packname: _nullishCoalesce(options.packname, () => ( _ourinexifjs.DEFAULT_METADATA.packname)),
+        author: _nullishCoalesce(options.author, () => ( _ourinexifjs.DEFAULT_METADATA.author)),
+        emojis: options.emojis || _ourinexifjs.DEFAULT_METADATA.emojis,
       });
     } catch (e) {
       console.log("[Sticker] EXIF error:", e.message);
@@ -276,10 +276,10 @@ async function extendSocket(sock) {
       webpBuffer = await videoToWebp(buffer);
     }
     try {
-      webpBuffer = await addExifToWebp(webpBuffer, {
-        packname: options.packname ?? DEFAULT_METADATA.packname,
-        author: options.author ?? DEFAULT_METADATA.author,
-        emojis: options.emojis || DEFAULT_METADATA.emojis,
+      webpBuffer = await _ourinexifjs.addExifToWebp.call(void 0, webpBuffer, {
+        packname: _nullishCoalesce(options.packname, () => ( _ourinexifjs.DEFAULT_METADATA.packname)),
+        author: _nullishCoalesce(options.author, () => ( _ourinexifjs.DEFAULT_METADATA.author)),
+        emojis: options.emojis || _ourinexifjs.DEFAULT_METADATA.emojis,
       });
     } catch (e) {
       console.log("[Sticker] EXIF error:", e.message);
@@ -297,10 +297,10 @@ async function extendSocket(sock) {
   sock.sendStickerPack = async (jid, stickers, m, options = {}) => {
     if (!stickers || !stickers.length) throw new Error("No stickers provided");
 
-    const packname = options.name ?? options.packname ?? "Sticker Pack";
-    const publisher = options.publisher ?? options.author ?? "Ourin-AI";
+    const packname = _nullishCoalesce(_nullishCoalesce(options.name, () => ( options.packname)), () => ( "Sticker Pack"));
+    const publisher = _nullishCoalesce(_nullishCoalesce(options.publisher, () => ( options.author)), () => ( "Ourin-AI"));
     const packDescription = options.description || "";
-    const stickerPackId = options.id || crypto.randomUUID();
+    const stickerPackId = options.id || _crypto2.default.randomUUID();
     const emojis = options.emojis || ["\uD83C\uDFA8"];
 
     const stickerList = [];
@@ -312,8 +312,8 @@ async function extendSocket(sock) {
         if (typeof stickerBuffer === "string") {
           if (stickerBuffer.startsWith("http"))
             stickerBuffer = await downloadBuffer(stickerBuffer);
-          else if (fs.existsSync(stickerBuffer))
-            stickerBuffer = fs.readFileSync(stickerBuffer);
+          else if (_fs2.default.existsSync(stickerBuffer))
+            stickerBuffer = _fs2.default.readFileSync(stickerBuffer);
         }
         if (!Buffer.isBuffer(stickerBuffer) || stickerBuffer.length < 100)
           continue;
@@ -331,7 +331,7 @@ async function extendSocket(sock) {
         else {
           try {
             webpBuffer = await imageToWebp(stickerBuffer);
-          } catch {
+          } catch (e5) {
             webpBuffer = await videoToWebp(stickerBuffer);
           }
         }
@@ -390,13 +390,13 @@ async function extendSocket(sock) {
       if (!cached)
         throw new Error(`Sticker pack "${packIdOrMessage}" not found`);
       messageContent = cached.message;
-    } else if (packIdOrMessage?.stickerPackMessage)
+    } else if (_optionalChain([packIdOrMessage, 'optionalAccess', _15 => _15.stickerPackMessage]))
       messageContent = packIdOrMessage;
     else throw new Error("Invalid sticker pack message format");
-    const message = generateWAMessageFromContent(jid, messageContent, {
+    const message = _ourin.generateWAMessageFromContent.call(void 0, jid, messageContent, {
       quoted: m,
-      userJid: sock.user?.id,
-      messageId: crypto.randomBytes(8).toString("hex").toUpperCase(),
+      userJid: _optionalChain([sock, 'access', _16 => _16.user, 'optionalAccess', _17 => _17.id]),
+      messageId: _crypto2.default.randomBytes(8).toString("hex").toUpperCase(),
     });
     await sock.relayMessage(jid, message.message, {
       messageId: message.key.id,
@@ -414,14 +414,14 @@ async function extendSocket(sock) {
       if (/^https?:\/\//.test(input)) {
         buffer = await downloadBuffer(input);
         filename =
-          options.filename || path.basename(new URL(input).pathname) || "file";
-      } else if (fs.existsSync(input)) {
-        buffer = fs.readFileSync(input);
-        filename = options.filename || path.basename(input);
+          options.filename || _path2.default.basename(new URL(input).pathname) || "file";
+      } else if (_fs2.default.existsSync(input)) {
+        buffer = _fs2.default.readFileSync(input);
+        filename = options.filename || _path2.default.basename(input);
       } else throw new Error("Invalid input");
     } else throw new Error("Invalid input type");
     if (!mimetype) {
-      const ext = path.extname(filename).toLowerCase();
+      const ext = _path2.default.extname(filename).toLowerCase();
       const mt = {
         ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
@@ -484,10 +484,10 @@ async function extendSocket(sock) {
     if (Buffer.isBuffer(source)) {
     } else if (typeof source === "string" && /^https?:\/\//.test(source))
       data = { url: source };
-    else if (typeof source === "string" && fs.existsSync(source)) {
-      mimeType = mime.lookup(source) || "application/octet-stream";
-      fileName = path.basename(source);
-      data = fs.readFileSync(source);
+    else if (typeof source === "string" && _fs2.default.existsSync(source)) {
+      mimeType = _mimetypes2.default.lookup(source) || "application/octet-stream";
+      fileName = _path2.default.basename(source);
+      data = _fs2.default.readFileSync(source);
     } else if (isUrlObject(source)) data = { url: source.url };
     else
       throw new Error(
@@ -537,15 +537,15 @@ async function extendSocket(sock) {
     if (text !== null) msg.caption = text;
     if (options.footer) msg.footer = options.footer;
     if (options.buttons) msg.interactiveButtons = options.buttons;
-    if (!options.footer) msg.footer = config.bot?.name || "Ourin-AI";
+    if (!options.footer) msg.footer = _optionalChain([_configjs.config, 'access', _18 => _18.bot, 'optionalAccess', _19 => _19.name]) || "Ourin-AI";
     if (source) {
       let data = source;
       const mediaType = options.type || options.mediaType || "image";
       if (Buffer.isBuffer(source)) {
       } else if (typeof source === "string" && /^https?:\/\//.test(source))
         data = { url: source };
-      else if (typeof source === "string" && fs.existsSync(source))
-        data = fs.readFileSync(source);
+      else if (typeof source === "string" && _fs2.default.existsSync(source))
+        data = _fs2.default.readFileSync(source);
       else if (source === null) data = null;
       if (mediaType === "image" && data) msg.image = data;
       else if (mediaType === "video" && data) {
@@ -565,13 +565,13 @@ async function extendSocket(sock) {
 
   const _originalProfilePictureUrl = sock.profilePictureUrl.bind(sock);
   sock.profilePictureUrl = async function (jid) {
-    return await getProfilePicture(
+    return await _ourinprofilepicturejs.getProfilePicture.call(void 0, 
       { profilePictureUrl: _originalProfilePictureUrl },
       jid,
     );
   };
   sock.profileBuffer = async function (jid) {
-    return await getProfileBuffer(
+    return await _ourinprofilepicturejs.getProfileBuffer.call(void 0, 
       { profilePictureUrl: _originalProfilePictureUrl },
       jid,
     );
@@ -584,7 +584,7 @@ async function extendSocket(sock) {
     const contactArray = Array.isArray(contacts) ? contacts : [contacts];
     const vcards = contactArray.map((c) => {
       const name = c.name || "Unknown";
-      const number = c.number?.replace(/[^0-9]/g, "") || "";
+      const number = _optionalChain([c, 'access', _20 => _20.number, 'optionalAccess', _21 => _21.replace, 'call', _22 => _22(/[^0-9]/g, "")]) || "";
       const org = c.org || "";
       let vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n`;
       if (org) vcard += `ORG:${org}\n`;
@@ -604,9 +604,9 @@ async function extendSocket(sock) {
 
   sock.downloadAndSaveMediaMessage = async (msg, savePath = null) => {
     const message = msg.message || msg;
-    const type = getContentType(message);
+    const type = _ourin.getContentType.call(void 0, message);
     if (!type) throw new Error("No media found in message");
-    const buffer = await downloadMediaMessage(
+    const buffer = await _ourin.downloadMediaMessage.call(void 0, 
       { message },
       "buffer",
       {},
@@ -614,9 +614,9 @@ async function extendSocket(sock) {
     );
     let savedPath = null;
     if (savePath) {
-      const dir = path.dirname(savePath);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(savePath, buffer);
+      const dir = _path2.default.dirname(savePath);
+      if (!_fs2.default.existsSync(dir)) _fs2.default.mkdirSync(dir, { recursive: true });
+      _fs2.default.writeFileSync(savePath, buffer);
       savedPath = savePath;
     }
     return { buffer, path: savedPath, type };
@@ -625,33 +625,33 @@ async function extendSocket(sock) {
   sock.getName = async (jid, groupJid = null) => {
     if (!jid) return "Unknown";
     let id = jid;
-    if (isLid(jid) || isLidConverted(jid)) {
-      const cached = getCachedJid(jid);
+    if (_ourinlidjs.isLid.call(void 0, jid) || _ourinlidjs.isLidConverted.call(void 0, jid)) {
+      const cached = _ourinlidjs.getCachedJid.call(void 0, jid);
       if (cached) id = cached;
       else if (groupJid) {
         try {
           const gm = await sock.groupMetadata(groupJid);
-          id = resolveAnyLidToJid(jid, gm.participants || []);
-        } catch {
+          id = _ourinlidjs.resolveAnyLidToJid.call(void 0, jid, gm.participants || []);
+        } catch (e6) {
           id = jid.replace("@lid", "@s.whatsapp.net");
         }
       } else id = jid.replace("@lid", "@s.whatsapp.net");
     }
     if (id.endsWith("@g.us")) {
       try {
-        let v = sock.store?.contacts?.[id] || {};
+        let v = _optionalChain([sock, 'access', _23 => _23.store, 'optionalAccess', _24 => _24.contacts, 'optionalAccess', _25 => _25[id]]) || {};
         if (!(v.name || v.subject))
           v = await sock.groupMetadata(id).catch(() => ({}));
         return v.name || v.subject || id.split("@")[0];
-      } catch {
+      } catch (e7) {
         return id.split("@")[0];
       }
     }
     if (id === "0@s.whatsapp.net") return "WhatsApp";
-    const botId = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+    const botId = _optionalChain([sock, 'access', _26 => _26.user, 'optionalAccess', _27 => _27.id, 'optionalAccess', _28 => _28.split, 'call', _29 => _29(":"), 'access', _30 => _30[0]]) + "@s.whatsapp.net";
     if (id === botId)
-      return sock.user?.name || sock.user?.verifiedName || "Bot";
-    let v = sock.store?.contacts?.[id] || {};
+      return _optionalChain([sock, 'access', _31 => _31.user, 'optionalAccess', _32 => _32.name]) || _optionalChain([sock, 'access', _33 => _33.user, 'optionalAccess', _34 => _34.verifiedName]) || "Bot";
+    let v = _optionalChain([sock, 'access', _35 => _35.store, 'optionalAccess', _36 => _36.contacts, 'optionalAccess', _37 => _37[id]]) || {};
     if (v.name) return v.name;
     if (v.notify) return v.notify;
     if (v.pushName) return v.pushName;
@@ -661,27 +661,27 @@ async function extendSocket(sock) {
       try {
         const gm = await sock.groupMetadata(groupJid);
         const tn = id.replace(/[^0-9]/g, "");
-        const p = gm.participants?.find(
+        const p = _optionalChain([gm, 'access', _38 => _38.participants, 'optionalAccess', _39 => _39.find, 'call', _40 => _40(
           (pt) => (pt.jid || pt.id || "").replace(/[^0-9]/g, "") === tn,
-        );
+        )]);
         if (p) {
           const pj = p.jid || p.id || "";
-          if (sock.store?.contacts?.[pj]) {
+          if (_optionalChain([sock, 'access', _41 => _41.store, 'optionalAccess', _42 => _42.contacts, 'optionalAccess', _43 => _43[pj]])) {
             const ct = sock.store.contacts[pj];
             if (ct.name) return ct.name;
             if (ct.notify) return ct.notify;
             if (ct.pushName) return ct.pushName;
           }
         }
-      } catch {}
+      } catch (e8) {}
     }
     try {
       if (sock.getBusinessProfile) {
         const profile = await sock.getBusinessProfile(id).catch(() => null);
-        if (profile?.wid?.user) {
+        if (_optionalChain([profile, 'optionalAccess', _44 => _44.wid, 'optionalAccess', _45 => _45.user])) {
           const pn = profile.name || profile.pushname || profile.verifiedName;
           if (pn) {
-            if (sock.store?.contacts)
+            if (_optionalChain([sock, 'access', _46 => _46.store, 'optionalAccess', _47 => _47.contacts]))
               sock.store.contacts[id] = {
                 ...sock.store.contacts[id],
                 name: pn,
@@ -690,21 +690,21 @@ async function extendSocket(sock) {
           }
         }
       }
-    } catch {}
+    } catch (e9) {}
     try {
       if (sock.onWhatsApp) {
         const [result] = await sock.onWhatsApp(id).catch(() => []);
         if (
-          result?.exists &&
-          result?.jid &&
-          sock.store?.contacts?.[result.jid]
+          _optionalChain([result, 'optionalAccess', _48 => _48.exists]) &&
+          _optionalChain([result, 'optionalAccess', _49 => _49.jid]) &&
+          _optionalChain([sock, 'access', _50 => _50.store, 'optionalAccess', _51 => _51.contacts, 'optionalAccess', _52 => _52[result.jid]])
         ) {
           const ct = sock.store.contacts[result.jid];
           if (ct.name) return ct.name;
           if (ct.notify) return ct.notify;
         }
       }
-    } catch {}
+    } catch (e10) {}
     const number = id.replace(/@.+/g, "");
     if (number && number.length > 0) {
       if (number.startsWith("62")) return "+62" + number.slice(2);
@@ -716,15 +716,15 @@ async function extendSocket(sock) {
   sock.getNameFromParticipants = (jid, participants = []) => {
     if (!jid) return "Unknown";
     let resolvedJid = jid;
-    if (isLid(jid) || isLidConverted(jid))
-      resolvedJid = resolveAnyLidToJid(jid, participants);
+    if (_ourinlidjs.isLid.call(void 0, jid) || _ourinlidjs.isLidConverted.call(void 0, jid))
+      resolvedJid = _ourinlidjs.resolveAnyLidToJid.call(void 0, jid, participants);
     const targetNum = resolvedJid.replace(/[^0-9]/g, "");
     const participant = participants.find(
       (p) => (p.jid || p.id || "").replace(/[^0-9]/g, "") === targetNum,
     );
     if (participant) {
       const pJid = participant.jid || participant.id || "";
-      if (sock.store?.contacts?.[pJid]) {
+      if (_optionalChain([sock, 'access', _53 => _53.store, 'optionalAccess', _54 => _54.contacts, 'optionalAccess', _55 => _55[pJid]])) {
         const c = sock.store.contacts[pJid];
         if (c.name) return c.name;
         if (c.notify) return c.notify;
@@ -754,7 +754,7 @@ async function extendSocket(sock) {
     jid,
     message,
     text = "",
-    sender = sock.user?.id,
+    sender = _optionalChain([sock, 'access', _56 => _56.user, 'optionalAccess', _57 => _57.id]),
     options = {},
   ) => {
     if (options.mentions && !Array.isArray(options.mentions))
@@ -762,40 +762,40 @@ async function extendSocket(sock) {
     let copy = message.toJSON
       ? message.toJSON()
       : JSON.parse(JSON.stringify(message));
-    delete copy.message?.messageContextInfo;
-    delete copy.message?.senderKeyDistributionMessage;
+     _optionalChainDelete([copy, 'access', _58 => _58.message, 'optionalAccess', _59 => delete _59.messageContextInfo]);
+     _optionalChainDelete([copy, 'access', _60 => _60.message, 'optionalAccess', _61 => delete _61.senderKeyDistributionMessage]);
     let mtype = Object.keys(copy.message || {})[0];
     let msg = copy.message;
-    let content = msg?.[mtype];
+    let content = _optionalChain([msg, 'optionalAccess', _62 => _62[mtype]]);
     if (typeof content === "string") msg[mtype] = text || content;
-    else if (content?.caption) content.caption = text || content.caption;
-    else if (content?.text) content.text = text || content.text;
+    else if (_optionalChain([content, 'optionalAccess', _63 => _63.caption])) content.caption = text || content.caption;
+    else if (_optionalChain([content, 'optionalAccess', _64 => _64.text])) content.text = text || content.text;
     if (typeof content !== "string" && content) {
       msg[mtype] = { ...content, ...options };
       msg[mtype].contextInfo = {
         ...(content.contextInfo || {}),
         mentionedJid:
-          options.mentions || content.contextInfo?.mentionedJid || [],
+          options.mentions || _optionalChain([content, 'access', _65 => _65.contextInfo, 'optionalAccess', _66 => _66.mentionedJid]) || [],
       };
     }
     if (copy.participant)
       sender = copy.participant = sender || copy.participant;
-    else if (copy.key?.participant)
+    else if (_optionalChain([copy, 'access', _67 => _67.key, 'optionalAccess', _68 => _68.participant]))
       sender = copy.key.participant = sender || copy.key.participant;
-    if (copy.key?.remoteJid?.includes("@s.whatsapp.net"))
+    if (_optionalChain([copy, 'access', _69 => _69.key, 'optionalAccess', _70 => _70.remoteJid, 'optionalAccess', _71 => _71.includes, 'call', _72 => _72("@s.whatsapp.net")]))
       sender = sender || copy.key.remoteJid;
-    else if (copy.key?.remoteJid?.includes("@broadcast"))
+    else if (_optionalChain([copy, 'access', _73 => _73.key, 'optionalAccess', _74 => _74.remoteJid, 'optionalAccess', _75 => _75.includes, 'call', _76 => _76("@broadcast")]))
       sender = sender || copy.key.remoteJid;
     copy.key.remoteJid = jid;
-    copy.key.fromMe = areJidsSameUser(sender, sock.user?.id) || false;
-    return proto.WebMessageInfo.create(copy);
+    copy.key.fromMe = _ourin.areJidsSameUser.call(void 0, sender, _optionalChain([sock, 'access', _77 => _77.user, 'optionalAccess', _78 => _78.id])) || false;
+    return _ourin.proto.WebMessageInfo.create(copy);
   };
 
   sock.cMods = (
     jid,
     message,
     text = "",
-    sender = sock.user?.id,
+    sender = _optionalChain([sock, 'access', _79 => _79.user, 'optionalAccess', _80 => _80.id]),
     options = {},
   ) => {
     let copy = message.toJSON
@@ -803,23 +803,23 @@ async function extendSocket(sock) {
       : JSON.parse(JSON.stringify(message));
     let mtype = Object.keys(copy.message || {})[0];
     let msg = copy.message;
-    let content = msg?.[mtype];
+    let content = _optionalChain([msg, 'optionalAccess', _81 => _81[mtype]]);
     if (typeof content === "string") msg[mtype] = text || content;
-    else if (content?.caption) content.caption = text || content.caption;
-    else if (content?.text) content.text = text || content.text;
+    else if (_optionalChain([content, 'optionalAccess', _82 => _82.caption])) content.caption = text || content.caption;
+    else if (_optionalChain([content, 'optionalAccess', _83 => _83.text])) content.text = text || content.text;
     if (typeof content !== "string" && content)
       msg[mtype] = { ...content, ...options };
     if (copy.participant)
       sender = copy.participant = sender || copy.participant;
-    else if (copy.key?.participant)
+    else if (_optionalChain([copy, 'access', _84 => _84.key, 'optionalAccess', _85 => _85.participant]))
       sender = copy.key.participant = sender || copy.key.participant;
-    if (copy.key?.remoteJid?.includes("@s.whatsapp.net"))
+    if (_optionalChain([copy, 'access', _86 => _86.key, 'optionalAccess', _87 => _87.remoteJid, 'optionalAccess', _88 => _88.includes, 'call', _89 => _89("@s.whatsapp.net")]))
       sender = sender || copy.key.remoteJid;
-    else if (copy.key?.remoteJid?.includes("@broadcast"))
+    else if (_optionalChain([copy, 'access', _90 => _90.key, 'optionalAccess', _91 => _91.remoteJid, 'optionalAccess', _92 => _92.includes, 'call', _93 => _93("@broadcast")]))
       sender = sender || copy.key.remoteJid;
     copy.key.remoteJid = jid;
-    copy.key.fromMe = areJidsSameUser(sender, sock.user?.id) || false;
-    return proto.WebMessageInfo.create(copy);
+    copy.key.fromMe = _ourin.areJidsSameUser.call(void 0, sender, _optionalChain([sock, 'access', _94 => _94.user, 'optionalAccess', _95 => _95.id])) || false;
+    return _ourin.proto.WebMessageInfo.create(copy);
   };
 
   sock.copyNForward = async (
@@ -828,7 +828,7 @@ async function extendSocket(sock) {
     forwardingScore = true,
     options = {},
   ) => {
-    let m = generateForwardMessageContent(message, !!forwardingScore);
+    let m = _ourin.generateForwardMessageContent.call(void 0, message, !!forwardingScore);
     let mtype = Object.keys(m)[0];
     if (
       forwardingScore &&
@@ -842,14 +842,14 @@ async function extendSocket(sock) {
     if (options.quoted) {
       m[mtype].contextInfo = m[mtype].contextInfo || {};
       m[mtype].contextInfo.quotedMessage = options.quoted.message;
-      m[mtype].contextInfo.stanzaId = options.quoted.key?.id;
+      m[mtype].contextInfo.stanzaId = _optionalChain([options, 'access', _96 => _96.quoted, 'access', _97 => _97.key, 'optionalAccess', _98 => _98.id]);
       m[mtype].contextInfo.participant =
-        options.quoted.key?.participant || options.quoted.key?.remoteJid;
-      m[mtype].contextInfo.remoteJid = options.quoted.key?.remoteJid;
+        _optionalChain([options, 'access', _99 => _99.quoted, 'access', _100 => _100.key, 'optionalAccess', _101 => _101.participant]) || _optionalChain([options, 'access', _102 => _102.quoted, 'access', _103 => _103.key, 'optionalAccess', _104 => _104.remoteJid]);
+      m[mtype].contextInfo.remoteJid = _optionalChain([options, 'access', _105 => _105.quoted, 'access', _106 => _106.key, 'optionalAccess', _107 => _107.remoteJid]);
     }
-    m = generateWAMessageFromContent(jid, m, {
+    m = _ourin.generateWAMessageFromContent.call(void 0, jid, m, {
       ...options,
-      userJid: sock.user?.id,
+      userJid: _optionalChain([sock, 'access', _108 => _108.user, 'optionalAccess', _109 => _109.id]),
     });
     await sock.relayMessage(jid, m.message, {
       messageId: m.key.id,
@@ -861,14 +861,14 @@ async function extendSocket(sock) {
   sock.fakeReply = async (
     jid,
     text = "",
-    fakeJid = sock.user?.id,
+    fakeJid = _optionalChain([sock, 'access', _110 => _110.user, 'optionalAccess', _111 => _111.id]),
     fakeText = "",
     fakeGroupJid,
     options = {},
   ) => {
     return sock.reply(jid, text, {
       key: {
-        fromMe: areJidsSameUser(fakeJid, sock.user?.id),
+        fromMe: _ourin.areJidsSameUser.call(void 0, fakeJid, _optionalChain([sock, 'access', _112 => _112.user, 'optionalAccess', _113 => _113.id])),
         participant: fakeJid,
         ...(fakeGroupJid ? { remoteJid: fakeGroupJid } : {}),
       },
@@ -880,11 +880,20 @@ async function extendSocket(sock) {
   return sock;
 }
 
-export {
-  extendSocket,
-  downloadBuffer,
-  imageToWebp,
-  videoToWebp,
-  simpleImageToWebp,
-  getTempDir,
-};
+
+
+
+
+
+
+
+exports.extendSocket = extendSocket; exports.downloadBuffer = downloadBuffer; exports.imageToWebp = imageToWebp; exports.videoToWebp = videoToWebp; exports.simpleImageToWebp = simpleImageToWebp; exports.getTempDir = getTempDir;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import axios from 'axios'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: 'mcpedl',
@@ -18,7 +18,7 @@ const pluginConfig = {
     isEnabled: true
 }
 
-const CUKI_APIKEY = config.APIkey?.cuki || 'cuki-x'
+const CUKI_APIKEY = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.cuki]) || 'cuki-x'
 
 function trimText(text, max = 60) {
     const value = (text || '').replace(/\s+/g, ' ').trim()
@@ -28,7 +28,7 @@ function trimText(text, max = 60) {
 }
 
 async function fetchMcpe(query) {
-    const { data } = await axios.get(`https://api.cuki.biz.id/api/search/mcpe?apikey=${encodeURIComponent(CUKI_APIKEY)}&query=${encodeURIComponent(query)}`, {
+    const { data } = await _axios2.default.get(`https://api.cuki.biz.id/api/search/mcpe?apikey=${encodeURIComponent(CUKI_APIKEY)}&query=${encodeURIComponent(query)}`, {
         timeout: 30000,
         headers: {
             'x-api-key': CUKI_APIKEY,
@@ -36,15 +36,15 @@ async function fetchMcpe(query) {
         }
     })
 
-    if (!data?.status || !Array.isArray(data?.data?.results)) {
-        throw new Error(data?.message || 'Hasil MCPEDL tidak ditemukan')
+    if (!_optionalChain([data, 'optionalAccess', _3 => _3.status]) || !Array.isArray(_optionalChain([data, 'optionalAccess', _4 => _4.data, 'optionalAccess', _5 => _5.results]))) {
+        throw new Error(_optionalChain([data, 'optionalAccess', _6 => _6.message]) || 'Hasil MCPEDL tidak ditemukan')
     }
 
     return data.data
 }
 
 async function handler(m, { sock }) {
-    const query = m.text?.trim()
+    const query = _optionalChain([m, 'access', _7 => _7.text, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()])
 
     if (!query) {
         return m.reply(`🧱 *MCPEDL SEARCH*\n\n> Contoh:\n\`${m.prefix}mcpe survival\``)
@@ -72,7 +72,7 @@ async function handler(m, { sock }) {
             caption += `   ├ ${item.link}\n\n`
         })
 
-        const cover = items[0]?.image
+        const cover = _optionalChain([items, 'access', _10 => _10[0], 'optionalAccess', _11 => _11.image])
         if (cover) {
             await sock.sendMedia(m.chat, cover, caption.trim(), m, {
                 type: 'image'
@@ -85,8 +85,13 @@ async function handler(m, { sock }) {
     } catch (error) {
         console.log(error)
         m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

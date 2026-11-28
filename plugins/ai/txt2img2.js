@@ -1,4 +1,4 @@
-import { Txt2Img2 } from "../../src/scraper/txt2img2.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _txt2img2js = require('../../src/scraper/txt2img2.js');
 
 const pluginConfig = {
   name: "text2img4",
@@ -35,7 +35,7 @@ async function handler(m, { sock }) {
   m.react("🕕");
 
   try {
-    const result = await Txt2Img2(text);
+    const result = await _txt2img2js.Txt2Img2.call(void 0, text);
 
     if (!result.status) {
       m.react("☢");
@@ -54,4 +54,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

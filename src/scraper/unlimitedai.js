@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
 
 const API = "https://app.unlimitedai.chat/api/chat";
 
@@ -58,8 +58,8 @@ const CHARACTERS = {
 };
 
 async function UnlimitedAI(prompt, character = "ourin-ai") {
-  const chatId = crypto.randomUUID();
-  const deviceId = crypto.randomUUID();
+  const chatId = _nodecrypto2.default.randomUUID();
+  const deviceId = _nodecrypto2.default.randomUUID();
   const char = CHARACTERS[character] || CHARACTERS["ourin-ai"];
 
   const systemPrompt = `${char.prompt}\n\nPertanyaan user: ${prompt}`;
@@ -68,14 +68,14 @@ async function UnlimitedAI(prompt, character = "ourin-ai") {
 
   const messages = [
     {
-      id: crypto.randomUUID(),
+      id: _nodecrypto2.default.randomUUID(),
       role: "user",
       content: systemPrompt,
       parts: [{ type: "text", text: systemPrompt }],
       createdAt,
     },
     {
-      id: crypto.randomUUID(),
+      id: _nodecrypto2.default.randomUUID(),
       role: "assistant",
       content: "",
       parts: [{ type: "text", text: "" }],
@@ -147,7 +147,7 @@ async function UnlimitedAI(prompt, character = "ourin-ai") {
         if (json.type === "delta" && typeof json.delta === "string") {
           answer += json.delta;
         }
-      } catch {}
+      } catch (e) {}
     }
   }
 
@@ -160,4 +160,13 @@ async function UnlimitedAI(prompt, character = "ourin-ai") {
   };
 }
 
-export { UnlimitedAI, CHARACTERS };
+exports.UnlimitedAI = UnlimitedAI; exports.CHARACTERS = CHARACTERS;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

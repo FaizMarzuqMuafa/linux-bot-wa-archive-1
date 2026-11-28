@@ -1,4 +1,4 @@
-const gameQueue = new Map()
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const gameQueue = new Map()
 const QUEUE_DELAY = 500
 const BATCH_WINDOW = 1000
 
@@ -51,7 +51,7 @@ function clearQueue(chatId, command) {
 function isQueueProcessing(chatId, command) {
     const key = getQueueKey(chatId, command)
     const queue = gameQueue.get(key)
-    return queue?.processing || false
+    return _optionalChain([queue, 'optionalAccess', _ => _.processing]) || false
 }
 
 function setQueueProcessing(chatId, command, processing) {
@@ -116,4 +116,12 @@ function getActiveGamesCount(chatId) {
     return count
 }
 
-export { addToQueue, shouldBatch, getQueuePosition, clearQueue, isQueueProcessing, setQueueProcessing, getWaitTime, processWithSmartQueue, getActiveGamesCount, QUEUE_DELAY, BATCH_WINDOW }
+exports.addToQueue = addToQueue; exports.shouldBatch = shouldBatch; exports.getQueuePosition = getQueuePosition; exports.clearQueue = clearQueue; exports.isQueueProcessing = isQueueProcessing; exports.setQueueProcessing = setQueueProcessing; exports.getWaitTime = getWaitTime; exports.processWithSmartQueue = processWithSmartQueue; exports.getActiveGamesCount = getActiveGamesCount; exports.QUEUE_DELAY = QUEUE_DELAY; exports.BATCH_WINDOW = BATCH_WINDOW;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

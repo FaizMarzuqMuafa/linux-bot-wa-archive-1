@@ -1,7 +1,7 @@
-import { queueFFmpeg } from '../../src/lib/ourin-ffmpeg.js'
-import fs from 'fs'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinffmpegjs = require('../../src/lib/ourin-ffmpeg.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const EFFECTS = {
     bass:      { emoji: '🔊', filter: 'bass=g=20:f=110:w=0.6', desc: 'Bass boost' },
     blown:     { emoji: '💥', filter: 'acrusher=level_in=4:level_out=5:bits=8:mode=log:aa=1', desc: 'Distortion' },
@@ -54,10 +54,10 @@ const pluginConfig = {
 }
 
 function getMediaSource(m) {
-    const selfIsAudio = m.isAudio || m.message?.audioMessage
-    const selfIsVideo = m.isVideo || m.message?.videoMessage
-    const quotedIsAudio = m.quoted?.isAudio || m.quoted?.message?.audioMessage
-    const quotedIsVideo = m.quoted?.isVideo || m.quoted?.message?.videoMessage
+    const selfIsAudio = m.isAudio || _optionalChain([m, 'access', _ => _.message, 'optionalAccess', _2 => _2.audioMessage])
+    const selfIsVideo = m.isVideo || _optionalChain([m, 'access', _3 => _3.message, 'optionalAccess', _4 => _4.videoMessage])
+    const quotedIsAudio = _optionalChain([m, 'access', _5 => _5.quoted, 'optionalAccess', _6 => _6.isAudio]) || _optionalChain([m, 'access', _7 => _7.quoted, 'optionalAccess', _8 => _8.message, 'optionalAccess', _9 => _9.audioMessage])
+    const quotedIsVideo = _optionalChain([m, 'access', _10 => _10.quoted, 'optionalAccess', _11 => _11.isVideo]) || _optionalChain([m, 'access', _12 => _12.quoted, 'optionalAccess', _13 => _13.message, 'optionalAccess', _14 => _14.videoMessage])
 
     if (selfIsAudio || selfIsVideo) {
         return { download: () => m.download(), ext: selfIsVideo ? 'mp4' : 'ogg' }
@@ -97,7 +97,7 @@ function buildEffectList() {
 async function handler(m, { sock }) {
     const command = m.command
     const effectName = command === 'audiofx' || command === 'fx' || command === 'audioeffect'
-        ? m.args?.[0]?.toLowerCase()
+        ? _optionalChain([m, 'access', _15 => _15.args, 'optionalAccess', _16 => _16[0], 'optionalAccess', _17 => _17.toLowerCase, 'call', _18 => _18()])
         : command.toLowerCase()
 
     if (!effectName || effectName === 'list') {
@@ -119,27 +119,27 @@ async function handler(m, { sock }) {
 
     m.react('🕕')
 
-    const tempDir = path.join(process.cwd(), 'temp')
-    if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true })
+    const tempDir = _path2.default.join(process.cwd(), 'temp')
+    if (!_fs2.default.existsSync(tempDir)) _fs2.default.mkdirSync(tempDir, { recursive: true })
 
     const ts = Date.now()
-    const inputPath = path.join(tempDir, `fx_in_${ts}.${media.ext}`)
-    const outputPath = path.join(tempDir, `fx_out_${ts}.mp3`)
+    const inputPath = _path2.default.join(tempDir, `fx_in_${ts}.${media.ext}`)
+    const outputPath = _path2.default.join(tempDir, `fx_out_${ts}.mp3`)
 
     try {
         const buffer = await media.download()
-        if (!buffer?.length) {
+        if (!_optionalChain([buffer, 'optionalAccess', _19 => _19.length])) {
             return m.reply(`❌ Gagal download media`)
         }
 
-        fs.writeFileSync(inputPath, buffer)
-        await queueFFmpeg(`ffmpeg -y -i "${inputPath}" -af "${fx.filter}" -vn "${outputPath}"`)
+        _fs2.default.writeFileSync(inputPath, buffer)
+        await _ourinffmpegjs.queueFFmpeg.call(void 0, `ffmpeg -y -i "${inputPath}" -af "${fx.filter}" -vn "${outputPath}"`)
 
-        if (!fs.existsSync(outputPath)) {
+        if (!_fs2.default.existsSync(outputPath)) {
             return m.reply(`❌ Gagal memproses audio`)
         }
 
-        const audioBuffer = fs.readFileSync(outputPath)
+        const audioBuffer = _fs2.default.readFileSync(outputPath)
 
         await sock.sendMedia(m.chat, audioBuffer, null, m, {
             type: 'audio'
@@ -148,11 +148,15 @@ async function handler(m, { sock }) {
         m.react('✅')
     } catch (error) {
         m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     } finally {
-        if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath)
-        if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath)
+        if (_fs2.default.existsSync(inputPath)) _fs2.default.unlinkSync(inputPath)
+        if (_fs2.default.existsSync(outputPath)) _fs2.default.unlinkSync(outputPath)
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

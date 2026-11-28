@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 
 const pluginConfig = {
   name: "hunt",
@@ -18,7 +18,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
@@ -60,7 +60,7 @@ async function handler(m, { sock }) {
   }
 
   user.inventory[caught.item] = (user.inventory[caught.item] || 0) + 1;
-  const levelResult = await addExpWithLevelCheck(sock, m, db, user, caught.exp);
+  const levelResult = await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, caught.exp);
 
   db.save();
 
@@ -74,4 +74,9 @@ async function handler(m, { sock }) {
   await m.reply(txt);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

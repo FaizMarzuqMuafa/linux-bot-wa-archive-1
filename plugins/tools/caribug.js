@@ -1,6 +1,6 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "caribug",
@@ -15,7 +15,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { args }) {
-  let code = m.quoted?.text || args.join(" ");
+  let code = _optionalChain([m, 'access', _ => _.quoted, 'optionalAccess', _2 => _2.text]) || args.join(" ");
 
   if (!code) {
     return m.reply(
@@ -27,9 +27,9 @@ async function handler(m, { args }) {
 
   try {
     const apiUrl = `https://api.cuki.biz.id/api/aicode/caribug`;
-    const res = await axios.get(apiUrl, {
+    const res = await _axios2.default.get(apiUrl, {
       params: {
-        apikey: config.APIkey.cuki,
+        apikey: _configjs2.default.APIkey.cuki,
         code: code,
         language: "auto"
       },
@@ -55,7 +55,7 @@ async function handler(m, { args }) {
       text += `*📝 Ringkasan:*\n${bugInfo.summary}\n\n`;
     }
     
-    if (info.codeAnalysis?.fixed?.code) {
+    if (_optionalChain([info, 'access', _3 => _3.codeAnalysis, 'optionalAccess', _4 => _4.fixed, 'optionalAccess', _5 => _5.code])) {
       text += `*✨ Kode Perbaikan:*\n\`\`\`${meta.detectedLanguage}\n${info.codeAnalysis.fixed.code}\n\`\`\`\n\n`;
     }
     
@@ -71,8 +71,13 @@ async function handler(m, { args }) {
   } catch (err) {
     console.error("[CariBug]", err.message);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

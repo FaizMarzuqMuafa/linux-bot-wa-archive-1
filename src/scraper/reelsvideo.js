@@ -1,6 +1,6 @@
-import * as cheerio from 'cheerio'
-import CryptoJS from 'crypto-js'
-import axios from 'axios'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _cryptojs = require('crypto-js'); var _cryptojs2 = _interopRequireDefault(_cryptojs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 const HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
     'Accept': '*/*',
@@ -17,7 +17,7 @@ function generateTS() {
 }
 
 function generateTT(ts) {
-    return CryptoJS.MD5(ts + 'X-Fc-Pp-Ty-eZ').toString()
+    return _cryptojs2.default.MD5(ts + 'X-Fc-Pp-Ty-eZ').toString()
 }
 
 async function reelsvideo(url) {
@@ -31,7 +31,7 @@ async function reelsvideo(url) {
     body.append('tt', tt)
     body.append('ts', ts)
 
-    const res = await axios.post(
+    const res = await _axios2.default.post(
         'https://reelsvideo.io/reel/DUU67gXiTwU/?igsh=MTZxdm1yd3pnN3Rvdg==/',
         body,
         { headers: HEADERS, timeout: 30000 }
@@ -69,4 +69,12 @@ async function reelsvideo(url) {
     return { type, username, thumb, videos, images, mp3 }
 }
 
-export { reelsvideo }
+exports.reelsvideo = reelsvideo;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

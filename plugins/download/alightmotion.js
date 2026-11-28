@@ -1,6 +1,6 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: "alightmotiondl",
@@ -35,7 +35,7 @@ async function handler(m, { sock, text }) {
 
         const apiUrl = `https://kyzznekoo.zone.id/api/alightmotion/download?url=${encodeURIComponent(targetUrl)}`;
 
-        const response = await axios.get(apiUrl, {
+        const response = await _axios2.default.get(apiUrl, {
             headers: {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
                 "Content-Type": "application/json"
@@ -56,7 +56,7 @@ async function handler(m, { sock, text }) {
         await sock.sendMessage(m.chat, {
             document: { url: downloadUrl },
             mimetype: "application/zip",
-            fileName: `AlightMotion_${config.bot.name}.zip`,
+            fileName: `AlightMotion_${_configjs2.default.bot.name}.zip`,
             caption: `✅ Berhasil mengunduh preset Alight Motion!`
         }, { quoted: m });
 
@@ -65,8 +65,13 @@ async function handler(m, { sock, text }) {
     } catch (error) {
         console.error("[AMDL Plugin Error]", error);
         await m.react("☢");
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

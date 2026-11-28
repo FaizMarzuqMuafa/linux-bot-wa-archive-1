@@ -1,6 +1,6 @@
-import axios from 'axios'
-import crypto from 'crypto'
-import qs from 'qs'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _qs = require('qs'); var _qs2 = _interopRequireDefault(_qs);
 const CONFIG = {
     BASE_URL: "https://ssyoutube.com",
     API: {
@@ -24,7 +24,7 @@ const cryptoUtils = () => {
         generateSignature: (url, timestamp) => {
             try {
                 const rawString = url + timestamp + CONFIG.SECRETS.SALT;
-                return crypto.createHash('sha256').update(rawString).digest('hex');
+                return _crypto2.default.createHash('sha256').update(rawString).digest('hex');
             } catch (e) {
                 console.error("Error generating signature:", e);
                 return null;
@@ -62,9 +62,9 @@ const ssyoutube = {
                 _s: signature
             };
 
-            const response = await axios.post(
+            const response = await _axios2.default.post(
                 CONFIG.BASE_URL + CONFIG.API.CONVERT,
-                qs.stringify(payload),
+                _qs2.default.stringify(payload),
                 { headers: CONFIG.HEADERS }
             );
 
@@ -77,8 +77,8 @@ const ssyoutube = {
             const result = {
                 meta: {
                     id: data.id,
-                    title: data.meta?.title,
-                    duration: data.meta?.duration,
+                    title: _optionalChain([data, 'access', _ => _.meta, 'optionalAccess', _2 => _2.title]),
+                    duration: _optionalChain([data, 'access', _3 => _3.meta, 'optionalAccess', _4 => _4.duration]),
                     thumbnail: data.thumb
                 },
                 downloads: []
@@ -105,7 +105,7 @@ const ssyoutube = {
     }
 };
 
-export default ssyoutube
+exports. default = ssyoutube
 // SAMPLE RESPONSE
 // {
 //   "meta": {
@@ -164,3 +164,11 @@ export default ssyoutube
 //     }
 //   ]
 // }
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

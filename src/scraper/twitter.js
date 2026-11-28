@@ -1,22 +1,22 @@
-import axios from "axios"
-import crypto from "crypto"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
 
 function generateCfToken() {
   return [
     '0',
-    crypto.randomBytes(16).toString('hex'),
-    crypto.randomBytes(32).toString('base64url'),
-    crypto.randomBytes(64).toString('base64url'),
-    crypto.randomBytes(32).toString('hex')
+    _crypto2.default.randomBytes(16).toString('hex'),
+    _crypto2.default.randomBytes(32).toString('base64url'),
+    _crypto2.default.randomBytes(64).toString('base64url'),
+    _crypto2.default.randomBytes(32).toString('hex')
   ].join('.');
 }
 
 async function x2twitterDl(url) {
   try {
     const cfToken = generateCfToken();
-    const sessionToken = crypto.randomBytes(16).toString('hex');
+    const sessionToken = _crypto2.default.randomBytes(16).toString('hex');
 
-    const searchResponse = await axios.post('https://x2twitter.com/api/ajaxSearch', 
+    const searchResponse = await _axios2.default.post('https://x2twitter.com/api/ajaxSearch', 
       new URLSearchParams({ q: url, lang: 'id', cftoken: cfToken }), 
       {
         headers: {
@@ -66,7 +66,7 @@ async function x2twitterDl(url) {
 
     if (audioUrl && mediaId && exp && token) {
       try {
-        const convertResponse = await axios.post(hostConvert, 
+        const convertResponse = await _axios2.default.post(hostConvert, 
           new URLSearchParams({
             ftype: 'mp3',
             v_id: mediaId,
@@ -116,4 +116,12 @@ async function x2twitterDl(url) {
   }
 }
 
-export default x2twitterDl;
+exports. default = x2twitterDl;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

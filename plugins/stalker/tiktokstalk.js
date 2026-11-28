@@ -1,6 +1,6 @@
-import axios from 'axios'
-import te from '../../src/lib/ourin-error.js'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
     name: 'tiktokstalk',
@@ -21,14 +21,14 @@ const pluginConfig = {
 function shortNum(num) {
     if (!num) return '0'
     num = parseInt(num)
-    if (num >= 1_000_000_000) return (num / 1_000_000_000).toFixed(1).replace('.0', '') + 'B'
-    if (num >= 1_000_000) return (num / 1_000_000).toFixed(1).replace('.0', '') + 'M'
-    if (num >= 1_000) return (num / 1_000).toFixed(1).replace('.0', '') + 'K'
+    if (num >= 1000000000) return (num / 1000000000).toFixed(1).replace('.0', '') + 'B'
+    if (num >= 1000000) return (num / 1000000).toFixed(1).replace('.0', '') + 'M'
+    if (num >= 1000) return (num / 1000).toFixed(1).replace('.0', '') + 'K'
     return num.toString()
 }
 
 async function handler(m, { sock }) {
-    const username = m.args[0]?.replace('@', '')
+    const username = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.replace, 'call', _4 => _4('@', '')])
     
     if (!username) {
         return m.reply(`🎵 *ᴛɪᴋᴛᴏᴋ sᴛᴀʟᴋ*\n\n> Masukkan username TikTok\n\n\`Contoh: ${m.prefix}tiktokstalk mrbeast\``)
@@ -37,11 +37,11 @@ async function handler(m, { sock }) {
     m.react('🔍')
     
     try {
-        const res = await axios.get(`https://firefly.maiku.my.id/api/stalk-tiktok?apikey=${config.APIkey.firefly}&username=${encodeURIComponent(username)}`, {
+        const res = await _axios2.default.get(`https://firefly.maiku.my.id/api/stalk-tiktok?apikey=${_configjs2.default.APIkey.firefly}&username=${encodeURIComponent(username)}`, {
             timeout: 30000
         })
         
-        if (!res.data?.status || !res.data?.data) {
+        if (!_optionalChain([res, 'access', _5 => _5.data, 'optionalAccess', _6 => _6.status]) || !_optionalChain([res, 'access', _7 => _7.data, 'optionalAccess', _8 => _8.data])) {
             m.react('❌')
             return m.reply(`❌ Username *@${username}* tidak ditemukan`)
         }
@@ -70,8 +70,12 @@ async function handler(m, { sock }) {
         
     } catch (error) {
         m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

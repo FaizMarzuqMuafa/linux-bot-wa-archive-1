@@ -1,5 +1,5 @@
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "robloxstalk",
@@ -78,8 +78,8 @@ async function Roblox(username) {
       body: JSON.stringify({ userIds: [userId] }),
     });
     const presJson = await pres.json();
-    presence = presJson.userPresences?.[0] || null;
-  } catch {}
+    presence = _optionalChain([presJson, 'access', _ => _.userPresences, 'optionalAccess', _2 => _2[0]]) || null;
+  } catch (e2) {}
 
   return {
     id: detail.id,
@@ -88,7 +88,7 @@ async function Roblox(username) {
     description: detail.description,
     created: detail.created,
     verified: user.hasVerifiedBadge,
-    avatar: avatar.data[0]?.imageUrl,
+    avatar: _optionalChain([avatar, 'access', _3 => _3.data, 'access', _4 => _4[0], 'optionalAccess', _5 => _5.imageUrl]),
     social: {
       followers: followers.count,
       following: following.count,
@@ -97,7 +97,7 @@ async function Roblox(username) {
     groups: groups.data,
     games: games.data,
     badges: badges.data,
-    inventory: inventory?.data || "private / tidak tersedia",
+    inventory: _optionalChain([inventory, 'optionalAccess', _6 => _6.data]) || "private / tidak tersedia",
     presence,
   };
 }
@@ -110,7 +110,7 @@ const presenceType = {
 };
 
 async function handler(m, { sock }) {
-  const username = m.args[0]?.trim();
+  const username = _optionalChain([m, 'access', _7 => _7.args, 'access', _8 => _8[0], 'optionalAccess', _9 => _9.trim, 'call', _10 => _10()]);
 
   if (!username) {
     return m.reply(
@@ -131,38 +131,38 @@ async function handler(m, { sock }) {
     }
 
     const topGroups =
-      res.groups
-        ?.slice(0, 5)
-        .map(
+      _optionalChain([res, 'access', _11 => _11.groups
+, 'optionalAccess', _12 => _12.slice, 'call', _13 => _13(0, 5)
+, 'access', _14 => _14.map, 'call', _15 => _15(
           (v) =>
             `  ◦ ${v.group.name} (${v.group.memberCount} members) — ${v.role.name}`,
         )
-        .join("\n") || "  ◦ Tidak ada";
+, 'access', _16 => _16.join, 'call', _17 => _17("\n")]) || "  ◦ Tidak ada";
 
     const topGames =
-      res.games
-        ?.slice(0, 5)
-        .map(
+      _optionalChain([res, 'access', _18 => _18.games
+, 'optionalAccess', _19 => _19.slice, 'call', _20 => _20(0, 5)
+, 'access', _21 => _21.map, 'call', _22 => _22(
           (v) =>
             `  ◦ ${v.name} (${(v.placeVisits || 0).toLocaleString()} visits)`,
         )
-        .join("\n") || "  ◦ Tidak ada";
+, 'access', _23 => _23.join, 'call', _24 => _24("\n")]) || "  ◦ Tidak ada";
 
     const topBadges =
-      res.badges
-        ?.slice(0, 5)
-        .map(
+      _optionalChain([res, 'access', _25 => _25.badges
+, 'optionalAccess', _26 => _26.slice, 'call', _27 => _27(0, 5)
+, 'access', _28 => _28.map, 'call', _29 => _29(
           (v) =>
-            `  ◦ ${v.name} (${v.statistics?.awardedCount?.toLocaleString() || 0} awarded)`,
+            `  ◦ ${v.name} (${_optionalChain([v, 'access', _30 => _30.statistics, 'optionalAccess', _31 => _31.awardedCount, 'optionalAccess', _32 => _32.toLocaleString, 'call', _33 => _33()]) || 0} awarded)`,
         )
-        .join("\n") || "  ◦ Tidak ada";
+, 'access', _34 => _34.join, 'call', _35 => _35("\n")]) || "  ◦ Tidak ada";
 
     const topInventory = Array.isArray(res.inventory)
       ? res.inventory
           .slice(0, 5)
           .map(
             (v) =>
-              `  ◦ ${v.name} (RAP: ${v.recentAveragePrice?.toLocaleString() || "-"})`,
+              `  ◦ ${v.name} (RAP: ${_optionalChain([v, 'access', _36 => _36.recentAveragePrice, 'optionalAccess', _37 => _37.toLocaleString, 'call', _38 => _38()]) || "-"})`,
           )
           .join("\n")
       : `  ◦ ${res.inventory}`;
@@ -181,17 +181,17 @@ async function handler(m, { sock }) {
       `📅 *Created*: ${res.created ? new Date(res.created).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "-"}\n` +
       `\n` +
       `*SOCIAL*\n` +
-      `👥 *Friends*: ${res.social.friends?.toLocaleString()}\n` +
-      `👤 *Followers*: ${res.social.followers?.toLocaleString()}\n` +
-      `➕ *Following*: ${res.social.following?.toLocaleString()}\n` +
+      `👥 *Friends*: ${_optionalChain([res, 'access', _39 => _39.social, 'access', _40 => _40.friends, 'optionalAccess', _41 => _41.toLocaleString, 'call', _42 => _42()])}\n` +
+      `👤 *Followers*: ${_optionalChain([res, 'access', _43 => _43.social, 'access', _44 => _44.followers, 'optionalAccess', _45 => _45.toLocaleString, 'call', _46 => _46()])}\n` +
+      `➕ *Following*: ${_optionalChain([res, 'access', _47 => _47.social, 'access', _48 => _48.following, 'optionalAccess', _49 => _49.toLocaleString, 'call', _50 => _50()])}\n` +
       `\n` +
       `*PRESENCE*\n` +
       `${presInfo}\n` +
       `\n\n` +
-      `📝 *Bio:*\n${res.description?.substring(0, 300) || "-"}\n` +
-      `👥 *Groups* (${res.groups?.length || 0}):\n${topGroups}\n` +
-      `🎮 *Games* (${res.games?.length || 0}):\n${topGames}\n` +
-      `🏆 *Badges* (${res.badges?.length || 0}):\n${topBadges}\n` +
+      `📝 *Bio:*\n${_optionalChain([res, 'access', _51 => _51.description, 'optionalAccess', _52 => _52.substring, 'call', _53 => _53(0, 300)]) || "-"}\n` +
+      `👥 *Groups* (${_optionalChain([res, 'access', _54 => _54.groups, 'optionalAccess', _55 => _55.length]) || 0}):\n${topGroups}\n` +
+      `🎮 *Games* (${_optionalChain([res, 'access', _56 => _56.games, 'optionalAccess', _57 => _57.length]) || 0}):\n${topGames}\n` +
+      `🏆 *Badges* (${_optionalChain([res, 'access', _58 => _58.badges, 'optionalAccess', _59 => _59.length]) || 0}):\n${topBadges}\n` +
       `🎒 *Inventory*:\n${topInventory}\n` +
       `🔗 https://roblox.com/users/${res.id}/profile`;
 
@@ -211,8 +211,13 @@ async function handler(m, { sock }) {
     }
   } catch (e) {
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

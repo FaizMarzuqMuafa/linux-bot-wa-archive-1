@@ -1,6 +1,6 @@
-import config from '../../config.js';
-import { updateAssetUrl } from '../../src/lib/ourin-uploader.js';
-import te from '../../src/lib/ourin-error.js';
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinuploaderjs = require('../../src/lib/ourin-uploader.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: 'ganti-asset',
@@ -48,7 +48,7 @@ async function handler(m, { sock }) {
             return m.reply('❌ Gagal mendownload media.');
         }
 
-        const assets = config.assets || {};
+        const assets = _configjs2.default.assets || {};
         const keys = Object.keys(assets);
         if (keys.length === 0) {
             return m.reply('❌ Tidak ada asset di config.js.');
@@ -132,7 +132,7 @@ async function handler(m, { sock }) {
         m.react('✅');
     } catch (error) {
         m.react('☢');
-        await m.reply(te(m.prefix, m.command, m.pushName));
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
@@ -188,7 +188,7 @@ async function gantiAssetAnswerHandler(m, sock) {
     await m.react('🕕');
 
     try {
-        const newPath = await updateAssetUrl(selectedKey, session.buffer, filename);
+        const newPath = await _ourinuploaderjs.updateAssetUrl.call(void 0, selectedKey, session.buffer, filename);
         await m.reply(`✅ *BERHASIL*\n\n> Asset *${selectedKey}* telah diganti ke:\n> ${newPath}\n> Config telah diupdate secara realtime!`);
         delete global.gantiAssetSessions[m.chat];
         await m.react('✅');
@@ -200,4 +200,9 @@ async function gantiAssetAnswerHandler(m, sock) {
     return true;
 }
 
-export { pluginConfig as config, handler, gantiAssetAnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.gantiAssetAnswerHandler = gantiAssetAnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

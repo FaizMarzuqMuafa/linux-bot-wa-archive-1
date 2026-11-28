@@ -1,6 +1,6 @@
-
-import config from '../../config.js'
-import * as timeHelper from './ourin-time.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourintimejs = require('./ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
 /**
  * @typedef {Object} DashboardData
  * @property {string} userName - Nama user
@@ -263,12 +263,12 @@ function createDashboard(data) {
  */
 function createBotInfo(data) {
   const {
-    botName = config.bot?.name || "Ourin-AI",
-    developer = config.owner?.name || "Owner",
-    version = config.bot?.version || "1.0.0",
+    botName = _optionalChain([_configjs2.default, 'access', _ => _.bot, 'optionalAccess', _2 => _2.name]) || "Ourin-AI",
+    developer = _optionalChain([_configjs2.default, 'access', _3 => _3.owner, 'optionalAccess', _4 => _4.name]) || "Owner",
+    version = _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.version]) || "1.0.0",
     uptime = "0s",
     totalFeatures = 0,
-    mode = config.mode || "public",
+    mode = _configjs2.default.mode || "public",
     platform = "Node.js",
   } = data;
 
@@ -332,7 +332,7 @@ function createUserProfile(data) {
  */
 function createBotStatus(data) {
   const {
-    botName = config.bot?.name || "Ourin-AI",
+    botName = _optionalChain([_configjs2.default, 'access', _7 => _7.bot, 'optionalAccess', _8 => _8.name]) || "Ourin-AI",
     uptime = "0s",
     mode = "Public",
     totalCommands = 0,
@@ -360,7 +360,7 @@ function createBotStatus(data) {
  * @param {string} prefix - Prefix command
  * @returns {string} Formatted category menu
  */
-function createCategoryMenu(category, prefix = config.command?.prefix || ".") {
+function createCategoryMenu(category, prefix = _optionalChain([_configjs2.default, 'access', _9 => _9.command, 'optionalAccess', _10 => _10.prefix]) || ".") {
   const { name, emoji, description = "", commands = [] } = category;
 
   if (commands.length === 0) {
@@ -406,7 +406,7 @@ function createMainMenu(data) {
     userStatus = "Free User",
     categories = [],
     botInfo = {},
-    prefix = config.command?.prefix || ".",
+    prefix = _optionalChain([_configjs2.default, 'access', _11 => _11.command, 'optionalAccess', _12 => _12.prefix]) || ".",
   } = data;
 
   const parts = [];
@@ -446,7 +446,7 @@ function createMainMenu(data) {
  * @returns {string} Formatted command list
  */
 function createCommandList(categoryName, commands, prefix = ".") {
-  const emoji = config.categoryEmojis?.[categoryName.toLowerCase()] || "📋";
+  const emoji = _optionalChain([_configjs2.default, 'access', _13 => _13.categoryEmojis, 'optionalAccess', _14 => _14[categoryName.toLowerCase()]]) || "📋";
 
   const lines = [
     `${CHARS.cornerTopLeft}${CHARS.horizontal}❏ ${emoji} *${categoryName.toUpperCase()}*`,
@@ -538,4 +538,12 @@ function truncate(text, maxLength, suffix = "...") {
   return text.slice(0, maxLength - suffix.length) + suffix;
 }
 
-export { CHARS, EMOJIS, formatUptime, formatDate, formatNumber, formatFileSize, createLine, createHeader, createFooter, createBodyLine, createArrowLine, createDashboard, createBotInfo, createUserProfile, createBotStatus, createCategoryMenu, createCategorySection, createMainMenu, createCommandList, createWaitMessage, createSuccessMessage, createErrorMessage, createWarningMessage, getTimeGreeting, capitalize, truncate }
+exports.CHARS = CHARS; exports.EMOJIS = EMOJIS; exports.formatUptime = formatUptime; exports.formatDate = formatDate; exports.formatNumber = formatNumber; exports.formatFileSize = formatFileSize; exports.createLine = createLine; exports.createHeader = createHeader; exports.createFooter = createFooter; exports.createBodyLine = createBodyLine; exports.createArrowLine = createArrowLine; exports.createDashboard = createDashboard; exports.createBotInfo = createBotInfo; exports.createUserProfile = createUserProfile; exports.createBotStatus = createBotStatus; exports.createCategoryMenu = createCategoryMenu; exports.createCategorySection = createCategorySection; exports.createMainMenu = createMainMenu; exports.createCommandList = createCommandList; exports.createWaitMessage = createWaitMessage; exports.createSuccessMessage = createSuccessMessage; exports.createErrorMessage = createErrorMessage; exports.createWarningMessage = createWarningMessage; exports.getTimeGreeting = getTimeGreeting; exports.capitalize = capitalize; exports.truncate = truncate;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

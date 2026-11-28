@@ -1,4 +1,4 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
     name: 'botmode',
     alias: ['setmode', 'mode'],
@@ -56,7 +56,7 @@ const MODES = {
 }
 
 function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const args = m.args || []
     let mode = (args[0] || '').toLowerCase()
     const flags = args.slice(1).map(f => f.toLowerCase())
@@ -74,7 +74,7 @@ function handler(m, { sock }) {
 
         return m.reply(
             `🔧 *ʙᴏᴛ ᴍᴏᴅᴇ*\n\n` +
-            `> Mode saat ini: *${currentMode.toUpperCase()}* (${MODES[currentMode]?.name || 'Unknown'})\n` +
+            `> Mode saat ini: *${currentMode.toUpperCase()}* (${_optionalChain([MODES, 'access', _ => _[currentMode], 'optionalAccess', _2 => _2.name]) || 'Unknown'})\n` +
             `\n╭─「 📋 *ᴘɪʟɪʜᴀɴ* 」\n` +
             `${modeList}` +
             `╰───────────────\n\n` +
@@ -98,7 +98,7 @@ function handler(m, { sock }) {
     if (mode === 'store') {
         newGroupData.storeConfig = {
             ...(groupData.storeConfig || {}),
-            products: groupData.storeConfig?.products || []
+            products: _optionalChain([groupData, 'access', _3 => _3.storeConfig, 'optionalAccess', _4 => _4.products]) || []
         }
     }
 
@@ -109,7 +109,7 @@ function handler(m, { sock }) {
 
     let extraInfo = ''
     if (mode === 'store') {
-        const products = newGroupData.storeConfig?.products || []
+        const products = _optionalChain([newGroupData, 'access', _5 => _5.storeConfig, 'optionalAccess', _6 => _6.products]) || []
         extraInfo = `\n\n📋 *Manual mode*\n` +
             `> Admin perlu confirm order manual\n` +
             `> Product: \`${products.length}\` item\n\n` +
@@ -129,7 +129,7 @@ function handler(m, { sock }) {
 
 function getGroupMode(chatJid, db) {
     const globalMode = db.setting('botMode') || 'all'
-    if (!chatJid?.endsWith('@g.us')) return globalMode
+    if (!_optionalChain([chatJid, 'optionalAccess', _7 => _7.endsWith, 'call', _8 => _8('@g.us')])) return globalMode
     const groupData = db.getGroup(chatJid) || {}
     return groupData.botMode || globalMode
 }
@@ -156,4 +156,8 @@ function filterCategoriesByMode(categories, mode) {
     return categories
 }
 
-export { pluginConfig as config, handler, getGroupMode, getModeCategories, filterCategoriesByMode, MODES }
+exports.config = pluginConfig; exports.handler = handler; exports.getGroupMode = getGroupMode; exports.getModeCategories = getModeCategories; exports.filterCategoriesByMode = filterCategoriesByMode; exports.MODES = MODES;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,7 +1,7 @@
-import axios from "axios";
-import FormData from "form-data";
-import fs from "fs";
-import path from "path";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
 
 class ImgUpscaler {
   constructor() {
@@ -17,12 +17,12 @@ class ImgUpscaler {
   }
 
   async uploadImage(imagePath) {
-    const form = new FormData();
-    const filename = path.basename(imagePath);
-    form.append("myfile", fs.createReadStream(imagePath), filename);
+    const form = new (0, _formdata2.default)();
+    const filename = _path2.default.basename(imagePath);
+    form.append("myfile", _fs2.default.createReadStream(imagePath), filename);
     form.append("scaleRadio", "2");
 
-    const response = await axios.post(
+    const response = await _axios2.default.post(
       `${this.baseUrl}/api/UpscalerNew/UploadNew`,
       form,
       {
@@ -38,7 +38,7 @@ class ImgUpscaler {
   }
 
   async checkStatus(code) {
-    const response = await axios.post(
+    const response = await _axios2.default.post(
       `${this.baseUrl}/api/UpscalerNew/CheckStatusNew`,
       {
         code,
@@ -62,13 +62,13 @@ class ImgUpscaler {
 
     while (attempts < maxAttempts) {
       const result = await this.checkStatus(code);
-      const data = result?.data || {};
+      const data = _optionalChain([result, 'optionalAccess', _ => _.data]) || {};
       const hasDownload = Array.isArray(data.downloadUrls)
         ? Boolean(data.downloadUrls[0])
         : Boolean(data.download_url || data.img_url);
       const isSuccess = data.status === "success" || hasDownload;
 
-      if (result?.code === 200 && isSuccess) {
+      if (_optionalChain([result, 'optionalAccess', _2 => _2.code]) === 200 && isSuccess) {
         return result;
       }
 
@@ -81,7 +81,7 @@ class ImgUpscaler {
 
   async process(imagePath) {
     const upload = await this.uploadImage(imagePath);
-    const code = upload?.data?.code;
+    const code = _optionalChain([upload, 'optionalAccess', _3 => _3.data, 'optionalAccess', _4 => _4.code]);
 
     if (!code) {
       throw new Error("ImgLarger upload failed to return code");
@@ -96,4 +96,13 @@ class ImgUpscaler {
   }
 }
 
-export default ImgUpscaler;
+exports. default = ImgUpscaler;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

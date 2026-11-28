@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const generateRandomIP = () =>
   Array.from({ length: 4 }, () => Math.floor(Math.random() * 255)).join(".");
@@ -6,7 +6,7 @@ const generateRandomIP = () =>
 async function RedNoteDL(xhsUrl) {
   const fakeIP = generateRandomIP();
 
-  const response = await axios.post(
+  const response = await _axios2.default.post(
     "https://rednote.savevideodown.com/api/download",
     { url: xhsUrl },
     {
@@ -44,4 +44,13 @@ async function RedNoteDL(xhsUrl) {
   };
 }
 
-export { RedNoteDL };
+exports.RedNoteDL = RedNoteDL;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

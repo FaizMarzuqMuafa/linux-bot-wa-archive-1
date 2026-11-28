@@ -1,6 +1,6 @@
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { sendToolsPreview, saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "ipwho",
   alias: ["ip", "iplookup", "ipinfo"],
@@ -18,7 +18,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const ip = m.args?.[0];
+  const ip = _optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0]]);
 
   if (!ip) {
     return m.reply(
@@ -68,27 +68,32 @@ async function handler(m, { sock }) {
       `┃ 📍 Region: ${data.region || "-"}\n` +
       `┃ 🌐 Continent: ${data.continent || "-"}\n` +
       `┃ 📮 Postal: ${data.postal || "-"}\n` +
-      `┃ ⏰ Timezone: ${data.timezone?.id || "-"}\n` +
+      `┃ ⏰ Timezone: ${_optionalChain([data, 'access', _3 => _3.timezone, 'optionalAccess', _4 => _4.id]) || "-"}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
       `╭┈┈⬡「 🔌 *ᴋᴏɴᴇᴋsɪ* 」\n` +
-      `┃ 🏢 ISP: ${data.connection?.isp || "-"}\n` +
-      `┃ 🌐 ORG: ${data.connection?.org || "-"}\n` +
-      `┃ 📡 ASN: ${data.connection?.asn || "-"}\n` +
+      `┃ 🏢 ISP: ${_optionalChain([data, 'access', _5 => _5.connection, 'optionalAccess', _6 => _6.isp]) || "-"}\n` +
+      `┃ 🌐 ORG: ${_optionalChain([data, 'access', _7 => _7.connection, 'optionalAccess', _8 => _8.org]) || "-"}\n` +
+      `┃ 📡 ASN: ${_optionalChain([data, 'access', _9 => _9.connection, 'optionalAccess', _10 => _10.asn]) || "-"}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
       `╭┈┈⬡「 🛡️ *sᴇᴄᴜʀɪᴛʏ* 」\n` +
-      `┃ 🔒 VPN: ${data.security?.vpn ? "✅ Yes" : "❌ No"}\n` +
-      `┃ 🌐 Proxy: ${data.security?.proxy ? "✅ Yes" : "❌ No"}\n` +
-      `┃ 🤖 Tor: ${data.security?.tor ? "✅ Yes" : "❌ No"}\n` +
+      `┃ 🔒 VPN: ${_optionalChain([data, 'access', _11 => _11.security, 'optionalAccess', _12 => _12.vpn]) ? "✅ Yes" : "❌ No"}\n` +
+      `┃ 🌐 Proxy: ${_optionalChain([data, 'access', _13 => _13.security, 'optionalAccess', _14 => _14.proxy]) ? "✅ Yes" : "❌ No"}\n` +
+      `┃ 🤖 Tor: ${_optionalChain([data, 'access', _15 => _15.security, 'optionalAccess', _16 => _16.tor]) ? "✅ Yes" : "❌ No"}\n` +
       `╰┈┈┈┈┈┈┈┈⬡`;
 
     await m.react("✅");
-    await sendToolsPreview(sock, m.chat, text, "🌐 *ɪᴘ ʟᴏᴏᴋᴜᴘ*", data.country, {
+    await _ourincontextjs.sendToolsPreview.call(void 0, sock, m.chat, text, "🌐 *ɪᴘ ʟᴏᴏᴋᴜᴘ*", data.country, {
       quoted: m,
     });
   } catch (e) {
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,7 +1,7 @@
-import { enableAutoBackup, disableAutoBackup, getBackupStatus, triggerManualBackup, formatInterval } from '../../src/lib/ourin-auto-backup.js'
-import * as timeHelper from '../../src/lib/ourin-time.js'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinautobackupjs = require('../../src/lib/ourin-auto-backup.js');
+var _ourintimejs = require('../../src/lib/ourin-time.js'); var timeHelper = _interopRequireWildcard(_ourintimejs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "autobackup",
   alias: ["backup", "ab"],
@@ -19,12 +19,12 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const args = m.text?.trim().split(/\s+/) || [];
-  const action = args[0]?.toLowerCase();
+  const args = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3(), 'access', _4 => _4.split, 'call', _5 => _5(/\s+/)]) || [];
+  const action = _optionalChain([args, 'access', _6 => _6[0], 'optionalAccess', _7 => _7.toLowerCase, 'call', _8 => _8()]);
 
   if (!action) {
-    const status = getBackupStatus();
-    const ownerNum = config.owner?.number?.[0] || "Tidak diset";
+    const status = _ourinautobackupjs.getBackupStatus.call(void 0, );
+    const ownerNum = _optionalChain([_configjs2.default, 'access', _9 => _9.owner, 'optionalAccess', _10 => _10.number, 'optionalAccess', _11 => _11[0]]) || "Tidak diset";
 
     let txt = `🗂️ *ᴀᴜᴛᴏ ʙᴀᴄᴋᴜᴘ sʏsᴛᴇᴍ*\n\n`;
     txt += `╭┈┈⬡「 📊 *sᴛᴀᴛᴜs* 」\n`;
@@ -70,13 +70,13 @@ async function handler(m, { sock }) {
         );
       }
 
-      const result = enableAutoBackup(interval, sock);
+      const result = _ourinautobackupjs.enableAutoBackup.call(void 0, interval, sock);
 
       if (!result.success) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> ${result.error}`);
       }
 
-      const ownerNum = config.owner?.number?.[0] || "Owner #1";
+      const ownerNum = _optionalChain([_configjs2.default, 'access', _12 => _12.owner, 'optionalAccess', _13 => _13.number, 'optionalAccess', _14 => _14[0]]) || "Owner #1";
 
       await m.react("✅");
       return m.reply(
@@ -93,7 +93,7 @@ async function handler(m, { sock }) {
     case "off":
     case "disable":
     case "stop": {
-      disableAutoBackup();
+      _ourinautobackupjs.disableAutoBackup.call(void 0, );
 
       await m.react("✅");
       return m.reply(
@@ -105,8 +105,8 @@ async function handler(m, { sock }) {
 
     case "status":
     case "info": {
-      const status = getBackupStatus();
-      const ownerNum = config.owner?.number?.[0] || "Tidak diset";
+      const status = _ourinautobackupjs.getBackupStatus.call(void 0, );
+      const ownerNum = _optionalChain([_configjs2.default, 'access', _15 => _15.owner, 'optionalAccess', _16 => _16.number, 'optionalAccess', _17 => _17[0]]) || "Tidak diset";
 
       let txt = `🗂️ *sᴛᴀᴛᴜs ᴀᴜᴛᴏ ʙᴀᴄᴋᴜᴘ*\n\n`;
       txt += `╭┈┈⬡「 📊 *ɪɴꜰᴏ* 」\n`;
@@ -130,14 +130,14 @@ async function handler(m, { sock }) {
       );
 
       try {
-        await triggerManualBackup(sock);
+        await _ourinautobackupjs.triggerManualBackup.call(void 0, sock);
         await m.react("✅");
         return m.reply(
           `✅ *ʙᴀᴄᴋᴜᴘ sᴇʟᴇsᴀɪ*\n\n> Backup telah dikirim ke owner!`,
         );
       } catch (error) {
         await m.react('☢');
-        await m.reply(te(m.prefix, m.command, m.pushName));
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
       }
     }
 
@@ -150,4 +150,8 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

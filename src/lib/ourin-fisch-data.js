@@ -1,4 +1,4 @@
-const islands = {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});const islands = {
   mousewood: { name: "Mousewood", listFish: [
     { name: "Red Snapper", rarity: "common", avgValue: 35, minKg: 1, maxKg: 4 },
     { name: "Largemouth Bass", rarity: "common", avgValue: 44, minKg: 2.75, maxKg: 5.6 },
@@ -341,8 +341,17 @@ const GACHA_POOL = [
   { type: "tokens", value: 200, label: "🪙 200 Tokens", rarity: "ssr", weight: 0.2 },
 ]
 
-export {
-  islands, travelRequirements, fishingRod, rodEnchants, mutations,
-  RARITY_EMOJI, RARITY_ORDER, UPGRADES, DAILY_REWARDS, TOKEN_SHOP,
-  GACHA_COST_COINS, GACHA_PITY_LIMIT, GACHA_POOL,
+
+
+
+
+exports.islands = islands; exports.travelRequirements = travelRequirements; exports.fishingRod = fishingRod; exports.rodEnchants = rodEnchants; exports.mutations = mutations; exports.RARITY_EMOJI = RARITY_EMOJI; exports.RARITY_ORDER = RARITY_ORDER; exports.UPGRADES = UPGRADES; exports.DAILY_REWARDS = DAILY_REWARDS; exports.TOKEN_SHOP = TOKEN_SHOP; exports.GACHA_COST_COINS = GACHA_COST_COINS; exports.GACHA_PITY_LIMIT = GACHA_PITY_LIMIT; exports.GACHA_POOL = GACHA_POOL;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

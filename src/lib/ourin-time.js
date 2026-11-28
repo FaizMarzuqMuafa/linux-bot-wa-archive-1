@@ -1,46 +1,54 @@
-import moment from 'moment-timezone'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
 const TIMEZONE = 'Asia/Jakarta'
 
-moment.locale('id')
+_momenttimezone2.default.locale('id')
 
 function now() {
-    return moment.tz(TIMEZONE)
+    return _momenttimezone2.default.tz(TIMEZONE)
 }
 
 function formatTime(format = 'HH:mm:ss') {
-    return moment.tz(TIMEZONE).format(format)
+    return _momenttimezone2.default.tz(TIMEZONE).format(format)
 }
 
 function formatDate(format = 'DD-MM-YYYY') {
-    return moment.tz(TIMEZONE).format(format)
+    return _momenttimezone2.default.tz(TIMEZONE).format(format)
 }
 
 function formatDateTime(format = 'DD-MM-YYYY HH:mm:ss') {
-    return moment.tz(TIMEZONE).format(format)
+    return _momenttimezone2.default.tz(TIMEZONE).format(format)
 }
 
 function formatFull(format = 'dddd, DD MMMM YYYY HH:mm:ss') {
-    return moment.tz(TIMEZONE).format(format)
+    return _momenttimezone2.default.tz(TIMEZONE).format(format)
 }
 
 function getHour() {
-    return parseInt(moment.tz(TIMEZONE).format('HH'), 10)
+    return parseInt(_momenttimezone2.default.tz(TIMEZONE).format('HH'), 10)
 }
 
 function getMinute() {
-    return parseInt(moment.tz(TIMEZONE).format('mm'), 10)
+    return parseInt(_momenttimezone2.default.tz(TIMEZONE).format('mm'), 10)
 }
 
 function getCurrentTimeString() {
-    return moment.tz(TIMEZONE).format('HH:mm')
+    return _momenttimezone2.default.tz(TIMEZONE).format('HH:mm')
 }
 
 function fromTimestamp(timestamp, format = 'DD-MM-YYYY HH:mm:ss') {
-    return moment(timestamp).tz(TIMEZONE).format(format)
+    return _momenttimezone2.default.call(void 0, timestamp).tz(TIMEZONE).format(format)
 }
 
 function getLocalDateObject() {
-    return moment.tz(TIMEZONE).toDate()
+    return _momenttimezone2.default.tz(TIMEZONE).toDate()
 }
 
-export { now, formatTime, formatDate, formatDateTime, formatFull, getHour, getMinute, getCurrentTimeString, fromTimestamp, getLocalDateObject, TIMEZONE }
+exports.now = now; exports.formatTime = formatTime; exports.formatDate = formatDate; exports.formatDateTime = formatDateTime; exports.formatFull = formatFull; exports.getHour = getHour; exports.getMinute = getMinute; exports.getCurrentTimeString = getCurrentTimeString; exports.fromTimestamp = fromTimestamp; exports.getLocalDateObject = getLocalDateObject; exports.TIMEZONE = TIMEZONE;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

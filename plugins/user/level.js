@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const EXP_PER_LEVEL = 10000;
 
@@ -53,7 +53,7 @@ function getLevelBar(current, target) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   let targetJid = m.sender;
   let targetName = m.pushName || "Kamu";
@@ -61,7 +61,7 @@ async function handler(m, { sock }) {
   if (m.quoted) {
     targetJid = m.quoted.sender;
     targetName = m.quoted.pushName || targetJid.split("@")[0];
-  } else if (m.mentionedJid?.length) {
+  } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) {
     targetJid = m.mentionedJid[0];
     targetName = targetJid.split("@")[0];
   }
@@ -101,11 +101,16 @@ async function handler(m, { sock }) {
   await m.reply(txt, { mentions: [targetJid] });
 }
 
-export {
-  pluginConfig as config,
-  handler,
-  calculateLevel,
-  expForLevel,
-  expToNextLevel,
-  getRole,
-};
+
+
+
+
+
+
+
+exports.config = pluginConfig; exports.handler = handler; exports.calculateLevel = calculateLevel; exports.expForLevel = expForLevel; exports.expToNextLevel = expToNextLevel; exports.getRole = getRole;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

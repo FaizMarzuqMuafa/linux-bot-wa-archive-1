@@ -1,6 +1,6 @@
-import axios from "axios";
-import te from "../../src/lib/ourin-error.js";
-import { sendToolsPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "pastebin",
   alias: ["paste", "pb"],
@@ -20,7 +20,7 @@ const pluginConfig = {
 async function handler(m, { sock }) {
   let text = m.args.join(" ");
 
-  if (m.quoted?.text) {
+  if (_optionalChain([m, 'access', _ => _.quoted, 'optionalAccess', _2 => _2.text])) {
     text = m.quoted.text;
   }
 
@@ -48,7 +48,7 @@ async function handler(m, { sock }) {
   });
 
   try {
-    const res = await axios.post(
+    const res = await _axios2.default.post(
       "https://pastebin.com/api/api_post.php",
       data.toString(),
       {
@@ -71,7 +71,7 @@ async function handler(m, { sock }) {
       `┃ 🔗 ʟɪɴᴋ: ${url}\n` +
       `╰┈┈⬡\n\n` +
       `> Paste akan expired sesuai pengaturan Pastebin.`;
-    await sendToolsPreview(
+    await _ourincontextjs.sendToolsPreview.call(void 0, 
       sock,
       m.chat,
       responseText,
@@ -80,8 +80,13 @@ async function handler(m, { sock }) {
       { quoted: m },
     );
   } catch (e) {
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

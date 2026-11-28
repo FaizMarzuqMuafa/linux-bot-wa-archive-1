@@ -1,8 +1,8 @@
-import moment from 'moment-timezone'
-import fs from 'fs'
-import path from 'path'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'savedb',
     alias: ['backupdb', 'downloaddb', 'getdb'],
@@ -19,17 +19,17 @@ const pluginConfig = {
     isEnabled: true
 }
 async function handler(m, { sock }) {
-    if (!config.isOwner(m.sender)) {
+    if (!_configjs2.default.isOwner(m.sender)) {
         return m.reply('❌ *Owner Only!*')
     }
-    const dbPath = path.join(process.cwd(), 'database', 'db.json')
-    if (!fs.existsSync(dbPath)) {
+    const dbPath = _path2.default.join(process.cwd(), 'database', 'db.json')
+    if (!_fs2.default.existsSync(dbPath)) {
         return m.reply(`❌ File database tidak ditemukan!`)
     }
     try {
-        const stats = fs.statSync(dbPath)
-        const data = fs.readFileSync(dbPath)
-        const now = moment().tz('Asia/Jakarta')
+        const stats = _fs2.default.statSync(dbPath)
+        const data = _fs2.default.readFileSync(dbPath)
+        const now = _momenttimezone2.default.call(void 0, ).tz('Asia/Jakarta')
         const timestamp = now.format('YYYY-MM-DD_HH-mm-ss')
         const fileName = `db_backup_${timestamp}.json`
         await sock.sendMessage(m.chat, {
@@ -45,7 +45,11 @@ async function handler(m, { sock }) {
                 `╰┈┈┈┈┈┈┈┈⬡`
         }, { quoted: m })
     } catch (error) {
-        await m.reply(te(m.prefix, m.command, m.pushName))
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

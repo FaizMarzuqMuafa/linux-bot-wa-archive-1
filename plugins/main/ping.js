@@ -1,8 +1,8 @@
-import { createCanvas } from "@napi-rs/canvas"
-import { performance } from "perf_hooks"
-import os from "os"
-import config from "../../config.js"
-import te from "../../src/lib/ourin-error.js"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _canvas = require('@napi-rs/canvas');
+var _perf_hooks = require('perf_hooks');
+var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "ping",
@@ -147,7 +147,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 async function createEpicPingCanvas(data) {
     const width = 1200;
     const height = 800;
-    const canvas = createCanvas(width, height);
+    const canvas = _canvas.createCanvas.call(void 0, width, height);
     const ctx = canvas.getContext('2d');
 
     const bgGrad = ctx.createRadialGradient(width/2, height/2, 100, width/2, height/2, width);
@@ -296,34 +296,34 @@ async function createEpicPingCanvas(data) {
 
 async function handler(m, { sock }) {
   try {
-    const tStart = performance.now();
+    const tStart = _perf_hooks.performance.now();
 
-    const cpus = os.cpus();
-    const loadAvg = os.loadavg();
-    const totalMem = os.totalmem();
-    const freeMem = os.freemem();
+    const cpus = _os2.default.cpus();
+    const loadAvg = _os2.default.loadavg();
+    const totalMem = _os2.default.totalmem();
+    const freeMem = _os2.default.freemem();
     const usedMem = totalMem - freeMem;
     const memPct = ((usedMem / totalMem) * 100).toFixed(1);
 
-    const tEnd = performance.now();
+    const tEnd = _perf_hooks.performance.now();
     const execTime = (tEnd - tStart).toFixed(0);
 
     const data = {
         ping: execTime,
-        cpuModel: cpus[0]?.model || "Unknown CPU",
-        cpuSpeed: cpus[0]?.speed || 0,
+        cpuModel: _optionalChain([cpus, 'access', _ => _[0], 'optionalAccess', _2 => _2.model]) || "Unknown CPU",
+        cpuSpeed: _optionalChain([cpus, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.speed]) || 0,
         cpuCores: cpus.length,
         load: [loadAvg[0].toFixed(2), loadAvg[1].toFixed(2), loadAvg[2].toFixed(2)],
         totalMem, freeMem, usedMem, memPct,
         memNode: process.memoryUsage(),
-        osType: os.type(),
-        osRel: os.release(),
-        osPlatform: os.platform(),
-        osArch: os.arch(),
-        osHost: os.hostname(),
+        osType: _os2.default.type(),
+        osRel: _os2.default.release(),
+        osPlatform: _os2.default.platform(),
+        osArch: _os2.default.arch(),
+        osHost: _os2.default.hostname(),
         nodeVer: process.version,
         v8: process.versions.v8,
-        upOS: fmtUp(os.uptime()),
+        upOS: fmtUp(_os2.default.uptime()),
         upBot: fmtUp(process.uptime())
     };
 
@@ -364,8 +364,13 @@ async function handler(m, { sock }) {
 
   } catch (error) {
     await m.react("❌");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

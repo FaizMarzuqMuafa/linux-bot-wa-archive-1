@@ -1,5 +1,5 @@
-import config from "../../config.js";
-import { getDatabase } from "./ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('./ourin-database.js');
 function levenshtein(a, b) {
   if (a.length === 0) return b.length;
   if (b.length === 0) return a.length;
@@ -32,7 +32,7 @@ function formatAfkDuration(ms) {
 }
 
 function checkPermission(m, pluginConfig) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender) || {};
   let hasAccess = false;
   if (user.access && m.command) {
@@ -54,7 +54,7 @@ function checkPermission(m, pluginConfig) {
   if (pluginConfig.isOwner && !m.isOwner && !hasAccess) {
     return {
       allowed: false,
-      reason: config.messages?.ownerOnly || "🚫 Owner only!",
+      reason: _optionalChain([_configjs2.default, 'access', _ => _.messages, 'optionalAccess', _2 => _2.ownerOnly]) || "🚫 Owner only!",
     };
   }
 
@@ -74,21 +74,21 @@ function checkPermission(m, pluginConfig) {
   ) {
     return {
       allowed: false,
-      reason: config.messages?.premiumOnly || "💎 Premium only!",
+      reason: _optionalChain([_configjs2.default, 'access', _3 => _3.messages, 'optionalAccess', _4 => _4.premiumOnly]) || "💎 Premium only!",
     };
   }
 
   if (pluginConfig.isGroup && !m.isGroup) {
     return {
       allowed: false,
-      reason: config.messages?.groupOnly || "👥 Group only!",
+      reason: _optionalChain([_configjs2.default, 'access', _5 => _5.messages, 'optionalAccess', _6 => _6.groupOnly]) || "👥 Group only!",
     };
   }
 
   if (pluginConfig.isPrivate && m.isGroup) {
     return {
       allowed: false,
-      reason: config.messages?.privateOnly || "📱 Private chat only!",
+      reason: _optionalChain([_configjs2.default, 'access', _7 => _7.messages, 'optionalAccess', _8 => _8.privateOnly]) || "📱 Private chat only!",
     };
   }
 
@@ -101,7 +101,7 @@ function checkPermission(m, pluginConfig) {
   ) {
     return {
       allowed: false,
-      reason: config.messages?.adminOnly || "👮 Admin grup only!",
+      reason: _optionalChain([_configjs2.default, 'access', _9 => _9.messages, 'optionalAccess', _10 => _10.adminOnly]) || "👮 Admin grup only!",
     };
   }
 
@@ -109,7 +109,7 @@ function checkPermission(m, pluginConfig) {
     return {
       allowed: false,
       reason:
-        config.messages?.botAdminOnly || "🤖 Bot harus menjadi admin grup!",
+        _optionalChain([_configjs2.default, 'access', _11 => _11.messages, 'optionalAccess', _12 => _12.botAdminOnly]) || "🤖 Bot harus menjadi admin grup!",
     };
   }
 
@@ -139,9 +139,9 @@ function checkPermission(m, pluginConfig) {
 }
 
 function checkMode(m, getActiveJadibots) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const dbMode = db.setting("botMode");
-  const mode = dbMode || config.config.mode || "public";
+  const mode = dbMode || _configjs2.default.config.mode || "public";
 
   const onlyGc = db.setting("onlyGc");
   const onlyPc = db.setting("onlyPc");
@@ -259,4 +259,13 @@ function checkMode(m, getActiveJadibots) {
   return { allowed: true };
 }
 
-export { levenshtein, formatAfkDuration, checkPermission, checkMode };
+exports.levenshtein = levenshtein; exports.formatAfkDuration = formatAfkDuration; exports.checkPermission = checkPermission; exports.checkMode = checkMode;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

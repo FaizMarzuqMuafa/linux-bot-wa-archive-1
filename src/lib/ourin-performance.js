@@ -1,7 +1,7 @@
-import { LRUCache } from 'lru-cache'
-const userCache = new LRUCache({ max: 500, ttl: 1000 * 60 * 5 })
-const groupCache = new LRUCache({ max: 200, ttl: 1000 * 60 * 5 })
-const settingsCache = new LRUCache({ max: 100, ttl: 1000 * 60 * 10 })
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _lrucache = require('lru-cache');
+const userCache = new (0, _lrucache.LRUCache)({ max: 500, ttl: 1000 * 60 * 5 })
+const groupCache = new (0, _lrucache.LRUCache)({ max: 200, ttl: 1000 * 60 * 5 })
+const settingsCache = new (0, _lrucache.LRUCache)({ max: 100, ttl: 1000 * 60 * 10 })
 
 const messageDebounce = new Map()
 const DEBOUNCE_MS = 100
@@ -118,4 +118,12 @@ function getCacheStats() {
     }
 }
 
-export { debounceMessage, getCachedUser, setCachedUser, invalidateUserCache, getCachedGroup, setCachedGroup, invalidateGroupCache, getCachedSetting, setCachedSetting, invalidateSettingCache, clearAllCaches, getCacheStats, getCachedAllGroups, invalidateAllGroupsCache }
+exports.debounceMessage = debounceMessage; exports.getCachedUser = getCachedUser; exports.setCachedUser = setCachedUser; exports.invalidateUserCache = invalidateUserCache; exports.getCachedGroup = getCachedGroup; exports.setCachedGroup = setCachedGroup; exports.invalidateGroupCache = invalidateGroupCache; exports.getCachedSetting = getCachedSetting; exports.setCachedSetting = setCachedSetting; exports.invalidateSettingCache = invalidateSettingCache; exports.clearAllCaches = clearAllCaches; exports.getCacheStats = getCacheStats; exports.getCachedAllGroups = getCachedAllGroups; exports.invalidateAllGroupsCache = invalidateAllGroupsCache;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

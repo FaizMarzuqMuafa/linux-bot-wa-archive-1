@@ -1,4 +1,4 @@
-const pluginConfig = {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
     name: 'pinchat',
     alias: ['pinmsg', 'pinpesan'],
     category: 'group',
@@ -66,4 +66,8 @@ async function handler(m, { sock, args }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

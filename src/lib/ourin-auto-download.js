@@ -1,13 +1,13 @@
-import axios from "axios";
-import crypto from "crypto";
-import {
-  generateWAMessage,
-  generateWAMessageFromContent,
-  jidNormalizedUser,
-} from "ourin";
-import { getDatabase } from "./ourin-database.js";
-import { logger } from "./ourin-logger.js";
-import { aiodl, detectPlatform } from "../scraper/aio.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+
+
+
+
+var _ourin = require('ourin');
+var _ourindatabasejs = require('./ourin-database.js');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _aiojs = require('../scraper/aio.js');
 
 const SUPPORTED_PATTERNS = [
   "youtube.com",
@@ -47,17 +47,17 @@ async function sendMediaItems(result, sock, m) {
   const audios = media.filter((i) => i.type === "audio");
 
   if (images.length > 1) {
-    const opener = generateWAMessageFromContent(
+    const opener = _ourin.generateWAMessageFromContent.call(void 0, 
       m.chat,
       {
-        messageContextInfo: { messageSecret: crypto.randomBytes(32) },
+        messageContextInfo: { messageSecret: _crypto2.default.randomBytes(32) },
         albumMessage: {
           expectedImageCount: images.length,
           expectedVideoCount: 0,
         },
       },
       {
-        userJid: jidNormalizedUser(sock.user.id),
+        userJid: _ourin.jidNormalizedUser.call(void 0, sock.user.id),
         quoted: m,
         upload: sock.waUploadToServer,
       },
@@ -66,7 +66,7 @@ async function sendMediaItems(result, sock, m) {
       messageId: opener.key.id,
     });
     for (const item of images) {
-      const msg = await generateWAMessage(
+      const msg = await _ourin.generateWAMessage.call(void 0, 
         opener.key.remoteJid,
         { image: { url: item.url } },
         {
@@ -74,7 +74,7 @@ async function sendMediaItems(result, sock, m) {
         },
       );
       msg.message.messageContextInfo = {
-        messageSecret: crypto.randomBytes(32),
+        messageSecret: _crypto2.default.randomBytes(32),
         messageAssociation: {
           associationType: 1,
           parentMessageKey: opener.key,
@@ -113,9 +113,9 @@ async function sendMediaItems(result, sock, m) {
 async function handleAutoDownload(m, sock, text) {
   if (!m.isGroup) return;
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const groupData = db.getGroup(m.chat);
-  if (!groupData?.autodl) return;
+  if (!_optionalChain([groupData, 'optionalAccess', _ => _.autodl])) return;
 
   if (!containsSupportedLink(text)) return;
 
@@ -125,16 +125,25 @@ async function handleAutoDownload(m, sock, text) {
   m.react("🕕");
 
   try {
-    const result = await aiodl(extractedUrl);
+    const result = await _aiojs.aiodl.call(void 0, extractedUrl);
     await sendMediaItems(result, sock, m);
     m.react("✅");
   } catch (err) {
     m.react("😳");
-    const platform = detectPlatform(extractedUrl) || "unknown";
-    logger.error("AutoDL", `[${platform}] ${err.message}`);
+    const platform = _aiojs.detectPlatform.call(void 0, extractedUrl) || "unknown";
+    _ourinloggerjs.logger.error("AutoDL", `[${platform}] ${err.message}`);
   }
 }
 
 const SUPPORTED_PLATFORMS = SUPPORTED_PATTERNS;
 
-export { handleAutoDownload, containsSupportedLink, SUPPORTED_PLATFORMS };
+exports.handleAutoDownload = handleAutoDownload; exports.containsSupportedLink = containsSupportedLink; exports.SUPPORTED_PLATFORMS = SUPPORTED_PLATFORMS;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

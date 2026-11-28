@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
 
 const API = "https://api.overchat.ai/v1/chat/completions";
 
@@ -6,18 +6,18 @@ const ua =
   "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36";
 
 async function GPT5(prompt, options = {}) {
-  const chatId = options.chatId || crypto.randomUUID();
-  const deviceId = options.deviceId || crypto.randomUUID();
+  const chatId = options.chatId || _nodecrypto2.default.randomUUID();
+  const deviceId = options.deviceId || _nodecrypto2.default.randomUUID();
   const model = options.model || "openai/gpt-4.1-nano-2025-04-14";
 
   const messages = [
     ...(options.history || []).map((item) => ({
-      id: crypto.randomUUID(),
+      id: _nodecrypto2.default.randomUUID(),
       role: item.role,
       content: item.content,
     })),
     {
-      id: crypto.randomUUID(),
+      id: _nodecrypto2.default.randomUUID(),
       role: "user",
       content: prompt,
     },
@@ -97,9 +97,9 @@ async function GPT5(prompt, options = {}) {
         if (json.id) responseId = json.id;
         if (json.model) responseModel = json.model;
 
-        const content = json.choices?.[0]?.delta?.content;
+        const content = _optionalChain([json, 'access', _ => _.choices, 'optionalAccess', _2 => _2[0], 'optionalAccess', _3 => _3.delta, 'optionalAccess', _4 => _4.content]);
         if (typeof content === "string") answer += content;
-      } catch {}
+      } catch (e) {}
     }
   }
 
@@ -114,4 +114,13 @@ async function GPT5(prompt, options = {}) {
   };
 }
 
-export { GPT5 };
+exports.GPT5 = GPT5;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

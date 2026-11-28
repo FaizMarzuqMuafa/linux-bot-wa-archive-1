@@ -1,5 +1,5 @@
-import { UnlimitedAI } from "../../src/scraper/unlimitedai.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _unlimitedaijs = require('../../src/scraper/unlimitedai.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "kobo-ai",
@@ -33,7 +33,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const result = await UnlimitedAI(text, "kobo-ai");
+    const result = await _unlimitedaijs.UnlimitedAI.call(void 0, text, "kobo-ai");
 
     if (!result.status) {
       await m.react("☢");
@@ -46,8 +46,13 @@ async function handler(m, { sock }) {
   } catch (e) {
     console.error(e);
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

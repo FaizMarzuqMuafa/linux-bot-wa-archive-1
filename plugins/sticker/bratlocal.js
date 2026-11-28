@@ -1,15 +1,15 @@
-import { createCanvas, loadImage, GlobalFonts } from "@napi-rs/canvas";
-import fs from "fs";
-import fsp from "fs/promises";
-import path from "path";
-import os from "os";
-import { execFile } from "child_process";
-import { promisify } from "util";
-import fetch from "node-fetch";
-import te from "../../src/lib/ourin-error.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _canvas = require('@napi-rs/canvas');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _promises = require('fs/promises'); var _promises2 = _interopRequireDefault(_promises);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _child_process = require('child_process');
+var _util = require('util');
+var _nodefetch = require('node-fetch'); var _nodefetch2 = _interopRequireDefault(_nodefetch);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
-const execFileAsync = promisify(execFile);
+const execFileAsync = _util.promisify.call(void 0, _child_process.execFile);
 
 const pluginConfig = {
   name: "bratlocal",
@@ -66,7 +66,7 @@ const VIDEO_CONFIG = {
 };
 
 async function downloadBuffer(url) {
-  const res = await fetch(url);
+  const res = await _nodefetch2.default.call(void 0, url);
   if (!res.ok) {
     throw new Error(`Gagal download: ${res.status} ${res.statusText}`);
   }
@@ -272,13 +272,13 @@ function drawCenteredText(ctx, text, zone) {
 async function createBratImage(text, template) {
   if (!isFontLoaded) {
     const fontBuffer = await downloadBuffer(BRAT_FONT_URL);
-    GlobalFonts.register(fontBuffer, TEXT_STYLE.fontFamily);
+    _canvas.GlobalFonts.register(fontBuffer, TEXT_STYLE.fontFamily);
     isFontLoaded = true;
   }
 
   const imageBuffer = await downloadBuffer(template.url);
-  const image = await loadImage(imageBuffer);
-  const canvas = createCanvas(CANVAS.width, CANVAS.height);
+  const image = await _canvas.loadImage.call(void 0, imageBuffer);
+  const canvas = _canvas.createCanvas.call(void 0, CANVAS.width, CANVAS.height);
   const ctx = canvas.getContext("2d");
 
   ctx.drawImage(image, 0, 0, CANVAS.width, CANVAS.height);
@@ -288,13 +288,13 @@ async function createBratImage(text, template) {
 }
 
 async function createFrame(image, text, filePath, template) {
-  const canvas = createCanvas(CANVAS.width, CANVAS.height);
+  const canvas = _canvas.createCanvas.call(void 0, CANVAS.width, CANVAS.height);
   const ctx = canvas.getContext("2d");
 
   ctx.drawImage(image, 0, 0, CANVAS.width, CANVAS.height);
   drawCenteredText(ctx, text, template.safeZone);
 
-  fs.writeFileSync(filePath, await canvas.encode("png"));
+  _fs2.default.writeFileSync(filePath, await canvas.encode("png"));
 }
 
 function escapeConcatPath(filePath) {
@@ -339,21 +339,21 @@ async function createBratVideo(text, template) {
     throw new Error("Teks kosong");
   }
 
-  const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), "bratvid-"));
-  const outputPath = path.join(tmpDir, "output.mp4");
+  const tmpDir = await _promises2.default.mkdtemp(_path2.default.join(_os2.default.tmpdir(), "bratvid-"));
+  const outputPath = _path2.default.join(tmpDir, "output.mp4");
 
   try {
     if (!isFontLoaded) {
       const fontBuffer = await downloadBuffer(BRAT_FONT_URL);
-      GlobalFonts.register(fontBuffer, TEXT_STYLE.fontFamily);
+      _canvas.GlobalFonts.register(fontBuffer, TEXT_STYLE.fontFamily);
       isFontLoaded = true;
     }
 
     const imageBuffer = await downloadBuffer(template.url);
-    const image = await loadImage(imageBuffer);
+    const image = await _canvas.loadImage.call(void 0, imageBuffer);
 
     const framePaths = frames.map((_, index) => {
-      return path.join(tmpDir, `frame-${String(index + 1).padStart(4, "0")}.png`);
+      return _path2.default.join(tmpDir, `frame-${String(index + 1).padStart(4, "0")}.png`);
     });
 
     if (VIDEO_CONFIG.fast_progress) {
@@ -371,15 +371,15 @@ async function createBratVideo(text, template) {
       }
     }
 
-    const concatPath = path.join(tmpDir, "concat.txt");
-    fs.writeFileSync(concatPath, buildManifest(frames, framePaths));
+    const concatPath = _path2.default.join(tmpDir, "concat.txt");
+    _fs2.default.writeFileSync(concatPath, buildManifest(frames, framePaths));
 
     await encodeVideo(concatPath, outputPath, VIDEO_CONFIG);
 
-    const videoBuffer = fs.readFileSync(outputPath);
+    const videoBuffer = _fs2.default.readFileSync(outputPath);
     return videoBuffer;
   } finally {
-    await fsp.rm(tmpDir, { recursive: true, force: true }).catch(() => { });
+    await _promises2.default.rm(tmpDir, { recursive: true, force: true }).catch(() => { });
   }
 }
 
@@ -414,28 +414,33 @@ async function handler(m, { sock }) {
 
     if (isVideo) {
       const videoBuffer = await createBratVideo(inputText, template);
-      const tempPath = path.join(os.tmpdir(), `bratvid-${Date.now()}.mp4`);
-      fs.writeFileSync(tempPath, videoBuffer);
+      const tempPath = _path2.default.join(_os2.default.tmpdir(), `bratvid-${Date.now()}.mp4`);
+      _fs2.default.writeFileSync(tempPath, videoBuffer);
 
       await sock.sendVideoAsSticker(m.chat, tempPath, m, {
-        packname: config.sticker.packname,
-        author: config.sticker.author
+        packname: _configjs2.default.sticker.packname,
+        author: _configjs2.default.sticker.author
       });
 
-      try { fs.unlinkSync(tempPath); } catch (e) { }
+      try { _fs2.default.unlinkSync(tempPath); } catch (e) { }
     } else {
       const imageBuffer = await createBratImage(inputText, template);
       await sock.sendImageAsSticker(m.chat, imageBuffer, m, {
-        packname: config.sticker.packname,
-        author: config.sticker.author
+        packname: _configjs2.default.sticker.packname,
+        author: _configjs2.default.sticker.author
       });
     }
 
     await m.react("✅");
   } catch (error) {
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

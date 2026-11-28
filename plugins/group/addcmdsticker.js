@@ -1,5 +1,5 @@
-import { getQuotedStickerHash, addStickerCommand, listStickerCommands } from '../../src/lib/ourin-sticker-command.js'
-import { getPlugin } from '../../src/lib/ourin-plugins.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinstickercommandjs = require('../../src/lib/ourin-sticker-command.js');
+var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
 const pluginConfig = {
     name: 'addcmdsticker',
     alias: ['addstickercmd', 'setsticker', 'stickeradd'],
@@ -23,7 +23,7 @@ async function handler(m, { sock }) {
     
     // Validasi command name
     if (!commandName) {
-        const existingCmds = listStickerCommands()
+        const existingCmds = _ourinstickercommandjs.listStickerCommands.call(void 0, )
         
         let txt = `🖼️ *sᴛɪᴄᴋᴇʀ ᴛᴏ ᴄᴏᴍᴍᴀɴᴅ*\n\n`
         txt += `> Reply sticker + ketik command yang ingin dijadikan shortcut.\n\n`
@@ -50,14 +50,14 @@ async function handler(m, { sock }) {
         return m.reply('⚠️ *Reply sticker* yang ingin dijadikan command!')
     }
     
-    const stickerHash = getQuotedStickerHash(m)
+    const stickerHash = _ourinstickercommandjs.getQuotedStickerHash.call(void 0, m)
     if (!stickerHash) {
         return m.reply('⚠️ Pesan yang di-reply bukan *sticker*!')
     }
     
     // Validasi command exists
     const cleanCmd = commandName.toLowerCase().replace(/^\./, '')
-    const plugin = getPlugin(cleanCmd)
+    const plugin = _ourinpluginsjs.getPlugin.call(void 0, cleanCmd)
     
     if (!plugin) {
         return m.reply(
@@ -67,7 +67,7 @@ async function handler(m, { sock }) {
     }
     
     // Add sticker command
-    const success = addStickerCommand(stickerHash, cleanCmd, m.sender)
+    const success = _ourinstickercommandjs.addStickerCommand.call(void 0, stickerHash, cleanCmd, m.sender)
     
     if (success) {
         await m.react('✅')
@@ -81,4 +81,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { TempMailCreate, TempMailInbox } from "../../src/scraper/tempmail.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _tempmailjs = require('../../src/scraper/tempmail.js');
 
 const pluginConfig = {
   name: "tempmail",
@@ -18,11 +18,11 @@ const pluginConfig = {
 };
 
 async function handler(m) {
-  const db = getDatabase();
-  const option = m.text?.toLowerCase()?.trim();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const option = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3(), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]);
 
   if (!option) {
-    const saved = db.getUser(m.sender)?.tempmail;
+    const saved = _optionalChain([db, 'access', _6 => _6.getUser, 'call', _7 => _7(m.sender), 'optionalAccess', _8 => _8.tempmail]);
     return m.reply(
       `📧 *Temp Mail*\n\n` +
         `Buat email sementara yang bisa terima pesan — cocok buat daftar akun tanpa kasih email asli.\n\n` +
@@ -38,7 +38,7 @@ async function handler(m) {
 
   if (option === "create") {
     m.react("🕕");
-    const result = await TempMailCreate();
+    const result = await _tempmailjs.TempMailCreate.call(void 0, );
 
     if (!result.status) {
       m.react("☢");
@@ -60,7 +60,7 @@ async function handler(m) {
   }
 
   if (option === "inbox") {
-    const saved = db.getUser(m.sender)?.tempmail;
+    const saved = _optionalChain([db, 'access', _9 => _9.getUser, 'call', _10 => _10(m.sender), 'optionalAccess', _11 => _11.tempmail]);
     if (!saved) {
       m.react("❌");
       return m.reply(
@@ -71,7 +71,7 @@ async function handler(m) {
     }
 
     m.react("🕕");
-    const result = await TempMailInbox(saved);
+    const result = await _tempmailjs.TempMailInbox.call(void 0, saved);
 
     if (!result.status) {
       m.react("☢");
@@ -95,7 +95,7 @@ async function handler(m) {
       txt += `> 📧 Dari: *${msg.from}*\n`;
       txt += `> 📌 Subjek: *${msg.subject}*\n`;
       txt += `> 🕐 ${msg.created_at}\n`;
-      txt += `> 📝 ${msg.body_text?.substring(0, 500) || "(tidak ada isi)"}\n\n`;
+      txt += `> 📝 ${_optionalChain([msg, 'access', _12 => _12.body_text, 'optionalAccess', _13 => _13.substring, 'call', _14 => _14(0, 500)]) || "(tidak ada isi)"}\n\n`;
     }
 
     m.react("✅");
@@ -107,4 +107,9 @@ async function handler(m) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

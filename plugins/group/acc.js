@@ -1,5 +1,5 @@
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'acc',
     alias: ['accall', 'joinrequest', 'reqjoin'],
@@ -31,8 +31,8 @@ function formatDate(timestamp) {
 
 async function handler(m, { sock }) {
     const args = m.args || []
-    const sub = args[0]?.toLowerCase()
-    const option = args.slice(1).join(' ')?.trim()
+    const sub = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
+    const option = _optionalChain([args, 'access', _4 => _4.slice, 'call', _5 => _5(1), 'access', _6 => _6.join, 'call', _7 => _7(' '), 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()])
 
     if (!sub || !['list', 'approve', 'reject'].includes(sub)) {
         return m.reply(
@@ -52,7 +52,7 @@ async function handler(m, { sock }) {
     try {
         const pendingList = await sock.groupRequestParticipantsList(m.chat)
 
-        if (!pendingList?.length) {
+        if (!_optionalChain([pendingList, 'optionalAccess', _10 => _10.length])) {
             await m.react('📭')
             return m.reply(`📭 Tidak ada permintaan masuk yang tertunda.`)
         }
@@ -63,7 +63,7 @@ async function handler(m, { sock }) {
 
             for (let i = 0; i < pendingList.length; i++) {
                 const req = pendingList[i]
-                const number = req.jid?.split('@')[0] || 'Unknown'
+                const number = _optionalChain([req, 'access', _11 => _11.jid, 'optionalAccess', _12 => _12.split, 'call', _13 => _13('@'), 'access', _14 => _14[0]]) || 'Unknown'
                 const method = req.request_method || '-'
                 const time = req.request_time ? formatDate(req.request_time) : '-'
 
@@ -119,13 +119,13 @@ async function handler(m, { sock }) {
         for (const target of targets) {
             try {
                 const result = await sock.groupRequestParticipantsUpdate(m.chat, [target.jid], action)
-                const status = result[0]?.status
+                const status = _optionalChain([result, 'access', _15 => _15[0], 'optionalAccess', _16 => _16.status])
                 const ok = status === '200' || !status || status === 200
 
                 const number = target.jid.split('@')[0]
                 text += `${ok ? '✅' : '❌'} ${number} — ${ok ? label : 'Gagal'}\n`
                 if (ok) successCount++
-            } catch {
+            } catch (e) {
                 const number = target.jid.split('@')[0]
                 text += `❌ ${number} — Error\n`
             }
@@ -139,8 +139,12 @@ async function handler(m, { sock }) {
         )
     } catch (error) {
         await m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

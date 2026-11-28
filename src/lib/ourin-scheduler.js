@@ -1,17 +1,17 @@
-import { getDatabase } from "./ourin-database.js";
-import { logger } from "./ourin-logger.js";
-import { CronJob } from "cron";
-import moment from "moment-timezone";
-import { saluranCtx } from "./ourin-context.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('./ourin-database.js');
+var _ourinloggerjs = require('./ourin-logger.js');
+var _cron = require('cron');
+var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
+var _ourincontextjs = require('./ourin-context.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const scheduledTasks = new Map();
 const activeCronJobs = new Map();
 const TZ = "Asia/Jakarta";
 
 function getMsUntilTime(hour, minute = 0) {
-  const now = moment.tz(TZ);
-  const target = moment
+  const now = _momenttimezone2.default.tz(TZ);
+  const target = _momenttimezone2.default
     .tz(TZ)
     .hour(hour)
     .minute(minute)
@@ -28,29 +28,29 @@ function formatTimeRemaining(ms) {
 }
 
 function startDailyLimitReset(options = {}) {
-  const hour = options.hour ?? 0;
-  const minute = options.minute ?? 0;
-  const defaultLimit = options.defaultLimit ?? 25;
+  const hour = _nullishCoalesce(options.hour, () => ( 0));
+  const minute = _nullishCoalesce(options.minute, () => ( 0));
+  const defaultLimit = _nullishCoalesce(options.defaultLimit, () => ( 25));
 
   if (activeCronJobs.has("dailyLimitReset")) {
     activeCronJobs.get("dailyLimitReset").stop();
     activeCronJobs.delete("dailyLimitReset");
   }
 
-  const job = new CronJob(
+  const job = new (0, _cron.CronJob)(
     `${minute} ${hour} * * *`,
     async () => {
       try {
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const resetCount = db.resetAllEnergi(defaultLimit, -1);
-        logger.success(
+        _ourinloggerjs.logger.success(
           "Scheduler",
           `Daily limit reset complete! ${resetCount} users reset (regular: ${defaultLimit}, premium: ∞)`,
         );
         db.incrementStat("dailyResets");
         db.setting("lastLimitReset", new Date().toISOString());
       } catch (error) {
-        logger.error("Scheduler", `Daily limit reset failed: ${error.message}`);
+        _ourinloggerjs.logger.error("Scheduler", `Daily limit reset failed: ${error.message}`);
       }
     },
     null,
@@ -59,7 +59,7 @@ function startDailyLimitReset(options = {}) {
   );
 
   activeCronJobs.set("dailyLimitReset", job);
-  logger.info(
+  _ourinloggerjs.logger.info(
     "Scheduler",
     `Reset limit harian nyala jam ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} (${TZ})`,
   );
@@ -100,13 +100,13 @@ async function scheduleMessage(options, sock) {
     activeCronJobs.delete(id);
   }
 
-  const job = new CronJob(
+  const job = new (0, _cron.CronJob)(
     `${minute} ${hour} * * *`,
     async () => {
       try {
         await sock.sendMessage(jid, message);
-        logger.success("Scheduler", `Scheduled message sent: ${id}`);
-        const db = getDatabase();
+        _ourinloggerjs.logger.success("Scheduler", `Scheduled message sent: ${id}`);
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         db.incrementStat("scheduledMessagesSent");
 
         if (!repeat) {
@@ -117,7 +117,7 @@ async function scheduleMessage(options, sock) {
           task.nextRun = job.nextDate().toISO();
         }
       } catch (error) {
-        logger.error(
+        _ourinloggerjs.logger.error(
           "Scheduler",
           `Failed to send scheduled message ${id}: ${error.message}`,
         );
@@ -132,7 +132,7 @@ async function scheduleMessage(options, sock) {
   activeCronJobs.set(id, job);
   scheduledTasks.set(id, task);
 
-  logger.info(
+  _ourinloggerjs.logger.info(
     "Scheduler",
     `Message scheduled: ${id} at ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
   );
@@ -146,7 +146,7 @@ function cancelScheduledMessage(id) {
   }
   if (scheduledTasks.has(id)) {
     scheduledTasks.delete(id);
-    logger.info("Scheduler", `Cancelled scheduled message: ${id}`);
+    _ourinloggerjs.logger.info("Scheduler", `Cancelled scheduled message: ${id}`);
     return true;
   }
   return false;
@@ -162,12 +162,12 @@ function getScheduledMessage(id) {
 
 function saveScheduledMessages() {
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const tasks = Array.from(scheduledTasks.values());
     db.setting("scheduledMessages", tasks);
-    logger.debug("Scheduler", `Saved ${tasks.length} scheduled messages`);
+    _ourinloggerjs.logger.debug("Scheduler", `Saved ${tasks.length} scheduled messages`);
   } catch (error) {
-    logger.error(
+    _ourinloggerjs.logger.error(
       "Scheduler",
       `Failed to save scheduled messages: ${error.message}`,
     );
@@ -176,16 +176,16 @@ function saveScheduledMessages() {
 
 function loadScheduledMessages(sock) {
   try {
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const savedTasks = db.setting("scheduledMessages") || [];
     for (const task of savedTasks) {
       if (task.repeat || new Date(task.nextRun) > new Date()) {
         scheduleMessage(task, sock);
       }
     }
-    logger.info("Scheduler", `Sukses muat ${savedTasks.length} pesan terjadwal`);
+    _ourinloggerjs.logger.info("Scheduler", `Sukses muat ${savedTasks.length} pesan terjadwal`);
   } catch (error) {
-    logger.error(
+    _ourinloggerjs.logger.error(
       "Scheduler",
       `Failed to load scheduled messages: ${error.message}`,
     );
@@ -196,16 +196,16 @@ function stopAllSchedulers() {
   saveScheduledMessages();
   for (const [id, job] of activeCronJobs) {
     job.stop();
-    logger.debug("Scheduler", `Stopped: ${id}`);
+    _ourinloggerjs.logger.debug("Scheduler", `Stopped: ${id}`);
   }
   activeCronJobs.clear();
   if (groupScheduleSock) groupScheduleSock = null;
   sewaSock = null;
-  logger.info("Scheduler", "Semua scheduler udah dimatikan");
+  _ourinloggerjs.logger.info("Scheduler", "Semua scheduler udah dimatikan");
 }
 
 function getSchedulerStatus() {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   return {
     dailyResetEnabled: activeCronJobs.has("dailyLimitReset"),
     lastLimitReset: db.setting("lastLimitReset") || "Never",
@@ -252,7 +252,7 @@ function isSchedulerRunning(name) {
 }
 
 function getFullSchedulerStatus() {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const status = {
     schedulers: [
       {
@@ -345,7 +345,7 @@ function stopSchedulerByName(name) {
     return { stopped: true, name: "All Schedulers" };
   }
 
-  if (stopped) logger.info("Scheduler", `Stopped: ${schedulerName}`);
+  if (stopped) _ourinloggerjs.logger.info("Scheduler", `Stopped: ${schedulerName}`);
   return { stopped, name: schedulerName };
 }
 
@@ -358,9 +358,9 @@ function startSchedulerByName(name, sock, config = null) {
   if (key === "dailylimitreset" || key === "limitreset" || key === "limit") {
     if (!activeCronJobs.has("dailyLimitReset")) {
       startDailyLimitReset({
-        hour: cfg.scheduler?.resetHour ?? 0,
-        minute: cfg.scheduler?.resetMinute ?? 0,
-        defaultLimit: cfg.energi?.default ?? 25,
+        hour: _nullishCoalesce(_optionalChain([cfg, 'access', _ => _.scheduler, 'optionalAccess', _2 => _2.resetHour]), () => ( 0)),
+        minute: _nullishCoalesce(_optionalChain([cfg, 'access', _3 => _3.scheduler, 'optionalAccess', _4 => _4.resetMinute]), () => ( 0)),
+        defaultLimit: _nullishCoalesce(_optionalChain([cfg, 'access', _5 => _5.energi, 'optionalAccess', _6 => _6.default]), () => ( 25)),
       });
       started = true;
       schedulerName = "Daily Limit Reset";
@@ -400,21 +400,21 @@ function startSchedulerByName(name, sock, config = null) {
     }
   }
 
-  if (started) logger.info("Scheduler", `Started: ${schedulerName}`);
+  if (started) _ourinloggerjs.logger.info("Scheduler", `Started: ${schedulerName}`);
   return { started, name: schedulerName };
 }
 
 function initScheduler(config, sock = null) {
-  if (config.features?.dailyLimitReset !== false) {
+  if (_optionalChain([config, 'access', _7 => _7.features, 'optionalAccess', _8 => _8.dailyLimitReset]) !== false) {
     startDailyLimitReset({
-      hour: config.scheduler?.resetHour ?? 0,
-      minute: config.scheduler?.resetMinute ?? 0,
-      defaultLimit: config.energi?.default ?? 25,
+      hour: _nullishCoalesce(_optionalChain([config, 'access', _9 => _9.scheduler, 'optionalAccess', _10 => _10.resetHour]), () => ( 0)),
+      minute: _nullishCoalesce(_optionalChain([config, 'access', _11 => _11.scheduler, 'optionalAccess', _12 => _12.resetMinute]), () => ( 0)),
+      defaultLimit: _nullishCoalesce(_optionalChain([config, 'access', _13 => _13.energi, 'optionalAccess', _14 => _14.default]), () => ( 25)),
     });
   }
   if (sock) loadScheduledMessages(sock);
 
-  new CronJob(
+  new (0, _cron.CronJob)(
     "*/5 * * * *",
     () => {
       if (scheduledTasks.size > 0) saveScheduledMessages();
@@ -424,7 +424,7 @@ function initScheduler(config, sock = null) {
     TZ,
   );
 
-  logger.success("Scheduler", "Scheduler initialized");
+  _ourinloggerjs.logger.success("Scheduler", "Scheduler initialized");
 }
 
 let groupScheduleSock = null;
@@ -439,16 +439,16 @@ async function startGroupScheduleChecker(sock) {
   groupScheduleSock = sock;
   notifiedGroups.clear();
 
-  const job = new CronJob(
+  const job = new (0, _cron.CronJob)(
     "* * * * *",
     async () => {
       if (!groupScheduleSock) return;
 
       try {
-        const db = getDatabase();
-        const now = moment.tz(TZ);
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
+        const now = _momenttimezone2.default.tz(TZ);
         const currentTime = now.format("HH:mm");
-        const groups = db.db?.data?.groups || {};
+        const groups = _optionalChain([db, 'access', _15 => _15.db, 'optionalAccess', _16 => _16.data, 'optionalAccess', _17 => _17.groups]) || {};
         if (!groups || typeof groups !== "object") return;
 
         for (const [groupId, group] of Object.entries(groups)) {
@@ -466,16 +466,16 @@ async function startGroupScheduleChecker(sock) {
                 text: `🔓 *ᴀᴜᴛᴏ ᴏᴘᴇɴ*\n\n> Grup dibuka otomatis sesuai jadwal.\n> Waktu: ${currentTime} WIB`,
               });
               notifiedGroups.add(notifyKey);
-              logger.success(
+              _ourinloggerjs.logger.success(
                 "GroupSchedule",
                 `Opened group ${groupId} at ${currentTime}`,
               );
             } catch (e) {
               if (
-                e.message?.includes("not-authorized") ||
-                e.message?.includes("admin")
+                _optionalChain([e, 'access', _18 => _18.message, 'optionalAccess', _19 => _19.includes, 'call', _20 => _20("not-authorized")]) ||
+                _optionalChain([e, 'access', _21 => _21.message, 'optionalAccess', _22 => _22.includes, 'call', _23 => _23("admin")])
               ) {
-                logger.warn(
+                _ourinloggerjs.logger.warn(
                   "GroupSchedule",
                   `Bot bukan admin di ${groupId}, tidak bisa buka grup`,
                 );
@@ -483,9 +483,9 @@ async function startGroupScheduleChecker(sock) {
                   await groupScheduleSock.sendMessage(groupId, {
                     text: `⚠️ *ɢᴀɢᴀʟ ᴀᴜᴛᴏ ᴏᴘᴇɴ*\n\n> Bot bukan admin, tidak bisa mengubah pengaturan grup.\n> Jadikan bot sebagai admin untuk mengaktifkan fitur ini.`,
                   });
-                } catch { }
+                } catch (e2) { }
               } else {
-                logger.error(
+                _ourinloggerjs.logger.error(
                   "GroupSchedule",
                   `Failed to open ${groupId}: ${e.message}`,
                 );
@@ -504,16 +504,16 @@ async function startGroupScheduleChecker(sock) {
                 text: `🔒 *ᴀᴜᴛᴏ ᴄʟᴏsᴇ*\n\n> Grup ditutup otomatis sesuai jadwal.\n> Waktu: ${currentTime} WIB`,
               });
               notifiedGroups.add(notifyKey);
-              logger.success(
+              _ourinloggerjs.logger.success(
                 "GroupSchedule",
                 `Closed group ${groupId} at ${currentTime}`,
               );
             } catch (e) {
               if (
-                e.message?.includes("not-authorized") ||
-                e.message?.includes("admin")
+                _optionalChain([e, 'access', _24 => _24.message, 'optionalAccess', _25 => _25.includes, 'call', _26 => _26("not-authorized")]) ||
+                _optionalChain([e, 'access', _27 => _27.message, 'optionalAccess', _28 => _28.includes, 'call', _29 => _29("admin")])
               ) {
-                logger.warn(
+                _ourinloggerjs.logger.warn(
                   "GroupSchedule",
                   `Bot bukan admin di ${groupId}, tidak bisa tutup grup`,
                 );
@@ -521,9 +521,9 @@ async function startGroupScheduleChecker(sock) {
                   await groupScheduleSock.sendMessage(groupId, {
                     text: `⚠️ *ɢᴀɢᴀʟ ᴀᴜᴛᴏ ᴄʟᴏsᴇ*\n\n> Bot bukan admin, tidak bisa mengubah pengaturan grup.\n> Jadikan bot sebagai admin untuk mengaktifkan fitur ini.`,
                   });
-                } catch { }
+                } catch (e3) { }
               } else {
-                logger.error(
+                _ourinloggerjs.logger.error(
                   "GroupSchedule",
                   `Failed to close ${groupId}: ${e.message}`,
                 );
@@ -535,7 +535,7 @@ async function startGroupScheduleChecker(sock) {
 
         if (now.second() === 0 && now.minute() === 0) notifiedGroups.clear();
       } catch (error) {
-        logger.error("GroupSchedule", `Checker error: ${error.message}`);
+        _ourinloggerjs.logger.error("GroupSchedule", `Checker error: ${error.message}`);
       }
     },
     null,
@@ -544,7 +544,7 @@ async function startGroupScheduleChecker(sock) {
   );
 
   activeCronJobs.set("groupSchedule", job);
-  logger.info(
+  _ourinloggerjs.logger.info(
     "Scheduler",
     "Cek jadwal grup nyala (tiap menit)",
   );
@@ -565,7 +565,7 @@ async function startSewaChecker(sock) {
 
   const doCheck = async () => {
     try {
-      const db = getDatabase();
+      const db = _ourindatabasejs.getDatabase.call(void 0, );
       const sewaData = db.db.data.sewa;
       if (
         !sewaData ||
@@ -591,13 +591,13 @@ async function startSewaChecker(sock) {
               `⏰ *SEWA BERAKHIR*\n\nMasa sewa bot di grup ini sudah habis.\nBot akan meninggalkan grup.\n\nHubungi owner untuk perpanjang sewa.`,
               null,
               {
-                contextInfo: saluranCtx(),
+                contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
               },
             ).catch(() => { });
             await new Promise((r) => setTimeout(r, 2000));
             await sewaSock.groupLeave(groupId).catch(() => { });
           } catch (e) {
-            logger.error(
+            _ourinloggerjs.logger.error(
               "Scheduler",
               `Failed to leave expired group: ${e.message}`,
             );
@@ -620,13 +620,13 @@ async function startSewaChecker(sock) {
               `⚠️ *PERINGATAN SEWA*\n\nSisa waktu sewa tinggal *${minutes} menit*!\nSegera hubungi owner untuk perpanjang.\n\nJika tidak diperpanjang, bot akan otomatis keluar.`,
               null,
               {
-                contextInfo: saluranCtx(),
+                contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
               },
             );
             data._warned1h = true;
             warnedCount++;
             await new Promise((r) => setTimeout(r, 2000));
-          } catch { }
+          } catch (e4) { }
         } else if (
           remaining <= THREE_DAYS_MS &&
           remaining > ONE_HOUR_MS &&
@@ -640,33 +640,33 @@ async function startSewaChecker(sock) {
               `⚠️ *PERINGATAN SEWA*\n\nSisa sewa tinggal *${days}d ${hours}h*\nSegera hubungi owner untuk perpanjang.\n\nJika tidak diperpanjang, bot akan otomatis keluar.`,
               null,
               {
-                contextInfo: saluranCtx(),
+                contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
               },
             );
             data._warned3d = true;
             warnedCount++;
             await new Promise((r) => setTimeout(r, 2000));
-          } catch { }
+          } catch (e5) { }
         }
       }
 
       if (expiredCount > 0 || warnedCount > 0) {
         db.db.write();
-        logger.success(
+        _ourinloggerjs.logger.success(
           "Scheduler",
           `Sewa check: ${expiredCount} expired, ${warnedCount} warned`,
         );
       }
     } catch (error) {
-      logger.error("Scheduler", `Sewa check failed: ${error.message}`);
+      _ourinloggerjs.logger.error("Scheduler", `Sewa check failed: ${error.message}`);
     }
   };
 
   doCheck();
 
-  const job = new CronJob("*/10 * * * *", doCheck, null, true, TZ);
+  const job = new (0, _cron.CronJob)("*/10 * * * *", doCheck, null, true, TZ);
   activeCronJobs.set("sewaChecker", job);
-  logger.info("Scheduler",    "Sistem cek sewa jalan (tiap 10 menit)",);
+  _ourinloggerjs.logger.info("Scheduler",    "Sistem cek sewa jalan (tiap 10 menit)",);
 }
 
 function startAutoBioChecker(sock) {
@@ -689,16 +689,16 @@ function startAutoBioChecker(sock) {
 
   const doCheck = async () => {
     try {
-      const db = getDatabase();
+      const db = _ourindatabasejs.getDatabase.call(void 0, );
       const status = db.setting("autobio_status");
       if (!status) return;
 
       const template = db.setting("autobio_text") || "Bot aktif | 🕒 {clock} | ⏳ {runtime}";
 
-      const clock = moment().tz(TZ).format("HH:mm");
+      const clock = _momenttimezone2.default.call(void 0, ).tz(TZ).format("HH:mm");
       const runtime = formatUptime(process.uptime());
-      const botname = config.bot?.name || "Bot";
-      const version = config.bot?.version || "1.0.0";
+      const botname = _optionalChain([_configjs2.default, 'access', _30 => _30.bot, 'optionalAccess', _31 => _31.name]) || "Bot";
+      const version = _optionalChain([_configjs2.default, 'access', _32 => _32.bot, 'optionalAccess', _33 => _33.version]) || "1.0.0";
 
       const newBio = template
         .replace(/{clock}/gi, clock)
@@ -708,38 +708,47 @@ function startAutoBioChecker(sock) {
 
       await sock.updateProfileStatus(newBio);
     } catch (error) {
-      logger.error("Scheduler", `AutoBio check failed: ${error.message}`);
+      _ourinloggerjs.logger.error("Scheduler", `AutoBio check failed: ${error.message}`);
     }
   };
 
-  const intervalMs = getDatabase().setting("autobio_interval") || 60000;
+  const intervalMs = _ourindatabasejs.getDatabase.call(void 0, ).setting("autobio_interval") || 60000;
 
   doCheck();
   const timerId = setInterval(doCheck, intervalMs);
   activeCronJobs.set("autoBioChecker", {
     stop: () => clearInterval(timerId)
   });
-  logger.info("Scheduler", `AutoBio aktif (update tiap ${intervalMs / 1000}s)`);
+  _ourinloggerjs.logger.info("Scheduler", `AutoBio aktif (update tiap ${intervalMs / 1000}s)`);
 }
 
-export {
-  initScheduler,
-  stopAllSchedulers,
-  startDailyLimitReset,
-  startGroupScheduleChecker,
-  startSewaChecker,
-  startAutoBioChecker,
-  scheduleMessage,
-  cancelScheduledMessage,
-  getScheduledMessages,
-  getScheduledMessage,
-  saveScheduledMessages,
-  loadScheduledMessages,
-  getMsUntilTime,
-  formatTimeRemaining,
-  getSchedulerStatus,
-  getFullSchedulerStatus,
-  isSchedulerRunning,
-  startSchedulerByName,
-  stopSchedulerByName,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.initScheduler = initScheduler; exports.stopAllSchedulers = stopAllSchedulers; exports.startDailyLimitReset = startDailyLimitReset; exports.startGroupScheduleChecker = startGroupScheduleChecker; exports.startSewaChecker = startSewaChecker; exports.startAutoBioChecker = startAutoBioChecker; exports.scheduleMessage = scheduleMessage; exports.cancelScheduledMessage = cancelScheduledMessage; exports.getScheduledMessages = getScheduledMessages; exports.getScheduledMessage = getScheduledMessage; exports.saveScheduledMessages = saveScheduledMessages; exports.loadScheduledMessages = loadScheduledMessages; exports.getMsUntilTime = getMsUntilTime; exports.formatTimeRemaining = formatTimeRemaining; exports.getSchedulerStatus = getSchedulerStatus; exports.getFullSchedulerStatus = getFullSchedulerStatus; exports.isSchedulerRunning = isSchedulerRunning; exports.startSchedulerByName = startSchedulerByName; exports.stopSchedulerByName = stopSchedulerByName;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

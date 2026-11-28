@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import ms from "ms";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ms = require('ms'); var _ms2 = _interopRequireDefault(_ms);
 const pluginConfig = {
   name: "akses",
   alias: [
@@ -24,12 +24,12 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock, plugins }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const cmd = m.command.toLowerCase();
   const isAdd = ["addakses", "addaccess"].includes(cmd);
   const isDel = ["delakses", "delaccess"].includes(cmd);
   const isList = ["listakses", "listaccess"].includes(cmd);
-  let target = m.mentionedJid?.[0];
+  let target = _optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]]);
   if (!target && m.quoted) target = m.quoted.sender;
   if (!target && m.args.length > 0) {
     for (const arg of m.args) {
@@ -100,7 +100,7 @@ async function handler(m, { sock, plugins }) {
       if (acc.expired) {
         const timeLeft = acc.expired - now;
         if (timeLeft > 0) {
-          expiredTxt = "🕕 " + ms(timeLeft, { long: true });
+          expiredTxt = "🕕 " + _ms2.default.call(void 0, timeLeft, { long: true });
         } else {
           expiredTxt = "🔴 Expired";
         }
@@ -116,11 +116,11 @@ async function handler(m, { sock, plugins }) {
     let expiredTime = null;
     if (durationTarget !== "permanent" && durationTarget !== "perm") {
       try {
-        const durationMs = ms(durationTarget);
+        const durationMs = _ms2.default.call(void 0, durationTarget);
         if (!durationMs)
           return m.reply(`❌ Format durasi salah! Gunakan: 1h, 1d, 30d`);
         expiredTime = Date.now() + durationMs;
-      } catch {
+      } catch (e) {
         return m.reply(`❌ Format durasi tidak dikenali!`);
       }
     }
@@ -177,7 +177,7 @@ async function handler(m, { sock, plugins }) {
       return m.reply(`⚠️ User ini tidak memiliki akses command apapun.`);
     }
     const rows = activeAccess.map((acc) => {
-      const exp = acc.expired ? ms(acc.expired - now) : "Permanent";
+      const exp = acc.expired ? _ms2.default.call(void 0, acc.expired - now) : "Permanent";
       return {
         title: `Hapus: ${acc.cmd}`,
         description: `Sisa durasi: ${exp}`,
@@ -200,4 +200,9 @@ async function handler(m, { sock, plugins }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

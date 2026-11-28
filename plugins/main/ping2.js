@@ -1,9 +1,9 @@
-import os from 'os'
-import { performance } from 'perf_hooks'
-import { execSync } from 'child_process'
-import config from '../../config.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _perf_hooks = require('perf_hooks');
+var _child_process = require('child_process');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: 'ping2',
@@ -38,7 +38,7 @@ const fmtUp = (s) => {
 
 function getNetwork() {
     try {
-        const ifaces = os.networkInterfaces()
+        const ifaces = _os2.default.networkInterfaces()
         let active = 'N/A'
         for (const [name, addrs] of Object.entries(ifaces)) {
             if (name.toLowerCase().includes('lo')) continue
@@ -50,36 +50,36 @@ function getNetwork() {
             }
         }
         return { iface: active }
-    } catch {
+    } catch (e) {
         return { iface: 'N/A' }
     }
 }
 
 async function handler(m, { sock }) {
-    const execStart = performance.now()
+    const execStart = _perf_hooks.performance.now()
     await m.react('🕕')
 
     try {
         const t0 = m.messageTimestamp ? (m.messageTimestamp * 1000) : Date.now()
         const waRoundtrip = Math.max(1, Date.now() - t0)
 
-        const cpus = os.cpus()
-        const totalMem = os.totalmem()
-        const freeMem = os.freemem()
+        const cpus = _os2.default.cpus()
+        const totalMem = _os2.default.totalmem()
+        const freeMem = _os2.default.freemem()
 
-        let cpuPct = Math.max(1, Math.min(100, os.loadavg()[0] / cpus.length * 100)).toFixed(1)
+        let cpuPct = Math.max(1, Math.min(100, _os2.default.loadavg()[0] / cpus.length * 100)).toFixed(1)
 
         let diskTotal = 0, diskUsed = 0
         try {
             if (process.platform === 'win32') {
-                const w = execSync("wmic logicaldisk where \"DeviceID='C:'\" get Size,FreeSpace /format:value", { encoding: 'utf-8' })
+                const w = _child_process.execSync.call(void 0, "wmic logicaldisk where \"DeviceID='C:'\" get Size,FreeSpace /format:value", { encoding: 'utf-8' })
                 const fm = w.match(/FreeSpace=(\d+)/), sm = w.match(/Size=(\d+)/)
                 if (sm && fm) {
                     diskTotal = parseInt(sm[1])
                     diskUsed = diskTotal - parseInt(fm[1])
                 }
             } else {
-                const df = execSync('df -k --output=size,used /').toString().trim().split('\n')
+                const df = _child_process.execSync.call(void 0, 'df -k --output=size,used /').toString().trim().split('\n')
                 if (df.length > 1) {
                     const p = df[1].trim().split(/\s+/).map(Number)
                     if (p.length >= 2) {
@@ -88,31 +88,31 @@ async function handler(m, { sock }) {
                     }
                 }
             }
-        } catch {}
+        } catch (e2) {}
 
         const heap = process.memoryUsage()
         const net = await getNetwork()
 
         let dbUsers = 0, dbGroups = 0, dbPremium = 0
         try {
-            const db = getDatabase()
-            if (db?.data) {
+            const db = _ourindatabasejs.getDatabase.call(void 0, )
+            if (_optionalChain([db, 'optionalAccess', _ => _.data])) {
                 dbUsers = Object.keys(db.data.users || {}).length
                 dbGroups = Object.keys(db.data.groups || {}).length
                 dbPremium = Object.values(db.data.users || {}).filter(u => u.isPremium).length
             }
-        } catch {}
+        } catch (e3) {}
 
-        const totalExec = Math.round(performance.now() - execStart)
+        const totalExec = Math.round(_perf_hooks.performance.now() - execStart)
 
         const tableData = [
             ['WA Roundtrip', `${waRoundtrip} ms`],
             ['Kecepatan Respon bot mu', `${totalExec} ms`],
             ['Status', 'Online'],
-            ['Hostname', os.hostname()],
-            ['Platform', `${os.platform()} ${os.arch()}`],
+            ['Hostname', _os2.default.hostname()],
+            ['Platform', `${_os2.default.platform()} ${_os2.default.arch()}`],
             ['Node', process.version],
-            ['CPU', `${cpus[0]?.model?.slice(0, 25)}`],
+            ['CPU', `${_optionalChain([cpus, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.model, 'optionalAccess', _4 => _4.slice, 'call', _5 => _5(0, 25)])}`],
             ['Cores', `${cpus.length}`],
             ['CPU Load', `${cpuPct}%`],
             ['RAM', `${fmtSize(totalMem - freeMem)} / ${fmtSize(totalMem)}`],
@@ -123,7 +123,7 @@ async function handler(m, { sock }) {
             ['Premium', `${dbPremium}`],
             ['Groups', `${dbGroups}`],
             ['Uptime Bot', fmtUp(process.uptime())],
-            ['Uptime Server', fmtUp(os.uptime())],
+            ['Uptime Server', fmtUp(_os2.default.uptime())],
         ]
 
         await sock.sendTable(
@@ -133,7 +133,7 @@ async function handler(m, { sock }) {
             tableData,
             m,
             {
-                headerText: `${config.bot?.name || 'Ourin-AI'} *STATUS*\n\n- 🎄 Dibawah ini adalah statistik bot kita`,
+                headerText: `${_optionalChain([_configjs2.default, 'access', _6 => _6.bot, 'optionalAccess', _7 => _7.name]) || 'Ourin-AI'} *STATUS*\n\n- 🎄 Dibawah ini adalah statistik bot kita`,
                 footer: '🍃 Realtime Monitoring'
             }
         )
@@ -141,8 +141,12 @@ async function handler(m, { sock }) {
         await m.react('✅')
     } catch (error) {
         await m.react('☢')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

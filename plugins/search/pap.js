@@ -1,10 +1,10 @@
-import {
-  generateWAMessage,
-  generateWAMessageFromContent,
-  prepareWAMessageMedia,
-} from "ourin";
-import te from "../../src/lib/ourin-error.js";
-import { f } from "../../src/lib/ourin-http.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+var _ourin = require('ourin');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinhttpjs = require('../../src/lib/ourin-http.js');
 
 const pluginConfig = {
   name: "pap",
@@ -23,7 +23,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const arg = m.args[0]?.toLowerCase();
+  const arg = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()]);
   const validTypes = ["cewe", "cowo", "femboy"];
 
   if (!arg || !validTypes.includes(arg)) {
@@ -35,11 +35,11 @@ async function handler(m, { sock }) {
   try {
     const query = arg;
     
-    const data = await f(
+    const data = await _ourinhttpjs.f.call(void 0, 
       `https://api.cuki.biz.id/api/search/pinterest?apikey=cuki-x&query=${encodeURIComponent(query)}&type=image`
     );
 
-    const results = data?.data?.results?.filter(item => item.image_url);
+    const results = _optionalChain([data, 'optionalAccess', _5 => _5.data, 'optionalAccess', _6 => _6.results, 'optionalAccess', _7 => _7.filter, 'call', _8 => _8(item => item.image_url)]);
     if (!results || results.length === 0) {
       await m.react("❌");
       return m.reply(`❌ Waduh, pap ${query} lagi kosong nih. Coba lagi nanti.`);
@@ -53,11 +53,11 @@ async function handler(m, { sock }) {
       return m.reply("⚠️ Gambar tidak tersedia.");
     }
 
-    const mediaMessage = await prepareWAMessageMedia({
+    const mediaMessage = await _ourin.prepareWAMessageMedia.call(void 0, {
       image: { url: imageUrl }
     }, { upload: sock.waUploadToServer });
 
-    const msg = generateWAMessageFromContent(m.chat, {
+    const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
       viewOnceMessage: {
         message: {
           messageContextInfo: {},
@@ -124,4 +124,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
     name: 'hapusdata',
     alias: ['resetdata', 'cleardata', 'wipedata'],
@@ -30,7 +30,7 @@ async function handler(m, { sock }) {
         pendingReset.delete(m.sender)
         await m.react('🕕')
 
-        const db = getDatabase()
+        const db = _ourindatabasejs.getDatabase.call(void 0, )
         const result = db.resetToDefaults()
 
         await m.react('✅')
@@ -46,7 +46,7 @@ async function handler(m, { sock }) {
         return
     }
 
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const dbPath = db.dbPath
     const fileMap = [
         { key: 'users', label: '👥 Users' },
@@ -111,4 +111,9 @@ async function handler(m, { sock }) {
     setTimeout(() => { pendingReset.delete(m.sender) }, 60000)
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

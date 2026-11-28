@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { sendRpgPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "slot",
@@ -18,7 +18,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   const args = m.args || [];
@@ -49,7 +49,7 @@ async function handler(m, { sock }) {
 
   const result = [spin(), spin(), spin()];
 
-  await sendRpgPreview(sock, m.chat, `🎰 *TREK TREK TREK...* Tuas ditarik! Mesin slot berputar cepat...`, "🎰 MESIN SLOT", "Spin!", {
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, `🎰 *TREK TREK TREK...* Tuas ditarik! Mesin slot berputar cepat...`, "🎰 MESIN SLOT", "Spin!", {
     quoted: m,
   });
   await new Promise((r) => setTimeout(r, 2500));
@@ -88,7 +88,12 @@ async function handler(m, { sock }) {
   }
 
   db.save();
-  await sendRpgPreview(sock, m.chat, txt, "🎰 RESULT", "Selesai", { quoted: m });
+  await _ourincontextjs.sendRpgPreview.call(void 0, sock, m.chat, txt, "🎰 RESULT", "Selesai", { quoted: m });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

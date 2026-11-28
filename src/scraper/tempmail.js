@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 function generateCORS(length = 15) {
   const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -22,7 +22,7 @@ function buildHeaders() {
 
 async function TempMailCreate() {
   try {
-    const response = await axios.post(
+    const response = await _axios2.default.post(
       "https://api.internal.temp-mail.io/api/v3/email/new",
       { min_name_length: 10, max_name_length: 12 },
       { headers: buildHeaders() },
@@ -35,7 +35,7 @@ async function TempMailCreate() {
 
 async function TempMailInbox(email) {
   try {
-    const response = await axios.get(
+    const response = await _axios2.default.get(
       `https://api.internal.temp-mail.io/api/v3/email/${email}/messages`,
       { headers: buildHeaders() },
     );
@@ -46,4 +46,13 @@ async function TempMailInbox(email) {
   }
 }
 
-export { TempMailCreate, TempMailInbox };
+exports.TempMailCreate = TempMailCreate; exports.TempMailInbox = TempMailInbox;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

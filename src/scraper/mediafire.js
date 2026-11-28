@@ -1,5 +1,5 @@
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 const mimeTypes = {
   "7z": "application/x-7z-compressed",
@@ -30,7 +30,7 @@ const mimeTypes = {
 function getMimeTypeFromUrl(url) {
   if (!url) return "application/octet-stream";
 
-  const fileName = url.split("/").pop()?.split("?")[0] || "";
+  const fileName = _optionalChain([url, 'access', _ => _.split, 'call', _2 => _2("/"), 'access', _3 => _3.pop, 'call', _4 => _4(), 'optionalAccess', _5 => _5.split, 'call', _6 => _6("?"), 'access', _7 => _7[0]]) || "";
   const extension = fileName.includes(".")
     ? fileName.split(".").pop().toLowerCase()
     : "";
@@ -38,8 +38,8 @@ function getMimeTypeFromUrl(url) {
   return mimeTypes[extension] || "application/octet-stream";
 }
 
-export default async function mediafire(url) {
-  const { data: html } = await axios.get(url, {
+ async function mediafire(url) {
+  const { data: html } = await _axios2.default.get(url, {
     timeout: 60000,
     headers: {
       "User-Agent": "Mozilla/5.0",
@@ -62,7 +62,7 @@ export default async function mediafire(url) {
     "";
   const sizes = $("#downloadButton").text().trim();
   const sizeMatch = sizes.match(/\(([^)]+)\)/);
-  const size = sizeMatch?.[1]?.trim() || "";
+  const size = _optionalChain([sizeMatch, 'optionalAccess', _8 => _8[1], 'optionalAccess', _9 => _9.trim, 'call', _10 => _10()]) || "";
   const mimetype = getMimeTypeFromUrl(link_download);
 
   if (!link_download) {
@@ -81,4 +81,13 @@ export default async function mediafire(url) {
       mimetype,
     },
   };
+} exports.default = mediafire;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
 }

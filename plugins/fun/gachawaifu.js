@@ -1,7 +1,7 @@
-import axios from "axios";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import te from "../../src/lib/ourin-error.js";
-import { prepareWAMessageMedia, generateWAMessageFromContent } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourin = require('ourin');
 
 const pluginConfig = {
   name: ["gachawaifu", "waifuaction", "tinggalinwaifu", "waifuku", "istriku"],
@@ -76,8 +76,8 @@ const waifuPool = [
 
 async function getWaifuImage(keyword) {
   try {
-    const res = await axios.get(`https://api.cuki.biz.id/api/search/pinterest?apikey=cuki-x&query=${encodeURIComponent(keyword)}&type=image`);
-    const results = res.data?.data?.results;
+    const res = await _axios2.default.get(`https://api.cuki.biz.id/api/search/pinterest?apikey=cuki-x&query=${encodeURIComponent(keyword)}&type=image`);
+    const results = _optionalChain([res, 'access', _ => _.data, 'optionalAccess', _2 => _2.data, 'optionalAccess', _3 => _3.results]);
     if (results && results.length > 0) {
       const validImages = results.filter((item) => item.image_url);
       if (validImages.length > 0) {
@@ -93,9 +93,9 @@ async function getWaifuImage(keyword) {
 
 async function getBuffer(url) {
   try {
-    const res = await axios.get(url, { responseType: "arraybuffer", timeout: 15000 });
+    const res = await _axios2.default.get(url, { responseType: "arraybuffer", timeout: 15000 });
     return Buffer.from(res.data);
-  } catch {
+  } catch (e2) {
     return null;
   }
 }
@@ -121,7 +121,7 @@ async function sendWaifuMessage(m, sock, waifu, textContent, customButtons = nul
     imgBuffer = await getBuffer(newUrl) || Buffer.alloc(0);
   }
 
-  const media = await prepareWAMessageMedia(
+  const media = await _ourin.prepareWAMessageMedia.call(void 0, 
     { image: imgBuffer },
     { upload: sock.waUploadToServer }
   );
@@ -161,7 +161,7 @@ async function sendWaifuMessage(m, sock, waifu, textContent, customButtons = nul
   if (customButtons) footerText = "💭 Dia menunggu jawabanmu...";
   else if (waifu.married) footerText = "❤️ Kamu sudah menikahinya!";
 
-  const msg = generateWAMessageFromContent(m.chat, {
+  const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
     viewOnceMessage: {
       message: {
         messageContextInfo: {
@@ -187,7 +187,7 @@ async function sendWaifuMessage(m, sock, waifu, textContent, customButtons = nul
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
   if (!user) return;
 
@@ -264,7 +264,7 @@ async function handler(m, { sock }) {
         `4. *Fase Intim (80 - 99)*: Terbuka interaksi fisik. Hati-hati, jika kamu mesum di saat affection masih rendah, dia akan marah besar!\n` +
         `5. *Fase Menikah (100)*: Capai affection penuh dan nikahi dia untuk mendapatkan *Reward Eksklusif* berupa koin dan limit melimpah!`;
 
-      const msg = generateWAMessageFromContent(m.chat, {
+      const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
         viewOnceMessage: {
           message: {
             messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
@@ -310,7 +310,7 @@ async function handler(m, { sock }) {
     } catch (err) {
       console.error(err);
       m.react("☢");
-      return m.reply(te(m.prefix, m.command, m.pushName));
+      return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
     return;
   }
@@ -518,4 +518,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

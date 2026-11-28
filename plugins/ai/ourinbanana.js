@@ -1,4 +1,4 @@
-import { live3d } from "../../src/scraper/seaart.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _seaartjs = require('../../src/scraper/seaart.js');
 const pluginConfig = {
   name: "ourinbanana",
   alias: [],
@@ -48,7 +48,7 @@ async function handler(m, { sock }) {
       return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Gagal mengunduh gambar`);
     }
 
-    const resultBuffer = await live3d(mediaBuffer, prompt).then(
+    const resultBuffer = await _seaartjs.live3d.call(void 0, mediaBuffer, prompt).then(
       (res) => res.image,
     );
 
@@ -65,4 +65,9 @@ Silahkan coba lagi nanti, dimohon jangan spam`);
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

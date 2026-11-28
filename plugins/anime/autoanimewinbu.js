@@ -1,6 +1,6 @@
-import { loadSent, saveSent, loadState, saveState, getOngoingAnimeList, startAutoCheck, stopAutoCheck, runCheck, isRunning } from '../../src/lib/ourin-auto-anime.js'
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinautoanimejs = require('../../src/lib/ourin-auto-anime.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'autoanimewinbu',
     alias: ['aaw', 'autoanime'],
@@ -19,12 +19,12 @@ const pluginConfig = {
 
 async function handler(m, { sock, args }) {
     const sub = m.text
-    const state = loadState()
+    const state = _ourinautoanimejs.loadState.call(void 0, )
 
 
     switch (sub) {
         case 'start': {
-            if (isRunning()) {
+            if (_ourinautoanimejs.isRunning.call(void 0, )) {
                 return m.reply(`⚠️ AutoAnime sudah berjalan!`)
             }
 
@@ -39,8 +39,8 @@ async function handler(m, { sock, args }) {
             }
 
             const interval = state.interval || 5
-            startAutoCheck(sock, interval)
-            saveState({ ...state, enabled: true })
+            _ourinautoanimejs.startAutoCheck.call(void 0, sock, interval)
+            _ourinautoanimejs.saveState.call(void 0, { ...state, enabled: true })
 
             return sock.sendMessage(m.chat, {
                 text: `✅ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀʀᴛᴇᴅ*\n\n` +
@@ -69,14 +69,14 @@ async function handler(m, { sock, args }) {
         }
 
         case 'stop': {
-            stopAutoCheck()
-            saveState({ ...state, enabled: false })
+            _ourinautoanimejs.stopAutoCheck.call(void 0, )
+            _ourinautoanimejs.saveState.call(void 0, { ...state, enabled: false })
             return m.reply(`🛑 *AutoAnime dihentikan*`)
         }
 
         case 'status': {
-            const sent = loadSent()
-            const running = isRunning()
+            const sent = _ourinautoanimejs.loadSent.call(void 0, )
+            const running = _ourinautoanimejs.isRunning.call(void 0, )
             const groups = state.groups || []
 
             let txt = `📊 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀᴛᴜs*\n\n`
@@ -98,22 +98,22 @@ async function handler(m, { sock, args }) {
 
         case 'cek':
         case 'check': {
-            if (!isRunning()) {
-                startAutoCheck(sock, state.interval || 5)
+            if (!_ourinautoanimejs.isRunning.call(void 0, )) {
+                _ourinautoanimejs.startAutoCheck.call(void 0, sock, state.interval || 5)
             }
             await m.reply('🔍 Mengecek anime terbaru...')
             try {
-                await runCheck()
+                await _ourinautoanimejs.runCheck.call(void 0, )
                 return m.reply('✅ Pengecekan selesai')
             } catch (e) {
-                m.reply(te(m.prefix, m.command, m.pushName))
+                m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
             }
         }
 
         case 'list': {
             await m.reply('📺 Mengambil daftar anime...')
             try {
-                const list = await getOngoingAnimeList()
+                const list = await _ourinautoanimejs.getOngoingAnimeList.call(void 0, )
                 if (list.length === 0) return m.reply('❌ Tidak ada anime ditemukan')
 
                 let txt = `📺 *ᴅᴀꜰᴛᴀʀ ᴀɴɪᴍᴇ ᴛᴇʀʙᴀʀᴜ*\n\n`
@@ -125,14 +125,14 @@ async function handler(m, { sock, args }) {
 
                 return sock.sendMessage(m.chat, { text: txt }, { quoted: m })
             } catch (e) {
-                m.reply(te(m.prefix, m.command, m.pushName))
+                m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
             }
         }
 
         case 'reset': {
-            const sent = loadSent()
+            const sent = _ourinautoanimejs.loadSent.call(void 0, )
             const count = sent.size
-            saveSent(new Set())
+            _ourinautoanimejs.saveSent.call(void 0, new Set())
             return m.reply(`✅ Reset! *${count}* episode dihapus dari riwayat.\n> Semua episode bisa terkirim ulang.`)
         }
 
@@ -159,7 +159,7 @@ async function handler(m, { sock, args }) {
             }
 
             groups.push(grupId)
-            saveState({ ...state, groups })
+            _ourinautoanimejs.saveState.call(void 0, { ...state, groups })
             return m.reply(`✅ Grup \`${grupId}\` ditambahkan ke target\n> Total: *${groups.length}* grup`)
         }
 
@@ -179,7 +179,7 @@ async function handler(m, { sock, args }) {
             }
 
             groups.splice(idx, 1)
-            saveState({ ...state, groups })
+            _ourinautoanimejs.saveState.call(void 0, { ...state, groups })
             return m.reply(`✅ Grup \`${grupId}\` dihapus dari target\n> Sisa: *${groups.length}* grup`)
         }
 
@@ -190,18 +190,18 @@ async function handler(m, { sock, args }) {
                 return m.reply(`❌ Interval harus 1-60 menit\n\n> Contoh: \`${m.prefix}autoanimewinbu interval 10\``)
             }
 
-            saveState({ ...state, interval: mins })
+            _ourinautoanimejs.saveState.call(void 0, { ...state, interval: mins })
 
-            if (isRunning()) {
-                stopAutoCheck()
-                startAutoCheck(sock, mins)
+            if (_ourinautoanimejs.isRunning.call(void 0, )) {
+                _ourinautoanimejs.stopAutoCheck.call(void 0, )
+                _ourinautoanimejs.startAutoCheck.call(void 0, sock, mins)
             }
 
             return m.reply(`✅ Interval diubah ke *${mins} menit*`)
         }
 
         default: {
-            const running = isRunning()
+            const running = _ourinautoanimejs.isRunning.call(void 0, )
             return sock.sendMessage(m.chat, {
                 text: `🎬 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
                     `> Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n\n` +
@@ -236,4 +236,8 @@ async function handler(m, { sock, args }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,9 +1,9 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
-const NEOXR_APIKEY = config.APIkey?.neoxr || "Milik-Bot-OurinMD";
+const NEOXR_APIKEY = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.neoxr]) || "Milik-Bot-OurinMD";
 
 const pluginConfig = {
     name: "resep",
@@ -32,7 +32,7 @@ async function handler(m, { sock, text }) {
         const query = encodeURIComponent(text.trim());
         const searchUrl = `https://api.neoxr.eu/api/resep-search?q=${query}&apikey=${NEOXR_APIKEY}`;
 
-        const response = await axios.get(searchUrl, { timeout: 30000 });
+        const response = await _axios2.default.get(searchUrl, { timeout: 30000 });
         const data = response.data;
 
         if (!data || !data.status || !data.data || data.data.length === 0) {
@@ -56,7 +56,7 @@ async function handler(m, { sock, text }) {
         }
 
         listTxt += `\n> 💡 *Kirim angka (contoh: 1)* untuk melihat detail resepnya, atau ketik \`batal\` untuk membatalkan pencarian.`;
-        const db = getDatabase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const user = db.getUser(m.sender);
 
         user.resep_session = {
@@ -71,13 +71,13 @@ async function handler(m, { sock, text }) {
     } catch (error) {
         console.error("[RESEP Plugin Error]", error);
         await m.react("☢");
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
 async function resepAnswerHandler(m, sock) {
     if (!m.body || m.isCommand) return false;
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
     const user = db.getUser(m.sender);
     if (!user || !user.resep_session) return false;
 
@@ -113,7 +113,7 @@ async function resepAnswerHandler(m, sock) {
 
     try {
         const detailUrl = `https://api.neoxr.eu/api/resep?url=${encodeURIComponent(selectedRecipe.url)}&apikey=${NEOXR_APIKEY}`;
-        const detailResponse = await axios.get(detailUrl, { timeout: 30000 });
+        const detailResponse = await _axios2.default.get(detailUrl, { timeout: 30000 });
         const resData = detailResponse.data;
 
         if (!resData || !resData.status || !resData.data) {
@@ -161,4 +161,9 @@ async function resepAnswerHandler(m, sock) {
     return true;
 }
 
-export { pluginConfig as config, handler, resepAnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.resepAnswerHandler = resepAnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

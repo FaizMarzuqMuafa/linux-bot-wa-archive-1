@@ -1,5 +1,5 @@
-import axios from "axios";
-import qs from "qs";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _qs = require('qs'); var _qs2 = _interopRequireDefault(_qs);
 const headers = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -12,7 +12,7 @@ const headers = {
 
 async function scrapePinterest(pinUrl) {
   try {
-    const mainPage = await axios.get("https://ilovepin.net/id", {
+    const mainPage = await _axios2.default.get("https://ilovepin.net/id", {
       headers: {
         "User-Agent": headers["User-Agent"],
       },
@@ -20,11 +20,11 @@ async function scrapePinterest(pinUrl) {
     const rawCookies = mainPage.headers["set-cookie"];
     const cookieString = rawCookies ? rawCookies.join("; ") : "";
 
-    const dataBody = qs.stringify({
+    const dataBody = _qs2.default.stringify({
       url: pinUrl,
     });
 
-    const { data } = await axios.post(
+    const { data } = await _axios2.default.post(
       "https://ilovepin.net/proxy.php",
       dataBody,
       {
@@ -49,15 +49,15 @@ async function scrapePinterest(pinUrl) {
 
     const result = {
       title: api.title,
-      description: api.description?.trim() || "-",
+      description: _optionalChain([api, 'access', _ => _.description, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || "-",
       author: {
-        name: api.userInfo?.name,
-        username: api.userInfo?.username,
-        avatar: api.userInfo?.userAvatar,
+        name: _optionalChain([api, 'access', _4 => _4.userInfo, 'optionalAccess', _5 => _5.name]),
+        username: _optionalChain([api, 'access', _6 => _6.userInfo, 'optionalAccess', _7 => _7.username]),
+        avatar: _optionalChain([api, 'access', _8 => _8.userInfo, 'optionalAccess', _9 => _9.userAvatar]),
       },
       stats: {
-        likes: api.mediaStats?.likesCount,
-        shares: api.mediaStats?.sharesCount,
+        likes: _optionalChain([api, 'access', _10 => _10.mediaStats, 'optionalAccess', _11 => _11.likesCount]),
+        shares: _optionalChain([api, 'access', _12 => _12.mediaStats, 'optionalAccess', _13 => _13.sharesCount]),
       },
       media: [],
     };
@@ -97,7 +97,7 @@ async function scrapePinterest(pinUrl) {
   }
 }
 
-export default scrapePinterest;
+exports. default = scrapePinterest;
 // useage
 // const url = 'https://id.pinterest.com/pin/87186942777228203/';
 
@@ -158,3 +158,12 @@ export default scrapePinterest;
 //   ]
 // }
 // */
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

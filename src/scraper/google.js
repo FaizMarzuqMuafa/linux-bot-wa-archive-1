@@ -1,5 +1,5 @@
-import * as cheerio from "cheerio";
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const ENGINE_CONFIG = Object.freeze({
   TARGET_HOST: "bmV3cy5nb29nbGUuY29t",
@@ -68,7 +68,7 @@ class GoogleScraperKernel {
     const endpointUri = `https://${this.resolverHost}/rss/search?q=${queryHex}&hl=${ENGINE_CONFIG.DEFAULT_LANG}&gl=${ENGINE_CONFIG.DEFAULT_REGION}&ceid=${ENGINE_CONFIG.DEFAULT_REGION}:${ENGINE_CONFIG.DEFAULT_LANG}`;
 
     try {
-      const networkResponse = await axios.get(endpointUri, {
+      const networkResponse = await _axios2.default.get(endpointUri, {
         timeout: ENGINE_CONFIG.NETWORK_TIMEOUT,
         headers: {
           "User-Agent": ENGINE_CONFIG.UA_POOL,
@@ -127,4 +127,13 @@ async function GoogleSearch(query) {
   return kernel.executeQueryPipeline(query);
 }
 
-export { GoogleSearch };
+exports.GoogleSearch = GoogleSearch;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

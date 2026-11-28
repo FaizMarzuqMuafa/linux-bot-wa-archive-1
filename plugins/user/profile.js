@@ -1,8 +1,8 @@
-import config from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { getRole } from "./level.js";
-import fs from "fs";
-import { getDevice } from "ourin";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _leveljs = require('./level.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _ourin = require('ourin');
 
 const pluginConfig = {
   name: "profile",
@@ -23,7 +23,7 @@ const pluginConfig = {
 const EXP_PER_LEVEL = 10000;
 
 function formatNumber(num) {
-  return num?.toLocaleString("id-ID") || "0";
+  return _optionalChain([num, 'optionalAccess', _2 => _2.toLocaleString, 'call', _3 => _3("id-ID")]) || "0";
 }
 
 function getLevelBar(current, target) {
@@ -37,8 +37,8 @@ function getLevelBar(current, target) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
-  const target = m.mentionedJid?.[0] || m.quoted?.sender || m.sender;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const target = _optionalChain([m, 'access', _4 => _4.mentionedJid, 'optionalAccess', _5 => _5[0]]) || _optionalChain([m, 'access', _6 => _6.quoted, 'optionalAccess', _7 => _7.sender]) || m.sender;
 
   const user = db.getUser(target) || db.setUser(target);
 
@@ -47,10 +47,10 @@ async function handler(m, { sock }) {
 
   const resolvedJid = isLid && sock.getJid ? sock.getJid(target) : target;
   const phone = resolvedJid.split('@')[0].split(':')[0];
-  const deviceId = m.quoted?.key?.id?.split('/')[0] || m.key?.id?.split('/')[0] || (resolvedJid.match(/:(\d+)@/) || [])[1] || null;
+  const deviceId = _optionalChain([m, 'access', _8 => _8.quoted, 'optionalAccess', _9 => _9.key, 'optionalAccess', _10 => _10.id, 'optionalAccess', _11 => _11.split, 'call', _12 => _12('/'), 'access', _13 => _13[0]]) || _optionalChain([m, 'access', _14 => _14.key, 'optionalAccess', _15 => _15.id, 'optionalAccess', _16 => _16.split, 'call', _17 => _17('/'), 'access', _18 => _18[0]]) || (resolvedJid.match(/:(\d+)@/) || [])[1] || null;
 
   const safe = async (fn) => {
-    try { return await fn(); } catch { return null; }
+    try { return await fn(); } catch (e) { return null; }
   };
 
   const [
@@ -72,20 +72,20 @@ async function handler(m, { sock }) {
     safe(() => sock.getCollections(resolvedJid, 5)),
     safe(() => sock.getLidFromJid(resolvedJid)),
     safe(() => sock.getContact(resolvedJid)),
-    safe(() => getDevice(resolvedJid, sock)),
+    safe(() => _ourin.getDevice.call(void 0, resolvedJid, sock)),
   ]);
 
-  const exists = onWa?.[0]?.exists ?? false;
-  const canonicalJid = onWa?.[0]?.jid || resolvedJid;
-  const lid = m.key?.participant || lidFromJid || onWa?.[0]?.lid || null;
-  const isBot = deviceInfo?.isBot || contactQuery?.isBot || false;
+  const exists = _nullishCoalesce(_optionalChain([onWa, 'optionalAccess', _19 => _19[0], 'optionalAccess', _20 => _20.exists]), () => ( false));
+  const canonicalJid = _optionalChain([onWa, 'optionalAccess', _21 => _21[0], 'optionalAccess', _22 => _22.jid]) || resolvedJid;
+  const lid = _optionalChain([m, 'access', _23 => _23.key, 'optionalAccess', _24 => _24.participant]) || lidFromJid || _optionalChain([onWa, 'optionalAccess', _25 => _25[0], 'optionalAccess', _26 => _26.lid]) || null;
+  const isBot = _optionalChain([deviceInfo, 'optionalAccess', _27 => _27.isBot]) || _optionalChain([contactQuery, 'optionalAccess', _28 => _28.isBot]) || false;
   const statusObj = Array.isArray(statusRes) ? statusRes[0] : statusRes;
-  const status = statusObj?.status?.status || statusObj?.status || null;
-  const statusTs = statusObj?.status?.setAt || statusObj?.setAt || null;
+  const status = _optionalChain([statusObj, 'optionalAccess', _29 => _29.status, 'optionalAccess', _30 => _30.status]) || _optionalChain([statusObj, 'optionalAccess', _31 => _31.status]) || null;
+  const statusTs = _optionalChain([statusObj, 'optionalAccess', _32 => _32.status, 'optionalAccess', _33 => _33.setAt]) || _optionalChain([statusObj, 'optionalAccess', _34 => _34.setAt]) || null;
 
   const isBiz = !!bizProfile && Object.keys(bizProfile).length > 0;
-  const products = catalogRes?.products?.length || 0;
-  const collectionsCount = collections?.collections?.length || 0;
+  const products = _optionalChain([catalogRes, 'optionalAccess', _35 => _35.products, 'optionalAccess', _36 => _36.length]) || 0;
+  const collectionsCount = _optionalChain([collections, 'optionalAccess', _37 => _37.collections, 'optionalAccess', _38 => _38.length]) || 0;
 
   const fmtDate = (ts) => {
     if (!ts) return null;
@@ -108,9 +108,9 @@ async function handler(m, { sock }) {
   const levelUpExp = userLevel * EXP_PER_LEVEL;
   const expInLevel = userExp - currentLevelExp;
   const expNeeded = levelUpExp - currentLevelExp;
-  const role = getRole(userLevel);
-  const isOwnerUser = config.isOwner(target);
-  const isPremiumUser = config.isPremium(target);
+  const role = _leveljs.getRole.call(void 0, userLevel);
+  const isOwnerUser = _configjs2.default.isOwner(target);
+  const isPremiumUser = _configjs2.default.isPremium(target);
 
   let ppMedia = null;
   try {
@@ -120,8 +120,8 @@ async function handler(m, { sock }) {
     } else {
       throw new Error("No PP");
     }
-  } catch {
-    const fallbackUrl = config.assets["pp-kosong"];
+  } catch (e2) {
+    const fallbackUrl = _configjs2.default.assets["pp-kosong"];
     if (fallbackUrl) {
       ppMedia = { url: fallbackUrl };
     } else {
@@ -158,8 +158,8 @@ async function handler(m, { sock }) {
   caption += `- *Progress Ke Level ${user.rpg.level + 1}:*\n  ${getLevelBar(expInLevel, expNeeded)}\n  _${formatNumber(expInLevel)} / ${formatNumber(expNeeded)} XP_\n`;
 
   caption += `\n*〔 💰 ASET & KEUANGAN 〕*\n`;
-  caption += `- *Koin Tunai:* 🪙 Rp ${user.koin?.toLocaleString("id-ID") || 0} _(Digunakan untuk fitur RPG)_\n`;
-  caption += `- *Uang di Bank:* 🏦 Rp ${user.rpg?.bank?.toLocaleString("id-ID") || 0} _(Aman dari resiko perampokan)_\n`;
+  caption += `- *Koin Tunai:* 🪙 Rp ${_optionalChain([user, 'access', _39 => _39.koin, 'optionalAccess', _40 => _40.toLocaleString, 'call', _41 => _41("id-ID")]) || 0} _(Digunakan untuk fitur RPG)_\n`;
+  caption += `- *Uang di Bank:* 🏦 Rp ${_optionalChain([user, 'access', _42 => _42.rpg, 'optionalAccess', _43 => _43.bank, 'optionalAccess', _44 => _44.toLocaleString, 'call', _45 => _45("id-ID")]) || 0} _(Aman dari resiko perampokan)_\n`;
   caption += `- *Sisa Energi:* ⚡ ${isOwnerUser || isPremiumUser ? "∞ Tak Terbatas" : user.energi} _(Dibutuhkan setiap kali memakai command)_\n`;
 
   caption += `\n*〔 📱 WHATSAPP INFO 〕*\n`;
@@ -194,8 +194,8 @@ async function handler(m, { sock }) {
   }
 
   caption += `\n*〔 🤖 BOT VIEWPOINT 〕*\n`;
-  caption += `- *Bot JID:* ${sock.user?.id || '-'}\n`;
-  caption += `- *Bot Platform:* ${sock.authState?.creds?.platform || process.platform || '-'}\n`;
+  caption += `- *Bot JID:* ${_optionalChain([sock, 'access', _46 => _46.user, 'optionalAccess', _47 => _47.id]) || '-'}\n`;
+  caption += `- *Bot Platform:* ${_optionalChain([sock, 'access', _48 => _48.authState, 'optionalAccess', _49 => _49.creds, 'optionalAccess', _50 => _50.platform]) || process.platform || '-'}\n`;
   caption += `- *Runtime:* Node ${process.version}\n`;
 
   if (user.inventory && Object.keys(user.inventory).length > 0) {
@@ -228,4 +228,9 @@ async function handler(m, { sock }) {
   await sock.sendMessage(m.chat, msgOptions, { quoted: m });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

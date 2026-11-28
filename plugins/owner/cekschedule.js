@@ -1,8 +1,8 @@
-import { getFullSchedulerStatus, formatTimeRemaining, getMsUntilTime } from '../../src/lib/ourin-scheduler.js'
-import { initSholatScheduler, stopSholatScheduler } from '../../src/lib/ourin-sholat-scheduler.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { getTodaySchedule, extractPrayerTimes } from '../../src/lib/ourin-sholat-api.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinschedulerjs = require('../../src/lib/ourin-scheduler.js');
+var _ourinsholatschedulerjs = require('../../src/lib/ourin-sholat-scheduler.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinsholatapijs = require('../../src/lib/ourin-sholat-api.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'cekschedule',
     alias: ['cekscheduler', 'schedulerstatus', 'schedstatus'],
@@ -21,8 +21,8 @@ const pluginConfig = {
 
 async function handler(m, { sock }) {
     try {
-        const status = getFullSchedulerStatus();
-        const db = getDatabase();
+        const status = _ourinschedulerjs.getFullSchedulerStatus.call(void 0, );
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
         const sholatEnabled = db.setting('autoSholat') || false;
 
         let text = `📊 *sᴄʜᴇᴅᴜʟᴇʀ sᴛᴀᴛᴜs*\n\n`;
@@ -58,8 +58,8 @@ async function handler(m, { sock }) {
             text += `   └ Lokasi: ${kotaSetting.nama}\n`;
 
             try {
-                const { schedule } = await getTodaySchedule(kotaSetting.id);
-                const times = extractPrayerTimes(schedule);
+                const { schedule } = await _ourinsholatapijs.getTodaySchedule.call(void 0, kotaSetting.id);
+                const times = _ourinsholatapijs.extractPrayerTimes.call(void 0, schedule);
                 const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
                 const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
 
@@ -80,7 +80,7 @@ async function handler(m, { sock }) {
                 }
 
                 text += `   └ Next: ${nextSholat} (${nextTime} WIB)\n`;
-            } catch {
+            } catch (e) {
                 text += `   └ _Gagal memuat jadwal_\n`;
             }
         }
@@ -96,8 +96,12 @@ async function handler(m, { sock }) {
         await m.reply(text);
     } catch (error) {
         console.error('[CekSchedule Error]', error);
-        await m.reply(te(m.prefix, m.command, m.pushName));
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

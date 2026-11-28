@@ -1,7 +1,7 @@
-import fs from "fs";
-import path from "path";
-import { getAllPlugins } from "../../src/lib/ourin-plugins.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "searchplugin",
   alias: ["splugin", "findplugin", "infoplugin"],
@@ -19,15 +19,15 @@ const pluginConfig = {
 };
 
 function findPluginInfo(name) {
-  const allPlugins = getAllPlugins();
+  const allPlugins = _ourinpluginsjs.getAllPlugins.call(void 0, );
 
   for (const plugin of allPlugins) {
     if (!plugin.config) continue;
 
     const rawName = plugin.config.name;
-    const pName = (
+    const pName = _optionalChain([(
       Array.isArray(rawName) ? rawName[0] : rawName
-    )?.toLowerCase();
+    ), 'optionalAccess', _ => _.toLowerCase, 'call', _2 => _2()]);
     const aliases = Array.isArray(plugin.config.alias)
       ? plugin.config.alias
       : plugin.config.alias
@@ -36,7 +36,7 @@ function findPluginInfo(name) {
 
     if (
       pName === name.toLowerCase() ||
-      aliases.map((a) => a?.toLowerCase()).includes(name.toLowerCase())
+      aliases.map((a) => _optionalChain([a, 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()])).includes(name.toLowerCase())
     ) {
       return {
         ...plugin.config,
@@ -49,21 +49,21 @@ function findPluginInfo(name) {
 }
 
 async function findPluginFromFile(pluginsDir, name) {
-  const folders = fs
+  const folders = _fs2.default
     .readdirSync(pluginsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
   for (const folder of folders) {
-    const folderPath = path.join(pluginsDir, folder);
-    const files = fs.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
+    const folderPath = _path2.default.join(pluginsDir, folder);
+    const files = _fs2.default.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
       const baseName = file.replace(".js", "");
       if (baseName.toLowerCase() === name.toLowerCase()) {
-        const filePath = path.join(folderPath, file);
+        const filePath = _path2.default.join(folderPath, file);
         try {
-          const mod = await import(`file://${filePath.replace(/\\/g, "/")}`);
+          const mod = await Promise.resolve().then(() => _interopRequireWildcard(require(`file://${filePath.replace(/\\/g, "/")}`)));
           return {
             ...mod.config,
             folder,
@@ -81,7 +81,7 @@ async function findPluginFromFile(pluginsDir, name) {
 }
 
 async function handler(m, { sock }) {
-  const name = m.text?.trim();
+  const name = _optionalChain([m, 'access', _5 => _5.text, 'optionalAccess', _6 => _6.trim, 'call', _7 => _7()]);
 
   if (!name) {
     return m.reply(
@@ -99,7 +99,7 @@ async function handler(m, { sock }) {
     let info = findPluginInfo(name);
 
     if (!info) {
-      const pluginsDir = path.join(process.cwd(), "plugins");
+      const pluginsDir = _path2.default.join(process.cwd(), "plugins");
       info = await findPluginFromFile(pluginsDir, name);
     }
 
@@ -153,8 +153,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.log(error);
     await m.react("☢");
-    await m.reply(te(m.prefix, m.command, m.pushName));
+    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 const pluginConfig = {
   name: "tembak",
   alias: ["nembak", "propose"],
@@ -33,14 +33,14 @@ const romanticQuotes = [
 ];
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const args = m.args || [];
 
   let targetJid = null;
 
   if (m.quoted) {
     targetJid = m.quoted.sender;
-  } else if (m.mentionedJid?.[0]) {
+  } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]])) {
     targetJid = m.mentionedJid[0];
   } else if (args[0]) {
     let num = args[0].replace(/[^0-9]/g, "");
@@ -75,7 +75,7 @@ async function handler(m, { sock }) {
 
   if (senderData.fun.pasangan) {
     const partnerData = db.getUser(senderData.fun.pasangan);
-    if (partnerData?.fun?.pasangan === m.sender) {
+    if (_optionalChain([partnerData, 'optionalAccess', _3 => _3.fun, 'optionalAccess', _4 => _4.pasangan]) === m.sender) {
       return m.reply(
         `❌ *sᴜᴅᴀʜ ᴘᴜɴʏᴀ ᴘᴀsᴀɴɢᴀɴ*\n\n` +
           `Pasanganmu: @${senderData.fun.pasangan.split("@")[0]}\n` +
@@ -87,7 +87,7 @@ async function handler(m, { sock }) {
 
   if (targetData.fun.pasangan && targetData.fun.pasangan !== m.sender) {
     const targetPartner = db.getUser(targetData.fun.pasangan);
-    if (targetPartner?.fun?.pasangan === targetJid) {
+    if (_optionalChain([targetPartner, 'optionalAccess', _5 => _5.fun, 'optionalAccess', _6 => _6.pasangan]) === targetJid) {
       return m.reply(
         `💔 *ᴅɪᴀ sᴜᴅᴀʜ ᴘᴀᴄᴀʀᴀɴ*\n\n` +
           `Pasangannya: @${targetData.fun.pasangan.split("@")[0]}`,
@@ -131,7 +131,7 @@ async function handler(m, { sock }) {
 
   await m.react("💘");
 
-  const ctx = saluranCtx();
+  const ctx = _ourincontextjs.saluranCtx.call(void 0, );
   ctx.mentionedJid = [targetJid, m.sender];
   const sentMsg = await m.reply(
     `💘 *ADA YANG NEMBAK NIHH*\n\n` +
@@ -141,7 +141,7 @@ async function handler(m, { sock }) {
     { contextInfo: ctx },
   );
 
-  if (sentMsg?.key?.id) {
+  if (_optionalChain([sentMsg, 'optionalAccess', _7 => _7.key, 'optionalAccess', _8 => _8.id])) {
     global.tembakSessions[`${m.chat}_${targetJid}`].messageId = sentMsg.key.id;
   }
 }
@@ -153,7 +153,7 @@ async function answerHandler(m, sock) {
   if (text !== "terima" && text !== "tolak") return false;
   if (!m.quoted) return false;
 
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   const allSessions = Object.entries(global.tembakSessions || {}).filter(
     ([key, val]) => val.target === m.sender && val.chat === m.chat,
@@ -224,4 +224,9 @@ async function answerHandler(m, sock) {
   return false;
 }
 
-export { pluginConfig as config, handler, answerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.answerHandler = answerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

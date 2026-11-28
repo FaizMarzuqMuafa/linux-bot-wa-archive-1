@@ -1,4 +1,4 @@
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 /**
  * @file plugins/owner/schedule.js
  * @description Command untuk mengelola scheduled messages
@@ -6,14 +6,14 @@ import te from "../../src/lib/ourin-error.js";
  * @version 1.1.0
  */
 
-import {
-  scheduleMessage,
-  cancelScheduledMessage,
-  getScheduledMessages,
-  getSchedulerStatus,
-  formatTimeRemaining,
-  getMsUntilTime,
-} from "../../src/lib/ourin-scheduler.js";
+
+
+
+
+
+
+
+var _ourinschedulerjs = require('../../src/lib/ourin-scheduler.js');
 /**
  * Konfigurasi plugin
  */
@@ -102,7 +102,7 @@ const getTaskCategory = (task) => normalizeCategory(task.category) || "umum";
 const getTaskTitle = (task) => task.title || "Pengingat";
 
 const getTaskText = (task, fallback = "-") =>
-  task.customText || task.message?.text || fallback;
+  task.customText || _optionalChain([task, 'access', _ => _.message, 'optionalAccess', _2 => _2.text]) || fallback;
 
 const getTaskTargetLabel = (task) => task.targetLabel || task.jid;
 
@@ -565,7 +565,7 @@ function parseEditInput(m, args, task) {
 }
 
 function findTaskById(taskId) {
-  return getScheduledMessages().find((task) => task.id === taskId) || null;
+  return _ourinschedulerjs.getScheduledMessages.call(void 0, ).find((task) => task.id === taskId) || null;
 }
 
 function buildCategoryListText(tasks) {
@@ -614,14 +614,14 @@ function buildListText(tasks, header = null) {
   let text = `${header || `📅 *SCHEDULE PLANNER (${sorted.length})*`}\n\n`;
 
   for (const task of sorted) {
-    const msUntil = getMsUntilTime(task.hour, task.minute);
+    const msUntil = _ourinschedulerjs.getMsUntilTime.call(void 0, task.hour, task.minute);
     text += `• *${getTaskTitle(task)}*\n`;
     text += `  🆔 ${task.id}\n`;
     text += `  🏷️ ${getTaskCategory(task)}\n`;
     text += `  ⏰ ${formatClock(task.hour, task.minute)} WIB\n`;
     text += `  📍 ${getTaskTargetLabel(task)}\n`;
     text += `  🔄 ${task.repeat ? "Harian" : "Sekali"}\n`;
-    text += `  🕕 ${formatTimeRemaining(msUntil)} lagi\n`;
+    text += `  🕕 ${_ourinschedulerjs.formatTimeRemaining.call(void 0, msUntil)} lagi\n`;
     text += `  📝 ${truncateText(getTaskText(task))}\n\n`;
   }
 
@@ -629,7 +629,7 @@ function buildListText(tasks, header = null) {
 }
 
 function buildDetailText(task) {
-  const msUntil = getMsUntilTime(task.hour, task.minute);
+  const msUntil = _ourinschedulerjs.getMsUntilTime.call(void 0, task.hour, task.minute);
   return `📌 *DETAIL JADWAL*
 
 🆔 ID: \`${task.id}\`
@@ -638,7 +638,7 @@ function buildDetailText(task) {
 ⏰ Waktu: ${formatClock(task.hour, task.minute)} WIB
 📍 Target: ${getTaskTargetLabel(task)}
 🔄 Mode: ${task.repeat ? "Harian" : "Sekali"}
-🕕 Next run: ${formatTimeRemaining(msUntil)} lagi
+🕕 Next run: ${_ourinschedulerjs.formatTimeRemaining.call(void 0, msUntil)} lagi
 🗓️ Dibuat: ${task.createdAt || "-"}
 
 Pesan custom:
@@ -649,7 +649,7 @@ ${getTaskText(task)}`;
  * Handler untuk command schedule
  */
 async function handler(m, { sock, args }) {
-  const subCommand = args[0]?.toLowerCase();
+  const subCommand = _optionalChain([args, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]);
 
   if (!subCommand || ["help", "menu"].includes(subCommand)) {
     await m.reply(buildHelpText(m));
@@ -662,9 +662,9 @@ async function handler(m, { sock, args }) {
         const parsed = parsePlannerInput(m, args);
         const id = `sched_${Date.now()}`;
 
-        await scheduleMessage(buildTaskPayload(id, parsed), sock);
+        await _ourinschedulerjs.scheduleMessage.call(void 0, buildTaskPayload(id, parsed), sock);
 
-        const msUntil = getMsUntilTime(parsed.hour, parsed.minute);
+        const msUntil = _ourinschedulerjs.getMsUntilTime.call(void 0, parsed.hour, parsed.minute);
 
         await m.reply(`✅ *JADWAL BERHASIL DIBUAT*
 
@@ -674,15 +674,15 @@ async function handler(m, { sock, args }) {
 ⏰ Waktu: ${parsed.label} WIB
 📍 Target: ${parsed.target.label}
 🔄 Mode: ${parsed.repeat ? "Harian" : "Sekali"}
-🕕 Next run: ${formatTimeRemaining(msUntil)} lagi
+🕕 Next run: ${_ourinschedulerjs.formatTimeRemaining.call(void 0, msUntil)} lagi
 
 Text custom:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
-          error.message?.startsWith("❌")
+          _optionalChain([error, 'access', _6 => _6.message, 'optionalAccess', _7 => _7.startsWith, 'call', _8 => _8("❌")])
             ? error.message
-            : te(m.prefix, m.command, m.pushName),
+            : _ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName),
         );
       }
       break;
@@ -698,14 +698,14 @@ ${truncateText(parsed.customText, 180)}`);
         const parsed = parsePresetInput(m, args);
         const id = `sched_${Date.now()}`;
 
-        await scheduleMessage(
+        await _ourinschedulerjs.scheduleMessage.call(void 0, 
           buildTaskPayload(id, parsed, {
             meta: { presetKey: parsed.presetKey },
           }),
           sock,
         );
 
-        const msUntil = getMsUntilTime(parsed.hour, parsed.minute);
+        const msUntil = _ourinschedulerjs.getMsUntilTime.call(void 0, parsed.hour, parsed.minute);
 
         await m.reply(`✅ *PRESET JADWAL BERHASIL DIBUAT*
 
@@ -716,15 +716,15 @@ ${truncateText(parsed.customText, 180)}`);
 ⏰ Waktu: ${parsed.label} WIB
 📍 Target: ${parsed.target.label}
 🔄 Mode: ${parsed.repeat ? "Harian" : "Sekali"}
-🕕 Next run: ${formatTimeRemaining(msUntil)} lagi
+🕕 Next run: ${_ourinschedulerjs.formatTimeRemaining.call(void 0, msUntil)} lagi
 
 Text custom:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
-          error.message?.startsWith("❌")
+          _optionalChain([error, 'access', _9 => _9.message, 'optionalAccess', _10 => _10.startsWith, 'call', _11 => _11("❌")])
             ? error.message
-            : te(m.prefix, m.command, m.pushName),
+            : _ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName),
         );
       }
       break;
@@ -748,7 +748,7 @@ ${truncateText(parsed.customText, 180)}`);
       try {
         const parsed = parseEditInput(m, args, task);
 
-        await scheduleMessage(
+        await _ourinschedulerjs.scheduleMessage.call(void 0, 
           buildTaskPayload(task.id, parsed, {
             createdAt: task.createdAt,
             meta: { presetKey: task.presetKey || null },
@@ -756,7 +756,7 @@ ${truncateText(parsed.customText, 180)}`);
           sock,
         );
 
-        const msUntil = getMsUntilTime(parsed.hour, parsed.minute);
+        const msUntil = _ourinschedulerjs.getMsUntilTime.call(void 0, parsed.hour, parsed.minute);
 
         await m.reply(`✅ *JADWAL BERHASIL DIUPDATE*
 
@@ -766,22 +766,22 @@ ${truncateText(parsed.customText, 180)}`);
 ⏰ Waktu: ${parsed.label} WIB
 📍 Target: ${parsed.target.label}
 🔄 Mode: ${parsed.repeat ? "Harian" : "Sekali"}
-🕕 Next run: ${formatTimeRemaining(msUntil)} lagi
+🕕 Next run: ${_ourinschedulerjs.formatTimeRemaining.call(void 0, msUntil)} lagi
 
 Text custom:
 ${truncateText(parsed.customText, 180)}`);
       } catch (error) {
         await m.reply(
-          error.message?.startsWith("❌")
+          _optionalChain([error, 'access', _12 => _12.message, 'optionalAccess', _13 => _13.startsWith, 'call', _14 => _14("❌")])
             ? error.message
-            : te(m.prefix, m.command, m.pushName),
+            : _ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName),
         );
       }
       break;
     }
 
     case "list": {
-      const tasks = getScheduledMessages();
+      const tasks = _ourinschedulerjs.getScheduledMessages.call(void 0, );
 
       if (tasks.length === 0) {
         await m.reply(
@@ -796,7 +796,7 @@ ${truncateText(parsed.customText, 180)}`);
 
     case "kategori":
     case "category": {
-      const tasks = getScheduledMessages();
+      const tasks = _ourinschedulerjs.getScheduledMessages.call(void 0, );
 
       if (tasks.length === 0) {
         await m.reply(
@@ -864,11 +864,11 @@ ${truncateText(parsed.customText, 180)}`);
       }
 
       const existingTask = findTaskById(taskId);
-      const cancelled = cancelScheduledMessage(taskId);
+      const cancelled = _ourinschedulerjs.cancelScheduledMessage.call(void 0, taskId);
 
       if (cancelled) {
         await m.reply(
-          `✅ Jadwal \`${taskId}\` dihapus${existingTask?.title ? `\n\n📝 ${existingTask.title}` : ""}`,
+          `✅ Jadwal \`${taskId}\` dihapus${_optionalChain([existingTask, 'optionalAccess', _15 => _15.title]) ? `\n\n📝 ${existingTask.title}` : ""}`,
         );
       } else {
         await m.reply(`❌ Jadwal \`${taskId}\` tidak ditemukan`);
@@ -877,8 +877,8 @@ ${truncateText(parsed.customText, 180)}`);
     }
 
     case "status": {
-      const status = getSchedulerStatus();
-      const tasks = getScheduledMessages();
+      const status = _ourinschedulerjs.getSchedulerStatus.call(void 0, );
+      const tasks = _ourinschedulerjs.getScheduledMessages.call(void 0, );
       const categories = [
         ...new Set(tasks.map((task) => getTaskCategory(task))),
       ];
@@ -904,4 +904,9 @@ Gunakan \`.schedule list\` untuk lihat semua jadwal aktif.`;
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

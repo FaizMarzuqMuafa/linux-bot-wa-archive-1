@@ -1,17 +1,17 @@
-import {
-  islands,
-  fishingRod,
-  rodEnchants,
-  mutations,
-  RARITY_EMOJI,
-  RARITY_ORDER,
-  UPGRADES,
-  GACHA_POOL,
-  GACHA_PITY_LIMIT,
-  TOKEN_SHOP,
-  DAILY_REWARDS,
-  GACHA_COST_COINS,
-} from "./ourin-fisch-data.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+
+
+
+
+
+
+
+
+
+var _ourinfischdatajs = require('./ourin-fisch-data.js');
 
 function formatMoney(n) {
   if (n == null || isNaN(n)) return "0";
@@ -47,7 +47,7 @@ function getOrCreateFischUser(db, sender) {
       exp: 0,
       expToNextLevel: 100,
       usedFishingRod: "basicrod",
-      fishingRods: { basicrod: { ...fishingRod.basicrod } },
+      fishingRods: { basicrod: { ..._ourinfischdatajs.fishingRod.basicrod } },
       currentIsland: "mousewood",
       inventory: [],
       fishFound: [],
@@ -73,22 +73,22 @@ function getOrCreateFischUser(db, sender) {
     db.markDirty("users");
   }
   if (!user.fisch.fishingRods)
-    user.fisch.fishingRods = { basicrod: { ...fishingRod.basicrod } };
+    user.fisch.fishingRods = { basicrod: { ..._ourinfischdatajs.fishingRod.basicrod } };
   if (!user.fisch.fishingRods.basicrod)
-    user.fisch.fishingRods.basicrod = { ...fishingRod.basicrod };
+    user.fisch.fishingRods.basicrod = { ..._ourinfischdatajs.fishingRod.basicrod };
   if (!user.fisch.travelFound) user.fisch.travelFound = ["mousewood"];
   if (!user.fisch.achievements) user.fisch.achievements = [];
   return user;
 }
 
 function getRandomFish(rod, islandKey = "mousewood") {
-  const islandData = islands[islandKey];
+  const islandData = _ourinfischdatajs.islands[islandKey];
   if (!islandData) return null;
   const fishList = islandData.listFish;
-  const enchant = rod?.enchant ? rodEnchants[rod.enchant] : null;
-  let luckBonus = rod?.luck || 0;
+  const enchant = _optionalChain([rod, 'optionalAccess', _ => _.enchant]) ? _ourinfischdatajs.rodEnchants[rod.enchant] : null;
+  let luckBonus = _optionalChain([rod, 'optionalAccess', _2 => _2.luck]) || 0;
 
-  if (enchant?.effect?.luck) luckBonus *= enchant.effect.luck;
+  if (_optionalChain([enchant, 'optionalAccess', _3 => _3.effect, 'optionalAccess', _4 => _4.luck])) luckBonus *= enchant.effect.luck;
 
   const rarityChance = {
     common: 1000,
@@ -122,25 +122,25 @@ function getRandomFish(rod, islandKey = "mousewood") {
   }
 
   let weight = chosen.minKg + Math.random() * (chosen.maxKg - chosen.minKg);
-  if (enchant?.effect?.fishSize) weight *= enchant.effect.fishSize;
+  if (_optionalChain([enchant, 'optionalAccess', _5 => _5.effect, 'optionalAccess', _6 => _6.fishSize])) weight *= enchant.effect.fishSize;
   weight = parseFloat(weight.toFixed(2));
 
   let totalPrice = Math.round(chosen.avgValue * weight);
-  if (rod?.sellMultiplier)
+  if (_optionalChain([rod, 'optionalAccess', _7 => _7.sellMultiplier]))
     totalPrice = Math.round(totalPrice * (1 + rod.sellMultiplier));
-  if (enchant?.effect?.sellMultiplier)
+  if (_optionalChain([enchant, 'optionalAccess', _8 => _8.effect, 'optionalAccess', _9 => _9.sellMultiplier]))
     totalPrice = Math.round(totalPrice * enchant.effect.sellMultiplier);
 
-  const mutMax = rod?.comboMutations || 1;
+  const mutMax = _optionalChain([rod, 'optionalAccess', _10 => _10.comboMutations]) || 1;
   const mutBonus =
-    (rod?.mutationsLuck || 0) + (enchant?.effect?.mutationChance || 0);
+    (_optionalChain([rod, 'optionalAccess', _11 => _11.mutationsLuck]) || 0) + (_optionalChain([enchant, 'optionalAccess', _12 => _12.effect, 'optionalAccess', _13 => _13.mutationChance]) || 0);
   const fishMutations = rollMutations(mutMax, mutBonus);
 
   const isMutated = fishMutations.some((m) => m !== "Normal");
   if (isMutated) {
     for (const mut of fishMutations) {
-      if (mut !== "Normal" && mutations[mut]) {
-        totalPrice = Math.round(totalPrice * mutations[mut].multiplier);
+      if (mut !== "Normal" && _ourinfischdatajs.mutations[mut]) {
+        totalPrice = Math.round(totalPrice * _ourinfischdatajs.mutations[mut].multiplier);
       }
     }
     chosen = { ...chosen, name: "🧬 " + chosen.name };
@@ -160,7 +160,7 @@ function getRandomFish(rod, islandKey = "mousewood") {
 
 function rollMutations(maxCount = 1, bonus = 0) {
   const found = [];
-  for (const [name, data] of Object.entries(mutations)) {
+  for (const [name, data] of Object.entries(_ourinfischdatajs.mutations)) {
     if (found.length >= maxCount) break;
     const finalChance = Math.pow(data.chance, 0.5) + (bonus || 0);
     if (Math.random() < finalChance) found.push(name);
@@ -201,9 +201,9 @@ function addPlayerExp(fischUser, amount) {
 }
 
 function getUpgradedStats(fischUser, rod) {
-  const luckBonus = UPGRADES.luck.effect(fischUser.luckUpgrade || 0);
-  const speedBonus = UPGRADES.speed.effect(fischUser.speedUpgrade || 0);
-  const sellBonus = UPGRADES.sell.effect(fischUser.sellUpgrade || 0);
+  const luckBonus = _ourinfischdatajs.UPGRADES.luck.effect(fischUser.luckUpgrade || 0);
+  const speedBonus = _ourinfischdatajs.UPGRADES.speed.effect(fischUser.speedUpgrade || 0);
+  const sellBonus = _ourinfischdatajs.UPGRADES.sell.effect(fischUser.sellUpgrade || 0);
   const prestigeBonus = (fischUser.prestige || 0) * 0.05;
   return {
     luck: (rod.luck || 0) + luckBonus + prestigeBonus,
@@ -213,10 +213,10 @@ function getUpgradedStats(fischUser, rod) {
 }
 
 function doGachaPull(fischUser) {
-  const isPity = (fischUser.gachaPity || 0) >= GACHA_PITY_LIMIT;
+  const isPity = (fischUser.gachaPity || 0) >= _ourinfischdatajs.GACHA_PITY_LIMIT;
   const pool = isPity
-    ? GACHA_POOL.filter((x) => x.rarity === "ssr")
-    : GACHA_POOL;
+    ? _ourinfischdatajs.GACHA_POOL.filter((x) => x.rarity === "ssr")
+    : _ourinfischdatajs.GACHA_POOL;
   const totalW = pool.reduce((a, b) => a + b.weight, 0);
   let roll = Math.random() * totalW,
     acc = 0;
@@ -431,17 +431,26 @@ function applyJackpotReward(db, fischUser, sender, result) {
   return applied;
 }
 
-export {
-  formatMoney,
-  parseAmount,
-  getOrCreateFischUser,
-  getRandomFish,
-  addRodExp,
-  addPlayerExp,
-  getUpgradedStats,
-  doGachaPull,
-  getStreakBonus,
-  JACKPOT_POOLS,
-  doJackpotPull,
-  applyJackpotReward,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.formatMoney = formatMoney; exports.parseAmount = parseAmount; exports.getOrCreateFischUser = getOrCreateFischUser; exports.getRandomFish = getRandomFish; exports.addRodExp = addRodExp; exports.addPlayerExp = addPlayerExp; exports.getUpgradedStats = getUpgradedStats; exports.doGachaPull = doGachaPull; exports.getStreakBonus = getStreakBonus; exports.JACKPOT_POOLS = JACKPOT_POOLS; exports.doJackpotPull = doJackpotPull; exports.applyJackpotReward = applyJackpotReward;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

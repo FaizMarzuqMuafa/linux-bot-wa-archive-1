@@ -1,11 +1,11 @@
-import crypto from "crypto";
-import {
-  generateWAMessage,
-  generateWAMessageFromContent,
-  jidNormalizedUser,
-} from "ourin";
-import te from "../../src/lib/ourin-error.js";
-import { tiktokSearchVideo } from "../../src/scraper/tiktoksearch.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+
+
+
+
+var _ourin = require('ourin');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _tiktoksearchjs = require('../../src/scraper/tiktoksearch.js');
 const pluginConfig = {
   name: "ttsearch",
   alias: ["tiktoksearch", "tts", "searchtiktok"],
@@ -23,7 +23,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const query = m.args.join(" ")?.trim();
+  const query = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2.join, 'call', _3 => _3(" "), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]);
 
   if (!query) {
     return m.reply(
@@ -40,7 +40,7 @@ async function handler(m, { sock }) {
   m.react("🔍");
 
   try {
-    const videos = await tiktokSearchVideo(query);
+    const videos = await _tiktoksearchjs.tiktokSearchVideo.call(void 0, query);
 
     if (!videos || videos.length === 0) {
       m.react("❌");
@@ -54,9 +54,9 @@ async function handler(m, { sock }) {
       caption: `🎵 *TIKTOK SEARCH*
 
 📌 ${video.title || "-"}
-👤 ${video.author?.nickname || "-"}
-👀 ${video.stats?.plays || 0} views
-❤️ ${video.stats?.likes || 0} likes`,
+👤 ${_optionalChain([video, 'access', _6 => _6.author, 'optionalAccess', _7 => _7.nickname]) || "-"}
+👀 ${_optionalChain([video, 'access', _8 => _8.stats, 'optionalAccess', _9 => _9.plays]) || 0} views
+❤️ ${_optionalChain([video, 'access', _10 => _10.stats, 'optionalAccess', _11 => _11.likes]) || 0} likes`,
       contextInfo: {
         forwardingScore: 99,
         isForwarded: true,
@@ -64,17 +64,17 @@ async function handler(m, { sock }) {
     }));
 
     try {
-      const opener = generateWAMessageFromContent(
+      const opener = _ourin.generateWAMessageFromContent.call(void 0, 
         m.chat,
         {
-          messageContextInfo: { messageSecret: crypto.randomBytes(32) },
+          messageContextInfo: { messageSecret: _crypto2.default.randomBytes(32) },
           albumMessage: {
             expectedImageCount: 0,
             expectedVideoCount: mediaList.length,
           },
         },
         {
-          userJid: jidNormalizedUser(sock.user.id),
+          userJid: _ourin.jidNormalizedUser.call(void 0, sock.user.id),
           quoted: m,
           upload: sock.waUploadToServer,
         },
@@ -86,12 +86,12 @@ async function handler(m, { sock }) {
 
       const generatedMessages = await Promise.all(
         mediaList.map(async (content) => {
-          const msg = await generateWAMessage(opener.key.remoteJid, content, {
+          const msg = await _ourin.generateWAMessage.call(void 0, opener.key.remoteJid, content, {
             upload: sock.waUploadToServer,
           });
 
           msg.message.messageContextInfo = {
-            messageSecret: crypto.randomBytes(32),
+            messageSecret: _crypto2.default.randomBytes(32),
             messageAssociation: {
               associationType: 1,
               parentMessageKey: opener.key,
@@ -116,8 +116,13 @@ async function handler(m, { sock }) {
     m.react("✅");
   } catch (error) {
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler, tiktokSearchVideo };
+exports.config = pluginConfig; exports.handler = handler; exports.tiktokSearchVideo = _tiktoksearchjs.tiktokSearchVideo;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

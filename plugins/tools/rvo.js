@@ -1,5 +1,5 @@
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
   name: "rvo",
@@ -33,7 +33,7 @@ async function handler(m, { sock }) {
 
   try {
     let originalCaption = "";
-    if (quoted.message?.[quoted.type]?.caption) {
+    if (_optionalChain([quoted, 'access', _ => _.message, 'optionalAccess', _2 => _2[quoted.type], 'optionalAccess', _3 => _3.caption])) {
       originalCaption = quoted.message[quoted.type].caption;
     } else if (quoted.body) {
       originalCaption = quoted.body;
@@ -67,19 +67,19 @@ async function handler(m, { sock }) {
         m.chat,
         {
           audio: buffer,
-          mimetype: quoted.message?.[quoted.type]?.mimetype || "audio/mpeg",
+          mimetype: _optionalChain([quoted, 'access', _4 => _4.message, 'optionalAccess', _5 => _5[quoted.type], 'optionalAccess', _6 => _6.mimetype]) || "audio/mpeg",
         },
         { quoted: m },
       );
     } else {
-      const ext = quoted.type?.replace("Message", "") || "bin";
+      const ext = _optionalChain([quoted, 'access', _7 => _7.type, 'optionalAccess', _8 => _8.replace, 'call', _9 => _9("Message", "")]) || "bin";
       await sock.sendMessage(
         m.chat,
         {
           document: buffer,
           fileName: `rvo_${Date.now()}.${ext}`,
           mimetype:
-            quoted.message?.[quoted.type]?.mimetype ||
+            _optionalChain([quoted, 'access', _10 => _10.message, 'optionalAccess', _11 => _11[quoted.type], 'optionalAccess', _12 => _12.mimetype]) ||
             "application/octet-stream",
           caption: caption || "📎 View once media",
         },
@@ -106,4 +106,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

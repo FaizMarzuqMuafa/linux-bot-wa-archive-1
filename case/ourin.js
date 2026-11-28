@@ -1,12 +1,12 @@
-import { performance } from "perf_hooks";
-import { getDatabase } from "../src/lib/ourin-database.js";
-import {
-  getAllPlugins,
-  getCommandsByCategory,
-  getCategories,
-  pluginStore,
-} from "../src/lib/ourin-plugins.js";
-import config from "../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _perf_hooks = require('perf_hooks');
+var _ourindatabasejs = require('../src/lib/ourin-database.js');
+
+
+
+
+
+var _ourinpluginsjs = require('../src/lib/ourin-plugins.js');
+var _configjs = require('../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 function toSmallCaps(text) {
   const smallCapsMap = {
@@ -79,10 +79,10 @@ async function handleCommand(m, sock) {
   try {
     if (!m.isCommand) return { handled: false };
 
-    const command = m.command?.toLowerCase();
+    const command = _optionalChain([m, 'access', _ => _.command, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
     if (!command) return { handled: false };
 
-    const db = getDatabase();
+    const db = _ourindatabasejs.getDatabase.call(void 0, );
 
     switch (command) {
       // Category: info
@@ -90,11 +90,11 @@ async function handleCommand(m, sock) {
       case "cspeed":
       case "clatency": {
         try {
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _4 => _4.features, 'optionalAccess', _5 => _5.autoTyping])) {
             await sock.sendPresenceUpdate("composing", m.chat);
           }
 
-          const start = performance.now();
+          const start = _perf_hooks.performance.now();
           await m.react("🕕");
 
           const msgTimestamp = m.messageTimestamp
@@ -102,7 +102,7 @@ async function handleCommand(m, sock) {
             : Date.now();
           const latency = Math.max(1, Date.now() - msgTimestamp);
 
-          const processTime = (performance.now() - start).toFixed(2);
+          const processTime = (_perf_hooks.performance.now() - start).toFixed(2);
 
           let pingStatus = "🟢 Excellent";
           if (latency > 100 && latency <= 300) pingStatus = "🟡 Good";
@@ -119,7 +119,7 @@ async function handleCommand(m, sock) {
           await m.reply(text);
           await m.react("✅");
 
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _6 => _6.features, 'optionalAccess', _7 => _7.autoTyping])) {
             await sock.sendPresenceUpdate("paused", m.chat);
           }
         } catch (error) {
@@ -135,7 +135,7 @@ async function handleCommand(m, sock) {
       case "allcase":
       case "listallcase": {
         try {
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _8 => _8.features, 'optionalAccess', _9 => _9.autoTyping])) {
             await sock.sendPresenceUpdate("composing", m.chat);
           }
 
@@ -202,7 +202,7 @@ async function handleCommand(m, sock) {
 
           await m.react("✅");
 
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _10 => _10.features, 'optionalAccess', _11 => _11.autoTyping])) {
             await sock.sendPresenceUpdate("paused", m.chat);
           }
         } catch (error) {
@@ -218,14 +218,14 @@ async function handleCommand(m, sock) {
       case "allplugin":
       case "listallplugin": {
         try {
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _12 => _12.features, 'optionalAccess', _13 => _13.autoTyping])) {
             await sock.sendPresenceUpdate("composing", m.chat);
           }
 
           await m.react("🔍");
 
-          const categories = getCategories();
-          const commandsByCategory = getCommandsByCategory();
+          const categories = _ourinpluginsjs.getCategories.call(void 0, );
+          const commandsByCategory = _ourinpluginsjs.getCommandsByCategory.call(void 0, );
 
           let totalPlugins = 0;
           for (const category of categories) {
@@ -255,7 +255,7 @@ async function handleCommand(m, sock) {
             text += `╭┈┈⬡「 ${emoji} *${categoryName}* 」\n`;
 
             commands.sort().forEach((cmd, i) => {
-              const plugin = pluginStore.commands.get(cmd);
+              const plugin = _ourinpluginsjs.pluginStore.commands.get(cmd);
               if (plugin && plugin.config) {
                 const prefix = m.prefix || ".";
                 const aliases = plugin.config.alias
@@ -290,7 +290,7 @@ async function handleCommand(m, sock) {
 
           await m.react("✅");
 
-          if (config.features?.autoTyping) {
+          if (_optionalChain([_configjs2.default, 'access', _14 => _14.features, 'optionalAccess', _15 => _15.autoTyping])) {
             await sock.sendPresenceUpdate("paused", m.chat);
           }
         } catch (error) {
@@ -309,7 +309,7 @@ async function handleCommand(m, sock) {
     console.error("[CaseHandler] Error:", error);
     try {
       await m.reply(`❌ *ᴇʀʀᴏʀ*\n\n> ${error.message}`);
-    } catch {}
+    } catch (e2) {}
     return { handled: true, error: error.message };
   }
 }
@@ -337,10 +337,19 @@ function getCasesByCategory() {
   return getCaseCommands();
 }
 
-export {
-  handleCommand,
-  getCaseCommands,
-  getCaseCount,
-  getCaseCategories,
-  getCasesByCategory,
-};
+
+
+
+
+
+
+exports.handleCommand = handleCommand; exports.getCaseCommands = getCaseCommands; exports.getCaseCount = getCaseCount; exports.getCaseCategories = getCaseCategories; exports.getCasesByCategory = getCasesByCategory;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,13 +1,13 @@
-import _sharp from 'sharp'
-import axios from "axios";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 function getSharp() {
 
-  return _sharp;
+  return _sharp3.default;
 }
-import te from "../../src/lib/ourin-error.js";
-import { addExifToWebp } from "../../src/lib/ourin-exif.js";
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinexifjs = require('../../src/lib/ourin-exif.js');
 
 const pluginConfig = {
   name: "stickerpack",
@@ -29,7 +29,7 @@ class StickerAPI {
   async search(query, page = 1) {
     try {
       if (!query) throw new Error("Query kosong");
-      const res = await axios
+      const res = await _axios2.default
         .post("https://getstickerpack.com/api/v1/stickerdb/search", {
           query,
           page,
@@ -52,7 +52,7 @@ class StickerAPI {
     try {
       const match = slug.match(/stickers\/([a-zA-Z0-9-]+)$/);
       const id = match ? match[1] : slug;
-      const res = await axios
+      const res = await _axios2.default
         .get(`https://getstickerpack.com/api/v1/stickerdb/stickers/${id}`)
         .then((r) => r.data.data);
       const stickers = res.images.map((item) => ({
@@ -71,7 +71,7 @@ const MAX_STICKERS = 20;
 const DOWNLOAD_DELAY = 700;
 
 async function downloadBuffer(url) {
-  const res = await axios.get(url, {
+  const res = await _axios2.default.get(url, {
     responseType: "arraybuffer",
     timeout: 15000,
     headers: { "User-Agent": "Mozilla/5.0" },
@@ -90,7 +90,7 @@ async function toWebpSticker(buffer) {
 }
 
 async function handler(m, { sock }) {
-  const query = m.args?.join(" ")?.trim();
+  const query = _optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2.join, 'call', _3 => _3(" "), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]);
 
   if (!query) {
     return m.reply(
@@ -111,7 +111,7 @@ async function handler(m, { sock }) {
     const api = new StickerAPI();
     const search = await api.search(query);
 
-    if (!search.status || !search.data?.length) {
+    if (!search.status || !_optionalChain([search, 'access', _6 => _6.data, 'optionalAccess', _7 => _7.length])) {
       await m.react("✘");
       return m.reply(
         `── .✦ ──\n\n> Tidak ada sticker pack untuk: *${query}* .☘︎ ݁˖`,
@@ -122,7 +122,7 @@ async function handler(m, { sock }) {
       search.data[Math.floor(Math.random() * search.data.length)];
     const detail = await api.detail(randPick.url);
 
-    if (!detail.status || !detail.stickers?.length) {
+    if (!detail.status || !_optionalChain([detail, 'access', _8 => _8.stickers, 'optionalAccess', _9 => _9.length])) {
       await m.react("✘");
       return m.reply(`── .✦ ──\n\n> Gagal mengambil detail sticker pack .☘︎ ݁˖`);
     }
@@ -140,7 +140,7 @@ async function handler(m, { sock }) {
         const webp = await toWebpSticker(buf);
         stickerBuffers.push(webp);
         await new Promise((r) => setTimeout(r, DOWNLOAD_DELAY));
-      } catch {
+      } catch (e2) {
         continue;
       }
     }
@@ -150,8 +150,8 @@ async function handler(m, { sock }) {
       return m.reply(`── .✦ ──\n\n> Gagal mendownload sticker .☘︎ ݁˖`);
     }
 
-    const packname = randPick.name || config.sticker?.packname || "Ourin-AI";
-    const author = config.bot?.developer || config.sticker?.author || "Bot";
+    const packname = randPick.name || _optionalChain([_configjs2.default, 'access', _10 => _10.sticker, 'optionalAccess', _11 => _11.packname]) || "Ourin-AI";
+    const author = _optionalChain([_configjs2.default, 'access', _12 => _12.bot, 'optionalAccess', _13 => _13.developer]) || _optionalChain([_configjs2.default, 'access', _14 => _14.sticker, 'optionalAccess', _15 => _15.author]) || "Bot";
 
     try {
       await sock.sendStickerPack(m.chat, stickerBuffers, m, {
@@ -174,12 +174,12 @@ async function handler(m, { sock }) {
         try {
           let exifBuf = buf;
           try {
-            exifBuf = await addExifToWebp(buf, {
+            exifBuf = await _ourinexifjs.addExifToWebp.call(void 0, buf, {
               packname,
               author,
               emojis: ["❤"],
             });
-          } catch {}
+          } catch (e3) {}
           await sock.sendMessage(
             m.chat,
             {
@@ -190,7 +190,7 @@ async function handler(m, { sock }) {
           );
           sent++;
           await new Promise((r) => setTimeout(r, 500));
-        } catch {
+        } catch (e4) {
           continue;
         }
       }
@@ -208,8 +208,13 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[StickerPack] Error:", error.message);
     await m.react("✘");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

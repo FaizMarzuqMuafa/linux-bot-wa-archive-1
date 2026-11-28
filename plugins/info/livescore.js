@@ -1,4 +1,4 @@
-import axios from 'axios';
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
     name: 'livescore',
@@ -25,11 +25,11 @@ const _headerGacor = {
 async function ambilLivescore(edisi = 'id') {
   try {
     const url = edisi === 'id' ? 'https://www.goal.com/id/livescore' : `https://www.goal.com/${edisi}/live-scores`;
-    const res = await axios.get(url, { headers: _headerGacor, timeout: 15000 });
+    const res = await _axios2.default.get(url, { headers: _headerGacor, timeout: 15000 });
     const cocok = res.data.match(/__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s);
     if (!cocok) throw new Error('Gagal menemukan data skor');
     const json = JSON.parse(cocok[1]);
-    const liveScores = json?.props?.pageProps?.content?.liveScores;
+    const liveScores = _optionalChain([json, 'optionalAccess', _ => _.props, 'optionalAccess', _2 => _2.pageProps, 'optionalAccess', _3 => _3.content, 'optionalAccess', _4 => _4.liveScores]);
     if (!liveScores) throw new Error('Data liveScores kosong');
     return liveScores;
   } catch (error) {
@@ -51,17 +51,17 @@ function _statusIndo(status) {
 
 function _rapikanPertandingan(dataMentah) {
   return dataMentah.map(grup => ({
-    kompetisi: grup.competition?.name || '-',
+    kompetisi: _optionalChain([grup, 'access', _5 => _5.competition, 'optionalAccess', _6 => _6.name]) || '-',
     pertandingan: (grup.matches || []).map(m => ({
       status: _statusIndo(m.status),
       waktu: m.startDate,
-      tuanRumah: m.teamA?.name,
-      tandang: m.teamB?.name,
-      skorTuanRumah: (typeof m.score?.teamA === 'object' && m.score?.teamA !== null) ? (m.score.teamA.current ?? m.score.teamA.normalTime ?? m.score.teamA.score ?? '-') : (m.score?.teamA ?? '-'),
-      skorTandang: (typeof m.score?.teamB === 'object' && m.score?.teamB !== null) ? (m.score.teamB.current ?? m.score.teamB.normalTime ?? m.score.teamB.score ?? '-') : (m.score?.teamB ?? '-'),
-      kartuMerahTuanRumah: m.redCards?.teamA ?? 0,
-      kartuMerahTandang: m.redCards?.teamB ?? 0,
-      periode: (typeof m.period === 'object' && m.period !== null) ? (m.period.name ?? m.period.short ?? m.period.long ?? '-') : (m.period || '')
+      tuanRumah: _optionalChain([m, 'access', _7 => _7.teamA, 'optionalAccess', _8 => _8.name]),
+      tandang: _optionalChain([m, 'access', _9 => _9.teamB, 'optionalAccess', _10 => _10.name]),
+      skorTuanRumah: (typeof _optionalChain([m, 'access', _11 => _11.score, 'optionalAccess', _12 => _12.teamA]) === 'object' && _optionalChain([m, 'access', _13 => _13.score, 'optionalAccess', _14 => _14.teamA]) !== null) ? (_nullishCoalesce(_nullishCoalesce(_nullishCoalesce(m.score.teamA.current, () => ( m.score.teamA.normalTime)), () => ( m.score.teamA.score)), () => ( '-'))) : (_nullishCoalesce(_optionalChain([m, 'access', _15 => _15.score, 'optionalAccess', _16 => _16.teamA]), () => ( '-'))),
+      skorTandang: (typeof _optionalChain([m, 'access', _17 => _17.score, 'optionalAccess', _18 => _18.teamB]) === 'object' && _optionalChain([m, 'access', _19 => _19.score, 'optionalAccess', _20 => _20.teamB]) !== null) ? (_nullishCoalesce(_nullishCoalesce(_nullishCoalesce(m.score.teamB.current, () => ( m.score.teamB.normalTime)), () => ( m.score.teamB.score)), () => ( '-'))) : (_nullishCoalesce(_optionalChain([m, 'access', _21 => _21.score, 'optionalAccess', _22 => _22.teamB]), () => ( '-'))),
+      kartuMerahTuanRumah: _nullishCoalesce(_optionalChain([m, 'access', _23 => _23.redCards, 'optionalAccess', _24 => _24.teamA]), () => ( 0)),
+      kartuMerahTandang: _nullishCoalesce(_optionalChain([m, 'access', _25 => _25.redCards, 'optionalAccess', _26 => _26.teamB]), () => ( 0)),
+      periode: (typeof m.period === 'object' && m.period !== null) ? (_nullishCoalesce(_nullishCoalesce(_nullishCoalesce(m.period.name, () => ( m.period.short)), () => ( m.period.long)), () => ( '-'))) : (m.period || '')
     }))
   }));
 }
@@ -113,4 +113,9 @@ async function handler(m, { text }) {
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

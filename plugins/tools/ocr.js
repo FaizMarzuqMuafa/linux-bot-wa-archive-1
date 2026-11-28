@@ -1,6 +1,6 @@
-import * as _tesseract from "tesseract.js";
-import te from "../../src/lib/ourin-error.js";
-import { sendToolsPreview } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _tesseractjs = require('tesseract.js'); var _tesseract = _interopRequireWildcard(_tesseractjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 function getTesseract() {
   return _tesseract;
@@ -64,7 +64,7 @@ async function handler(m, { sock }) {
         .join("\n")}\n` +
       `╰┈┈┈┈┈┈┈┈⬡\n\n` +
       `> Total: ${extractedText.length} karakter`;
-    await sendToolsPreview(
+    await _ourincontextjs.sendToolsPreview.call(void 0, 
       sock,
       m.chat,
       responseText,
@@ -74,7 +74,12 @@ async function handler(m, { sock }) {
     );
   } catch (e) {
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

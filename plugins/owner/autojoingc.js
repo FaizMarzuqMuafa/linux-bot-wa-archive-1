@@ -1,6 +1,6 @@
-import config from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "autojoingc",
   alias: ["autojoin", "autojoingroup"],
@@ -18,8 +18,8 @@ const pluginConfig = {
 };
 const GROUP_LINK_REGEX = /chat\.whatsapp\.com\/([a-zA-Z0-9]{18,24})/gi;
 async function handler(m) {
-  const db = getDatabase();
-  const arg = (m.args?.[0] || "").toLowerCase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const arg = (_optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0]]) || "").toLowerCase();
   if (!arg || !["on", "off"].includes(arg)) {
     const current = db.setting("autoJoinGc") || false;
     return m.reply(
@@ -34,8 +34,8 @@ async function handler(m) {
   );
 }
 async function autoJoinDetector(m, sock) {
-  const db = getDatabase();
-  if (!db?.ready) return false;
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  if (!_optionalChain([db, 'optionalAccess', _3 => _3.ready])) return false;
   if (!db.setting("autoJoinGc")) return false;
   if (!m.body) return false;
   const matches = [...m.body.matchAll(GROUP_LINK_REGEX)];
@@ -55,10 +55,15 @@ async function autoJoinDetector(m, sock) {
       } else if (msg.includes("expired") || msg.includes("revoked")) {
         await m.reply(`❌ Link grup sudah expired/revoked`);
       } else {
-        await m.reply(te(m.prefix, m.command, m.pushName));
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
       }
     }
   }
   return joined > 0;
 }
-export { pluginConfig as config, handler, autoJoinDetector };
+exports.config = pluginConfig; exports.handler = handler; exports.autoJoinDetector = autoJoinDetector;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

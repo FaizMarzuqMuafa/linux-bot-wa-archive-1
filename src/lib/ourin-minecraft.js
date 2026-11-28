@@ -1,19 +1,19 @@
-import {
-  biomes,
-  pickaxes,
-  pickEnchants,
-  mobData,
-  RARITY_EMOJI,
-  UPGRADES,
-  GACHA_POOL,
-  GACHA_PITY_LIMIT,
-  TOKEN_SHOP,
-  DAILY_REWARDS,
-  GACHA_COST_COINS,
-  SMELT_RECIPES,
-  CRAFT_RECIPES,
-  JACKPOT_POOLS,
-} from "./ourin-minecraft-data.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _ourinminecraftdatajs = require('./ourin-minecraft-data.js');
 
 function formatMoney(n) {
   if (n == null || isNaN(n)) return "0";
@@ -45,7 +45,7 @@ class MinecraftUser {
     this.exp = data.exp || 0;
     this.expToNextLevel = data.expToNextLevel || 120;
     this.usedPickaxe = data.usedPickaxe || "woodpick";
-    this.pickaxes = data.pickaxes || { woodpick: { ...pickaxes.woodpick } };
+    this.pickaxes = data.pickaxes || { woodpick: { ..._ourinminecraftdatajs.pickaxes.woodpick } };
     this.currentBiome = data.currentBiome || "plains";
     this.inventory = data.inventory || [];
     this.oreFound = data.oreFound || [];
@@ -86,9 +86,9 @@ function getOrCreateMCUser(db, sender) {
     db.markDirty("users");
   }
   if (!user.minecraft.pickaxes)
-    user.minecraft.pickaxes = { woodpick: { ...pickaxes.woodpick } };
+    user.minecraft.pickaxes = { woodpick: { ..._ourinminecraftdatajs.pickaxes.woodpick } };
   if (!user.minecraft.pickaxes.woodpick)
-    user.minecraft.pickaxes.woodpick = { ...pickaxes.woodpick };
+    user.minecraft.pickaxes.woodpick = { ..._ourinminecraftdatajs.pickaxes.woodpick };
   if (!user.minecraft.travelFound) user.minecraft.travelFound = ["plains"];
   if (!user.minecraft.achievements) user.minecraft.achievements = [];
   return user;
@@ -134,12 +134,12 @@ MinecraftUser.prototype.toObject = function () {
 };
 
 function getRandomOre(pickaxe, biomeKey = "plains") {
-  const biomeData = biomes[biomeKey];
+  const biomeData = _ourinminecraftdatajs.biomes[biomeKey];
   if (!biomeData) return null;
   const oreList = biomeData.listOre;
-  const enchant = pickaxe?.enchant ? pickEnchants[pickaxe.enchant] : null;
-  let luckBonus = pickaxe?.luck || 0;
-  if (enchant?.effect?.luck) luckBonus *= enchant.effect.luck;
+  const enchant = _optionalChain([pickaxe, 'optionalAccess', _2 => _2.enchant]) ? _ourinminecraftdatajs.pickEnchants[pickaxe.enchant] : null;
+  let luckBonus = _optionalChain([pickaxe, 'optionalAccess', _3 => _3.luck]) || 0;
+  if (_optionalChain([enchant, 'optionalAccess', _4 => _4.effect, 'optionalAccess', _5 => _5.luck])) luckBonus *= enchant.effect.luck;
 
   const rarityChance = {
     common: 1000,
@@ -175,15 +175,15 @@ function getRandomOre(pickaxe, biomeKey = "plains") {
   let stack =
     chosen.minStack +
     Math.floor(Math.random() * (chosen.maxStack - chosen.minStack + 1));
-  if (enchant?.effect?.fortune)
+  if (_optionalChain([enchant, 'optionalAccess', _6 => _6.effect, 'optionalAccess', _7 => _7.fortune]))
     stack = Math.ceil(stack * enchant.effect.fortune);
-  if (pickaxe?.fortuneBonus)
+  if (_optionalChain([pickaxe, 'optionalAccess', _8 => _8.fortuneBonus]))
     stack = Math.ceil(stack * (1 + pickaxe.fortuneBonus));
 
   let totalPrice = Math.round(chosen.avgValue * stack);
-  if (pickaxe?.sellMultiplier)
+  if (_optionalChain([pickaxe, 'optionalAccess', _9 => _9.sellMultiplier]))
     totalPrice = Math.round(totalPrice * (1 + pickaxe.sellMultiplier));
-  if (enchant?.effect?.sellMultiplier)
+  if (_optionalChain([enchant, 'optionalAccess', _10 => _10.effect, 'optionalAccess', _11 => _11.sellMultiplier]))
     totalPrice = Math.round(totalPrice * enchant.effect.sellMultiplier);
 
   return {
@@ -233,10 +233,10 @@ function addPlayerExp(mcUser, amount) {
 }
 
 function getUpgradedStats(mcUser, pick) {
-  const luckBonus = UPGRADES.luck.effect(mcUser.luckUpgrade || 0);
-  const speedBonus = UPGRADES.speed.effect(mcUser.speedUpgrade || 0);
-  const fortuneBonus = UPGRADES.fortune.effect(mcUser.fortuneUpgrade || 0);
-  const combatBonus = UPGRADES.combat.effect(mcUser.combatUpgrade || 0);
+  const luckBonus = _ourinminecraftdatajs.UPGRADES.luck.effect(mcUser.luckUpgrade || 0);
+  const speedBonus = _ourinminecraftdatajs.UPGRADES.speed.effect(mcUser.speedUpgrade || 0);
+  const fortuneBonus = _ourinminecraftdatajs.UPGRADES.fortune.effect(mcUser.fortuneUpgrade || 0);
+  const combatBonus = _ourinminecraftdatajs.UPGRADES.combat.effect(mcUser.combatUpgrade || 0);
   const prestigeBonus = (mcUser.prestige || 0) * 0.05;
   return {
     luck: (pick.luck || 0) + luckBonus + prestigeBonus,
@@ -258,10 +258,10 @@ function getStreakBonus(streak) {
 }
 
 function doGachaPull(mcUser) {
-  const isPity = (mcUser.gachaPity || 0) >= GACHA_PITY_LIMIT;
+  const isPity = (mcUser.gachaPity || 0) >= _ourinminecraftdatajs.GACHA_PITY_LIMIT;
   const pool = isPity
-    ? GACHA_POOL.filter((x) => x.rarity === "ssr")
-    : GACHA_POOL;
+    ? _ourinminecraftdatajs.GACHA_POOL.filter((x) => x.rarity === "ssr")
+    : _ourinminecraftdatajs.GACHA_POOL;
   const totalW = pool.reduce((a, b) => a + b.weight, 0);
   let roll = Math.random() * totalW,
     acc = 0;
@@ -279,7 +279,7 @@ function doGachaPull(mcUser) {
 }
 
 function doCombat(mcUser, mobKey) {
-  const mobDef = mobData[mobKey];
+  const mobDef = _ourinminecraftdatajs.mobData[mobKey];
   if (!mobDef) return null;
   if ((mcUser.level || 1) < mobDef.minLevel)
     return { error: `⬆️ Level kurang! Butuh Lv.${mobDef.minLevel}` };
@@ -354,7 +354,7 @@ function doSmelt(mcUser) {
   const remaining = [];
   let totalValue = 0;
   for (const item of mcUser.inventory) {
-    const recipe = SMELT_RECIPES[item.name];
+    const recipe = _ourinminecraftdatajs.SMELT_RECIPES[item.name];
     if (recipe) {
       const newVal = Math.round(item.price * recipe.valueMult);
       smelted.push({ from: item.name, to: recipe.result, value: newVal });
@@ -368,7 +368,7 @@ function doSmelt(mcUser) {
 }
 
 function doCraft(mcUser, recipeKey) {
-  const recipe = CRAFT_RECIPES[recipeKey];
+  const recipe = _ourinminecraftdatajs.CRAFT_RECIPES[recipeKey];
   if (!recipe) return { error: "🛠️ Resep tidak ada!" };
   if ((mcUser.level || 1) < recipe.requiredLevel)
     return { error: `⬆️ Level kurang! Butuh Lv.${recipe.requiredLevel}` };
@@ -402,7 +402,7 @@ function doCraft(mcUser, recipeKey) {
 }
 
 function doJackpotPull(mcUser, poolId) {
-  const pool = JACKPOT_POOLS.find((p) => p.id === poolId);
+  const pool = _ourinminecraftdatajs.JACKPOT_POOLS.find((p) => p.id === poolId);
   if (!pool) return null;
   const totalW = pool.rewards.reduce((a, b) => a + b.weight, 0);
   let roll = Math.random() * totalW,
@@ -553,7 +553,7 @@ function getAvailableMobs(mcUser) {
   const level = mcUser.level || 1;
   const biome = mcUser.currentBiome || "plains";
   const available = [];
-  for (const [key, mob] of Object.entries(mobData)) {
+  for (const [key, mob] of Object.entries(_ourinminecraftdatajs.mobData)) {
     if (level >= mob.minLevel) available.push({ key, ...mob });
   }
   return available;
@@ -569,23 +569,32 @@ function healPlayer(mcUser) {
   return { success: true, cost, hp: mcUser.hp };
 }
 
-export {
-  formatMoney,
-  parseAmount,
-  MinecraftUser,
-  getOrCreateMCUser,
-  getRandomOre,
-  addPickExp,
-  addPlayerExp,
-  getUpgradedStats,
-  getStreakBonus,
-  doGachaPull,
-  doCombat,
-  doSmelt,
-  doCraft,
-  doJackpotPull,
-  applyJackpotReward,
-  getAvailableMobs,
-  healPlayer,
-  JACKPOT_POOLS,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.formatMoney = formatMoney; exports.parseAmount = parseAmount; exports.MinecraftUser = MinecraftUser; exports.getOrCreateMCUser = getOrCreateMCUser; exports.getRandomOre = getRandomOre; exports.addPickExp = addPickExp; exports.addPlayerExp = addPlayerExp; exports.getUpgradedStats = getUpgradedStats; exports.getStreakBonus = getStreakBonus; exports.doGachaPull = doGachaPull; exports.doCombat = doCombat; exports.doSmelt = doSmelt; exports.doCraft = doCraft; exports.doJackpotPull = doJackpotPull; exports.applyJackpotReward = applyJackpotReward; exports.getAvailableMobs = getAvailableMobs; exports.healPlayer = healPlayer; exports.JACKPOT_POOLS = _ourinminecraftdatajs.JACKPOT_POOLS;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

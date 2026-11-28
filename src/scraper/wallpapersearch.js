@@ -1,10 +1,10 @@
-import * as cheerio from 'cheerio'
-import axios from 'axios'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 async function wallpaperScraper(query) {
   try {
     const url = `https://www.wallpaperflare.com/search?wallpaper=${encodeURIComponent(query)}`
 
-    const { data } = await axios.get(url, {
+    const { data } = await _axios2.default.get(url, {
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -55,4 +55,12 @@ async function wallpaperScraper(query) {
   }
 }
 
-export default wallpaperScraper
+exports. default = wallpaperScraper
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

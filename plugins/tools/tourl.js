@@ -1,11 +1,11 @@
-import FormData from "form-data";
-import fetch from "node-fetch";
-import mime from "mime-types";
-import { fileTypeFromBuffer } from "file-type";
-import { downloadMediaMessage, getContentType, generateWAMessageFromContent, proto, generateWAMessage } from "ourin";
-import te from "../../src/lib/ourin-error.js";
-import uploadImage from "../../src/scraper/imgdrop.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _nodefetch = require('node-fetch'); var _nodefetch2 = _interopRequireDefault(_nodefetch);
+var _mimetypes = require('mime-types'); var _mimetypes2 = _interopRequireDefault(_mimetypes);
+var _filetype = require('file-type');
+var _ourin = require('ourin');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _imgdropjs = require('../../src/scraper/imgdrop.js'); var _imgdropjs2 = _interopRequireDefault(_imgdropjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "tourl",
@@ -28,22 +28,22 @@ const termaiDomain = "https://c.termai.cc";
 
 async function detectExt(buffer, fallback = "bin") {
   try {
-    const type = await fileTypeFromBuffer(buffer);
-    return type?.ext || fallback;
-  } catch {
+    const type = await _filetype.fileTypeFromBuffer.call(void 0, buffer);
+    return _optionalChain([type, 'optionalAccess', _ => _.ext]) || fallback;
+  } catch (e2) {
     return fallback;
   }
 }
 
 async function uploadToCatbox(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("reqtype", "fileupload");
   form.append("fileToUpload", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://catbox.moe/user/api.php", {
+  const res = await _nodefetch2.default.call(void 0, "https://catbox.moe/user/api.php", {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -57,15 +57,15 @@ async function uploadToCatbox(buffer, filename) {
 }
 
 async function uploadToLitterbox(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("reqtype", "fileupload");
   form.append("time", "72h");
   form.append("fileToUpload", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch(
+  const res = await _nodefetch2.default.call(void 0, 
     "https://litterbox.catbox.moe/resources/internals/api.php",
     {
       method: "POST",
@@ -82,13 +82,13 @@ async function uploadToLitterbox(buffer, filename) {
 }
 
 async function uploadTo0x0_alt(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://0x0.st", {
+  const res = await _nodefetch2.default.call(void 0, "https://0x0.st", {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -97,25 +97,25 @@ async function uploadTo0x0_alt(buffer, filename) {
 
   if (!res.ok) throw new Error("Uguu gagal");
   const data = await res.json();
-  if (!data?.data?.url) throw new Error("Invalid response");
+  if (!_optionalChain([data, 'optionalAccess', _2 => _2.data, 'optionalAccess', _3 => _3.url])) throw new Error("Invalid response");
 
   return { host: "Uguu", url: data.files[0].url, expires: "60 menit" };
 }
 
 async function uploadToImgDrop(buffer, filename) {
-  const data = await uploadImage(buffer, filename);
+  const data = await _imgdropjs2.default.call(void 0, buffer, filename);
   if (!data.status || !data.url) throw new Error("ImgDrop gagal");
   return { host: "ImgDrop", url: data.url, expires: "Unknown" };
 }
 
 async function uploadToQuax(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://qu.ax/upload.php", {
+  const res = await _nodefetch2.default.call(void 0, "https://qu.ax/upload.php", {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -125,7 +125,7 @@ async function uploadToQuax(buffer, filename) {
   if (!res.ok) throw new Error("Qu.ax gagal");
   const data = await res.json();
 
-  if (!data?.success || !Array.isArray(data.files) || !data.files[0]?.url) {
+  if (!_optionalChain([data, 'optionalAccess', _4 => _4.success]) || !Array.isArray(data.files) || !_optionalChain([data, 'access', _5 => _5.files, 'access', _6 => _6[0], 'optionalAccess', _7 => _7.url])) {
     throw new Error("Invalid response");
   }
 
@@ -134,10 +134,10 @@ async function uploadToQuax(buffer, filename) {
 
 async function uploadToTermai(buffer) {
   const ext = await detectExt(buffer, "bin");
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, { filename: `file.${ext}` });
 
-  const res = await fetch(`${termaiDomain}/api/upload?key=${termaiKey}`, {
+  const res = await _nodefetch2.default.call(void 0, `${termaiDomain}/api/upload?key=${termaiKey}`, {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -147,7 +147,7 @@ async function uploadToTermai(buffer) {
   if (!res.ok) throw new Error("Termai gagal");
   const data = await res.json();
 
-  if (!data?.status || !data?.path) {
+  if (!_optionalChain([data, 'optionalAccess', _8 => _8.status]) || !_optionalChain([data, 'optionalAccess', _9 => _9.path])) {
     throw new Error("Invalid response");
   }
 
@@ -155,13 +155,13 @@ async function uploadToTermai(buffer) {
 }
 
 async function uploadToPone(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("files[]", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://pone.rs/upload.php", {
+  const res = await _nodefetch2.default.call(void 0, "https://pone.rs/upload.php", {
     method: "POST",
     body: form,
     headers: {
@@ -176,19 +176,19 @@ async function uploadToPone(buffer, filename) {
 
   if (!res.ok) throw new Error("Pone gagal");
   const data = await res.json();
-  const url = data?.files?.[0]?.url?.replaceAll("\\/", "/") || null;
-  if (!data?.success || !url) throw new Error("Invalid response");
+  const url = _optionalChain([data, 'optionalAccess', _10 => _10.files, 'optionalAccess', _11 => _11[0], 'optionalAccess', _12 => _12.url, 'optionalAccess', _13 => _13.replaceAll, 'call', _14 => _14("\\/", "/")]) || null;
+  if (!_optionalChain([data, 'optionalAccess', _15 => _15.success]) || !url) throw new Error("Invalid response");
   return { host: "Pone", url, expires: "Permanent" };
 }
 
 async function uploadToKappa(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://kappa.lol/api/upload", {
+  const res = await _nodefetch2.default.call(void 0, "https://kappa.lol/api/upload", {
     method: "POST",
     body: form,
     headers: {
@@ -204,7 +204,7 @@ async function uploadToKappa(buffer, filename) {
   if (!res.ok) throw new Error("Kappa gagal");
   const raw = await res.text();
   const data = JSON.parse(raw);
-  const url = data?.link || null;
+  const url = _optionalChain([data, 'optionalAccess', _16 => _16.link]) || null;
   if (!url) throw new Error("Invalid response");
   return { host: "Kappa", url, expires: "Permanent" };
 }
@@ -215,7 +215,7 @@ async function uploadToUploadEe(buffer, filename) {
   const isImage = imageExts.includes(ext.toLowerCase());
   const category = isImage ? "cat_picture" : "cat_file";
 
-  const initRes = await fetch("https://www.upload.ee/?", {
+  const initRes = await _nodefetch2.default.call(void 0, "https://www.upload.ee/?", {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
     },
@@ -223,7 +223,7 @@ async function uploadToUploadEe(buffer, filename) {
   });
 
   const rnd = Date.now();
-  const idRes = await fetch(`https://www.upload.ee/ubr_link_upload.php?rnd_id=${rnd}`, {
+  const idRes = await _nodefetch2.default.call(void 0, `https://www.upload.ee/ubr_link_upload.php?rnd_id=${rnd}`, {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
       "Referer": "https://www.upload.ee/?",
@@ -236,10 +236,10 @@ async function uploadToUploadEe(buffer, filename) {
   if (!idMatch) throw new Error("Upload ID tidak ditemukan");
   const uploadId = idMatch[1];
 
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("upfile_0", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
   form.append("link", "");
   form.append("email", "");
@@ -248,7 +248,7 @@ async function uploadToUploadEe(buffer, filename) {
   form.append("small_resize", "120x90");
 
   const uploadUrl = `https://www.upload.ee/cgi-bin/ubr_upload.pl?X-Progress-ID=${uploadId}&upload_id=${uploadId}`;
-  await fetch(uploadUrl, {
+  await _nodefetch2.default.call(void 0, uploadUrl, {
     method: "POST",
     body: form,
     headers: {
@@ -260,7 +260,7 @@ async function uploadToUploadEe(buffer, filename) {
     timeout: 120000,
   });
 
-  const finishedRes = await fetch(`https://www.upload.ee/?page=finished&upload_id=${uploadId}`, {
+  const finishedRes = await _nodefetch2.default.call(void 0, `https://www.upload.ee/?page=finished&upload_id=${uploadId}`, {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
       "Referer": uploadUrl,
@@ -271,7 +271,7 @@ async function uploadToUploadEe(buffer, filename) {
   const html = await finishedRes.text();
   const srcMatch = html.match(/id=["']file_src["'][^>]*value=["']([^"']+)["']/i);
   const viewMatch = html.match(/View file:\s*<br\s*\/?>\s*<a href=["']?([^"'>\s]+)["']?/i);
-  const rawUrl = srcMatch?.[1] || viewMatch?.[1] || null;
+  const rawUrl = _optionalChain([srcMatch, 'optionalAccess', _17 => _17[1]]) || _optionalChain([viewMatch, 'optionalAccess', _18 => _18[1]]) || null;
   if (!rawUrl) throw new Error("Upload.ee gagal");
 
   let resultUrl = rawUrl.replaceAll("&amp;", "&").replaceAll("&quot;", '"');
@@ -283,22 +283,22 @@ async function uploadToUploadEe(buffer, filename) {
 async function uploadToLeopard(buffer, filename) {
   const uploadPage = "https://leopard.hosting.pecon.us/upload.php";
 
-  await fetch(uploadPage, {
+  await _nodefetch2.default.call(void 0, uploadPage, {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
     },
     timeout: 30000,
   });
 
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("uploadContent", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
   form.append("password", "");
   form.append("showname", "yes");
 
-  const res = await fetch(uploadPage, {
+  const res = await _nodefetch2.default.call(void 0, uploadPage, {
     method: "POST",
     body: form,
     headers: {
@@ -312,19 +312,19 @@ async function uploadToLeopard(buffer, filename) {
 
   const html = await res.text();
   const match = html.match(/Download link:\s*<a href=([^>\s]+)>/i);
-  const url = match?.[1] || null;
+  const url = _optionalChain([match, 'optionalAccess', _19 => _19[1]]) || null;
   if (!url) throw new Error("Leopard gagal");
   return { host: "Leopard", url, expires: "Permanent" };
 }
 
 async function uploadToUguu(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("files[]", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://uguu.se/upload.php", {
+  const res = await _nodefetch2.default.call(void 0, "https://uguu.se/upload.php", {
     method: "POST",
     body: form,
     headers: {
@@ -339,26 +339,26 @@ async function uploadToUguu(buffer, filename) {
 
   if (!res.ok) throw new Error("Uguu gagal");
   const data = await res.json();
-  const url = data?.files?.[0]?.url || null;
-  if (!data?.success || !url) throw new Error("Invalid response");
+  const url = _optionalChain([data, 'optionalAccess', _20 => _20.files, 'optionalAccess', _21 => _21[0], 'optionalAccess', _22 => _22.url]) || null;
+  if (!_optionalChain([data, 'optionalAccess', _23 => _23.success]) || !url) throw new Error("Invalid response");
   return { host: "Uguu", url, expires: "48 jam" };
 }
 
 async function uploadTo8upload(buffer, filename) {
-  const initRes = await fetch("https://8upload.com/", {
+  const initRes = await _nodefetch2.default.call(void 0, "https://8upload.com/", {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
     },
     timeout: 30000,
   });
 
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("images[]", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
 
-  const res = await fetch("https://8upload.com/upload/mt/", {
+  const res = await _nodefetch2.default.call(void 0, "https://8upload.com/upload/mt/", {
     method: "POST",
     body: form,
     headers: {
@@ -378,7 +378,7 @@ async function uploadTo8upload(buffer, filename) {
     : (html.match(/\/uploads\/[a-zA-Z0-9]+/) || [])[0] || null;
 
   if (uploadPath) {
-    const previewRes = await fetch(`https://8upload.com${uploadPath}`, {
+    const previewRes = await _nodefetch2.default.call(void 0, `https://8upload.com${uploadPath}`, {
       headers: {
         "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
         "Referer": "https://8upload.com/",
@@ -389,13 +389,13 @@ async function uploadTo8upload(buffer, filename) {
   }
 
   const urlMatch = (html || "").match(/https:\/\/i\.8upload\.com\/image\/[^'"<>\s]+/);
-  const url = urlMatch?.[0] || null;
+  const url = _optionalChain([urlMatch, 'optionalAccess', _24 => _24[0]]) || null;
   if (!url) throw new Error("8upload gagal");
   return { host: "8upload", url, expires: "Permanent" };
 }
 
 async function uploadToTop4top(buffer, filename) {
-  const initRes = await fetch("https://top4top.io/", {
+  const initRes = await _nodefetch2.default.call(void 0, "https://top4top.io/", {
     headers: {
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36",
     },
@@ -404,19 +404,19 @@ async function uploadToTop4top(buffer, filename) {
 
   const initHtml = await initRes.text();
   const sidMatch = initHtml.match(/name=["']sid["'][^>]*value=["']([^"']+)["']/i);
-  const sid = sidMatch?.[1] || "";
+  const sid = _optionalChain([sidMatch, 'optionalAccess', _25 => _25[1]]) || "";
 
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   if (sid) form.append("sid", sid);
   form.append("file_0_", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
   for (let i = 1; i <= 9; i++) form.append(`file_${i}_`, "");
   form.append("submitr", "[ رفع الملفات ]");
   for (let i = 0; i <= 9; i++) form.append(`file_${i}_`, "");
 
-  const res = await fetch("https://top4top.io/index.php", {
+  const res = await _nodefetch2.default.call(void 0, "https://top4top.io/index.php", {
     method: "POST",
     body: form,
     headers: {
@@ -432,20 +432,20 @@ async function uploadToTop4top(buffer, filename) {
   const html = await res.text();
   const urlMatch = html.match(/https:\/\/[^'"<>\s]*\/p_[^'"<>\s]*/);
   const inputMatch = html.match(/value=["'](https:\/\/[^'"]*\/p_[^'"]*)['"]/i);
-  const url = inputMatch?.[1] || urlMatch?.[0] || null;
+  const url = _optionalChain([inputMatch, 'optionalAccess', _26 => _26[1]]) || _optionalChain([urlMatch, 'optionalAccess', _27 => _27[0]]) || null;
   if (!url) throw new Error("Top4top gagal");
   return { host: "Top4top", url, expires: "Permanent" };
 }
 
 async function uploadToTmpFiles(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
   form.append("expire", "21600");
 
-  const res = await fetch("https://tmpfiles.org/api/v1/upload", {
+  const res = await _nodefetch2.default.call(void 0, "https://tmpfiles.org/api/v1/upload", {
     method: "POST",
     body: form,
     headers: {
@@ -458,18 +458,18 @@ async function uploadToTmpFiles(buffer, filename) {
 
   if (!res.ok) throw new Error("TmpFiles gagal");
   const data = await res.json();
-  const url = data?.data?.url || null;
-  if (data?.status !== "success" || !url) throw new Error("Invalid response");
+  const url = _optionalChain([data, 'optionalAccess', _28 => _28.data, 'optionalAccess', _29 => _29.url]) || null;
+  if (_optionalChain([data, 'optionalAccess', _30 => _30.status]) !== "success" || !url) throw new Error("Invalid response");
   return { host: "TmpFiles", url, expires: "6 jam" };
 }
 
 async function uploadToNekohime(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
-  const res = await fetch("https://cdn.nekohime.site/upload", {
+  const res = await _nodefetch2.default.call(void 0, "https://cdn.nekohime.site/upload", {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -477,18 +477,18 @@ async function uploadToNekohime(buffer, filename) {
   });
   if (!res.ok) throw new Error("Nekohime gagal");
   const data = await res.json();
-  const url = data?.files?.[0]?.url || data?.files?.url || (Array.isArray(data?.files) ? data?.files[0] : data?.files);
+  const url = _optionalChain([data, 'optionalAccess', _31 => _31.files, 'optionalAccess', _32 => _32[0], 'optionalAccess', _33 => _33.url]) || _optionalChain([data, 'optionalAccess', _34 => _34.files, 'optionalAccess', _35 => _35.url]) || (Array.isArray(_optionalChain([data, 'optionalAccess', _36 => _36.files])) ? _optionalChain([data, 'optionalAccess', _37 => _37.files, 'access', _38 => _38[0]]) : _optionalChain([data, 'optionalAccess', _39 => _39.files]));
   if (!url) throw new Error("Nekohime gagal");
   return { host: "Nekohime", url, expires: "Permanent" };
 }
 
 async function uploadToFaddlaninco(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
-    contentType: mime.lookup(filename) || "application/octet-stream",
+    contentType: _mimetypes2.default.lookup(filename) || "application/octet-stream",
   });
-  const res = await fetch("https://cdn.faddlaninco.dev/api/upload", {
+  const res = await _nodefetch2.default.call(void 0, "https://cdn.faddlaninco.dev/api/upload", {
     method: "POST",
     body: form,
     headers: form.getHeaders(),
@@ -508,7 +508,7 @@ async function uploadToUnggah(buffer, filename) {
   }
   const boundary = `WebKitFormBoundary${randomPart}`;
 
-  const contentType = mime.lookup(filename) || "application/octet-stream";
+  const contentType = _mimetypes2.default.lookup(filename) || "application/octet-stream";
   const head = Buffer.from(
     `------${boundary}\r\n` +
     `Content-Disposition: form-data; name="file"; filename="${filename}"\r\n` +
@@ -518,7 +518,7 @@ async function uploadToUnggah(buffer, filename) {
 
   const body = Buffer.concat([head, buffer, tail]);
 
-  const res = await fetch("https://unggah.web.id/api/unggah", {
+  const res = await _nodefetch2.default.call(void 0, "https://unggah.web.id/api/unggah", {
     method: "POST",
     headers: {
       "content-type": `multipart/form-data; boundary=----${boundary}`,
@@ -533,7 +533,7 @@ async function uploadToUnggah(buffer, filename) {
 
   if (!res.ok) throw new Error("Unggah gagal");
   const data = await res.json();
-  if (!data?.url) throw new Error("Invalid response");
+  if (!_optionalChain([data, 'optionalAccess', _40 => _40.url])) throw new Error("Invalid response");
   
   return { host: "Unggah", url: data.url, expires: "Permanent" };
 }
@@ -582,26 +582,26 @@ async function handler(m, { sock }) {
   let mimetype = null;
   let filename = "file";
 
-  if (m.quoted?.message) {
-    const type = getContentType(m.quoted.message);
+  if (_optionalChain([m, 'access', _41 => _41.quoted, 'optionalAccess', _42 => _42.message])) {
+    const type = _ourin.getContentType.call(void 0, m.quoted.message);
     if (!type || type === "conversation" || type === "extendedTextMessage") {
       return m.reply("⚠️ Kak, tolong reply ke file (gambar/video/audio/berkas) ya!");
     }
 
     try {
-      media = await downloadMediaMessage(
+      media = await _ourin.downloadMediaMessage.call(void 0, 
         { key: m.quoted.key, message: m.quoted.message },
         "buffer",
         {},
       );
       const content = m.quoted.message[type];
-      mimetype = content?.mimetype || "application/octet-stream";
-      filename = content?.fileName || `file.${getFileExtension(mimetype)}`;
+      mimetype = _optionalChain([content, 'optionalAccess', _43 => _43.mimetype]) || "application/octet-stream";
+      filename = _optionalChain([content, 'optionalAccess', _44 => _44.fileName]) || `file.${getFileExtension(mimetype)}`;
     } catch (e) {
-      return m.reply(te(m.prefix, m.command, m.pushName));
+      return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
   } else if (m.message) {
-    const type = getContentType(m.message);
+    const type = _ourin.getContentType.call(void 0, m.message);
     if (!type || type === "conversation" || type === "extendedTextMessage") {
       let txt = `📤 *MEDIA UPLOADER* 📤\n\n`;
       txt += `Halo kak! Butuh link untuk media kamu? Aku bisa bantu uploadin ke berbagai server gratisan loh!\n\n`;
@@ -612,16 +612,16 @@ async function handler(m, { sock }) {
     }
 
     try {
-      media = await downloadMediaMessage(
+      media = await _ourin.downloadMediaMessage.call(void 0, 
         { key: m.key, message: m.message },
         "buffer",
         {},
       );
       const content = m.message[type];
-      mimetype = content?.mimetype || "application/octet-stream";
-      filename = content?.fileName || `file.${getFileExtension(mimetype)}`;
+      mimetype = _optionalChain([content, 'optionalAccess', _45 => _45.mimetype]) || "application/octet-stream";
+      filename = _optionalChain([content, 'optionalAccess', _46 => _46.fileName]) || `file.${getFileExtension(mimetype)}`;
     } catch (e) {
-      return m.reply(te(m.prefix, m.command, m.pushName));
+      return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
   }
 
@@ -670,7 +670,7 @@ async function handler(m, { sock }) {
   try {
     let headerMedia = null;
     if (mimetype.startsWith('image') || mimetype.startsWith('video')) {
-      const preMsg = await generateWAMessage(m.chat, { 
+      const preMsg = await _ourin.generateWAMessage.call(void 0, m.chat, { 
         [mimetype.startsWith('image') ? 'image' : 'video']: media 
       }, { userJid: sock.user.id });
       headerMedia = mimetype.startsWith('image') ? 
@@ -678,22 +678,22 @@ async function handler(m, { sock }) {
         { videoMessage: preMsg.message.videoMessage };
     }
 
-    const msg = generateWAMessageFromContent(m.chat, {
+    const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
       viewOnceMessage: {
         message: {
           messageContextInfo: {
             deviceListMetadata: {},
             deviceListMetadataVersion: 2
           },
-          interactiveMessage: proto.Message.InteractiveMessage.create({
-            body: proto.Message.InteractiveMessage.Body.create({ text: text }),
-            footer: proto.Message.InteractiveMessage.Footer.create({ text: config.bot.name }),
-            header: proto.Message.InteractiveMessage.Header.create({
+          interactiveMessage: _ourin.proto.Message.InteractiveMessage.create({
+            body: _ourin.proto.Message.InteractiveMessage.Body.create({ text: text }),
+            footer: _ourin.proto.Message.InteractiveMessage.Footer.create({ text: _configjs2.default.bot.name }),
+            header: _ourin.proto.Message.InteractiveMessage.Header.create({
               title: "T O U R L",
               hasMediaAttachment: !!headerMedia,
               ...headerMedia
             }),
-            nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
+            nativeFlowMessage: _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.create({
               buttons: results.slice(0, 5).map((r, i) => ({
                 name: "cta_copy",
                 buttonParamsJson: JSON.stringify({
@@ -716,4 +716,9 @@ async function handler(m, { sock }) {
   await m.react("✅");
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

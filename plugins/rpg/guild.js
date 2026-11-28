@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
   name: "guild",
@@ -17,16 +17,16 @@ const pluginConfig = {
 };
 
 function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
 
   const args = m.args || [];
-  const action = args[0]?.toLowerCase();
+  const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
   const guildName = args.slice(1).join(" ");
 
-  const guilds = db.db?.data?.guilds || {};
+  const guilds = _optionalChain([db, 'access', _4 => _4.db, 'optionalAccess', _5 => _5.data, 'optionalAccess', _6 => _6.guilds]) || {};
 
   if (!action || !["create", "join", "leave", "info", "list", "members", "deposit"].includes(action)) {
     let txt = `🏰 *SERIKAT GUILD RPG* 🏰\n\n`;
@@ -42,7 +42,7 @@ function handler(m, { sock }) {
 
     if (user.rpg.guildId) {
       const myGuild = guilds[user.rpg.guildId];
-      txt += `📌 Status: Tergabung di *${myGuild?.name || "Unknown"}*`;
+      txt += `📌 Status: Tergabung di *${_optionalChain([myGuild, 'optionalAccess', _7 => _7.name]) || "Unknown"}*`;
     } else {
       txt += `📌 Status: *Jomblo Guild (Kagak Punya Temen)*`;
     }
@@ -58,7 +58,7 @@ function handler(m, { sock }) {
     let txt = `🏆 *DAFTAR TOP GUILD* 🏆\n\n`;
     for (const g of guildList.slice(0, 10)) {
       txt += `🏰 *${g.name}* (Lv. ${g.level || 1})\n`;
-      txt += `👥 Member: ${g.members?.length || 0}/50\n`;
+      txt += `👥 Member: ${_optionalChain([g, 'access', _8 => _8.members, 'optionalAccess', _9 => _9.length]) || 0}/50\n`;
       txt += `💰 Kas Kasir: Rp ${(g.treasury || 0).toLocaleString()}\n`;
       txt += `──────────────\n`;
     }
@@ -130,7 +130,7 @@ function handler(m, { sock }) {
       return m.reply(`Guild *${guildName}* nggak ketemu! Typo kali lu?`);
     }
 
-    if (targetGuild.members?.length >= 50) {
+    if (_optionalChain([targetGuild, 'access', _10 => _10.members, 'optionalAccess', _11 => _11.length]) >= 50) {
       return m.reply(`Maaf bang, kapasitas markas guild *${targetGuild.name}* udah full (50/50)!`);
     }
 
@@ -154,7 +154,7 @@ function handler(m, { sock }) {
       return m.reply(`Guild lu kayaknya udah bubar atau di-*delete*. Data udah di-reset.`);
     }
 
-    if (myGuild.leader === m.sender && myGuild.members?.length > 1) {
+    if (myGuild.leader === m.sender && _optionalChain([myGuild, 'access', _12 => _12.members, 'optionalAccess', _13 => _13.length]) > 1) {
       return m.reply(`Woy ketua! Masa mau ninggalin anggota gitu aja? Transfer kepemimpinan dulu ke member lain atau kick semua anggotanya! 😡`);
     }
 
@@ -183,9 +183,9 @@ function handler(m, { sock }) {
 
     let txt = `🏰 *PAPAN INFO GUILD* 🏰\n\n`;
     txt += `👑 Nama: *${myGuild.name}*\n`;
-    txt += `👤 Leader: @${myGuild.leader?.split("@")[0]}\n`;
+    txt += `👤 Leader: @${_optionalChain([myGuild, 'access', _14 => _14.leader, 'optionalAccess', _15 => _15.split, 'call', _16 => _16("@"), 'access', _17 => _17[0]])}\n`;
     txt += `📊 Level: *${myGuild.level || 1}*\n`;
-    txt += `👥 Anggota: *${myGuild.members?.length || 0}/50*\n`;
+    txt += `👥 Anggota: *${_optionalChain([myGuild, 'access', _18 => _18.members, 'optionalAccess', _19 => _19.length]) || 0}/50*\n`;
     txt += `💰 Uang Kas: *Rp ${(myGuild.treasury || 0).toLocaleString()}*\n`;
 
     return m.reply(txt, { mentions: [myGuild.leader] });
@@ -238,4 +238,9 @@ function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

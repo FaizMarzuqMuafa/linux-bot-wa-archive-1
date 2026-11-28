@@ -1,14 +1,14 @@
-import _sharp from 'sharp'
-import axios from "axios";
-import * as cheerio from "cheerio";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
 
 function getSharp() {
-  return _sharp;
+  return _sharp3.default;
 }
-import te from "../../src/lib/ourin-error.js";
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 async function nerdfonts() {
   try {
-    const { data } = await axios.get(
+    const { data } = await _axios2.default.get(
       "https://www.nerdfonts.com/font-downloads",
     );
     const $ = cheerio.load(data);
@@ -70,7 +70,7 @@ function formatNumber(num) {
   return n.toString();
 }
 async function handler(m, { sock }) {
-  const query = m.text?.trim();
+  const query = _optionalChain([m, 'access', _2 => _2.text, 'optionalAccess', _3 => _3.trim, 'call', _4 => _4()]);
   try {
     const res = await nerdfonts();
     const rows = res.map((f, i) => {
@@ -105,7 +105,12 @@ async function handler(m, { sock }) {
       { quoted: m },
     );
   } catch (err) {
-    return m.reply(te(m.prefix, m.command, m.pushName));
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

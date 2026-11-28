@@ -1,6 +1,6 @@
-import axios from "axios";
-import config from "../../config.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "bluearchive-char",
   alias: ["bachar"],
@@ -31,7 +31,7 @@ class BluArchive {
   }
 
   async list() {
-    const { data } = await axios.get(
+    const { data } = await _axios2.default.get(
       "https://api.dotgg.gg/bluearchive/characters",
     );
     return data.map((item) => ({
@@ -59,7 +59,7 @@ class BluArchive {
       );
     }
 
-    const { data } = await axios.get(
+    const { data } = await _axios2.default.get(
       `https://api.dotgg.gg/bluearchive/characters/${foundUrl}`,
     );
     return {
@@ -75,7 +75,7 @@ class BluArchive {
 }
 
 async function handler(m, { sock }) {
-  const name = m.text?.trim();
+  const name = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
 
   if (!name) {
     return m.reply(
@@ -94,35 +94,35 @@ async function handler(m, { sock }) {
     const ba = new BluArchive();
     const char = await ba.char(name);
 
-    const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-    const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+    const saluranId = _optionalChain([_configjs2.default, 'access', _4 => _4.saluran, 'optionalAccess', _5 => _5.id]) || "120363400911374213@newsletter";
+    const saluranName = _optionalChain([_configjs2.default, 'access', _6 => _6.saluran, 'optionalAccess', _7 => _7.name]) || _optionalChain([_configjs2.default, 'access', _8 => _8.bot, 'optionalAccess', _9 => _9.name]) || "Ourin-AI";
 
-    let caption = `🎮 *${char.name?.toUpperCase()}*\n\n`;
+    let caption = `🎮 *${_optionalChain([char, 'access', _10 => _10.name, 'optionalAccess', _11 => _11.toUpperCase, 'call', _12 => _12()])}*\n\n`;
 
     if (char.bio) {
       caption += `> ${char.bio.substring(0, 200)}${char.bio.length > 200 ? "..." : ""}\n\n`;
     }
 
     caption += `╭┈┈⬡「 📋 *ᴘʀᴏꜰɪʟᴇ* 」\n`;
-    if (char.profile?.familyName)
+    if (_optionalChain([char, 'access', _13 => _13.profile, 'optionalAccess', _14 => _14.familyName]))
       caption += `┃ 👤 Family: *${char.profile.familyName}*\n`;
-    if (char.profile?.age) caption += `┃ 🎂 Age: *${char.profile.age}*\n`;
-    if (char.profile?.height)
+    if (_optionalChain([char, 'access', _15 => _15.profile, 'optionalAccess', _16 => _16.age])) caption += `┃ 🎂 Age: *${char.profile.age}*\n`;
+    if (_optionalChain([char, 'access', _17 => _17.profile, 'optionalAccess', _18 => _18.height]))
       caption += `┃ 📏 Height: *${char.profile.height}*\n`;
-    if (char.profile?.school)
+    if (_optionalChain([char, 'access', _19 => _19.profile, 'optionalAccess', _20 => _20.school]))
       caption += `┃ 🏫 School: *${char.profile.school}*\n`;
-    if (char.profile?.club) caption += `┃ 🎯 Club: *${char.profile.club}*\n`;
-    if (char.profile?.hobby) caption += `┃ ⭐ Hobby: *${char.profile.hobby}*\n`;
-    if (char.profile?.CV) caption += `┃ 🎤 CV: *${char.profile.CV}*\n`;
+    if (_optionalChain([char, 'access', _21 => _21.profile, 'optionalAccess', _22 => _22.club])) caption += `┃ 🎯 Club: *${char.profile.club}*\n`;
+    if (_optionalChain([char, 'access', _23 => _23.profile, 'optionalAccess', _24 => _24.hobby])) caption += `┃ ⭐ Hobby: *${char.profile.hobby}*\n`;
+    if (_optionalChain([char, 'access', _25 => _25.profile, 'optionalAccess', _26 => _26.CV])) caption += `┃ 🎤 CV: *${char.profile.CV}*\n`;
     caption += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
 
     caption += `╭┈┈⬡「 ⚔️ *ʙᴀᴛᴛʟᴇ* 」\n`;
     if (char.type) caption += `┃ 🏷️ Type: *${char.type}*\n`;
     if (char.role) caption += `┃ 🎭 Role: *${char.role}*\n`;
     if (char.position) caption += `┃ 📍 Position: *${char.position}*\n`;
-    if (char.profile?.weaponType)
+    if (_optionalChain([char, 'access', _27 => _27.profile, 'optionalAccess', _28 => _28.weaponType]))
       caption += `┃ 🔫 Weapon: *${char.profile.weaponType}*\n`;
-    if (char.profile?.weaponName)
+    if (_optionalChain([char, 'access', _29 => _29.profile, 'optionalAccess', _30 => _30.weaponName]))
       caption += `┃ ⚔️ Weapon Name: *${char.profile.weaponName}*\n`;
     caption += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
 
@@ -159,8 +159,13 @@ async function handler(m, { sock }) {
     await m.react("✅");
   } catch (error) {
     await m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

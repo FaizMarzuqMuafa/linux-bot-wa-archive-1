@@ -1,6 +1,6 @@
-import axios from "axios";
-import yts from "yt-search";
-import ytdl from "../../src/scraper/ytdl.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ytsearch = require('yt-search'); var _ytsearch2 = _interopRequireDefault(_ytsearch);
+var _ytdljs = require('../../src/scraper/ytdl.js'); var _ytdljs2 = _interopRequireDefault(_ytdljs);
 
 const pluginConfig = {
   name: "playvid",
@@ -23,11 +23,11 @@ function formatViews(n) {
 
 async function getVideoDownloadUrl(url) {
   try {
-    const { data } = await axios.get(
+    const { data } = await _axios2.default.get(
       `https://my.izuka-api.xyz/api/downloader/ytmp4?url=${encodeURIComponent(url)}`
     );
 
-    if (data?.status && data?.result?.video_normal) {
+    if (_optionalChain([data, 'optionalAccess', _ => _.status]) && _optionalChain([data, 'optionalAccess', _2 => _2.result, 'optionalAccess', _3 => _3.video_normal])) {
       const videos = data.result.video_normal.filter(v => v.ext === "mp4");
       if (videos.length > 0) {
         videos.sort((a, b) => parseInt(b.quality) - parseInt(a.quality));
@@ -40,16 +40,16 @@ async function getVideoDownloadUrl(url) {
     console.error("[YTMP4 Izuka API Error]", e.message);
   }
 
-  const fallback = await ytdl(url, "mp4");
-  if (fallback?.status && fallback?.dl) {
+  const fallback = await _ytdljs2.default.call(void 0, url, "mp4");
+  if (_optionalChain([fallback, 'optionalAccess', _4 => _4.status]) && _optionalChain([fallback, 'optionalAccess', _5 => _5.dl])) {
     return fallback.dl;
   }
 
-  throw new Error(fallback?.mess || "Gagal mendapatkan video download URL");
+  throw new Error(_optionalChain([fallback, 'optionalAccess', _6 => _6.mess]) || "Gagal mendapatkan video download URL");
 }
 
 async function handler(m, { sock, text }) {
-  const query = m.text?.trim();
+  const query = _optionalChain([m, 'access', _7 => _7.text, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]);
   if (!query) {
     return m.reply(`Halo *${m.pushName}* 👋\n\nUntuk mencari dan memutar video dari YouTube, silakan gunakan format:\n- \`${m.prefix}playvid <judul video>\`\n\nContoh:\n- \`${m.prefix}playvid windah basudara\``);
   }
@@ -57,7 +57,7 @@ async function handler(m, { sock, text }) {
   m.react("🕕");
 
   try {
-    const search = await yts(query);
+    const search = await _ytsearch2.default.call(void 0, query);
     if (!search.videos.length) throw new Error("Video tidak ditemukan");
     const video = search.videos[0];
 
@@ -100,4 +100,9 @@ async function handler(m, { sock, text }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,4 +1,4 @@
-import axios from "axios";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 
 const pluginConfig = {
   name: "topanime",
@@ -19,7 +19,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
   
   try {
-    const response = await axios.get("https://my.izuka-api.xyz/api/anime/top-anime");
+    const response = await _axios2.default.get("https://my.izuka-api.xyz/api/anime/top-anime");
     const data = response.data;
     
     if (!data.status || !data.result || !data.result.result) {
@@ -59,4 +59,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

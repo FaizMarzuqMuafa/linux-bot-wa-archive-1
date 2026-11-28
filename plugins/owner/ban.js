@@ -1,6 +1,6 @@
-import config from '../../config.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { isLid, lidToJid, resolveAnyLidToJid } from '../../src/lib/ourin-lid.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
 
 const pluginConfig = {
     name: 'ban',
@@ -23,7 +23,7 @@ function resolveTarget(m) {
 
     if (m.quoted) {
         raw = m.quoted.sender || ''
-    } else if (m.mentionedJid?.length) {
+    } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) {
         raw = m.mentionedJid[0] || ''
     } else if (m.args[0]) {
         raw = m.args[0]
@@ -31,7 +31,7 @@ function resolveTarget(m) {
 
     if (!raw) return ''
 
-    if (isLid(raw)) raw = lidToJid(raw)
+    if (_ourinlidjs.isLid.call(void 0, raw)) raw = _ourinlidjs.lidToJid.call(void 0, raw)
     let num = raw.replace(/[^0-9]/g, '')
     if (num.startsWith('08')) num = '62' + num.slice(1)
     if (num.startsWith('0')) num = '62' + num.slice(1)
@@ -50,11 +50,11 @@ async function handler(m, { sock }) {
         )
     }
 
-    if (config.isOwner(targetNumber)) {
+    if (_configjs2.default.isOwner(targetNumber)) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Tidak dapat ban owner`)
     }
 
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const bannedList = db.setting('bannedUsers') || []
 
     const alreadyBanned = bannedList.some(b => {
@@ -68,7 +68,7 @@ async function handler(m, { sock }) {
 
     bannedList.push(targetNumber)
     db.setting('bannedUsers', bannedList)
-    config.bannedUsers = bannedList
+    _configjs2.default.bannedUsers = bannedList
 
     await m.react('🚫')
 
@@ -82,4 +82,8 @@ async function handler(m, { sock }) {
     )
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

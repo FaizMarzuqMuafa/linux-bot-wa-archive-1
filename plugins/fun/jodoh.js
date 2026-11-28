@@ -1,7 +1,7 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import config from "../../config.js";
-import path from "path";
-import fs from "fs";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
 const pluginConfig = {
   name: "jodoh",
   alias: ["match", "shipcouple", "ship"],
@@ -20,13 +20,13 @@ const pluginConfig = {
 
 let thumbFun = null;
 try {
-  const thumbPath = path.join(
+  const thumbPath = _path2.default.join(
     process.cwd(),
     "assets",
     "images",
     "ourin-games.jpg",
   );
-  if (fs.existsSync(thumbPath)) thumbFun = fs.readFileSync(thumbPath);
+  if (_fs2.default.existsSync(thumbPath)) thumbFun = _fs2.default.readFileSync(thumbPath);
 } catch (e) {}
 
 const loveQuotes = [
@@ -58,13 +58,13 @@ const compatibilityText = (percent) => {
 
 const isRegistrationRequired = (db) => {
   return (
-    db.setting("registrationRequired") ?? config.registration?.enabled ?? false
+    _nullishCoalesce(_nullishCoalesce(db.setting("registrationRequired"), () => ( _optionalChain([_configjs2.default, 'access', _ => _.registration, 'optionalAccess', _2 => _2.enabled]))), () => ( false))
   );
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const botNumber = _optionalChain([sock, 'access', _3 => _3.user, 'optionalAccess', _4 => _4.id, 'optionalAccess', _5 => _5.split, 'call', _6 => _6(":"), 'access', _7 => _7[0]]) + "@s.whatsapp.net";
 
   let groupMeta;
   try {
@@ -86,12 +86,12 @@ async function handler(m, { sock }) {
   const registrationRequired = isRegistrationRequired(db);
   const registeredMembers = memberJids.filter((jid) => {
     const cleanJid = jid.replace(/@.+/g, "");
-    return allUsers[cleanJid]?.isRegistered;
+    return _optionalChain([allUsers, 'access', _8 => _8[cleanJid], 'optionalAccess', _9 => _9.isRegistered]);
   });
   const registeredInGroup = memberJids.filter((jid) => {
     const cleanJid = jid.replace(/@.+/g, "");
     const user = allUsers[cleanJid];
-    return user?.isRegistered && user.regGender;
+    return _optionalChain([user, 'optionalAccess', _10 => _10.isRegistered]) && user.regGender;
   });
 
   if (registrationRequired && registeredMembers.length < 2) {
@@ -107,11 +107,11 @@ async function handler(m, { sock }) {
   if (registeredInGroup.length >= 2) {
     const males = registeredInGroup.filter((jid) => {
       const cleanJid = jid.replace(/@.+/g, "");
-      return allUsers[cleanJid]?.regGender === "Laki-laki";
+      return _optionalChain([allUsers, 'access', _11 => _11[cleanJid], 'optionalAccess', _12 => _12.regGender]) === "Laki-laki";
     });
     const females = registeredInGroup.filter((jid) => {
       const cleanJid = jid.replace(/@.+/g, "");
-      return allUsers[cleanJid]?.regGender === "Perempuan";
+      return _optionalChain([allUsers, 'access', _13 => _13[cleanJid], 'optionalAccess', _14 => _14.regGender]) === "Perempuan";
     });
 
     if (males.length > 0 && females.length > 0) {
@@ -146,17 +146,17 @@ async function handler(m, { sock }) {
   let name1 = `@${person1.split("@")[0]}`;
   let name2 = `@${person2.split("@")[0]}`;
 
-  if (user1Data?.regGender === "Laki-laki") label1 = "👨";
-  else if (user1Data?.regGender === "Perempuan") label1 = "👩";
+  if (_optionalChain([user1Data, 'optionalAccess', _15 => _15.regGender]) === "Laki-laki") label1 = "👨";
+  else if (_optionalChain([user1Data, 'optionalAccess', _16 => _16.regGender]) === "Perempuan") label1 = "👩";
   else label1 = Math.random() > 0.5 ? "👨" : "👩";
 
-  if (user2Data?.regGender === "Laki-laki") label2 = "👨";
-  else if (user2Data?.regGender === "Perempuan") label2 = "👩";
+  if (_optionalChain([user2Data, 'optionalAccess', _17 => _17.regGender]) === "Laki-laki") label2 = "👨";
+  else if (_optionalChain([user2Data, 'optionalAccess', _18 => _18.regGender]) === "Perempuan") label2 = "👩";
   else label2 = label1 === "👨" ? "👩" : "👨";
 
-  if (user1Data?.regName)
+  if (_optionalChain([user1Data, 'optionalAccess', _19 => _19.regName]))
     name1 = `*${user1Data.regName}* (@${person1.split("@")[0]})`;
-  if (user2Data?.regName)
+  if (_optionalChain([user2Data, 'optionalAccess', _20 => _20.regName]))
     name2 = `*${user2Data.regName}* (@${person2.split("@")[0]})`;
 
   const progressBar = (() => {
@@ -188,4 +188,9 @@ async function handler(m, { sock }) {
   await m.reply(text, { mentions: [person1, person2] });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,23 +1,23 @@
-import fs from "fs";
-import path from "path";
-import config from "../../config.js";
-import { fileURLToPath } from "url";
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-import axios from "axios";
-import { getAssetBuffer } from "./ourin-asset-manager.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _url = require('url');
+// __filename provided by CJS
+// __dirname provided by CJS
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourinassetmanagerjs = require('./ourin-asset-manager.js');
 
 let gameThumbBuffer = null;
 let rpgThumbBuffer = null;
 let winnerThumbBuffer = null;
 
 const keys = [
-  ["ourin-games", (buf) => { gameThumbBuffer = buf; }],
-  ["ourin-rpg", (buf) => { rpgThumbBuffer = buf; }],
-  ["ourin-winner", (buf) => { winnerThumbBuffer = buf; }],
+  ["ourin-games", (buf) => { gameThumbBuffer = exports.gameThumbBuffer = buf; }],
+  ["ourin-rpg", (buf) => { rpgThumbBuffer = exports.rpgThumbBuffer = buf; }],
+  ["ourin-winner", (buf) => { winnerThumbBuffer = exports.winnerThumbBuffer = buf; }],
 ];
 for (const [key, setter] of keys) {
-  const buf = getAssetBuffer(key);
+  const buf = _ourinassetmanagerjs.getAssetBuffer.call(void 0, key);
   if (buf) setter(buf);
 }
 
@@ -48,8 +48,8 @@ function getRandomPraise() {
 }
 
 function _saluranCtx() {
-  const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-  const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
   return {
     forwardingScore: 9,
     isForwarded: true,
@@ -73,9 +73,9 @@ function getRpgContextInfo(title, body) {
   const base = _saluranCtx();
   if (title || body) {
     base.externalAdReply = {
-      title: title || config.bot?.name || "Ourin RPG",
+      title: title || _optionalChain([_configjs2.default, 'access', _7 => _7.bot, 'optionalAccess', _8 => _8.name]) || "Ourin RPG",
       body: body || "",
-      sourceUrl: config.saluran?.link || "",
+      sourceUrl: _optionalChain([_configjs2.default, 'access', _9 => _9.saluran, 'optionalAccess', _10 => _10.link]) || "",
       mediaType: 1,
       renderLargerThumbnail: false,
       thumbnail: rpgThumbBuffer,
@@ -88,8 +88,8 @@ async function sendGamePreview(sock, jid, text, title, body, options) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "🎮 OURIN GAMES",
       description: body || "Have fun playing!",
       jpegThumbnail: gameThumbBuffer,
@@ -104,8 +104,8 @@ async function sendWinnerPreview(sock, jid, text, title, body, options) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "🏆 WINNER!",
       description: body || "Selamat kamu menang!",
       jpegThumbnail: winnerThumbBuffer || gameThumbBuffer,
@@ -120,8 +120,8 @@ async function sendRpgPreview(sock, jid, text, title, body, options) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "⚔️ OURIN RPG",
       description: body || "Adventure awaits!",
       jpegThumbnail: rpgThumbBuffer,
@@ -136,8 +136,8 @@ async function sendToolsPreview(sock, jid, text, title, body, options) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "🛠️ OURIN TOOLS",
       description: body || "Utility & tools",
       jpegThumbnail: gameThumbBuffer,
@@ -153,7 +153,7 @@ function saluranCtx() {
 }
 
 function checkFastAnswer(session) {
-  if (!session?.startTime) return { isFast: false };
+  if (!_optionalChain([session, 'optionalAccess', _11 => _11.startTime])) return { isFast: false };
 
   const elapsed = Date.now() - session.startTime;
 
@@ -185,22 +185,31 @@ function createFakeQuoted(botName = "Ourin-AI", verified = true) {
   };
 }
 
-export {
-  getGameContextInfo,
-  getWinnerContextInfo,
-  getRpgContextInfo,
-  sendGamePreview,
-  sendWinnerPreview,
-  sendRpgPreview,
-  sendToolsPreview,
-  saluranCtx,
-  createFakeQuoted,
-  checkFastAnswer,
-  getRandomPraise,
-  gameThumbBuffer,
-  rpgThumbBuffer,
-  winnerThumbBuffer,
-  FAST_ANSWER_THRESHOLD,
-  FAST_ANSWER_BONUS,
-  FAST_ANSWER_PRAISES,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.getGameContextInfo = getGameContextInfo; exports.getWinnerContextInfo = getWinnerContextInfo; exports.getRpgContextInfo = getRpgContextInfo; exports.sendGamePreview = sendGamePreview; exports.sendWinnerPreview = sendWinnerPreview; exports.sendRpgPreview = sendRpgPreview; exports.sendToolsPreview = sendToolsPreview; exports.saluranCtx = saluranCtx; exports.createFakeQuoted = createFakeQuoted; exports.checkFastAnswer = checkFastAnswer; exports.getRandomPraise = getRandomPraise; exports.gameThumbBuffer = gameThumbBuffer; exports.rpgThumbBuffer = rpgThumbBuffer; exports.winnerThumbBuffer = winnerThumbBuffer; exports.FAST_ANSWER_THRESHOLD = FAST_ANSWER_THRESHOLD; exports.FAST_ANSWER_BONUS = FAST_ANSWER_BONUS; exports.FAST_ANSWER_PRAISES = FAST_ANSWER_PRAISES;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

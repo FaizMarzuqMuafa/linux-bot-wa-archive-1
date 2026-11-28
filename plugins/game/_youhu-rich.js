@@ -1,5 +1,5 @@
-/** Shared adapter: Youhu HTML mini-games -> Ourin plugin API. */
-export async function sendYouhuGame(m, sock, reply, game) {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }/** Shared adapter: Youhu HTML mini-games -> Ourin plugin API. */
+ async function sendYouhuGame(m, sock, reply, game) {
   const certificateUrl = "https://raw.githubusercontent.com/noxXza/data/refs/heads/main/certificate.json";
   const payloadUrl = `https://raw.githubusercontent.com/noxXza/data/refs/heads/main/${game.file}.html`;
 
@@ -30,17 +30,17 @@ export async function sendYouhuGame(m, sock, reply, game) {
     };
 
     const dataBase64 = Buffer.from(JSON.stringify(responseData, null, 2)).toString("base64");
-    const messageType = game.messageType ?? "AI_RICH_RESPONSE_TYPE_STANDARD";
-    const submessageType = game.submessageType ?? "AI_RICH_RESPONSE_TEXT";
+    const messageType = _nullishCoalesce(game.messageType, () => ( "AI_RICH_RESPONSE_TYPE_STANDARD"));
+    const submessageType = _nullishCoalesce(game.submessageType, () => ( "AI_RICH_RESPONSE_TEXT"));
     const contextInfo = {
       ...(game.contextInfo || {}),
-      forwardingScore: game.contextInfo?.forwardingScore ?? 1,
-      isForwarded: game.contextInfo?.isForwarded ?? true,
+      forwardingScore: _nullishCoalesce(_optionalChain([game, 'access', _ => _.contextInfo, 'optionalAccess', _2 => _2.forwardingScore]), () => ( 1)),
+      isForwarded: _nullishCoalesce(_optionalChain([game, 'access', _3 => _3.contextInfo, 'optionalAccess', _4 => _4.isForwarded]), () => ( true)),
       forwardedAiBotMessageInfo: {
         botJid: "867051314767696@bot",
-        ...(game.contextInfo?.forwardedAiBotMessageInfo || {}),
+        ...(_optionalChain([game, 'access', _5 => _5.contextInfo, 'optionalAccess', _6 => _6.forwardedAiBotMessageInfo]) || {}),
       },
-      forwardOrigin: game.forwardOrigin ?? "META_AI",
+      forwardOrigin: _nullishCoalesce(game.forwardOrigin, () => ( "META_AI")),
     };
 
     await sock.relayMessage(m.chat, {
@@ -75,4 +75,9 @@ export async function sendYouhuGame(m, sock, reply, game) {
     console.error(`[Youhu Game] ${game.name}:`, error);
     await reply(`❌ Gagal memuat *${game.name}*\n> ${error.message}`);
   }
+} exports.sendYouhuGame = sendYouhuGame;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
 }

@@ -1,19 +1,19 @@
-import config, { getOwnerName } from "../../config.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import {
-  addJadibotOwner,
-  removeJadibotOwner,
-  getJadibotOwners,
-} from "../../src/lib/ourin-jadibot-database.js";
-import fs from "fs";
-import path from "path";
-import {
-  isLid,
-  lidToJid,
-  resolveAnyLidToJid,
-  isLidConverted,
-} from "../../src/lib/ourin-lid.js";
-import { getGroupMode } from "../group/botmode.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+
+
+
+
+var _ourinjadibotdatabasejs = require('../../src/lib/ourin-jadibot-database.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+
+
+
+
+
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+var _botmodejs = require('../group/botmode.js');
 const pluginConfig = {
   name: "addowner",
   alias: ["addown", "setowner", "delowner", "dedown", "ownerlist", "listowner"],
@@ -32,7 +32,7 @@ const pluginConfig = {
 
 function cleanJid(jid) {
   if (!jid) return null;
-  if (isLid(jid)) jid = lidToJid(jid);
+  if (_ourinlidjs.isLid.call(void 0, jid)) jid = _ourinlidjs.lidToJid.call(void 0, jid);
   return jid.includes("@") ? jid : jid + "@s.whatsapp.net";
 }
 
@@ -41,16 +41,16 @@ function extractNumber(m) {
 
   if (m.quoted) {
     let sender = m.quoted.sender || "";
-    if (isLid(sender) || isLidConverted(sender)) {
-      sender = resolveAnyLidToJid(sender, m.groupMembers || []);
+    if (_ourinlidjs.isLid.call(void 0, sender) || _ourinlidjs.isLidConverted.call(void 0, sender)) {
+      sender = _ourinlidjs.resolveAnyLidToJid.call(void 0, sender, m.groupMembers || []);
     }
-    targetNumber = sender?.replace(/[^0-9]/g, "") || "";
-  } else if (m.mentionedJid?.length) {
+    targetNumber = _optionalChain([sender, 'optionalAccess', _ => _.replace, 'call', _2 => _2(/[^0-9]/g, "")]) || "";
+  } else if (_optionalChain([m, 'access', _3 => _3.mentionedJid, 'optionalAccess', _4 => _4.length])) {
     let jid = cleanJid(m.mentionedJid[0]);
-    if (isLid(jid) || isLidConverted(jid)) {
-      jid = resolveAnyLidToJid(jid, m.groupMembers || []);
+    if (_ourinlidjs.isLid.call(void 0, jid) || _ourinlidjs.isLidConverted.call(void 0, jid)) {
+      jid = _ourinlidjs.resolveAnyLidToJid.call(void 0, jid, m.groupMembers || []);
     }
-    targetNumber = jid?.replace(/[^0-9]/g, "") || "";
+    targetNumber = _optionalChain([jid, 'optionalAccess', _5 => _5.replace, 'call', _6 => _6(/[^0-9]/g, "")]) || "";
   } else if (m.args[0]) {
     targetNumber = m.args[0].replace(/[^0-9]/g, "");
     if (targetNumber.startsWith("08")) {
@@ -71,19 +71,19 @@ function extractNumber(m) {
 
 function savePanelConfig() {
   try {
-    const configPath = path.join(process.cwd(), "config.js");
-    let content = fs.readFileSync(configPath, "utf8");
+    const configPath = _path2.default.join(process.cwd(), "config.js");
+    let content = _fs2.default.readFileSync(configPath, "utf8");
 
-    const ownerPanelsStr = JSON.stringify(config.pterodactyl.ownerPanels || []);
+    const ownerPanelsStr = JSON.stringify(_configjs2.default.pterodactyl.ownerPanels || []);
     content = content.replace(
       /ownerPanels:\s*\[.*?\]/s,
       `ownerPanels: ${ownerPanelsStr}`,
     );
 
-    const sellersStr = JSON.stringify(config.pterodactyl.sellers || []);
+    const sellersStr = JSON.stringify(_configjs2.default.pterodactyl.sellers || []);
     content = content.replace(/sellers:\s*\[.*?\]/s, `sellers: ${sellersStr}`);
 
-    fs.writeFileSync(configPath, content, "utf8");
+    _fs2.default.writeFileSync(configPath, content, "utf8");
     return true;
   } catch (e) {
     console.error("[AddOwner] Failed to save panel config:", e.message);
@@ -92,24 +92,24 @@ function savePanelConfig() {
 }
 
 function removeFromSellers(targetNumber) {
-  if (!config.pterodactyl.sellers) return false;
-  const idx = config.pterodactyl.sellers.findIndex(
+  if (!_configjs2.default.pterodactyl.sellers) return false;
+  const idx = _configjs2.default.pterodactyl.sellers.findIndex(
     (s) => String(s).trim() === String(targetNumber).trim(),
   );
   if (idx !== -1) {
-    config.pterodactyl.sellers.splice(idx, 1);
+    _configjs2.default.pterodactyl.sellers.splice(idx, 1);
     return true;
   }
   return false;
 }
 
 function removeFromOwnerPanels(targetNumber) {
-  if (!config.pterodactyl.ownerPanels) return false;
-  const idx = config.pterodactyl.ownerPanels.findIndex(
+  if (!_configjs2.default.pterodactyl.ownerPanels) return false;
+  const idx = _configjs2.default.pterodactyl.ownerPanels.findIndex(
     (s) => String(s).trim() === String(targetNumber).trim(),
   );
   if (idx !== -1) {
-    config.pterodactyl.ownerPanels.splice(idx, 1);
+    _configjs2.default.pterodactyl.ownerPanels.splice(idx, 1);
     return true;
   }
   return false;
@@ -121,23 +121,23 @@ function toMentionJid(value) {
 }
 
 async function handler(m, { sock, jadibotId, isJadibot }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const cmd = m.command.toLowerCase();
-  const groupMode = m.isGroup ? getGroupMode(m.chat, db) : "private";
+  const groupMode = m.isGroup ? _botmodejs.getGroupMode.call(void 0, m.chat, db) : "private";
   const isCpanelMode = m.isGroup && groupMode === "cpanel";
 
   const isAdd = ["addowner", "addown", "setowner"].includes(cmd);
   const isDel = ["delowner", "dedown"].includes(cmd);
   const isList = ["ownerlist", "listowner"].includes(cmd);
 
-  if (!config.pterodactyl) config.pterodactyl = {};
-  if (!config.pterodactyl.ownerPanels) config.pterodactyl.ownerPanels = [];
-  if (!config.pterodactyl.sellers) config.pterodactyl.sellers = [];
+  if (!_configjs2.default.pterodactyl) _configjs2.default.pterodactyl = {};
+  if (!_configjs2.default.pterodactyl.ownerPanels) _configjs2.default.pterodactyl.ownerPanels = [];
+  if (!_configjs2.default.pterodactyl.sellers) _configjs2.default.pterodactyl.sellers = [];
   if (!db.data.owner) db.data.owner = [];
 
   if (isList) {
     if (isJadibot && jadibotId) {
-      const jbOwners = getJadibotOwners(jadibotId);
+      const jbOwners = _ourinjadibotdatabasejs.getJadibotOwners.call(void 0, jadibotId);
       if (jbOwners.length === 0) {
         return m.reply(
           `📋 *ᴅᴀꜰᴛᴀʀ ᴏᴡɴᴇʀ ᴊᴀᴅɪʙᴏᴛ*\n\n> Belum ada owner terdaftar.\n> Gunakan \`${m.prefix}addowner\` untuk menambah.`,
@@ -147,13 +147,13 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
       const mentions = jbOwners.map(toMentionJid).filter(Boolean);
       jbOwners.forEach((s, i) => {
         const number = String(s || "").replace(/[^0-9]/g, "");
-        const name = getOwnerName(number);
+        const name = _configjs.getOwnerName.call(void 0, number);
         txt += `${i + 1}. 👑 @${number}${name !== "Owner" ? ` — *${name}*` : ""}\n`;
       });
       txt += `\nTotal: *${jbOwners.length}* owner`;
       return m.reply(txt, { mentions });
     } else if (isCpanelMode) {
-      const panelOwners = config.pterodactyl.ownerPanels || [];
+      const panelOwners = _configjs2.default.pterodactyl.ownerPanels || [];
       const fullOwners = db.data.owner || [];
       const allOwners = [...new Set([...panelOwners, ...fullOwners])];
 
@@ -172,13 +172,13 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
               ? "👑"
               : "🖥️";
         const number = String(s || "").replace(/[^0-9]/g, "");
-        const name = getOwnerName(number);
+        const name = _configjs.getOwnerName.call(void 0, number);
         txt += `${i + 1}. ${label} @${number}${name !== "Owner" ? ` — *${name}*` : ""}\n`;
       });
       txt += `\nTotal: *${allOwners.length}* owner | 👑 Full, 🖥️ Panel`;
       return m.reply(txt, { mentions });
     } else {
-      const configOwners = (config.owner?.number || []).map(String);
+      const configOwners = (_optionalChain([_configjs2.default, 'access', _7 => _7.owner, 'optionalAccess', _8 => _8.number]) || []).map(String);
       const dbOwners = db.data.owner || [];
       const allOwners = [...new Set([...configOwners, ...dbOwners])];
 
@@ -196,7 +196,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
           (o) => String(o).replace(/[^0-9]/g, "") === number,
         );
         const label = isMain && isDb ? "👑⭐" : isMain ? "⭐" : "👑";
-        const name = getOwnerName(number);
+        const name = _configjs.getOwnerName.call(void 0, number);
         txt += `${i + 1}. ${label} @${number}${name !== "Owner" ? ` — *${name}*` : ""}\n`;
       });
       txt += `\nTotal: *${allOwners.length}* owner | ⭐ Main, 👑 Added`;
@@ -205,7 +205,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
   }
 
   const targetNumber = await extractNumber(m);
-  const numberFromArgs = !m.quoted && !m.mentionedJid?.length && m.args[0];
+  const numberFromArgs = !m.quoted && !_optionalChain([m, 'access', _9 => _9.mentionedJid, 'optionalAccess', _10 => _10.length]) && m.args[0];
   const customName = isAdd
     ? (numberFromArgs ? m.args.slice(1) : m.args).join(" ").trim()
     : "";
@@ -225,7 +225,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isJadibot && jadibotId) {
     if (isAdd) {
-      if (addJadibotOwner(jadibotId, targetNumber)) {
+      if (_ourinjadibotdatabasejs.addJadibotOwner.call(void 0, jadibotId, targetNumber)) {
         await m.react("👑");
         return m.reply(
           `✅ Berhasil menambahkan *${targetNumber}* sebagai owner jadibot`,
@@ -236,7 +236,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
         );
       }
     } else if (isDel) {
-      if (removeJadibotOwner(jadibotId, targetNumber)) {
+      if (_ourinjadibotdatabasejs.removeJadibotOwner.call(void 0, jadibotId, targetNumber)) {
         await m.react("✅");
         return m.reply(
           `✅ Berhasil menghapus *${targetNumber}* dari owner jadibot`,
@@ -250,7 +250,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isCpanelMode) {
     if (isAdd) {
-      if (config.pterodactyl.ownerPanels.includes(targetNumber)) {
+      if (_configjs2.default.pterodactyl.ownerPanels.includes(targetNumber)) {
         return m.reply(`❌ \`${targetNumber}\` sudah menjadi owner panel.`);
       }
 
@@ -259,20 +259,20 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
         roleChanged = `\n> ⚡ Auto-upgrade dari Seller ke Owner Panel`;
       }
 
-      config.pterodactyl.ownerPanels.push(targetNumber);
+      _configjs2.default.pterodactyl.ownerPanels.push(targetNumber);
       if (savePanelConfig()) {
         await m.react("👑");
         return m.reply(
           `✅ Berhasil menambahkan *${targetNumber}* sebagai owner panel${roleChanged}`,
         );
       } else {
-        config.pterodactyl.ownerPanels = config.pterodactyl.ownerPanels.filter(
+        _configjs2.default.pterodactyl.ownerPanels = _configjs2.default.pterodactyl.ownerPanels.filter(
           (s) => s !== targetNumber,
         );
         return m.reply(`❌ Gagal menyimpan ke config.js`);
       }
     } else if (isDel) {
-      const ownerList = config.pterodactyl.ownerPanels || [];
+      const ownerList = _configjs2.default.pterodactyl.ownerPanels || [];
       const found = ownerList.find(
         (o) => String(o).trim() === String(targetNumber).trim(),
       );
@@ -281,7 +281,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
           `❌ \`${targetNumber}\` bukan owner panel.\n\n> Current list: ${ownerList.join(", ") || "empty"}`,
         );
       }
-      config.pterodactyl.ownerPanels = ownerList.filter(
+      _configjs2.default.pterodactyl.ownerPanels = ownerList.filter(
         (s) => String(s).trim() !== String(targetNumber).trim(),
       );
       if (savePanelConfig()) {
@@ -317,7 +317,7 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
       }
       db.save();
 
-      const displayName = customName || getOwnerName(targetNumber);
+      const displayName = customName || _configjs.getOwnerName.call(void 0, targetNumber);
       await m.react("👑");
       return m.reply(
         `✅ Berhasil menambahkan *${targetNumber}* sebagai full owner${customName ? ` (${customName})` : ""}${roleChanged}`,
@@ -340,9 +340,14 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
   }
 }
 
-export {
-  pluginConfig as config,
-  handler,
-  removeFromSellers,
-  removeFromOwnerPanels,
-};
+
+
+
+
+
+exports.config = pluginConfig; exports.handler = handler; exports.removeFromSellers = removeFromSellers; exports.removeFromOwnerPanels = removeFromOwnerPanels;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import fs from 'fs'
-import path from 'path'
-import { logger } from './ourin-logger.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinloggerjs = require('./ourin-logger.js');
 const CLEAN_INTERVAL = 30 * 60 * 1000
 const TEMP_DIRS = ['temp', 'tmp']
 
@@ -12,26 +12,26 @@ function startTempCleaner() {
     cleanerTimer = setInterval(() => {
         let totalCleaned = 0
         for (const dir of TEMP_DIRS) {
-            const dirPath = path.join(process.cwd(), dir)
-            if (!fs.existsSync(dirPath)) continue
+            const dirPath = _path2.default.join(process.cwd(), dir)
+            if (!_fs2.default.existsSync(dirPath)) continue
 
             try {
-                const files = fs.readdirSync(dirPath)
+                const files = _fs2.default.readdirSync(dirPath)
                 for (const file of files) {
                     try {
-                        fs.unlinkSync(path.join(dirPath, file))
+                        _fs2.default.unlinkSync(_path2.default.join(dirPath, file))
                         totalCleaned++
-                    } catch {}
+                    } catch (e) {}
                 }
-            } catch {}
+            } catch (e2) {}
         }
         if (totalCleaned > 0) {
-            logger.system('temp', `cleaned ${totalCleaned} file(s)`)
+            _ourinloggerjs.logger.system('temp', `cleaned ${totalCleaned} file(s)`)
         }
     }, CLEAN_INTERVAL)
 
     if (cleanerTimer.unref) cleanerTimer.unref()
-    logger.success('temp', `Bakal bersih-bersih file tiap ${CLEAN_INTERVAL / 60000} menit`)
+    _ourinloggerjs.logger.success('temp', `Bakal bersih-bersih file tiap ${CLEAN_INTERVAL / 60000} menit`)
 }
 
 function stopTempCleaner() {
@@ -41,4 +41,12 @@ function stopTempCleaner() {
     }
 }
 
-export { startTempCleaner, stopTempCleaner }
+exports.startTempCleaner = startTempCleaner; exports.stopTempCleaner = stopTempCleaner;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

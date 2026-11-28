@@ -1,10 +1,10 @@
-import axios from "axios";
-import FormData from "form-data";
-import config from "../../config.js";
-import { downloadMediaMessage } from "ourin";
-import te from "../../src/lib/ourin-error.js";
-import ourinApi from "../../src/lib/ourin-apimanager.js";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourin = require('ourin');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourinapimanagerjs = require('../../src/lib/ourin-apimanager.js'); var _ourinapimanagerjs2 = _interopRequireDefault(_ourinapimanagerjs);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "musikapaini",
@@ -19,13 +19,13 @@ const pluginConfig = {
 };
 
 async function uploadTo0x0(buffer, filename) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
   form.append("file", buffer, {
     filename,
     contentType: "application/octet-stream",
   });
 
-  const res = await axios.post(
+  const res = await _axios2.default.post(
     "https://c.termai.cc/api/upload?key=AIzaBj7z2z3xBjsk",
     form,
     {
@@ -34,7 +34,7 @@ async function uploadTo0x0(buffer, filename) {
     },
   );
 
-  if (!res.data?.status ? res.data.path : "") throw new Error("Upload gagal");
+  if (!_optionalChain([res, 'access', _ => _.data, 'optionalAccess', _2 => _2.status]) ? res.data.path : "") throw new Error("Upload gagal");
   return res.data;
 }
 
@@ -42,19 +42,19 @@ async function handler(m, { sock }) {
   let audioBuffer = null;
   let filename = "audio.mp3";
 
-  if (m.quoted?.message) {
+  if (_optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.message])) {
     const quotedMsg = m.quoted.message;
     const audioMsg = quotedMsg.audioMessage || quotedMsg.documentMessage;
 
     if (audioMsg) {
       try {
-        audioBuffer = await downloadMediaMessage(
+        audioBuffer = await _ourin.downloadMediaMessage.call(void 0, 
           { key: m.quoted.key, message: quotedMsg },
           "buffer",
           {},
         );
         filename = audioMsg.fileName || "audio.mp3";
-      } catch {}
+      } catch (e) {}
     }
   }
 
@@ -64,7 +64,7 @@ async function handler(m, { sock }) {
       try {
         audioBuffer = await m.download();
         filename = audioMsg.fileName || "audio.mp3";
-      } catch {}
+      } catch (e2) {}
     }
   }
 
@@ -87,17 +87,17 @@ async function handler(m, { sock }) {
 
     await m.reply("🔍 *ᴍᴇɴɢɪᴅᴇɴᴛɪꜰɪᴋᴀsɪ...*\n\n> Mencari info lagu...");
 
-    const data = await ourinApi.neoxr.whatMusic(
+    const data = await _ourinapimanagerjs2.default.neoxr.whatMusic(
       {
         url: audioUrl,
-        apikey: config.APIkey?.neoxr || "Milik-Bot-OurinMD",
+        apikey: _optionalChain([_configjs2.default, 'access', _5 => _5.APIkey, 'optionalAccess', _6 => _6.neoxr]) || "Milik-Bot-OurinMD",
       },
       {
         timeout: 60000,
       },
     );
 
-    if (!data?.status || !data?.data) {
+    if (!_optionalChain([data, 'optionalAccess', _7 => _7.status]) || !_optionalChain([data, 'optionalAccess', _8 => _8.data])) {
       m.react("❌");
       return m.reply("❌ *ɢᴀɢᴀʟ*\n\n> Lagu tidak dikenali atau API error");
     }
@@ -115,7 +115,7 @@ async function handler(m, { sock }) {
 
     const buttons = [];
 
-    if (links.spotify?.track?.id) {
+    if (_optionalChain([links, 'access', _9 => _9.spotify, 'optionalAccess', _10 => _10.track, 'optionalAccess', _11 => _11.id])) {
       buttons.push({
         name: "cta_url",
         buttonParamsJson: JSON.stringify({
@@ -125,7 +125,7 @@ async function handler(m, { sock }) {
       });
     }
 
-    if (links.youtube?.vid) {
+    if (_optionalChain([links, 'access', _12 => _12.youtube, 'optionalAccess', _13 => _13.vid])) {
       buttons.push({
         name: "cta_url",
         buttonParamsJson: JSON.stringify({
@@ -135,7 +135,7 @@ async function handler(m, { sock }) {
       });
     }
 
-    if (links.deezer?.track?.id) {
+    if (_optionalChain([links, 'access', _14 => _14.deezer, 'optionalAccess', _15 => _15.track, 'optionalAccess', _16 => _16.id])) {
       buttons.push({
         name: "cta_url",
         buttonParamsJson: JSON.stringify({
@@ -148,7 +148,7 @@ async function handler(m, { sock }) {
     const msgContent = {
       text,
       footer: "🎵 Music Recognition",
-      contextInfo: saluranCtx(),
+      contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
     };
 
     if (buttons.length > 0) {
@@ -160,8 +160,13 @@ async function handler(m, { sock }) {
     m.react("✅");
   } catch (error) {
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

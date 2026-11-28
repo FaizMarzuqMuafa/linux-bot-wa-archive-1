@@ -1,5 +1,5 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 const pluginConfig = {
   name: "beg",
   alias: ["ngemis", "minta"],
@@ -17,7 +17,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
@@ -40,7 +40,7 @@ async function handler(m, { sock }) {
   if (result.money > 0) {
     user.koin = (user.koin || 0) + result.money;
     if (result.exp > 0) {
-      await addExpWithLevelCheck(sock, m, db, user, result.exp);
+      await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, result.exp);
     }
   } else if (result.money < 0) {
     user.koin = Math.max(0, (user.koin || 0) + result.money);
@@ -61,4 +61,9 @@ async function handler(m, { sock }) {
   await m.reply(txt);
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,5 +1,5 @@
-import te from "../../src/lib/ourin-error.js";
-import gsmarena from "gsmarena-api";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _gsmarenaapi = require('gsmarena-api'); var _gsmarenaapi2 = _interopRequireDefault(_gsmarenaapi);
 
 const pluginConfig = {
   name: "gsmarena",
@@ -30,7 +30,7 @@ async function handler(m) {
   m.react("🕕");
 
   try {
-    const results = await gsmarena.search.search(text);
+    const results = await _gsmarenaapi2.default.search.search(text);
 
     if (!results || results.length === 0) {
       m.react("❌");
@@ -38,7 +38,7 @@ async function handler(m) {
     }
 
     if (results.length === 1) {
-      const device = await gsmarena.catalog.getDevice(results[0].id);
+      const device = await _gsmarenaapi2.default.catalog.getDevice(results[0].id);
       m.react("✅");
       return m.reply(formatDetail(device));
     }
@@ -48,7 +48,7 @@ async function handler(m) {
   } catch (error) {
     console.log(error);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
@@ -94,4 +94,9 @@ function formatDetail(device) {
   return txt;
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

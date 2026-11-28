@@ -1,9 +1,9 @@
-import config from '../../config.js'
-import fs from 'fs'
-import path from 'path'
-import { isLid, lidToJid } from '../../src/lib/ourin-lid.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { getGroupMode } from '../group/botmode.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _botmodejs = require('../group/botmode.js');
 const pluginConfig = {
     name: 'addseller',
     alias: ['addreseller', 'delseller', 'delreseller', 'listseller', 'listreseller'],
@@ -22,7 +22,7 @@ const pluginConfig = {
 
 function cleanJid(jid) {
     if (!jid) return null
-    if (isLid(jid)) jid = lidToJid(jid)
+    if (_ourinlidjs.isLid.call(void 0, jid)) jid = _ourinlidjs.lidToJid.call(void 0, jid)
     return jid.includes('@') ? jid : jid + '@s.whatsapp.net'
 }
 
@@ -32,19 +32,19 @@ function getNumber(jid) {
 }
 
 function getLegacyData() {
-    const p = path.join(process.cwd(), 'database', 'cpanel', 'legacy_sellers.json')
-    if (fs.existsSync(p)) {
-        try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return { sellers: [], ownerPanels: [] } }
+    const p = _path2.default.join(process.cwd(), 'database', 'cpanel', 'legacy_sellers.json')
+    if (_fs2.default.existsSync(p)) {
+        try { return JSON.parse(_fs2.default.readFileSync(p, 'utf8')) } catch (e2) { return { sellers: [], ownerPanels: [] } }
     }
     return { sellers: [], ownerPanels: [] }
 }
 
 function saveLegacyData(data) {
     try {
-        const dir = path.join(process.cwd(), 'database', 'cpanel')
-        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
-        const p = path.join(dir, 'legacy_sellers.json')
-        fs.writeFileSync(p, JSON.stringify(data, null, 2), 'utf8')
+        const dir = _path2.default.join(process.cwd(), 'database', 'cpanel')
+        if (!_fs2.default.existsSync(dir)) _fs2.default.mkdirSync(dir, { recursive: true })
+        const p = _path2.default.join(dir, 'legacy_sellers.json')
+        _fs2.default.writeFileSync(p, JSON.stringify(data, null, 2), 'utf8')
         return true
     } catch (e) {
         console.error('[Panel] Failed to save legacy data:', e.message)
@@ -54,20 +54,20 @@ function saveLegacyData(data) {
 
 function hasAccess(senderJid, isOwner, legacyData) {
     if (isOwner) return true
-    const cleanSender = cleanJid(senderJid)?.split('@')[0]
+    const cleanSender = _optionalChain([cleanJid, 'call', _ => _(senderJid), 'optionalAccess', _2 => _2.split, 'call', _3 => _3('@'), 'access', _4 => _4[0]])
     if (!cleanSender) return false
-    const ownerPanels = legacyData?.ownerPanels || []
+    const ownerPanels = _optionalChain([legacyData, 'optionalAccess', _5 => _5.ownerPanels]) || []
     return ownerPanels.includes(cleanSender)
 }
 
 function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const cmd = m.command.toLowerCase()
     
     let legacyData = getLegacyData()
-    if (config.pterodactyl) {
-        config.pterodactyl.sellers = legacyData.sellers
-        config.pterodactyl.ownerPanels = legacyData.ownerPanels
+    if (_configjs2.default.pterodactyl) {
+        _configjs2.default.pterodactyl.sellers = legacyData.sellers
+        _configjs2.default.pterodactyl.ownerPanels = legacyData.ownerPanels
     }
     
     if (!hasAccess(m.sender, m.isOwner, legacyData)) {
@@ -97,11 +97,11 @@ function handler(m, { sock }) {
     }
     
     let targetUser = null
-    if (m.quoted?.sender) {
+    if (_optionalChain([m, 'access', _6 => _6.quoted, 'optionalAccess', _7 => _7.sender])) {
         targetUser = getNumber(m.quoted.sender)
-    } else if (m.mentionedJid?.length > 0) {
+    } else if (_optionalChain([m, 'access', _8 => _8.mentionedJid, 'optionalAccess', _9 => _9.length]) > 0) {
         targetUser = getNumber(m.mentionedJid[0])
-    } else if (m.text?.trim()) {
+    } else if (_optionalChain([m, 'access', _10 => _10.text, 'optionalAccess', _11 => _11.trim, 'call', _12 => _12()])) {
         targetUser = m.text.trim().replace(/[^0-9]/g, '')
     } else {
         targetUser = getNumber(m.sender)
@@ -166,4 +166,8 @@ function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import fs from 'fs'
-import path from 'path'
-import gtts from 'gtts'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _googlettsapi = require('google-tts-api'); var _googlettsapi2 = _interopRequireDefault(_googlettsapi);
 const pluginConfig = {
     name: 'cekkhodam',
     alias: ['khodam', 'cekhodam'],
@@ -69,13 +69,13 @@ function getRandomKhodam() {
     const idx = Math.floor(Math.random() * KHODAMS.length)
     return KHODAMS[idx]
 }
-function handler(m, { sock }) {
+async function handler(m, { sock }) {
     let targetJid = m.sender
     let targetName = m.pushName || m.sender.split('@')[0]
     if (m.quoted) {
         targetJid = m.quoted.sender
         targetName = m.quoted.pushName || targetJid.split('@')[0]
-    } else if (m.mentionedJid?.[0]) {
+    } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]])) {
         targetJid = m.mentionedJid[0]
         targetName = targetJid.split('@')[0]
     } else if(m.text) {
@@ -83,16 +83,15 @@ function handler(m, { sock }) {
     }
     const khodam = getRandomKhodam()
     let txt = `Halo kak ${targetName || ""}, Khodam kamu adalah ${khodam.name}, Khodam ini memiliki arti: ${khodam.meaning}`
-    const tts = new gtts(txt, 'id')
-    const id = Date.now()
-    const tempPath = path.join(process.cwd(), 'temp', `khodam-${id}.mp3`)
-    tts.save(tempPath, async function (err) {
-        if (err) return console.log(err)
-        await sock.sendMedia(m.chat, fs.readFileSync(tempPath), null, m, { type: 'audio' })
-        try {
-            fs.unlinkSync(tempPath)
-        } catch (error) {
-        }
-    })
+    try {
+        const audioUrl = _googlettsapi2.default.getAudioUrl(txt, { lang: 'id', slow: false, host: 'https://translate.google.com' });
+        await sock.sendMessage(m.chat, { audio: { url: audioUrl }, mimetype: 'audio/mpeg' }, { quoted: m });
+    } catch (e) {
+        m.reply(txt);
+    }
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,12 +1,12 @@
-/**
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }/**
  * @file plugins/tools/imgtoprompt.js
  * @description Plugin untuk mengubah gambar menjadi prompt AI
  */
 
-import imgtoprompt from '../../src/scraper/img2prompt.js'
-import fs from 'fs'
-import path from 'path'
-import te from '../../src/lib/ourin-error.js'
+var _img2promptjs = require('../../src/scraper/img2prompt.js'); var _img2promptjs2 = _interopRequireDefault(_img2promptjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'imgtoprompt',
     alias: ['img2prompt', 'imagetoprompt', 'i2p'],
@@ -43,16 +43,16 @@ async function handler(m, { sock }) {
         if (!mediaBuffer || !Buffer.isBuffer(mediaBuffer)) {
             return await m.reply('❌ Buffer gambar tidak valid');
         }
-        const tmpDir = path.join(process.cwd(), 'temp');
-        if (!fs.existsSync(tmpDir)) {
-            fs.mkdirSync(tmpDir, { recursive: true });
+        const tmpDir = _path2.default.join(process.cwd(), 'temp');
+        if (!_fs2.default.existsSync(tmpDir)) {
+            _fs2.default.mkdirSync(tmpDir, { recursive: true });
         }
         
-        const tmpFile = path.join(tmpDir, `img2prompt_${Date.now()}.webp`);
-        fs.writeFileSync(tmpFile, mediaBuffer);
-        const result = await imgtoprompt(tmpFile);
+        const tmpFile = _path2.default.join(tmpDir, `img2prompt_${Date.now()}.webp`);
+        _fs2.default.writeFileSync(tmpFile, mediaBuffer);
+        const result = await _img2promptjs2.default.call(void 0, tmpFile);
         try {
-            fs.unlinkSync(tmpFile);
+            _fs2.default.unlinkSync(tmpFile);
         } catch (e) {}
         if (result.status === 'eror' || !result.prompt) {
             return await m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> ${result.msg || 'Tidak dapat menghasilkan prompt dari gambar ini'}`);
@@ -63,8 +63,12 @@ async function handler(m, { sock }) {
         await m.reply(responseText);
     } catch (error) {
         console.error('[ImgToPrompt Error]', error);
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,6 +1,6 @@
-import config from "../../config.js"
-import { getDatabase } from "../../src/lib/ourin-database.js"
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
 
 const pluginConfig = {
     name: "rulesgrup",
@@ -51,12 +51,12 @@ Selamat datang di grup ini! Supaya suasana tetap nyaman dan kondusif untuk semua
 _Dengan bergabung di grup ini, kamu dianggap sudah menyetujui semua aturan di atas._`
 
 async function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const groupData = db.getGroup(m.chat) || {}
     const customRules = groupData.groupRules
     const rulesText = customRules || DEFAULT_GROUP_RULES
 
-    const imageBuffer = getAssetBuffer("ourin-rules")
+    const imageBuffer = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin-rules")
 
     if (imageBuffer) {
         await sock.sendMessage(m.chat, {
@@ -68,4 +68,9 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler, DEFAULT_GROUP_RULES }
+exports.config = pluginConfig; exports.handler = handler; exports.DEFAULT_GROUP_RULES = DEFAULT_GROUP_RULES;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

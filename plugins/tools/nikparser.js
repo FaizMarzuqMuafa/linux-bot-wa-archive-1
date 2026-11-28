@@ -1,5 +1,5 @@
-import te from "../../src/lib/ourin-error.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "nikparser",
@@ -14,7 +14,7 @@ const pluginConfig = {
 };
 
 const API = "https://api.obscuraworks.org/api/v2/tools/nik";
-const KEY = config.APIkey.obscura;
+const KEY = _configjs2.default.APIkey.obscura;
 
 const PROVINSI = {
   11: "Aceh",
@@ -54,7 +54,7 @@ const PROVINSI = {
 };
 
 async function handler(m, { sock }) {
-  const nik = m.text?.replace(/\D/g, "");
+  const nik = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.replace, 'call', _3 => _3(/\D/g, "")]);
 
   if (!nik || nik.length !== 16) {
     return m.reply(
@@ -77,7 +77,7 @@ async function handler(m, { sock }) {
 
     const data = await r.json();
 
-    if (!data?.valid) {
+    if (!_optionalChain([data, 'optionalAccess', _4 => _4.valid])) {
       m.react("❌");
       return m.reply(
         `🪪 *ɴɪᴋ ᴛɪᴅᴀᴋ ᴠᴀʟɪᴅ*\n\n` +
@@ -103,7 +103,7 @@ async function handler(m, { sock }) {
         `- *NIK* → \`${data.raw}\`\n` +
         `- *Valid* → ✅ Valid\n` +
         `- *Tanggal Lahir* → ${bFormatted}\n` +
-        `- *Jenis Kelamin* → ${genderEmoji} ${data.gender?.charAt(0).toUpperCase() + data.gender?.slice(1)}\n` +
+        `- *Jenis Kelamin* → ${genderEmoji} ${_optionalChain([data, 'access', _5 => _5.gender, 'optionalAccess', _6 => _6.charAt, 'call', _7 => _7(0), 'access', _8 => _8.toUpperCase, 'call', _9 => _9()]) + _optionalChain([data, 'access', _10 => _10.gender, 'optionalAccess', _11 => _11.slice, 'call', _12 => _12(1)])}\n` +
         `- *Provinsi* → ${provNama}\n` +
         `- *Kab/Kota* → Kode \`${data.kabupatenKotaId}\`\n` +
         `- *Kecamatan* → Kode \`${data.kecamatanId}\`\n` +
@@ -112,8 +112,13 @@ async function handler(m, { sock }) {
   } catch (e) {
     console.log(e);
     m.react("☢");
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

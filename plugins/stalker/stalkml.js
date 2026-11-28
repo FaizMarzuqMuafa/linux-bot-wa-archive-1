@@ -1,4 +1,4 @@
-import fetch from "node-fetch";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _nodefetch = require('node-fetch'); var _nodefetch2 = _interopRequireDefault(_nodefetch);
 
 const pluginConfig = {
     name: 'stalkml',
@@ -27,7 +27,7 @@ const REGION_MAP = {
 
 function getRegion(sid) {
   const s = String(sid);
-  return REGION_MAP[s.slice(0, 2)] ?? REGION_MAP[s.slice(0, 1)] ?? "Unknown";
+  return _nullishCoalesce(_nullishCoalesce(REGION_MAP[s.slice(0, 2)], () => ( REGION_MAP[s.slice(0, 1)])), () => ( "Unknown"));
 }
 
 async function handler(m, { text }) {
@@ -85,7 +85,7 @@ async function handler(m, { text }) {
             return m.reply(`❌ *FORMAT SALAH*\n\nPastikan kamu memasukkan ID dan Server yang lengkap.\nContoh: \`${m.prefix}stalkml 1264042367 | 15139\``);
         }
 
-        const res = await fetch(`https://api.isan.eu.org/nickname/ml?id=${userId}&server=${serverId}`, { 
+        const res = await _nodefetch2.default.call(void 0, `https://api.isan.eu.org/nickname/ml?id=${userId}&server=${serverId}`, { 
             headers: { "User-Agent": "StalkML/1.0", "Accept": "application/json" },
             timeout: 10000
         });
@@ -115,4 +115,9 @@ async function handler(m, { text }) {
     }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

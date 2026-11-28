@@ -1,5 +1,5 @@
-import axios from "axios";
-import { saluranCtx } from "../../src/lib/ourin-context.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _ourincontextjs = require('../../src/lib/ourin-context.js');
 
 const pluginConfig = {
   name: "gempa",
@@ -21,7 +21,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const response = await axios.get(
+    const response = await _axios2.default.get(
       "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
       { timeout: 15000 },
     );
@@ -49,18 +49,18 @@ async function handler(m, { sock }) {
 
     if (shakemapUrl) {
       try {
-        const imgRes = await axios.get(shakemapUrl, {
+        const imgRes = await _axios2.default.get(shakemapUrl, {
           responseType: "arraybuffer",
           timeout: 15000,
         });
         await sock.sendMedia(m.chat, Buffer.from(imgRes.data), text, m, {
           type: "image",
         });
-      } catch {
-        await m.reply(text, { contextInfo: saluranCtx() });
+      } catch (e2) {
+        await m.reply(text, { contextInfo: _ourincontextjs.saluranCtx.call(void 0, ) });
       }
     } else {
-      await m.reply(text, { contextInfo: saluranCtx() });
+      await m.reply(text, { contextInfo: _ourincontextjs.saluranCtx.call(void 0, ) });
     }
   } catch (e) {
     await m.react("☢");
@@ -70,4 +70,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

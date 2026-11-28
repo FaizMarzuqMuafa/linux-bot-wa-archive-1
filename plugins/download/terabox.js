@@ -1,12 +1,12 @@
-import { execFile } from "child_process";
-import { promisify } from "util";
-import fs from "fs";
-import os from "os";
-import path from "path";
-import axios from "axios";
-import { TeraBoxDL } from "../../src/scraper/terabox.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _child_process = require('child_process');
+var _util = require('util');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _teraboxjs = require('../../src/scraper/terabox.js');
 
-const exec = promisify(execFile);
+const exec = _util.promisify.call(void 0, _child_process.execFile);
 
 const pluginConfig = {
   name: "terabox",
@@ -25,7 +25,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const text = m.text?.trim();
+  const text = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   if (!text) {
     m.react("❌");
     return m.reply(
@@ -42,7 +42,7 @@ async function handler(m, { sock }) {
   m.react("🕕");
 
   try {
-    const result = await TeraBoxDL(text);
+    const result = await _teraboxjs.TeraBoxDL.call(void 0, text);
 
     if (!result.status) {
       m.react("☢");
@@ -62,7 +62,7 @@ async function handler(m, { sock }) {
     }
 
     if (result.stream_url && result.stream_url.endsWith(".m3u8")) {
-      const tmpFile = path.join(os.tmpdir(), `tb_${Date.now()}.mp4`);
+      const tmpFile = _path2.default.join(_os2.default.tmpdir(), `tb_${Date.now()}.mp4`);
 
       await exec(
         "ffmpeg",
@@ -79,8 +79,8 @@ async function handler(m, { sock }) {
         { timeout: 120000 },
       );
 
-      const buffer = fs.readFileSync(tmpFile);
-      fs.unlinkSync(tmpFile);
+      const buffer = _fs2.default.readFileSync(tmpFile);
+      _fs2.default.unlinkSync(tmpFile);
 
       await sock.sendMessage(
         m.chat,
@@ -94,7 +94,7 @@ async function handler(m, { sock }) {
         { quoted: m },
       );
     } else if (result.download_url) {
-      const res = await axios.get(result.download_url, {
+      const res = await _axios2.default.get(result.download_url, {
         responseType: "arraybuffer",
         timeout: 120000,
         maxContentLength: 200 * 1024 * 1024,
@@ -124,4 +124,9 @@ async function handler(m, { sock }) {
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

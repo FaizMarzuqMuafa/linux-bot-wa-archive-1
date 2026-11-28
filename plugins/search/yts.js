@@ -1,8 +1,8 @@
-import yts from "yt-search";
-import { generateWAMessageFromContent, proto } from "ourin";
-import axios from "axios";
-import sharp from "sharp";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ytsearch = require('yt-search'); var _ytsearch2 = _interopRequireDefault(_ytsearch);
+var _ourin = require('ourin');
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "yts",
@@ -28,7 +28,7 @@ async function handler(m, { sock, text }) {
   await m.react("🕕");
 
   try {
-    const searchResults = await yts(text);
+    const searchResults = await _ytsearch2.default.call(void 0, text);
     const videos = searchResults.videos;
 
     if (!videos || videos.length === 0) {
@@ -38,8 +38,8 @@ async function handler(m, { sock, text }) {
 
     const firstVideo = videos[0];
 
-    const imageResponse = await axios.get(firstVideo.thumbnail, { responseType: "arraybuffer" });
-    const thumbnailBuffer = await sharp(imageResponse.data).resize(300, 170).jpeg().toBuffer();
+    const imageResponse = await _axios2.default.get(firstVideo.thumbnail, { responseType: "arraybuffer" });
+    const thumbnailBuffer = await _sharp2.default.call(void 0, imageResponse.data).resize(300, 170).jpeg().toBuffer();
 
     const contentText = `✨ *HASIL PENCARIAN YOUTUBE* ✨
 
@@ -77,12 +77,12 @@ Pilih salah satu tombol di bawah ini untuk langsung mengunduh hasil video atau a
           address: `📺 Channel: ${firstVideo.author.name} | ⏱️ Durasi: ${firstVideo.timestamp}`
         },
         contentText: contentText,
-        footerText: config.bot.name,
+        footerText: _configjs2.default.bot.name,
         headerType: 6,
       },
     };
 
-    const msg = generateWAMessageFromContent(m.chat, content, {
+    const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, content, {
       quoted: m,
     });
 
@@ -96,4 +96,8 @@ Pilih salah satu tombol di bawah ini untuk langsung mengunduh hasil video atau a
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

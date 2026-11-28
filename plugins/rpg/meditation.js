@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 const pluginConfig = {
   name: "meditation",
   alias: ["rest", "istirahat", "tidur", "sleep"],
@@ -16,12 +16,12 @@ const pluginConfig = {
 };
 
 async function handler(m) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
   if (!user.rpg) user.rpg = {};
 
-  const currentStamina = user.rpg.stamina ?? 100;
+  const currentStamina = _nullishCoalesce(user.rpg.stamina, () => ( 100));
   const currentHealth = user.rpg.health || 100;
   const currentMana = user.rpg.mana || 50;
 
@@ -66,4 +66,9 @@ async function handler(m) {
   );
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

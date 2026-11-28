@@ -1,5 +1,5 @@
-import moment from 'moment-timezone'
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'absen',
     alias: ['hadir', 'present'],
@@ -31,7 +31,7 @@ async function handler(m, { sock }) {
         return m.reply(`❌ Kamu sudah absen!`)
     }
     absen.peserta.push(m.sender)
-    const now = moment().tz('Asia/Jakarta')
+    const now = _momenttimezone2.default.call(void 0, ).tz('Asia/Jakarta')
     const dateStr = now.format('D MMMM YYYY')
     const list = absen.peserta
         .map((jid, i) => `┃ ${i + 1}. @${jid.split('@')[0]}`)
@@ -48,4 +48,8 @@ async function handler(m, { sock }) {
             `> _Ketik *${m.prefix}cekabsen* untuk melihat daftar_`,
             { mentions: absen.peserta })
 }
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

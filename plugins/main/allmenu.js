@@ -1,20 +1,20 @@
-import * as botmodePlugin from "../group/botmode.js";
-import { generateWAMessageFromContent, prepareWAMessageMedia, proto } from "ourin";
-import _sharp from "sharp";
-import config from "../../config.js";
-import axios from "axios";
-import {
-  getTimeGreeting,
-} from "../../src/lib/ourin-formatter.js";
-import fs from "fs"
-import {
-  getCommandsByCategory,
-  getCategories,
-  getPluginCount,
-  getPlugin,
-  getPluginsByCategory,
-} from "../../src/lib/ourin-plugins.js";
-import { getCasesByCategory, getCaseCount } from "../../case/ourin.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _botmodejs = require('../group/botmode.js'); var botmodePlugin = _interopRequireWildcard(_botmodejs);
+var _ourin = require('ourin');
+var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+
+
+var _ourinformatterjs = require('../../src/lib/ourin-formatter.js');
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+
+
+
+
+
+
+var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+var _ourinjs = require('../../case/ourin.js');
 const pluginConfig = {
   name: "allmenu",
   alias: ["fullmenu", "am", "allcommand", "semua"],
@@ -70,7 +70,7 @@ function createBracketBox(emoji, title, lines = []) {
   return text;
 }
 function getCommandSymbols(cmdName) {
-  const plugin = getPlugin(cmdName);
+  const plugin = _ourinpluginsjs.getPlugin.call(void 0, cmdName);
   if (!plugin || !plugin.config) return "";
   const symbols = [];
   if (plugin.config.isOwner) symbols.push("🅞");
@@ -82,10 +82,10 @@ function getCommandSymbols(cmdName) {
   return symbols.length > 0 ? " " + symbols.join(" ") : "";
 }
 function getContextInfo(botConfig, m, thumbBuffer) {
-  const saluranId = botConfig.saluran?.id || "120363400911374213@newsletter";
+  const saluranId = _optionalChain([botConfig, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
   const saluranName =
-    botConfig.saluran?.name || botConfig.bot?.name || "Ourin-AI";
-  const saluranLink = botConfig.saluran?.link || "";
+    _optionalChain([botConfig, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([botConfig, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
+  const saluranLink = _optionalChain([botConfig, 'access', _7 => _7.saluran, 'optionalAccess', _8 => _8.link]) || "";
   return {
     mentionedJid: [m.sender],
     forwardingScore: 9999,
@@ -98,18 +98,18 @@ function getContextInfo(botConfig, m, thumbBuffer) {
   };
 }
 async function handler(m, { sock, config: botConfig, db, uptime }) {
-  const prefix = botConfig.command?.prefix || ".";
+  const prefix = _optionalChain([botConfig, 'access', _9 => _9.command, 'optionalAccess', _10 => _10.prefix]) || ".";
   const user = db.getUser(m.sender);
   const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
   const botMode = groupData.botMode || "md";
-  const categories = getCategories();
-  const commandsByCategory = getCommandsByCategory();
-  const casesByCategory = getCasesByCategory();
+  const categories = _ourinpluginsjs.getCategories.call(void 0, );
+  const commandsByCategory = _ourinpluginsjs.getCommandsByCategory.call(void 0, );
+  const casesByCategory = _ourinjs.getCasesByCategory.call(void 0, );
   let totalCommands = 0;
   for (const category of categories) {
     totalCommands += (commandsByCategory[category] || []).length;
   }
-  const totalCases = getCaseCount();
+  const totalCases = _ourinjs.getCaseCount.call(void 0, );
   const totalFeatures = totalCommands + totalCases;
   let userRole = "User",
     roleEmoji = "👤";
@@ -120,7 +120,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     userRole = "Premium";
     roleEmoji = "💎";
   }
-  const greeting = getTimeGreeting();
+  const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
   let txt = ``;
 
   const weatherCodeMap = {
@@ -129,20 +129,20 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
   let weatherText = "Merangin Cerah Berawan 22°C ☀️";
   try {
-    const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=Merangin&count=1`);
-    const loc = geo.data.results?.[0];
+    const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=Merangin&count=1`);
+    const loc = _optionalChain([geo, 'access', _11 => _11.data, 'access', _12 => _12.results, 'optionalAccess', _13 => _13[0]]);
     if (loc) {
-      const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`);
+      const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`);
       const current = res.data.current;
       const kondisi = weatherCodeMap[current.weather_code] || "Cerah Berawan";
       weatherText = `Merangin ${kondisi} ${Math.round(current.temperature_2m)}°C`;
     }
   } catch (e) { }
 
-  const userLimit = (m.isPremium || m.isOwner) ? "∞ Unlimited" : (user?.limit || 0);
-  const botName = botConfig.bot?.name || "Remi AI";
-  const devName = botConfig.bot?.developer || "Ell";
-  const botVersion = botConfig.bot?.version || "11.0.0";
+  const userLimit = (m.isPremium || m.isOwner) ? "∞ Unlimited" : (_optionalChain([user, 'optionalAccess', _14 => _14.limit]) || 0);
+  const botName = _optionalChain([botConfig, 'access', _15 => _15.bot, 'optionalAccess', _16 => _16.name]) || "Remi AI";
+  const devName = _optionalChain([botConfig, 'access', _17 => _17.bot, 'optionalAccess', _18 => _18.developer]) || "Ell";
+  const botVersion = _optionalChain([botConfig, 'access', _19 => _19.bot, 'optionalAccess', _20 => _20.version]) || "11.0.0";
   const pushName = m.pushName || "User";
   const timeNow = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
 
@@ -236,15 +236,15 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     txt += createBracketBox(emoji, categoryName, commandLines);
   }
   const savedVariant = db.setting("allmenuVariant");
-  const allmenuVariant = savedVariant || botConfig.ui?.allmenuVariant || 2;
+  const allmenuVariant = savedVariant || _optionalChain([botConfig, 'access', _21 => _21.ui, 'optionalAccess', _22 => _22.allmenuVariant]) || 2;
   try {
     switch (allmenuVariant) {
       case 1:
         await m.reply(txt);
         break;
       case 2:
-        const media = await prepareWAMessageMedia({
-          image: fs.readFileSync(config.assets["ourin"])
+        const media = await _ourin.prepareWAMessageMedia.call(void 0, {
+          image: _fs2.default.readFileSync(_configjs2.default.assets["ourin"])
         }, { upload: sock.waUploadToServer })
         await sock.relayMessage(
           m.chat,
@@ -270,7 +270,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                     fprwardingScore: 9,
                     participant: "0@s.whatsapp.net",
                     quotedMessage: {
-                      conversation: `${config.bot?.name}`
+                      conversation: `${_optionalChain([_configjs2.default, 'access', _23 => _23.bot, 'optionalAccess', _24 => _24.name])}`
                     },
                     mentionedJid: [
                       `${m.sender}`
@@ -281,7 +281,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                       limited_time_offer: {
                         text: `${greeting}`,
                         url: "Hai",
-                        copy_code: "Dibuat oleh " + config.bot?.developer,
+                        copy_code: "Dibuat oleh " + _optionalChain([_configjs2.default, 'access', _25 => _25.bot, 'optionalAccess', _26 => _26.developer]),
                         expiration_time: Date.now() + 1000000,
                       },
                     }),
@@ -318,25 +318,25 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
         async function weatherMenu(city = "Jakarta") {
           try {
-            const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = geo.data.results?.[0]
+            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
+            const loc = _optionalChain([geo, 'access', _27 => _27.data, 'access', _28 => _28.results, 'optionalAccess', _29 => _29[0]])
             if (!loc) return "Cuaca tidak tersedia"
-            const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
+            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
             const current = res.data.current
             const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
             return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch {
+          } catch (e2) {
             return "Cuaca tidak tersedia"
           }
         }
 
-        const thumbnail = await _sharp(fs.readFileSync(config.assets["ourin"])).resize(300, 300).toBuffer()
+        const thumbnail = await _sharp3.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
         const qOrder = {
           key: { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: m.sender },
           message: { locationMessage: { degreesLatitude: 0, degreesLongitude: 0, name: await weatherMenu(), jpegThumbnail: thumbnail } }
         }
-        const media4 = await prepareWAMessageMedia({ video: fs.readFileSync(config.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
-        const msg4 = generateWAMessageFromContent(m.chat, {
+        const media4 = await _ourin.prepareWAMessageMedia.call(void 0, { video: _fs2.default.readFileSync(_configjs2.default.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
+        const msg4 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
           viewOnceMessage: {
             message: {
               messageContextInfo: {},
@@ -349,8 +349,8 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                   isForwarded: true,
                   forwardingScore: 9,
                   forwardedNewsletterMessageInfo: {
-                    newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                    newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                    newsletterJid: _optionalChain([_configjs2.default, 'access', _30 => _30.saluran, 'optionalAccess', _31 => _31.id]) || "120363400911374213@newsletter",
+                    newsletterName: _optionalChain([_configjs2.default, 'access', _32 => _32.saluran, 'optionalAccess', _33 => _33.name]) || _optionalChain([_configjs2.default, 'access', _34 => _34.bot, 'optionalAccess', _35 => _35.name]) || "Ourin-AI",
                     serverMessageId: 127,
                   },
                 },
@@ -387,21 +387,21 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
 
         async function weatherMenu(city = "Jakarta") {
           try {
-            const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = geo.data.results?.[0]
+            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
+            const loc = _optionalChain([geo, 'access', _36 => _36.data, 'access', _37 => _37.results, 'optionalAccess', _38 => _38[0]])
             if (!loc) return "Cuaca tidak tersedia"
-            const res = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
+            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
             const current = res.data.current
             const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
             return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch {
+          } catch (e3) {
             return "Cuaca tidak tersedia"
           }
         }
 
-        const thumbnail = await _sharp(fs.readFileSync(config.assets["ourin"])).resize(300, 300).toBuffer()
+        const thumbnail = await _sharp3.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
 
-        const msg6 = generateWAMessageFromContent(m.chat, {
+        const msg6 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
           viewOnceMessage: {
             message: {
               messageContextInfo: {},
@@ -411,7 +411,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                   locationMessage: {
                     degreesLatitude: 0,
                     degreesLongitude: 0,
-                    name: config.bot?.name || "Ourin-AI",
+                    name: _optionalChain([_configjs2.default, 'access', _39 => _39.bot, 'optionalAccess', _40 => _40.name]) || "Ourin-AI",
                     address: await weatherMenu(),
                     jpegThumbnail: thumbnail
                   }
@@ -424,8 +424,8 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                   isForwarded: true,
                   forwardingScore: 9,
                   forwardedNewsletterMessageInfo: {
-                    newsletterJid: config.saluran?.id || "120363400911374213@newsletter",
-                    newsletterName: config.saluran?.name || config.bot?.name || "Ourin-AI",
+                    newsletterJid: _optionalChain([_configjs2.default, 'access', _41 => _41.saluran, 'optionalAccess', _42 => _42.id]) || "120363400911374213@newsletter",
+                    newsletterName: _optionalChain([_configjs2.default, 'access', _43 => _43.saluran, 'optionalAccess', _44 => _44.name]) || _optionalChain([_configjs2.default, 'access', _45 => _45.bot, 'optionalAccess', _46 => _46.name]) || "Ourin-AI",
                     serverMessageId: 127,
                   },
                 },
@@ -448,9 +448,9 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
       const audioUrl = botConfig.assets["ourin-mp3"];
       const audioVariant = db.setting("allmenuAudioStyle") || 1;
       try {
-        const fs = (await import("fs")).default;
-        const path = (await import("path")).default;
-        const axios = (await import("axios")).default;
+        const fs = (await Promise.resolve().then(() => _interopRequireWildcard(require("fs")))).default;
+        const path = (await Promise.resolve().then(() => _interopRequireWildcard(require("path")))).default;
+        const axios = (await Promise.resolve().then(() => _interopRequireWildcard(require("axios")))).default;
 
         switch (audioVariant) {
           case 1:
@@ -463,7 +463,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                 const mp3Path = path.join(tempDir, "allmenu_audio.mp3");
                 const res = await axios.get(audioUrl, { responseType: "arraybuffer" });
                 fs.writeFileSync(mp3Path, Buffer.from(res.data));
-                const { spawn } = await import("child_process");
+                const { spawn } = await Promise.resolve().then(() => _interopRequireWildcard(require("child_process")));
                 return new Promise((resolve, reject) => {
                   const ffmpeg = spawn("ffmpeg", ["-y", "-i", mp3Path, "-c:a", "libopus", "-b:a", "48k", "-vbr", "on", destPath]);
                   ffmpeg.on("close", (code) => {
@@ -495,7 +495,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
               key: { participant: "0@s.whatsapp.net" },
               message: {
                 pollCreationMessage: {
-                  name: config.bot.name
+                  name: _configjs2.default.bot.name
                 }
               }
             };
@@ -508,7 +508,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                 const mp3Path = path.join(tempDir, "allmenu_audio.mp3");
                 const res = await axios.get(audioUrl, { responseType: "arraybuffer" });
                 fs.writeFileSync(mp3Path, Buffer.from(res.data));
-                const { spawn } = await import("child_process");
+                const { spawn } = await Promise.resolve().then(() => _interopRequireWildcard(require("child_process")));
                 return new Promise((resolve, reject) => {
                   const ffmpeg = spawn("ffmpeg", ["-y", "-i", mp3Path, "-c:a", "libopus", "-b:a", "48k", "-vbr", "on", destPath]);
                   ffmpeg.on("close", (code) => {
@@ -547,7 +547,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
               }
             };
             await sock.sendMessage(m.chat, {
-              audio: fs.readFileSync(config.assets["ourin-mp3"]),
+              audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
               mimetype: "audio/mpeg",
               ptt: false,
             }, { quoted: qtext });
@@ -570,7 +570,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
                   itemCount: totalCmds,
                   status: "INQUIRY",
                   surface: "CATALOG",
-                  message: `★ ${config.bot.name}`,
+                  message: `★ ${_configjs2.default.bot.name}`,
                   orderTitle: `📋 ${totalCmds} Commands`,
                   sellerJid: botConfig.botNumber
                     ? `${botConfig.botNumber}@s.whatsapp.net`
@@ -594,7 +594,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
               await sock.sendMessage(
                 m.chat,
                 {
-                  audio: fs.readFileSync(config.assets["ourin-mp3"]),
+                  audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
                   mimetype: "audio/mpeg",
                 },
                 { quoted: ftroliQuoted },
@@ -603,7 +603,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
               await sock.sendMessage(
                 m.chat,
                 {
-                  audio: fs.readFileSync(config.assets["ourin-mp3"]),
+                  audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
                   mimetype: "audio/mpeg",
                 },
                 { quoted: m },
@@ -633,4 +633,9 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
     }
   }
 }
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

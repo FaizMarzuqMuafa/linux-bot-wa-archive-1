@@ -1,8 +1,8 @@
-
-import fs from 'fs'
-import path from 'path'
-import axios from 'axios'
-import crypto from 'crypto'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
 /**
  * Generate random string dengan panjang tertentu
  * @param {number} length - Panjang string yang diinginkan
@@ -77,7 +77,7 @@ function isUrl(str) {
     try {
         new URL(str);
         return true;
-    } catch {
+    } catch (e) {
         return false;
     }
 }
@@ -164,7 +164,7 @@ function deepMerge(target, source) {
  */
 async function fetchBuffer(url, options = {}) {
     try {
-        const response = await axios.get(url, {
+        const response = await _axios2.default.get(url, {
             responseType: 'arraybuffer',
             ...options
         });
@@ -184,7 +184,7 @@ async function fetchBuffer(url, options = {}) {
  */
 async function fetchJson(url, options = {}) {
     try {
-        const response = await axios.get(url, {
+        const response = await _axios2.default.get(url, {
             responseType: 'json',
             ...options
         });
@@ -202,7 +202,7 @@ async function fetchJson(url, options = {}) {
  */
 async function fetchText(url, options = {}) {
     try {
-        const response = await axios.get(url, {
+        const response = await _axios2.default.get(url, {
             responseType: 'text',
             ...options
         });
@@ -221,13 +221,13 @@ async function fetchText(url, options = {}) {
 async function downloadFile(url, filePath) {
     try {
         const buffer = await fetchBuffer(url);
-        const dir = path.dirname(filePath);
+        const dir = _path2.default.dirname(filePath);
         
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
+        if (!_fs2.default.existsSync(dir)) {
+            _fs2.default.mkdirSync(dir, { recursive: true });
         }
         
-        fs.writeFileSync(filePath, buffer);
+        _fs2.default.writeFileSync(filePath, buffer);
         return filePath;
     } catch (error) {
         throw new Error(`Failed to download file: ${error.message}`);
@@ -240,7 +240,7 @@ async function downloadFile(url, filePath) {
  * @returns {string} MD5 hash
  */
 function md5(str) {
-    return crypto.createHash('md5').update(str).digest('hex');
+    return _crypto2.default.createHash('md5').update(str).digest('hex');
 }
 
 /**
@@ -249,7 +249,7 @@ function md5(str) {
  * @returns {string} SHA256 hash
  */
 function sha256(str) {
-    return crypto.createHash('sha256').update(str).digest('hex');
+    return _crypto2.default.createHash('sha256').update(str).digest('hex');
 }
 
 /**
@@ -277,8 +277,8 @@ function fromBase64(str) {
  */
 function isFile(filePath) {
     try {
-        return fs.statSync(filePath).isFile();
-    } catch {
+        return _fs2.default.statSync(filePath).isFile();
+    } catch (e2) {
         return false;
     }
 }
@@ -290,8 +290,8 @@ function isFile(filePath) {
  */
 function isDirectory(dirPath) {
     try {
-        return fs.statSync(dirPath).isDirectory();
-    } catch {
+        return _fs2.default.statSync(dirPath).isDirectory();
+    } catch (e3) {
         return false;
     }
 }
@@ -302,8 +302,8 @@ function isDirectory(dirPath) {
  * @returns {boolean} True jika berhasil
  */
 function ensureDir(dirPath) {
-    if (!fs.existsSync(dirPath)) {
-        fs.mkdirSync(dirPath, { recursive: true });
+    if (!_fs2.default.existsSync(dirPath)) {
+        _fs2.default.mkdirSync(dirPath, { recursive: true });
     }
     return true;
 }
@@ -316,10 +316,10 @@ function ensureDir(dirPath) {
  */
 function readJsonFile(filePath, defaultValue = {}) {
     try {
-        if (!fs.existsSync(filePath)) return defaultValue;
-        const content = fs.readFileSync(filePath, 'utf-8');
+        if (!_fs2.default.existsSync(filePath)) return defaultValue;
+        const content = _fs2.default.readFileSync(filePath, 'utf-8');
         return JSON.parse(content);
-    } catch {
+    } catch (e4) {
         return defaultValue;
     }
 }
@@ -333,15 +333,15 @@ function readJsonFile(filePath, defaultValue = {}) {
  */
 function writeJsonFile(filePath, data, pretty = true) {
     try {
-        const dir = path.dirname(filePath);
+        const dir = _path2.default.dirname(filePath);
         ensureDir(dir);
         
         const content = pretty 
             ? JSON.stringify(data, null, 2) 
             : JSON.stringify(data);
-        fs.writeFileSync(filePath, content, 'utf-8');
+        _fs2.default.writeFileSync(filePath, content, 'utf-8');
         return true;
-    } catch {
+    } catch (e5) {
         return false;
     }
 }
@@ -505,4 +505,12 @@ function sortBy(array, key, order = 'asc') {
     });
 }
 
-export { randomString, randomInt, randomPick, delay, isUrl, isPhoneNumber, isEmail, parseMention, escapeRegex, deepClone, deepMerge, fetchBuffer, fetchJson, fetchText, downloadFile, md5, sha256, toBase64, fromBase64, isFile, isDirectory, ensureDir, readJsonFile, writeJsonFile, getMimeType, getExtension, randomDelay, retry, chunk, flatten, unique, groupBy, sortBy }
+exports.randomString = randomString; exports.randomInt = randomInt; exports.randomPick = randomPick; exports.delay = delay; exports.isUrl = isUrl; exports.isPhoneNumber = isPhoneNumber; exports.isEmail = isEmail; exports.parseMention = parseMention; exports.escapeRegex = escapeRegex; exports.deepClone = deepClone; exports.deepMerge = deepMerge; exports.fetchBuffer = fetchBuffer; exports.fetchJson = fetchJson; exports.fetchText = fetchText; exports.downloadFile = downloadFile; exports.md5 = md5; exports.sha256 = sha256; exports.toBase64 = toBase64; exports.fromBase64 = fromBase64; exports.isFile = isFile; exports.isDirectory = isDirectory; exports.ensureDir = ensureDir; exports.readJsonFile = readJsonFile; exports.writeJsonFile = writeJsonFile; exports.getMimeType = getMimeType; exports.getExtension = getExtension; exports.randomDelay = randomDelay; exports.retry = retry; exports.chunk = chunk; exports.flatten = flatten; exports.unique = unique; exports.groupBy = groupBy; exports.sortBy = sortBy;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

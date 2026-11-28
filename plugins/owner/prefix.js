@@ -1,28 +1,28 @@
-import fs from 'fs'
-import path from 'path'
-import config from '../../config.js'
-const PREF_DB_PATH = path.join(process.cwd(), 'database', 'prefix.json')
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+const PREF_DB_PATH = _path2.default.join(process.cwd(), 'database', 'prefix.json')
 
 function loadPrefixes() {
     try {
-        if (fs.existsSync(PREF_DB_PATH)) {
-            return JSON.parse(fs.readFileSync(PREF_DB_PATH, 'utf8'))
+        if (_fs2.default.existsSync(PREF_DB_PATH)) {
+            return JSON.parse(_fs2.default.readFileSync(PREF_DB_PATH, 'utf8'))
         }
-    } catch {}
+    } catch (e) {}
     return { prefixes: [], noprefix: false }
 }
 
 function savePrefixes(data) {
-    const dir = path.dirname(PREF_DB_PATH)
-    if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true })
+    const dir = _path2.default.dirname(PREF_DB_PATH)
+    if (!_fs2.default.existsSync(dir)) {
+        _fs2.default.mkdirSync(dir, { recursive: true })
     }
-    fs.writeFileSync(PREF_DB_PATH, JSON.stringify(data, null, 2), 'utf8')
+    _fs2.default.writeFileSync(PREF_DB_PATH, JSON.stringify(data, null, 2), 'utf8')
 }
 
 function getAllPrefixes() {
     const dbPrefixes = loadPrefixes().prefixes || []
-    const configPrefix = config.command?.prefix || '.'
+    const configPrefix = _optionalChain([_configjs2.default, 'access', _ => _.command, 'optionalAccess', _2 => _2.prefix]) || '.'
     const combined = [configPrefix, ...dbPrefixes]
     return [...new Set(combined)]
 }
@@ -49,7 +49,7 @@ const pluginConfig = {
 }
 
 function handler(m, { sock }) {
-    const cmd = m.command?.toLowerCase()
+    const cmd = _optionalChain([m, 'access', _3 => _3.command, 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()])
     const args = m.args || []
     
     const data = loadPrefixes()
@@ -194,7 +194,7 @@ function handler(m, { sock }) {
         
         case 'listprefix': {
             const all = getAllPrefixes()
-            const configPref = config.command?.prefix || '.'
+            const configPref = _optionalChain([_configjs2.default, 'access', _6 => _6.command, 'optionalAccess', _7 => _7.prefix]) || '.'
             
             let text = `📋 *ʟɪsᴛ ᴘʀᴇғɪx*\n\n`
             text += `╭┈┈⬡「 ⚙️ *ᴄᴏɴғɪɢ* 」\n`
@@ -228,11 +228,15 @@ function handler(m, { sock }) {
                 `> Semua prefix di database dihapus!\n` +
                 `> Noprefix dinonaktifkan!\n` +
                 `> Hanya tersisa prefix dari config.js\n\n` +
-                `*Prefix aktif:* \`${config.command?.prefix || '.'}\``
+                `*Prefix aktif:* \`${_optionalChain([_configjs2.default, 'access', _8 => _8.command, 'optionalAccess', _9 => _9.prefix]) || '.'}\``
             )
             break
         }
     }
 }
 
-export { pluginConfig as config, handler, getAllPrefixes, loadPrefixes, savePrefixes, isNoPrefix }
+exports.config = pluginConfig; exports.handler = handler; exports.getAllPrefixes = getAllPrefixes; exports.loadPrefixes = loadPrefixes; exports.savePrefixes = savePrefixes; exports.isNoPrefix = isNoPrefix;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

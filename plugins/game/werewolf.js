@@ -1,4 +1,4 @@
-import { getDatabase } from "../../src/lib/ourin-database.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 /**
  * 🐺 WEREWOLF GAME
  * Social deduction game for WhatsApp
@@ -6,10 +6,10 @@ import { getDatabase } from "../../src/lib/ourin-database.js";
  * Based on reference: RTXZY-MD-pro/lib/werewolf.js
  * Enhanced for OurinAI
  */
-import config from "../../config.js";
-import fs from "fs";
-import path from "path";
-import te from "../../src/lib/ourin-error.js";
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "werewolf",
   alias: ["ww", "wwgc"],
@@ -34,16 +34,16 @@ let thumbDay = null;
 let thumbWin = null;
 
 try {
-  const assetsPath = path.join(process.cwd(), "assets", "images");
-  if (fs.existsSync(path.join(assetsPath, "ourin-games.jpg"))) {
-    thumbWW = fs.readFileSync(path.join(assetsPath, "ourin-games.jpg"));
+  const assetsPath = _path2.default.join(process.cwd(), "assets", "images");
+  if (_fs2.default.existsSync(_path2.default.join(assetsPath, "ourin-games.jpg"))) {
+    thumbWW = _fs2.default.readFileSync(_path2.default.join(assetsPath, "ourin-games.jpg"));
   }
-  if (fs.existsSync(path.join(assetsPath, "ourin.jpg"))) {
-    thumbNight = fs.readFileSync(path.join(assetsPath, "ourin.jpg"));
-    thumbDay = fs.readFileSync(path.join(assetsPath, "ourin.jpg"));
+  if (_fs2.default.existsSync(_path2.default.join(assetsPath, "ourin.jpg"))) {
+    thumbNight = _fs2.default.readFileSync(_path2.default.join(assetsPath, "ourin.jpg"));
+    thumbDay = _fs2.default.readFileSync(_path2.default.join(assetsPath, "ourin.jpg"));
   }
-  if (fs.existsSync(path.join(assetsPath, "ourin-winner.jpg"))) {
-    thumbWin = fs.readFileSync(path.join(assetsPath, "ourin-winner.jpg"));
+  if (_fs2.default.existsSync(_path2.default.join(assetsPath, "ourin-winner.jpg"))) {
+    thumbWin = _fs2.default.readFileSync(_path2.default.join(assetsPath, "ourin-winner.jpg"));
   }
 } catch (e) {
   console.log("[WW] Failed to load thumbnails:", e.message);
@@ -91,8 +91,8 @@ const PHASE_DURATION = {
 };
 
 function wwCtx(mentions) {
-  const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-  const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
   return {
     forwardingScore: 9999,
     isForwarded: true,
@@ -109,8 +109,8 @@ async function sendWW(sock, jid, text, title, body, thumbBuffer, mentions) {
   const msgId = await sock.sendPreview(
     jid,
     {
-      caption: `${config.info.website} ${text}`,
-      url: `${config.info.website}`,
+      caption: `${_configjs2.default.info.website} ${text}`,
+      url: `${_configjs2.default.info.website}`,
       title: title || "🐺 WEREWOLF",
       description: body || "Social deduction game!",
       jpegThumbnail: thumbBuffer || thumbWW,
@@ -278,12 +278,12 @@ function getRoleDescription(role, prefix = ".") {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const args = m.args || [];
-  const action = args[0]?.toLowerCase();
+  const action = _optionalChain([args, 'access', _7 => _7[0], 'optionalAccess', _8 => _8.toLowerCase, 'call', _9 => _9()]);
   const target = args[1];
   const ww = global.werewolfGames;
-  const prefix = m.prefix || config.command?.prefix || ".";
+  const prefix = m.prefix || _optionalChain([_configjs2.default, 'access', _10 => _10.command, 'optionalAccess', _11 => _11.prefix]) || ".";
 
   const commands = {
     create: async () => {
@@ -426,7 +426,7 @@ async function handler(m, { sock }) {
         return m.reply(`❌ Game sudah berjalan!`);
       }
 
-      if (ww[m.chat].owner !== m.sender && !config.isOwner?.(m.sender)) {
+      if (ww[m.chat].owner !== m.sender && !_optionalChain([_configjs2.default, 'access', _12 => _12.isOwner, 'optionalCall', _13 => _13(m.sender)])) {
         return m.reply(`❌ Hanya host yang dapat memulai game!`);
       }
 
@@ -596,7 +596,7 @@ async function handler(m, { sock }) {
         .map((p, i) => {
           const status = p.alive
             ? "✅"
-            : `☠️ (${ROLES[p.role]?.name || "Unknown"})`;
+            : `☠️ (${_optionalChain([ROLES, 'access', _14 => _14[p.role], 'optionalAccess', _15 => _15.name]) || "Unknown"})`;
           return `${p.number}. @${p.id.split("@")[0]} ${status}`;
         })
         .join("\n");
@@ -670,7 +670,7 @@ async function handler(m, { sock }) {
       }
 
       const isOwner = ww[m.chat].owner === m.sender;
-      const isBotOwner = config.isOwner?.(m.sender);
+      const isBotOwner = _optionalChain([_configjs2.default, 'access', _16 => _16.isOwner, 'optionalCall', _17 => _17(m.sender)]);
 
       if (!isOwner && !isBotOwner) {
         return m.reply(`❌ Hanya host atau owner bot yang dapat menghapus!`);
@@ -713,7 +713,7 @@ async function handler(m, { sock }) {
     await commands[action]();
   } catch (error) {
     console.error("[WEREWOLF ERROR]", error);
-    m.reply(te(m.prefix, m.command, m.pushName));
+    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
@@ -982,9 +982,9 @@ function checkWinner(chatId) {
   if (!ww[chatId]) return null;
 
   const alivePlayers = ww[chatId].players.filter((p) => p.alive);
-  const wolves = alivePlayers.filter((p) => ROLES[p.role]?.team === "wolf");
+  const wolves = alivePlayers.filter((p) => _optionalChain([ROLES, 'access', _18 => _18[p.role], 'optionalAccess', _19 => _19.team]) === "wolf");
   const villagers = alivePlayers.filter(
-    (p) => ROLES[p.role]?.team === "village",
+    (p) => _optionalChain([ROLES, 'access', _20 => _20[p.role], 'optionalAccess', _21 => _21.team]) === "village",
   );
 
   if (wolves.length === 0) return "village";
@@ -1002,7 +1002,7 @@ async function endGame(chatId, sock, db, winner) {
 
   const winningTeam = winner === "wolf" ? "wolf" : "village";
   const winningPlayers = ww[chatId].players.filter(
-    (p) => ROLES[p.role]?.team === winningTeam,
+    (p) => _optionalChain([ROLES, 'access', _22 => _22[p.role], 'optionalAccess', _23 => _23.team]) === winningTeam,
   );
 
   // Give rewards to winners
@@ -1040,7 +1040,7 @@ async function endGame(chatId, sock, db, winner) {
     `┃ 💰 +${WIN_REWARD.koin.toLocaleString()} Koin\n` +
     `┃ ⭐ +${WIN_REWARD.exp.toLocaleString()} EXP\n` +
     `╰┈┈┈┈┈┈┈┈⬡\n\n` +
-    `> GG WP! Main lagi? \`${config.command?.prefix || "."}ww create\``;
+    `> GG WP! Main lagi? \`${_optionalChain([_configjs2.default, 'access', _24 => _24.command, 'optionalAccess', _25 => _25.prefix]) || "."}ww create\``;
 
   await sendWW(
     sock,
@@ -1057,9 +1057,9 @@ async function endGame(chatId, sock, db, winner) {
 
 // Night action handler for PM commands
 async function nightActionHandler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const ww = global.werewolfGames;
-  const prefix = m.prefix || config.command?.prefix || ".";
+  const prefix = m.prefix || _optionalChain([_configjs2.default, 'access', _26 => _26.command, 'optionalAccess', _27 => _27.prefix]) || ".";
 
   // Find the game this player is in
   const chatId = Object.keys(ww).find(
@@ -1085,8 +1085,8 @@ async function nightActionHandler(m, { sock }) {
     return m.reply(`❌ Kamu sudah menggunakan skill malam ini!`);
   }
 
-  const cmd = m.command?.toLowerCase();
-  const targetNum = parseInt(m.args?.[0]);
+  const cmd = _optionalChain([m, 'access', _28 => _28.command, 'optionalAccess', _29 => _29.toLowerCase, 'call', _30 => _30()]);
+  const targetNum = parseInt(_optionalChain([m, 'access', _31 => _31.args, 'optionalAccess', _32 => _32[0]]));
 
   if (isNaN(targetNum)) {
     return m.reply(`❌ Masukkan nomor target! Contoh: \`${prefix}${cmd} 2\``);
@@ -1155,8 +1155,13 @@ async function nightActionHandler(m, { sock }) {
 
   // Wrong role for command
   return m.reply(
-    `❌ Kamu tidak memiliki kemampuan ini!\n> Role kamu: ${ROLES[player.role]?.name || "Unknown"}`,
+    `❌ Kamu tidak memiliki kemampuan ini!\n> Role kamu: ${_optionalChain([ROLES, 'access', _33 => _33[player.role], 'optionalAccess', _34 => _34.name]) || "Unknown"}`,
   );
 }
 
-export { pluginConfig as config, handler, nightActionHandler, ROLES, sendWW };
+exports.config = pluginConfig; exports.handler = handler; exports.nightActionHandler = nightActionHandler; exports.ROLES = ROLES; exports.sendWW = sendWW;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

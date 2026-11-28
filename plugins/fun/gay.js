@@ -1,4 +1,4 @@
-import config from '../../config.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const pluginConfig = {
     name: 'gay',
     alias: ['howgay'],
@@ -14,7 +14,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-    if (!m.isGroup) return m.reply(config.messages.groupOnly);
+    if (!m.isGroup) return m.reply(_configjs2.default.messages.groupOnly);
     const groupMetadata = m.groupMetadata;
     const participants = groupMetadata.participants;
     const member = participants.map(u => u.jid);
@@ -24,4 +24,8 @@ async function handler(m, { sock }) {
     await m.reply(text, { mentions: [orang1, orang2] })
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

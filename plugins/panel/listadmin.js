@@ -1,9 +1,9 @@
-import axios from 'axios'
-import config from '../../config.js'
-import { hasFullAccess, getUserRole, VALID_SERVERS } from '../../src/lib/ourin-roles-cpanel.js'
-import te from '../../src/lib/ourin-error.js'
-const allCommands = VALID_SERVERS.map(v => `listadmin${v}`)
-const allAliases = VALID_SERVERS.map(v => `admins${v}`)
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinrolescpaneljs = require('../../src/lib/ourin-roles-cpanel.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+const allCommands = _ourinrolescpaneljs.VALID_SERVERS.map(v => `listadmin${v}`)
+const allAliases = _ourinrolescpaneljs.VALID_SERVERS.map(v => `admins${v}`)
 
 const pluginConfig = {
     name: allCommands,
@@ -40,8 +40,8 @@ function getServerConfig(pteroConfig, serverKey) {
 
 function validateConfig(serverConfig) {
     const missing = []
-    if (!serverConfig?.domain) missing.push('domain')
-    if (!serverConfig?.apikey) missing.push('apikey (PTLA)')
+    if (!_optionalChain([serverConfig, 'optionalAccess', _ => _.domain])) missing.push('domain')
+    if (!_optionalChain([serverConfig, 'optionalAccess', _2 => _2.apikey])) missing.push('apikey (PTLA)')
     return missing
 }
 
@@ -49,19 +49,19 @@ function getAvailableServers(pteroConfig) {
     const available = []
     for (let i = 1; i <= 5; i++) {
         const cfg = pteroConfig[`server${i}`]
-        if (cfg?.domain && cfg?.apikey) available.push(`v${i}`)
+        if (_optionalChain([cfg, 'optionalAccess', _3 => _3.domain]) && _optionalChain([cfg, 'optionalAccess', _4 => _4.apikey])) available.push(`v${i}`)
     }
     return available
 }
 
 async function handler(m, { sock }) {
-    const pteroConfig = config.pterodactyl
+    const pteroConfig = _configjs2.default.pterodactyl
     
     const { server: serverVersion, serverKey } = parseServerVersion(m.command)
     const serverLabel = serverVersion.toUpperCase()
     
-    if (!hasFullAccess(m.sender, serverVersion, m.isOwner)) {
-        const userRole = getUserRole(m.sender, serverVersion)
+    if (!_ourinrolescpaneljs.hasFullAccess.call(void 0, m.sender, serverVersion, m.isOwner)) {
+        const userRole = _ourinrolescpaneljs.getUserRole.call(void 0, m.sender, serverVersion)
         return m.reply(
             `❌ *ᴀᴋsᴇs ᴅɪᴛᴏʟᴀᴋ*\n\n` +
             `> Kamu tidak punya akses ke *${serverLabel}*\n` +
@@ -84,7 +84,7 @@ async function handler(m, { sock }) {
     }
     
     try {
-        const res = await axios.get(`${serverConfig.domain}/api/application/users`, {
+        const res = await _axios2.default.get(`${serverConfig.domain}/api/application/users`, {
             headers: {
                 'Authorization': `Bearer ${serverConfig.apikey}`,
                 'Content-Type': 'application/json',
@@ -111,8 +111,12 @@ async function handler(m, { sock }) {
         return m.reply(txt)
         
     } catch (err) {
-        return m.reply(te(m.prefix, m.command, m.pushName))
+        return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

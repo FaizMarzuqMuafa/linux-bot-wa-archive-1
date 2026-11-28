@@ -1,34 +1,34 @@
-import { jidDecode } from "ourin";
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "fs";
-import { join } from "path";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourin = require('ourin');
+var _fs = require('fs');
+var _path = require('path');
 
 const lidCache = new Map();
-const LID_CACHE_PATH = join(process.cwd(), "database", "lid-cache.json");
+const LID_CACHE_PATH = _path.join.call(void 0, process.cwd(), "database", "lid-cache.json");
 let _persistDirty = false;
 let _persistTimer = null;
 
 function loadPersistentCache() {
   try {
-    if (existsSync(LID_CACHE_PATH)) {
-      const data = JSON.parse(readFileSync(LID_CACHE_PATH, "utf8"));
+    if (_fs.existsSync.call(void 0, LID_CACHE_PATH)) {
+      const data = JSON.parse(_fs.readFileSync.call(void 0, LID_CACHE_PATH, "utf8"));
       if (data && typeof data === "object") {
         for (const [k, v] of Object.entries(data)) {
           if (!lidCache.has(k)) lidCache.set(k, v);
         }
       }
     }
-  } catch {}
+  } catch (e) {}
 }
 
 function savePersistentCache() {
   if (!_persistDirty) return;
   try {
-    const dirPath = join(process.cwd(), "database");
-    if (!existsSync(dirPath)) mkdirSync(dirPath, { recursive: true });
+    const dirPath = _path.join.call(void 0, process.cwd(), "database");
+    if (!_fs.existsSync.call(void 0, dirPath)) _fs.mkdirSync.call(void 0, dirPath, { recursive: true });
     const obj = Object.fromEntries(lidCache);
-    writeFileSync(LID_CACHE_PATH, JSON.stringify(obj));
+    _fs.writeFileSync.call(void 0, LID_CACHE_PATH, JSON.stringify(obj));
     _persistDirty = false;
-  } catch {}
+  } catch (e2) {}
 }
 
 function markDirty() {
@@ -453,7 +453,7 @@ function decodeAndNormalize(jid) {
     jid = lidToJid(jid);
   }
   if (/:\d+@/gi.test(jid)) {
-    const decoded = jidDecode(jid) || {};
+    const decoded = _ourin.jidDecode.call(void 0, jid) || {};
     if (decoded.user && decoded.server) {
       return decoded.user + "@" + decoded.server;
     }
@@ -468,17 +468,17 @@ function decodeAndNormalize(jid) {
  * @returns {Promise<string>} Resolved participant JID
  */
 async function resolveParticipant(msg, sock) {
-  const participant = msg.key?.participant;
+  const participant = _optionalChain([msg, 'access', _ => _.key, 'optionalAccess', _2 => _2.participant]);
   if (!participant) return null;
   if (!isLid(participant)) return participant;
   if (msg.participantPn) {
     return msg.participantPn;
   }
-  if (msg.key?.remoteJid?.endsWith("@g.us") && sock) {
+  if (_optionalChain([msg, 'access', _3 => _3.key, 'optionalAccess', _4 => _4.remoteJid, 'optionalAccess', _5 => _5.endsWith, 'call', _6 => _6("@g.us")]) && sock) {
     try {
       const metadata = await sock.groupMetadata(msg.key.remoteJid);
       return resolveLidFromParticipants(participant, metadata.participants);
-    } catch {
+    } catch (e3) {
       // Fallback
     }
   }
@@ -579,7 +579,7 @@ async function resolveFromSock(jid, sock) {
   if (!jid || !sock) return jid;
   try {
     const repo = sock.signalRepository || sock.repository;
-    if (repo?.lidMapping?.getPNForLID) {
+    if (_optionalChain([repo, 'optionalAccess', _7 => _7.lidMapping, 'optionalAccess', _8 => _8.getPNForLID])) {
       const pn = await repo.lidMapping.getPNForLID(jid);
       if (pn && !isLid(pn) && !isLidConverted(pn)) {
         cacheLidJid(jid, pn);
@@ -597,7 +597,7 @@ async function resolveFromSock(jid, sock) {
         }
       }
     }
-  } catch {}
+  } catch (e4) {}
   return jid;
 }
 
@@ -605,25 +605,34 @@ function getLidCacheSize() {
   return lidCache.size;
 }
 
-export {
-  isLid,
-  isLidConverted,
-  lidToJid,
-  lidToJidSafe,
-  extractNumber,
-  resolveLidFromParticipants,
-  resolveAnyLidToJid,
-  convertLidArray,
-  decodeAndNormalize,
-  resolveParticipant,
-  getParticipantJid,
-  getParticipantJids,
-  findParticipantByNumber,
-  cacheParticipantLids,
-  getCachedJid,
-  normalizeToPhoneNumber,
-  cacheLidJid,
-  resolveFromSock,
-  getLidCacheSize,
-  savePersistentCache,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.isLid = isLid; exports.isLidConverted = isLidConverted; exports.lidToJid = lidToJid; exports.lidToJidSafe = lidToJidSafe; exports.extractNumber = extractNumber; exports.resolveLidFromParticipants = resolveLidFromParticipants; exports.resolveAnyLidToJid = resolveAnyLidToJid; exports.convertLidArray = convertLidArray; exports.decodeAndNormalize = decodeAndNormalize; exports.resolveParticipant = resolveParticipant; exports.getParticipantJid = getParticipantJid; exports.getParticipantJids = getParticipantJids; exports.findParticipantByNumber = findParticipantByNumber; exports.cacheParticipantLids = cacheParticipantLids; exports.getCachedJid = getCachedJid; exports.normalizeToPhoneNumber = normalizeToPhoneNumber; exports.cacheLidJid = cacheLidJid; exports.resolveFromSock = resolveFromSock; exports.getLidCacheSize = getLidCacheSize; exports.savePersistentCache = savePersistentCache;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

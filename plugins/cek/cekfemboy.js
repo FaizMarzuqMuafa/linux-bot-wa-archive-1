@@ -1,9 +1,9 @@
-import fs from "fs";
-import path from "path";
-import cekfemboy from "../../src/scraper/lufemboy.js";
-import { queueFFmpeg } from "../../src/lib/ourin-ffmpeg.js";
-import { fetchBuffer } from "../../src/lib/ourin-utils.js";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _lufemboyjs = require('../../src/scraper/lufemboy.js'); var _lufemboyjs2 = _interopRequireDefault(_lufemboyjs);
+var _ourinffmpegjs = require('../../src/lib/ourin-ffmpeg.js');
+var _ourinutilsjs = require('../../src/lib/ourin-utils.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
   name: "cekfemboy",
   alias: ["femboy"],
@@ -21,44 +21,44 @@ const pluginConfig = {
 };
 
 async function convertGifToMp4(buffer) {
-  const tempPath = path.join(process.cwd(), "temp");
-  if (!fs.existsSync(tempPath)) fs.mkdirSync(tempPath, { recursive: true });
+  const tempPath = _path2.default.join(process.cwd(), "temp");
+  if (!_fs2.default.existsSync(tempPath)) _fs2.default.mkdirSync(tempPath, { recursive: true });
 
   const id = Date.now();
-  const gifPath = path.join(tempPath, `cekfemboy-${id}.gif`);
-  const mp4Path = path.join(tempPath, `cekfemboy-${id}.mp4`);
+  const gifPath = _path2.default.join(tempPath, `cekfemboy-${id}.gif`);
+  const mp4Path = _path2.default.join(tempPath, `cekfemboy-${id}.mp4`);
 
   try {
-    fs.writeFileSync(gifPath, buffer);
-    await queueFFmpeg(
+    _fs2.default.writeFileSync(gifPath, buffer);
+    await _ourinffmpegjs.queueFFmpeg.call(void 0, 
       `ffmpeg -y -ignore_loop 0 -i "${gifPath}" -t 30 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -movflags faststart -preset ultrafast -an "${mp4Path}"`,
     );
-    if (!fs.existsSync(mp4Path)) throw new Error("Gagal convert GIF");
-    return fs.readFileSync(mp4Path);
+    if (!_fs2.default.existsSync(mp4Path)) throw new Error("Gagal convert GIF");
+    return _fs2.default.readFileSync(mp4Path);
   } finally {
     try {
-      if (fs.existsSync(gifPath)) fs.unlinkSync(gifPath);
-    } catch {}
+      if (_fs2.default.existsSync(gifPath)) _fs2.default.unlinkSync(gifPath);
+    } catch (e2) {}
     try {
-      if (fs.existsSync(mp4Path)) fs.unlinkSync(mp4Path);
-    } catch {}
+      if (_fs2.default.existsSync(mp4Path)) _fs2.default.unlinkSync(mp4Path);
+    } catch (e3) {}
   }
 }
 
 async function handler(m, { sock }) {
   const mentioned = m.mentionedJid[0] || m.sender;
-  const inputName = m.text?.trim();
+  const inputName = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
   const nama =
     mentioned === m.sender
       ? inputName || m.pushName || "Kamu"
       : `@${mentioned.split("@")[0]}`;
 
   try {
-    const result = cekfemboy(nama);
+    const result = _lufemboyjs2.default.call(void 0, nama);
 
     let buffer = null;
     try {
-      buffer = await fetchBuffer(result.gif);
+      buffer = await _ourinutilsjs.fetchBuffer.call(void 0, result.gif);
     } catch (e) {}
 
     let videoBuffer = null;
@@ -88,8 +88,13 @@ ${result.hasil}`;
 
     await m.reply(txt, { mentions: [mentioned] });
   } catch (err) {
-    return m.reply(te(m.prefix, m.command, m.pushName));
+    return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

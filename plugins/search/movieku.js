@@ -1,6 +1,6 @@
-import axios from "axios"
-import * as cheerio from "cheerio"
-import te from "../../src/lib/ourin-error.js"
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: "movieku",
@@ -19,7 +19,7 @@ const pluginConfig = {
 }
 
 async function searchMovies(query) {
-    const res = await axios.post(
+    const res = await _axios2.default.post(
         "https://movieku.rest/wp-admin/admin-ajax.php",
         `action=ts_ac_do_search&ts_ac_query=${encodeURIComponent(query)}`,
         {
@@ -30,11 +30,11 @@ async function searchMovies(query) {
             timeout: 30000
         }
     )
-    return res.data?.post?.[0]?.all || []
+    return _optionalChain([res, 'access', _2 => _2.data, 'optionalAccess', _3 => _3.post, 'optionalAccess', _4 => _4[0], 'optionalAccess', _5 => _5.all]) || []
 }
 
 async function getMovieDetail(movieUrl) {
-    const res = await axios.get(movieUrl, { timeout: 30000 })
+    const res = await _axios2.default.get(movieUrl, { timeout: 30000 })
     const $ = cheerio.load(res.data)
 
     const title = $("h1").first().text().trim()
@@ -89,7 +89,7 @@ function formatDownloads(downloads) {
 }
 
 async function handler(m, { sock }) {
-    const query = m.text?.trim()
+    const query = _optionalChain([m, 'access', _6 => _6.text, 'optionalAccess', _7 => _7.trim, 'call', _8 => _8()])
 
     if (!query) {
         return m.reply(
@@ -172,8 +172,13 @@ async function handler(m, { sock }) {
 
     } catch (error) {
         m.react("☢")
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

@@ -1,11 +1,11 @@
-import axios from 'axios'
-import * as cheerio from 'cheerio'
-import fs from 'fs'
-import path from 'path'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _cheerio = require('cheerio'); var cheerio = _interopRequireWildcard(_cheerio);
+var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
 const BASE_URL = 'https://winbu.net'
-const DATA_DIR = path.join(process.cwd(), 'src', 'data')
-const SENT_FILE = path.join(DATA_DIR, 'autoanime_winbu_sent.json')
-const STATE_FILE = path.join(DATA_DIR, 'autoanime_winbu_state.json')
+const DATA_DIR = _path2.default.join(process.cwd(), 'src', 'data')
+const SENT_FILE = _path2.default.join(DATA_DIR, 'autoanime_winbu_sent.json')
+const STATE_FILE = _path2.default.join(DATA_DIR, 'autoanime_winbu_state.json')
 
 const HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
@@ -16,38 +16,38 @@ const HEADERS = {
 
 function loadSent() {
     try {
-        if (!fs.existsSync(SENT_FILE)) return new Set()
-        return new Set(JSON.parse(fs.readFileSync(SENT_FILE, 'utf8')))
-    } catch {
+        if (!_fs2.default.existsSync(SENT_FILE)) return new Set()
+        return new Set(JSON.parse(_fs2.default.readFileSync(SENT_FILE, 'utf8')))
+    } catch (e2) {
         return new Set()
     }
 }
 
 function saveSent(set) {
     try {
-        if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true })
-        fs.writeFileSync(SENT_FILE, JSON.stringify([...set]))
-    } catch {}
+        if (!_fs2.default.existsSync(DATA_DIR)) _fs2.default.mkdirSync(DATA_DIR, { recursive: true })
+        _fs2.default.writeFileSync(SENT_FILE, JSON.stringify([...set]))
+    } catch (e3) {}
 }
 
 function loadState() {
     try {
-        if (!fs.existsSync(STATE_FILE)) return { enabled: false, groups: [], interval: 5 }
-        return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))
-    } catch {
+        if (!_fs2.default.existsSync(STATE_FILE)) return { enabled: false, groups: [], interval: 5 }
+        return JSON.parse(_fs2.default.readFileSync(STATE_FILE, 'utf8'))
+    } catch (e4) {
         return { enabled: false, groups: [], interval: 5 }
     }
 }
 
 function saveState(state) {
     try {
-        if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true })
-        fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2))
-    } catch {}
+        if (!_fs2.default.existsSync(DATA_DIR)) _fs2.default.mkdirSync(DATA_DIR, { recursive: true })
+        _fs2.default.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2))
+    } catch (e5) {}
 }
 
 async function fetchPage(url) {
-    const res = await axios.get(url, { headers: HEADERS, timeout: 30000 })
+    const res = await _axios2.default.get(url, { headers: HEADERS, timeout: 30000 })
     return String(res.data)
 }
 
@@ -62,7 +62,7 @@ async function getOngoingAnimeList() {
             $(section).find('.ml-item').each((__, item) => {
                 const a = $(item).find('a.ml-mask')
                 const href = a.attr('href') || ''
-                const title = a.attr('title')?.trim() || ''
+                const title = _optionalChain([a, 'access', _2 => _2.attr, 'call', _3 => _3('title'), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]) || ''
                 if (!href || !title) return
 
                 const imgEl = $(item).find('img')
@@ -72,7 +72,7 @@ async function getOngoingAnimeList() {
                 list.push({
                     title,
                     url: normalUrl,
-                    slug: href.split('/anime/')[1]?.replace(/\//g, '') || '',
+                    slug: _optionalChain([href, 'access', _6 => _6.split, 'call', _7 => _7('/anime/'), 'access', _8 => _8[1], 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/\//g, '')]) || '',
                     cover: cover ? new URL(cover, BASE_URL).href : ''
                 })
             })
@@ -129,7 +129,7 @@ async function getEpisodeTime(episodeUrl) {
         if (match) return match[0]
 
         return null
-    } catch {
+    } catch (e6) {
         return null
     }
 }
@@ -162,7 +162,7 @@ function parseRelativeTimeToHours(timeStr) {
 }
 
 async function getDownloadLink(episodeUrl) {
-    const { data } = await axios.get(episodeUrl, { headers: HEADERS, timeout: 30000 })
+    const { data } = await _axios2.default.get(episodeUrl, { headers: HEADERS, timeout: 30000 })
     const $ = cheerio.load(data)
     const downloadLinks = []
 
@@ -233,7 +233,7 @@ async function notifyAndSend(sock, groupIds, linkObj, meta) {
     let coverBuffer = null
     if (meta.cover) {
         try {
-            const res = await axios.get(meta.cover, {
+            const res = await _axios2.default.get(meta.cover, {
                 responseType: 'arraybuffer',
                 timeout: 15000,
                 headers: HEADERS
@@ -345,7 +345,7 @@ async function runCheck() {
 function startAutoCheck(sock, intervalMinutes = 5) {
     if (autoInterval) clearInterval(autoInterval)
     globalSock = sock
-    isRunning = true
+    isRunning = exports.isRunning = true
 
     const ms = intervalMinutes * 60 * 1000
     runCheck().catch(e => console.error('[AutoAnime-Winbu]', e.message))
@@ -359,7 +359,7 @@ function startAutoCheck(sock, intervalMinutes = 5) {
 function stopAutoCheck() {
     if (autoInterval) clearInterval(autoInterval)
     autoInterval = null
-    isRunning = false
+    isRunning = exports.isRunning = false
 }
 
 function initAutoStart(sock) {
@@ -369,4 +369,12 @@ function initAutoStart(sock) {
     startAutoCheck(sock, state.interval || 5)
 }
 
-export { loadSent, saveSent, loadState, saveState, getOngoingAnimeList, getLatestEpisodeLink, getDownloadLink, notifyAndSend, startAutoCheck, stopAutoCheck, initAutoStart, runCheck, isRunning, formatSize }
+exports.loadSent = loadSent; exports.saveSent = saveSent; exports.loadState = loadState; exports.saveState = saveState; exports.getOngoingAnimeList = getOngoingAnimeList; exports.getLatestEpisodeLink = getLatestEpisodeLink; exports.getDownloadLink = getDownloadLink; exports.notifyAndSend = notifyAndSend; exports.startAutoCheck = startAutoCheck; exports.stopAutoCheck = stopAutoCheck; exports.initAutoStart = initAutoStart; exports.runCheck = runCheck; exports.isRunning = isRunning; exports.formatSize = formatSize;
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

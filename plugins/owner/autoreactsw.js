@@ -1,4 +1,4 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
 
 const pluginConfig = {
     name: 'autoreactsw',
@@ -17,7 +17,7 @@ const pluginConfig = {
 }
 
 async function handler(m) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     const args = m.args || []
     const action = (args[0] || '').toLowerCase()
     const emoji = args[1] || '🔥'
@@ -57,4 +57,9 @@ async function handler(m) {
     return m.reply(`❌ Gunakan \`on\` atau \`off\``)
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

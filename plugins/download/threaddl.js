@@ -1,18 +1,18 @@
-import axios from "axios";
-import he from "he";
-import te from "../../src/lib/ourin-error.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _he = require('he'); var _he2 = _interopRequireDefault(_he);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const BASE_URL = "https://workers-playground-cool-wood-c008.accoutydusra.workers.dev";
 
 function cleanText(text) {
-  return he.decode(String(text || "")).replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  return _he2.default.decode(String(text || "")).replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 function uniqueByUrl(list = []) {
   const seen = new Set();
   const result = [];
   for (const item of list) {
-    if (!item?.url || seen.has(item.url)) continue;
+    if (!_optionalChain([item, 'optionalAccess', _ => _.url]) || seen.has(item.url)) continue;
     seen.add(item.url);
     result.push(item);
   }
@@ -22,7 +22,7 @@ function uniqueByUrl(list = []) {
 function normalizeResult(data = {}) {
   const result = [];
   
-  const videoQualities = uniqueByUrl(data.video?.qualities || []);
+  const videoQualities = uniqueByUrl(_optionalChain([data, 'access', _2 => _2.video, 'optionalAccess', _3 => _3.qualities]) || []);
   for (const item of videoQualities) {
     result.push({
       Type: "video",
@@ -31,7 +31,7 @@ function normalizeResult(data = {}) {
     });
   }
   
-  const images = uniqueByUrl(data.images?.urls || []);
+  const images = uniqueByUrl(_optionalChain([data, 'access', _4 => _4.images, 'optionalAccess', _5 => _5.urls]) || []);
   for (const item of images) {
     result.push({
       Type: "image",
@@ -55,7 +55,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const url = m.text?.trim();
+  const url = _optionalChain([m, 'access', _6 => _6.text, 'optionalAccess', _7 => _7.trim, 'call', _8 => _8()]);
   
   if (!url || !/threads/i.test(url)) {
     return m.reply("❌ *Waduh, Link Threads-nya mana nih?*\n\nKamu harus memasukkan tautan (link) dari postingan Threads yang ingin diunduh. Pastikan linknya benar ya! \n\nContoh: `.tdl https://www.threads.net/@zuck/post/xxx`");
@@ -64,7 +64,7 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    const res = await axios.get(BASE_URL, {
+    const res = await _axios2.default.get(BASE_URL, {
       timeout: 60000,
       validateStatus: () => true,
       params: { url: url, action: "info" },
@@ -131,4 +131,8 @@ Halo! Ini hasil unduhan Threads yang kamu minta:
   }
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

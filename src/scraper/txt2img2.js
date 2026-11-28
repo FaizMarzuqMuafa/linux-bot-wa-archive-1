@@ -1,5 +1,5 @@
-import axios from "axios";
-import crypto from "node:crypto";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
 
 const UPSAMPLER_URL = "https://upsampler.com/free-image-generator-no-signup";
 const SPACE_URL = "https://black-forest-labs-flux-2-klein-4b.hf.space";
@@ -15,7 +15,7 @@ const headers = {
 
 async function checkPrompt(prompt) {
   try {
-    const res = await axios.post(UPSAMPLER_URL, JSON.stringify([prompt]), {
+    const res = await _axios2.default.post(UPSAMPLER_URL, JSON.stringify([prompt]), {
       timeout: 30000,
       headers: {
         "User-Agent": headers["User-Agent"],
@@ -33,13 +33,13 @@ async function checkPrompt(prompt) {
       flagged: text.includes('"flagged":true'),
       rateLimited: text.includes('"rateLimited":true'),
     };
-  } catch {
+  } catch (e2) {
     return { flagged: false, rateLimited: false };
   }
 }
 
 async function getResult(sessionHash, eventId) {
-  const res = await axios.get(
+  const res = await _axios2.default.get(
     `${SPACE_URL}/gradio_api/queue/data?session_hash=${sessionHash}`,
     {
       timeout: 180000,
@@ -154,9 +154,9 @@ async function Txt2Img2(prompt) {
       return { status: false, code: 429, prompt, error: "Rate limited, coba lagi nanti" };
     }
 
-    const sessionHash = crypto.randomBytes(8).toString("hex");
+    const sessionHash = _nodecrypto2.default.randomBytes(8).toString("hex");
 
-    const joinRes = await axios.post(
+    const joinRes = await _axios2.default.post(
       `${SPACE_URL}/gradio_api/queue/join?`,
       {
         data: [prompt, [], "Distilled (4 steps)", 0, true, 1024, 1024, 4, 1, false],
@@ -175,7 +175,7 @@ async function Txt2Img2(prompt) {
       },
     );
 
-    const eventId = joinRes.data?.event_id;
+    const eventId = _optionalChain([joinRes, 'access', _ => _.data, 'optionalAccess', _2 => _2.event_id]);
 
     if (!eventId) {
       return { status: false, code: 500, prompt, error: "event_id tidak ditemukan" };
@@ -187,11 +187,20 @@ async function Txt2Img2(prompt) {
   } catch (e) {
     return {
       status: false,
-      code: e.response?.status || 500,
+      code: _optionalChain([e, 'access', _3 => _3.response, 'optionalAccess', _4 => _4.status]) || 500,
       prompt,
       error: e.message || "Unknown error",
     };
   }
 }
 
-export { Txt2Img2 };
+exports.Txt2Img2 = Txt2Img2;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

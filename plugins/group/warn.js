@@ -1,6 +1,6 @@
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import { getParticipantJid } from '../../src/lib/ourin-lid.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'warn',
     alias: ['warning', 'peringatan'],
@@ -19,7 +19,7 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = getDatabase()
+    const db = _ourindatabasejs.getDatabase.call(void 0, )
     
     let groupData = db.getGroup(m.chat) || {}
     let warnings = groupData.warnings || {}
@@ -44,7 +44,7 @@ async function handler(m, { sock }) {
             `5. Riwayat pelanggaran bisa dilihat lengkap dengan mengetik *${m.prefix}listwarn @user*.`
         )
     }
-    if (args[0]?.toLowerCase() === 'max') {
+    if (_optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]) === 'max') {
         const newMax = parseInt(args[1])
         if (isNaN(newMax) || newMax < 1 || newMax > 20) {
             return m.reply(`❌ *GAGAL*\n\nBatas referensi warning harus berupa angka 1-20.\nContoh: *${m.prefix}warn max 5*`)
@@ -71,20 +71,20 @@ async function handler(m, { sock }) {
     }
     try {
         const groupMeta = m.groupMetadata
-        const participant = groupMeta.participants.find(p => getParticipantJid(p) === targetUser)
-        if (participant?.admin) {
+        const participant = groupMeta.participants.find(p => _ourinlidjs.getParticipantJid.call(void 0, p) === targetUser)
+        if (_optionalChain([participant, 'optionalAccess', _4 => _4.admin])) {
             await m.reply(`❌ Tidak bisa memberikan warning kepada admin grup.`)
             return
         }
     } catch (e) {}
     
-    const botJid = sock.user?.id?.split(':')[0] + '@s.whatsapp.net'
+    const botJid = _optionalChain([sock, 'access', _5 => _5.user, 'optionalAccess', _6 => _6.id, 'optionalAccess', _7 => _7.split, 'call', _8 => _8(':'), 'access', _9 => _9[0]]) + '@s.whatsapp.net'
     if (targetUser === botJid) {
         await m.reply(`❌ Gak usah warn aku, aku cuma bot.`)
         return
     }
     
-    const reasonArg = m.quoted ? m.text?.trim() : m.text?.replace(/@\d+/g, '').replace(/^\s*warn\s*/i, '').trim()
+    const reasonArg = m.quoted ? _optionalChain([m, 'access', _10 => _10.text, 'optionalAccess', _11 => _11.trim, 'call', _12 => _12()]) : _optionalChain([m, 'access', _13 => _13.text, 'optionalAccess', _14 => _14.replace, 'call', _15 => _15(/@\d+/g, ''), 'access', _16 => _16.replace, 'call', _17 => _17(/^\s*warn\s*/i, ''), 'access', _18 => _18.trim, 'call', _19 => _19()])
     const reason = reasonArg || 'Tidak ada alasan'
     
     let userWarnings = warnings[targetUser] || []
@@ -114,7 +114,7 @@ async function handler(m, { sock }) {
             delete warnings[targetUser]
             db.setGroup(m.chat, { ...groupData, warnings: warnings })
         } catch (e) {
-            m.reply(te(m.prefix, m.command, m.pushName))
+            m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
         }
     } else {
         await m.reply(
@@ -129,4 +129,8 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

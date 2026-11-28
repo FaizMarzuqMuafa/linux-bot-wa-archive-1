@@ -1,14 +1,14 @@
-import fs from "fs";
-import path from "path";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { getAssetBuffer } from "../../src/lib/ourin-asset-manager.js";
-import {
-  getCachedJid,
-  isLid,
-  isLidConverted,
-  lidToJid,
-} from "../../src/lib/ourin-lid.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+
+
+
+
+
+var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 
 const pluginConfig = {
   name: "daftar",
@@ -37,8 +37,8 @@ const REGISTRATION_IMAGE_CANDIDATES = [
 ];
 
 function getRegistrationContextInfo() {
-  const saluranId = config.saluran?.id || "120363400911374213@newsletter";
-  const saluranName = config.saluran?.name || config.bot?.name || "Ourin-AI";
+  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
+  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
 
   return {
     forwardingScore: 9999,
@@ -53,18 +53,18 @@ function getRegistrationContextInfo() {
 
 function getRegistrationRequired(db) {
   return (
-    db.setting("registrationRequired") ?? config.registration?.enabled ?? false
+    _nullishCoalesce(_nullishCoalesce(db.setting("registrationRequired"), () => ( _optionalChain([_configjs2.default, 'access', _7 => _7.registration, 'optionalAccess', _8 => _8.enabled]))), () => ( false))
   );
 }
 
 function getRegistrationRewards() {
-  return config.registration?.rewards || DEFAULT_REWARDS;
+  return _optionalChain([_configjs2.default, 'access', _9 => _9.registration, 'optionalAccess', _10 => _10.rewards]) || DEFAULT_REWARDS;
 }
 
 async function getRegistrationImage() {
-  const { getCachedThumb } = await import("../../src/lib/ourin-serialize.js");
+  const { getCachedThumb } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-serialize.js")));
   for (const key of REGISTRATION_IMAGE_CANDIDATES) {
-    const buf = getAssetBuffer(key);
+    const buf = _ourinassetmanagerjs.getAssetBuffer.call(void 0, key);
     if (buf) return buf;
   }
 
@@ -84,7 +84,7 @@ function normalizeSessionText(input) {
 }
 
 function shouldBypassRegistrationAnswer(m) {
-  if (!m?.isCommand) return false;
+  if (!_optionalChain([m, 'optionalAccess', _11 => _11.isCommand])) return false;
   const command = String(m.command || "").toLowerCase();
   return ["daftar", "register", "reg", "bataldaftar"].includes(command);
 }
@@ -92,8 +92,8 @@ function shouldBypassRegistrationAnswer(m) {
 function getRegistrationSessionKey(jid) {
   let normalized = String(jid || "").trim();
   if (!normalized) return "";
-  if (isLid(normalized) || isLidConverted(normalized)) {
-    normalized = getCachedJid(normalized) || lidToJid(normalized) || normalized;
+  if (_ourinlidjs.isLid.call(void 0, normalized) || _ourinlidjs.isLidConverted.call(void 0, normalized)) {
+    normalized = _ourinlidjs.getCachedJid.call(void 0, normalized) || _ourinlidjs.lidToJid.call(void 0, normalized) || normalized;
   }
   const digits = normalized.replace(/[^0-9]/g, "");
   return digits || normalized.toLowerCase();
@@ -101,14 +101,14 @@ function getRegistrationSessionKey(jid) {
 
 function getRegistrationSessionEntry(jid) {
   const sessionKey = getRegistrationSessionKey(jid);
-  if (sessionKey && global.registrationSessions?.[sessionKey]) {
+  if (sessionKey && _optionalChain([global, 'access', _12 => _12.registrationSessions, 'optionalAccess', _13 => _13[sessionKey]])) {
     return {
       key: sessionKey,
       session: global.registrationSessions[sessionKey],
     };
   }
   const legacyKey = String(jid || "").trim();
-  if (legacyKey && global.registrationSessions?.[legacyKey]) {
+  if (legacyKey && _optionalChain([global, 'access', _14 => _14.registrationSessions, 'optionalAccess', _15 => _15[legacyKey]])) {
     return { key: legacyKey, session: global.registrationSessions[legacyKey] };
   }
   return { key: sessionKey, session: null };
@@ -146,7 +146,7 @@ function createRegistrationSession(jid, chatJid) {
 }
 
 function getQuotedMessageId(m) {
-  return m.quoted?.id || m.quoted?.stanzaId || m.quoted?.key?.id || null;
+  return _optionalChain([m, 'access', _16 => _16.quoted, 'optionalAccess', _17 => _17.id]) || _optionalChain([m, 'access', _18 => _18.quoted, 'optionalAccess', _19 => _19.stanzaId]) || _optionalChain([m, 'access', _20 => _20.quoted, 'optionalAccess', _21 => _21.key, 'optionalAccess', _22 => _22.id]) || null;
 }
 
 function isReplyToSessionPrompt(m, session) {
@@ -154,7 +154,7 @@ function isReplyToSessionPrompt(m, session) {
   if (!session || m.chat !== session.chatJid || !m.quoted) return false;
   if (quotedId && session.promptId && quotedId === session.promptId)
     return true;
-  if (m.quoted?.key?.fromMe) return true;
+  if (_optionalChain([m, 'access', _23 => _23.quoted, 'optionalAccess', _24 => _24.key, 'optionalAccess', _25 => _25.fromMe])) return true;
   return false;
 }
 
@@ -178,7 +178,7 @@ async function sendRegistrationPrompt(sock, m, text, options = {}) {
 function buildRewardPreview(user) {
   const rewards = getRegistrationRewards();
 
-  if (user?.hasClaimedRegisterReward) {
+  if (_optionalChain([user, 'optionalAccess', _26 => _26.hasClaimedRegisterReward])) {
     return `🎁 *Status Bonus*\n> Bonus daftar pertama sudah pernah kamu klaim\n> Daftar ulang tidak mendapat reward lagi`;
   }
 
@@ -188,7 +188,7 @@ function buildRewardPreview(user) {
 function buildConfirmationRewardBlock(user) {
   const rewards = getRegistrationRewards();
 
-  if (user?.hasClaimedRegisterReward) {
+  if (_optionalChain([user, 'optionalAccess', _27 => _27.hasClaimedRegisterReward])) {
     return `╭┈┈⬡「 🎁 *ʙᴏɴᴜs* 」\n┃ Bonus daftar pertama sudah pernah diambil\n┃ Daftar ulang tidak mendapat reward lagi\n╰┈┈┈┈┈┈┈┈⬡`;
   }
 
@@ -258,10 +258,10 @@ function buildConfirmationPrompt(session, user) {
 }
 
 async function handler(m, { sock }) {
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
   const user = db.getUser(m.sender);
 
-  if (user?.isRegistered) {
+  if (_optionalChain([user, 'optionalAccess', _28 => _28.isRegistered])) {
     return m.reply(
       `✅ Kamu sudah terdaftar!\n\n` +
       `${buildUserDataBlock(user.regName, user.regAge, user.regGender)}\n\n` +
@@ -285,7 +285,7 @@ async function handler(m, { sock }) {
     { useImage: true },
   );
 
-  session.promptId = sent?.key?.id || null;
+  session.promptId = _optionalChain([sent, 'optionalAccess', _29 => _29.key, 'optionalAccess', _30 => _30.id]) || null;
 
   await m.react("📝");
 }
@@ -300,7 +300,7 @@ async function registrationAnswerHandler(m, sock) {
 
   const text = m.body.trim();
   const lowText = normalizeSessionText(text);
-  const db = getDatabase();
+  const db = _ourindatabasejs.getDatabase.call(void 0, );
 
   if (["batal", "cancel", "batalkan"].includes(lowText)) {
     clearRegistrationSession(m.sender);
@@ -332,7 +332,7 @@ async function registrationAnswerHandler(m, sock) {
       `> Contoh: \`17\``,
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _31 => _31.key, 'optionalAccess', _32 => _32.id]) || session.promptId;
     return true;
   }
 
@@ -359,7 +359,7 @@ async function registrationAnswerHandler(m, sock) {
       `📩 Reply pesan ini dengan jawabanmu`,
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _33 => _33.key, 'optionalAccess', _34 => _34.id]) || session.promptId;
     return true;
   }
 
@@ -391,7 +391,7 @@ async function registrationAnswerHandler(m, sock) {
       buildConfirmationPrompt(session, user),
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _35 => _35.key, 'optionalAccess', _36 => _36.id]) || session.promptId;
     return true;
   }
 
@@ -413,7 +413,7 @@ async function registrationAnswerHandler(m, sock) {
       buildConfirmationPrompt(session, user),
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _37 => _37.key, 'optionalAccess', _38 => _38.id]) || session.promptId;
     return true;
   }
 
@@ -437,7 +437,7 @@ async function registrationAnswerHandler(m, sock) {
       buildConfirmationPrompt(session, user),
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _39 => _39.key, 'optionalAccess', _40 => _40.id]) || session.promptId;
     return true;
   }
 
@@ -469,7 +469,7 @@ async function registrationAnswerHandler(m, sock) {
       buildConfirmationPrompt(session, user),
     );
 
-    session.promptId = sent?.key?.id || session.promptId;
+    session.promptId = _optionalChain([sent, 'optionalAccess', _41 => _41.key, 'optionalAccess', _42 => _42.id]) || session.promptId;
     return true;
   }
 
@@ -485,7 +485,7 @@ async function registrationAnswerHandler(m, sock) {
         `📩 Reply pesan ini dengan nama baru kamu`,
       );
 
-      session.promptId = sent?.key?.id || session.promptId;
+      session.promptId = _optionalChain([sent, 'optionalAccess', _43 => _43.key, 'optionalAccess', _44 => _44.id]) || session.promptId;
       return true;
     }
 
@@ -503,7 +503,7 @@ async function registrationAnswerHandler(m, sock) {
         `📩 Reply pesan ini dengan angka umur baru kamu`,
       );
 
-      session.promptId = sent?.key?.id || session.promptId;
+      session.promptId = _optionalChain([sent, 'optionalAccess', _45 => _45.key, 'optionalAccess', _46 => _46.id]) || session.promptId;
       return true;
     }
 
@@ -524,7 +524,7 @@ async function registrationAnswerHandler(m, sock) {
         `📩 Reply pesan ini dengan jawabanmu`,
       );
 
-      session.promptId = sent?.key?.id || session.promptId;
+      session.promptId = _optionalChain([sent, 'optionalAccess', _47 => _47.key, 'optionalAccess', _48 => _48.id]) || session.promptId;
       return true;
     }
 
@@ -596,9 +596,14 @@ async function registrationAnswerHandler(m, sock) {
   return false;
 }
 
-export {
-  pluginConfig as config,
-  handler,
-  registrationAnswerHandler,
-  clearRegistrationSession,
-};
+
+
+
+
+
+exports.config = pluginConfig; exports.handler = handler; exports.registrationAnswerHandler = registrationAnswerHandler; exports.clearRegistrationSession = clearRegistrationSession;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

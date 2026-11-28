@@ -1,5 +1,5 @@
-import config from '../../config.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 
 const pluginConfig = {
     name: 'cekidch',
@@ -26,13 +26,13 @@ function formatDate(timestamp) {
 
 function formatSubs(count) {
     if (!count || count === 0) return '0'
-    if (count >= 1_000_000) return (count / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M'
-    if (count >= 1_000) return (count / 1_000).toFixed(1).replace(/\.0$/, '') + 'K'
+    if (count >= 1000000) return (count / 1000000).toFixed(1).replace(/\.0$/, '') + 'M'
+    if (count >= 1000) return (count / 1000).toFixed(1).replace(/\.0$/, '') + 'K'
     return String(count)
 }
 
 async function handler(m, { sock }) {
-    const text = m.text?.trim()
+    const text = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()])
 
     if (!text) {
         return m.reply(
@@ -52,14 +52,14 @@ async function handler(m, { sock }) {
     try {
         const metadata = await sock.cekIDSaluran(text)
 
-        if (!metadata?.id) {
+        if (!_optionalChain([metadata, 'optionalAccess', _4 => _4.id])) {
             m.react('❌')
             return m.reply(`❌ *CHANNEL TIDAK DITEMUKAN*\n\nMaaf, sistem tidak dapat menemukan informasi dari channel tersebut. Mungkin link sudah kedaluwarsa atau channel telah dihapus.`)
         }
 
         const chName = metadata.name || 'Unknown'
         const chId = metadata.id
-        const chSubs = metadata.subscribers ?? metadata.subscribers_count ?? 0
+        const chSubs = _nullishCoalesce(_nullishCoalesce(metadata.subscribers, () => ( metadata.subscribers_count)), () => ( 0))
         const chDesc = metadata.description || '—'
         const chVerified = metadata.verification === 'VERIFIED' ? '✓ Verified' : 'Unverified'
         const chCreated = formatDate(metadata.creation_time)
@@ -97,7 +97,7 @@ async function handler(m, { sock }) {
 
         await sock.sendButton(m.chat, chPicUrl, infoText, m, {
             buttons: buttons,
-            footer: `© ${config.bot?.name || 'Ourin-AI'}`,
+            footer: `© ${_optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || 'Ourin-AI'}`,
         })
 
         m.react('✅')
@@ -105,8 +105,12 @@ async function handler(m, { sock }) {
     } catch (error) {
         console.error('[CekIdCh] Error:', error.message)
         m.react('❌')
-        m.reply(te(m.prefix, m.command, m.pushName))
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

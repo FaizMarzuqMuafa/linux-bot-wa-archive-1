@@ -1,10 +1,10 @@
 {
   "name": "ourin-md",
-  "version": "3.4.0",
-  "description": "WhatsApp Multi-Device Bot dengan sistem plugin modular",
+  "version": "3.5.0",
+  "description": "Ourin 3.5 WhatsApp Bot - CommonJS Edition",
   "main": "index.js",
   "scripts": {
-    "start": "set NODE_ENV=development&& node index.js",
+    "start": "node index.js",
     "dev": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint plugins/"
@@ -18,9 +18,9 @@
   ],
   "author": "Zann",
   "license": "ISC",
-  "type": "module",
+  "type": "commonjs",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
@@ -34,19 +34,17 @@
     "@vitalets/google-translate-api": "^9.2.1",
     "@vreden/youtube_scraper": "^1.2.8",
     "acorn": "^8.16.0",
-    "adm-zip": "^0.5.17",
+    "adm-zip": "^0.6.1",
     "archiver": "^7.0.1",
     "awesome-phonenumber": "^7.7.0",
     "axios": "^1.13.2",
     "axios-cookiejar-support": "^6.0.5",
-    "baileys-caller": "file:./tmp_caller",
     "brat-canvas": "^1.0.26",
     "btch-downloader": "^6.0.25",
     "bycf": "^1.0.3",
     "chalk": "^4.1.2",
     "cheerio": "^1.1.2",
     "cli-table3": "^0.6.5",
-    "cloudscraper": "^4.6.0",
     "cron": "^4.4.0",
     "crypto-js": "^4.2.0",
     "fetch-cookie": "^3.2.0",
@@ -58,10 +56,9 @@
     "google-tts-api": "^2.0.2",
     "gradient-string": "^2.0.2",
     "gsmarena-api": "^2.0.5",
-    "gtts": "^0.2.1",
     "he": "^1.2.0",
     "iqc-canvas": "^1.0.2",
-    "jimp": "^1.6.0",
+    "jimp": "^0.22.12",
     "jsdom": "^28.1.0",
     "katex": "^0.16.45",
     "lowdb": "^7.0.1",
@@ -75,13 +72,13 @@
     "node-upload-images": "^1.0.1",
     "node-webpmux": "^3.2.1",
     "openpgp": "^6.3.0",
-    "ourin": "npm:ourin-baileys@^9.0.11",
+    "ourin": "npm:cantarelllaa",
     "p-queue": "^9.1.0",
     "pino": "^9.14.0",
     "qrcode": "^1.5.4",
     "qs": "^6.14.1",
     "rate-limiter-flexible": "^9.1.1",
-    "sharp": "^0.33.3",
+    "sharp": "^0.34.1",
     "skia-canvas": "^3.0.8",
     "ssh2": "^1.17.0",
     "tesseract.js": "^7.0.0",
@@ -96,6 +93,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.2.1",
     "globals": "^17.5.0",
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.11",
+    "sucrase": "^3.35.1"
   }
 }

@@ -1,7 +1,7 @@
-import fs from "fs";
-import path from "path";
-import config from "../../config.js";
-import { AIRich } from "../../src/lib/ourin-builder.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourinbuilderjs = require('../../src/lib/ourin-builder.js');
 const pluginConfig = {
   name: "getplugin",
   alias: ["gp", "getcode", "plugincode", "sourcecode"],
@@ -19,19 +19,19 @@ const pluginConfig = {
 };
 
 function searchPlugin(name, pluginsDir) {
-  const categories = fs.readdirSync(pluginsDir).filter((f) => {
-    return fs.statSync(path.join(pluginsDir, f)).isDirectory();
+  const categories = _fs2.default.readdirSync(pluginsDir).filter((f) => {
+    return _fs2.default.statSync(_path2.default.join(pluginsDir, f)).isDirectory();
   });
 
   for (const category of categories) {
-    const categoryPath = path.join(pluginsDir, category);
-    const files = fs.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
+    const categoryPath = _path2.default.join(pluginsDir, category);
+    const files = _fs2.default.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
       const baseName = file.replace(".js", "").toLowerCase();
       if (baseName === name.toLowerCase()) {
         return {
-          path: path.join(categoryPath, file),
+          path: _path2.default.join(categoryPath, file),
           category,
           file,
         };
@@ -40,13 +40,13 @@ function searchPlugin(name, pluginsDir) {
   }
 
   for (const category of categories) {
-    const categoryPath = path.join(pluginsDir, category);
-    const files = fs.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
+    const categoryPath = _path2.default.join(pluginsDir, category);
+    const files = _fs2.default.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
-      const filePath = path.join(categoryPath, file);
+      const filePath = _path2.default.join(categoryPath, file);
       try {
-        const content = fs.readFileSync(filePath, "utf-8");
+        const content = _fs2.default.readFileSync(filePath, "utf-8");
         const aliasMatch = content.match(/alias:\s*\[([^\]]+)\]/);
         if (aliasMatch) {
           const aliases = aliasMatch[1].match(/['"`]([^'"`]+)['"`]/g);
@@ -63,7 +63,7 @@ function searchPlugin(name, pluginsDir) {
             }
           }
         }
-      } catch { }
+      } catch (e) { }
     }
   }
 
@@ -72,13 +72,13 @@ function searchPlugin(name, pluginsDir) {
 
 function getSimilarPlugins(name, pluginsDir) {
   const results = [];
-  const categories = fs.readdirSync(pluginsDir).filter((f) => {
-    return fs.statSync(path.join(pluginsDir, f)).isDirectory();
+  const categories = _fs2.default.readdirSync(pluginsDir).filter((f) => {
+    return _fs2.default.statSync(_path2.default.join(pluginsDir, f)).isDirectory();
   });
 
   for (const category of categories) {
-    const categoryPath = path.join(pluginsDir, category);
-    const files = fs.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
+    const categoryPath = _path2.default.join(pluginsDir, category);
+    const files = _fs2.default.readdirSync(categoryPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
       const baseName = file.replace(".js", "").toLowerCase();
@@ -95,11 +95,11 @@ function getSimilarPlugins(name, pluginsDir) {
 }
 
 async function handler(m, { sock }) {
-  if (!config.isOwner(m.sender)) {
+  if (!_configjs2.default.isOwner(m.sender)) {
     return m.reply("❌ *Owner Only!*");
   }
 
-  const pluginName = m.args?.[0]?.trim();
+  const pluginName = _optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0], 'optionalAccess', _3 => _3.trim, 'call', _4 => _4()]);
 
   if (!pluginName) {
     return m.reply(
@@ -113,18 +113,18 @@ async function handler(m, { sock }) {
     );
   }
 
-  const pluginsDir = path.join(process.cwd(), "plugins");
+  const pluginsDir = _path2.default.join(process.cwd(), "plugins");
 
   let pluginInfo = null;
 
   if (pluginName.includes("/")) {
     const [category, file] = pluginName.split("/");
-    const filePath = path.join(
+    const filePath = _path2.default.join(
       pluginsDir,
       category,
       file.endsWith(".js") ? file : `${file}.js`,
     );
-    if (fs.existsSync(filePath)) {
+    if (_fs2.default.existsSync(filePath)) {
       pluginInfo = {
         path: filePath,
         category,
@@ -149,11 +149,11 @@ async function handler(m, { sock }) {
     return m.reply(text);
   }
 
-  const code = fs.readFileSync(pluginInfo.path);
+  const code = _fs2.default.readFileSync(pluginInfo.path);
 
   return await sock.sendMessage(m.chat, {
     text: "Langsung aja, pencet tombol dibawah",
-    footer: config.bot.name,
+    footer: _configjs2.default.bot.name,
     interactiveButtons: [
       {
         name: "cta_copy",
@@ -166,4 +166,9 @@ async function handler(m, { sock }) {
   }, { quoted: m });
 }
 
-export { pluginConfig as config, handler };
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

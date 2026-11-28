@@ -1,7 +1,7 @@
-import { startSchedulerByName, getFullSchedulerStatus } from '../../src/lib/ourin-scheduler.js'
-import { initSholatScheduler } from '../../src/lib/ourin-sholat-scheduler.js'
-import { getDatabase } from '../../src/lib/ourin-database.js'
-import te from '../../src/lib/ourin-error.js'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinschedulerjs = require('../../src/lib/ourin-scheduler.js');
+var _ourinsholatschedulerjs = require('../../src/lib/ourin-sholat-scheduler.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
 const pluginConfig = {
     name: 'startschedule',
     alias: ['startscheduler', 'schedstart', 'resumeschedule'],
@@ -20,7 +20,7 @@ const pluginConfig = {
 
 async function handler(m, { sock, args }) {
     try {
-        const target = args[0]?.toLowerCase();
+        const target = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
         
         if (!target) {
             const helpText = `▶️ *sᴛᴀʀᴛ sᴄʜᴇᴅᴜʟᴇʀ*
@@ -45,7 +45,7 @@ async function handler(m, { sock, args }) {
         }
         
         if (target === 'sholat') {
-            const db = getDatabase();
+            const db = _ourindatabasejs.getDatabase.call(void 0, );
             const wasEnabled = db.setting('autoSholat');
             
             if (wasEnabled) {
@@ -53,7 +53,7 @@ async function handler(m, { sock, args }) {
                 return;
             }
             
-            initSholatScheduler(sock);
+            _ourinsholatschedulerjs.initSholatScheduler.call(void 0, sock);
             db.setting('autoSholat', true);
             
             await m.reply(`▶️ *sᴄʜᴇᴅᴜʟᴇʀ ᴅɪᴍᴜʟᴀɪ*
@@ -66,12 +66,12 @@ _Notifikasi waktu sholat akan dikirim ke grup yang mengaktifkan fitur ini_`);
         }
         
         if (target === 'all') {
-            initSholatScheduler(sock);
-            const db = getDatabase();
+            _ourinsholatschedulerjs.initSholatScheduler.call(void 0, sock);
+            const db = _ourindatabasejs.getDatabase.call(void 0, );
             db.setting('autoSholat', true);
         }
         
-        const result = startSchedulerByName(target, sock);
+        const result = _ourinschedulerjs.startSchedulerByName.call(void 0, target, sock);
         
         if (result.started) {
             await m.reply(`▶️ *sᴄʜᴇᴅᴜʟᴇʀ ᴅɪᴍᴜʟᴀɪ*
@@ -87,8 +87,12 @@ Gunakan \`.startschedule\` untuk melihat daftar scheduler`);
         }
     } catch (error) {
         console.error('[StartSchedule Error]', error);
-        await m.reply(te(m.prefix, m.command, m.pushName));
+        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

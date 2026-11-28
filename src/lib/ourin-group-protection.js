@@ -1,6 +1,6 @@
-import { downloadMediaMessage } from "ourin";
-import { isLid, lidToJid, lidToJidSafe } from "./ourin-lid.js";
-import config from "../../config.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourin = require('ourin');
+var _ourinlidjs = require('./ourin-lid.js');
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
 const messageCache = new Map();
 const CACHE_EXPIRY = 30 * 60 * 1000;
 const CACHE_MAX_SIZE = 5000;
@@ -32,7 +32,7 @@ function gpMsg(key, replacements = {}) {
     antihidetag: "⚠ *AntiHidetag* — Hidetag dari @%user% dihapus.",
     notAdmin: "⚠ Bot bukan admin, tidak bisa menghapus pesan.",
   };
-  let text = config.groupProtection?.[key] || defaults[key] || "";
+  let text = _optionalChain([_configjs2.default, 'access', _ => _.groupProtection, 'optionalAccess', _2 => _2[key]]) || defaults[key] || "";
   for (const [k, v] of Object.entries(replacements)) {
     text = text.replace(new RegExp(`%${k}%`, "g"), v);
   }
@@ -277,9 +277,9 @@ function normalizeComparableJid(jid) {
   let value = String(jid || "").trim();
   if (!value) return "";
 
-  if (isLid(value)) {
-    const safe = lidToJidSafe(value);
-    value = safe || lidToJid(value) || value;
+  if (_ourinlidjs.isLid.call(void 0, value)) {
+    const safe = _ourinlidjs.lidToJidSafe.call(void 0, value);
+    value = safe || _ourinlidjs.lidToJid.call(void 0, value) || value;
   }
 
   if (value.includes(":") && value.endsWith("@s.whatsapp.net")) {
@@ -307,8 +307,8 @@ function isSameParticipant(left, right) {
 }
 
 function resolveMessageSenderJid(key, sock) {
-  const fallback = key?.fromMe ? sock.user?.id : key?.remoteJid;
-  return normalizeComparableJid(key?.participant || fallback);
+  const fallback = _optionalChain([key, 'optionalAccess', _3 => _3.fromMe]) ? _optionalChain([sock, 'access', _4 => _4.user, 'optionalAccess', _5 => _5.id]) : _optionalChain([key, 'optionalAccess', _6 => _6.remoteJid]);
+  return normalizeComparableJid(_optionalChain([key, 'optionalAccess', _7 => _7.participant]) || fallback);
 }
 
 function normalizeProtectionText(text) {
@@ -342,7 +342,7 @@ function summarizeScoreHits(hits = []) {
   const uniqueHits = new Map();
 
   for (const hit of hits) {
-    if (!hit?.label) continue;
+    if (!_optionalChain([hit, 'optionalAccess', _8 => _8.label])) continue;
     const current = uniqueHits.get(hit.label);
     if (!current || current.score < hit.score) {
       uniqueHits.set(hit.label, hit);
@@ -460,7 +460,7 @@ function findSwGcType(node, path = "message", seen = new WeakSet()) {
   if (node.statusMentionMessage) {
     return `${path}.statusMentionMessage`;
   }
-  if (node.contextInfo?.groupMentions?.length > 0) {
+  if (_optionalChain([node, 'access', _9 => _9.contextInfo, 'optionalAccess', _10 => _10.groupMentions, 'optionalAccess', _11 => _11.length]) > 0) {
     return `${path}.contextInfo.groupMentions`;
   }
 
@@ -474,7 +474,7 @@ function findSwGcType(node, path = "message", seen = new WeakSet()) {
 }
 
 function detectSwGcType(rawMsg) {
-  const msg = rawMsg?.message;
+  const msg = _optionalChain([rawMsg, 'optionalAccess', _12 => _12.message]);
   if (!msg) return null;
 
   return findSwGcType(msg, "message");
@@ -491,7 +491,7 @@ function matchCustomRule(text, rules = []) {
         const flags = rule.flags || "i";
         const regex = new RegExp(rule.pattern, flags);
         if (regex.test(text)) return rule;
-      } catch {}
+      } catch (e3) {}
       continue;
     }
 
@@ -533,7 +533,7 @@ async function executeProtectionAction({
         });
       }
       return true;
-    } catch {}
+    } catch (e4) {}
   }
 
   await sock.sendMessage(chatId, {
@@ -562,16 +562,16 @@ async function handleTextProtection({
 
   const text = getProtectionText(m);
   const detected = detector(text, group, m);
-  if (!detected?.matched) return false;
+  if (!_optionalChain([detected, 'optionalAccess', _13 => _13.matched])) return false;
 
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _14 => _14.user, 'optionalAccess', _15 => _15.id, 'optionalAccess', _16 => _16.split, 'call', _17 => _17(":"), 'access', _18 => _18[0]]) + "@s.whatsapp.net";
   const selfMode = db.setting("selfMode") === true;
   if (!selfMode && m.sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(m.chat);
-    const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([m, 'access', _19 => _19.sender, 'optionalAccess', _20 => _20.replace, 'call', _21 => _21(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _22 => _22.replace, 'call', _23 => _23(/[^0-9]/g, "")]) || "";
     const senderTag = m.sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -596,7 +596,7 @@ async function handleTextProtection({
       kickMessageKey,
       replacements: buildReplacements(detected, m),
     });
-  } catch {
+  } catch (e5) {
     return false;
   }
 }
@@ -617,13 +617,13 @@ async function handleAntilink(m, sock, db) {
   WA_LINK_REGEX.lastIndex = 0;
   if (!hasLink) return false;
 
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _24 => _24.user, 'optionalAccess', _25 => _25.id, 'optionalAccess', _26 => _26.split, 'call', _27 => _27(":"), 'access', _28 => _28[0]]) + "@s.whatsapp.net";
   if (m.sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(m.chat);
-    const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([m, 'access', _29 => _29.sender, 'optionalAccess', _30 => _30.replace, 'call', _31 => _31(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _32 => _32.replace, 'call', _33 => _33(/[^0-9]/g, "")]) || "";
     const senderTag = m.sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -667,7 +667,7 @@ async function handleAntilink(m, sock, db) {
 
 async function handleAntiTagSW(rawMsg, sock, db) {
   const key = rawMsg.key;
-  if (!key?.remoteJid) return false;
+  if (!_optionalChain([key, 'optionalAccess', _34 => _34.remoteJid])) return false;
 
   const chatId = key.remoteJid;
   if (!chatId.endsWith("@g.us")) return false;
@@ -685,13 +685,13 @@ async function handleAntiTagSW(rawMsg, sock, db) {
   if (!hasStatusTag) return false;
 
   const sender = key.participant || key.remoteJid;
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _35 => _35.user, 'optionalAccess', _36 => _36.id, 'optionalAccess', _37 => _37.split, 'call', _38 => _38(":"), 'access', _39 => _39[0]]) + "@s.whatsapp.net";
   if (sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(chatId);
-    const senderNum = sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([sender, 'optionalAccess', _40 => _40.replace, 'call', _41 => _41(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _42 => _42.replace, 'call', _43 => _43(/[^0-9]/g, "")]) || "";
     const senderTag = sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -724,7 +724,7 @@ async function handleAntiTagSW(rawMsg, sock, db) {
 
 async function handleAntiViewOnce(rawMsg, sock, db) {
   const key = rawMsg.key;
-  if (!key?.remoteJid) return false;
+  if (!_optionalChain([key, 'optionalAccess', _44 => _44.remoteJid])) return false;
 
   const chatId = key.remoteJid;
   if (!chatId.endsWith("@g.us")) return false;
@@ -736,15 +736,15 @@ async function handleAntiViewOnce(rawMsg, sock, db) {
   if (!msg) return false;
 
   let innerMsg = null;
-  if (msg.viewOnceMessage?.message) innerMsg = msg.viewOnceMessage.message;
-  else if (msg.viewOnceMessageV2?.message)
+  if (_optionalChain([msg, 'access', _45 => _45.viewOnceMessage, 'optionalAccess', _46 => _46.message])) innerMsg = msg.viewOnceMessage.message;
+  else if (_optionalChain([msg, 'access', _47 => _47.viewOnceMessageV2, 'optionalAccess', _48 => _48.message]))
     innerMsg = msg.viewOnceMessageV2.message;
-  else if (msg.viewOnceMessageV2Extension?.message)
+  else if (_optionalChain([msg, 'access', _49 => _49.viewOnceMessageV2Extension, 'optionalAccess', _50 => _50.message]))
     innerMsg = msg.viewOnceMessageV2Extension.message;
   if (!innerMsg) return false;
 
   const sender = key.participant || key.remoteJid;
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _51 => _51.user, 'optionalAccess', _52 => _52.id, 'optionalAccess', _53 => _53.split, 'call', _54 => _54(":"), 'access', _55 => _55[0]]) + "@s.whatsapp.net";
   if (sender === botNumber) return false;
 
   try {
@@ -765,7 +765,7 @@ async function handleAntiViewOnce(rawMsg, sock, db) {
     if (!mediaType || !mediaMsg) return false;
 
     const fakeMsg = { key, message: innerMsg };
-    const mediaBuffer = await downloadMediaMessage(fakeMsg, "buffer", {});
+    const mediaBuffer = await _ourin.downloadMediaMessage.call(void 0, fakeMsg, "buffer", {});
     if (!mediaBuffer || mediaBuffer.length < 100) return false;
 
     const caption = mediaMsg.caption || "";
@@ -796,7 +796,7 @@ async function handleAntiViewOnce(rawMsg, sock, db) {
 async function handleAntiRemove(messageUpdate, sock, db) {
   try {
     const { key, update } = messageUpdate;
-    if (!key?.remoteJid) return false;
+    if (!_optionalChain([key, 'optionalAccess', _56 => _56.remoteJid])) return false;
 
     const chatId = key.remoteJid;
     if (!chatId.endsWith("@g.us")) return false;
@@ -804,14 +804,14 @@ async function handleAntiRemove(messageUpdate, sock, db) {
     const group = db.getGroup(chatId) || {};
     if (group.antiremove !== "on") return false;
 
-    const messageStubType = update?.messageStubType;
+    const messageStubType = _optionalChain([update, 'optionalAccess', _57 => _57.messageStubType]);
     if (messageStubType !== 1 && messageStubType !== 132) return false;
 
     const deletedMsgId = key.id;
     const cached = getCachedMessage(deletedMsgId);
     if (!cached) {
-      const storeMsg = sock.store?.messages?.get?.(chatId)?.get?.(deletedMsgId);
-      if (storeMsg?.message) {
+      const storeMsg = _optionalChain([sock, 'access', _58 => _58.store, 'optionalAccess', _59 => _59.messages, 'optionalAccess', _60 => _60.get, 'optionalCall', _61 => _61(chatId), 'optionalAccess', _62 => _62.get, 'optionalCall', _63 => _63(deletedMsgId)]);
+      if (_optionalChain([storeMsg, 'optionalAccess', _64 => _64.message])) {
         const storeData = {
           key: { ...storeMsg.key },
           message: JSON.parse(JSON.stringify(storeMsg.message)),
@@ -824,24 +824,24 @@ async function handleAntiRemove(messageUpdate, sock, db) {
       return false;
     }
     let originalSender =
-      update?.key?.participant ||
+      _optionalChain([update, 'optionalAccess', _65 => _65.key, 'optionalAccess', _66 => _66.participant]) ||
       key.participant ||
-      (key.fromMe ? sock.user?.id : chatId);
-    if (isLid(originalSender)) {
-      const safe = lidToJidSafe(originalSender);
-      originalSender = safe || lidToJid(originalSender);
+      (key.fromMe ? _optionalChain([sock, 'access', _67 => _67.user, 'optionalAccess', _68 => _68.id]) : chatId);
+    if (_ourinlidjs.isLid.call(void 0, originalSender)) {
+      const safe = _ourinlidjs.lidToJidSafe.call(void 0, originalSender);
+      originalSender = safe || _ourinlidjs.lidToJid.call(void 0, originalSender);
     }
-    const senderTag = originalSender?.split("@")[0] || "Unknown";
+    const senderTag = _optionalChain([originalSender, 'optionalAccess', _69 => _69.split, 'call', _70 => _70("@"), 'access', _71 => _71[0]]) || "Unknown";
 
     const headerText = gpMsg("antiremove", { user: senderTag });
 
     const headerMsg = await sock.sendMessage(chatId, {
       text: headerText,
-      mentions: originalSender?.includes("@") ? [originalSender] : [],
+      mentions: _optionalChain([originalSender, 'optionalAccess', _72 => _72.includes, 'call', _73 => _73("@")]) ? [originalSender] : [],
     });
 
     try {
-      const msgContent = cached.message?.message || cached.message;
+      const msgContent = _optionalChain([cached, 'access', _74 => _74.message, 'optionalAccess', _75 => _75.message]) || cached.message;
       if (msgContent) {
         const contentKeys = Object.keys(msgContent).filter(
           (k) => k !== "messageContextInfo",
@@ -859,7 +859,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
           );
         } else if (
           msgType === "extendedTextMessage" &&
-          msgContent.extendedTextMessage?.text
+          _optionalChain([msgContent, 'access', _76 => _76.extendedTextMessage, 'optionalAccess', _77 => _77.text])
         ) {
           const ext = msgContent.extendedTextMessage;
           await sock.sendMessage(
@@ -874,7 +874,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
           msgType === "audioMessage" ||
           msgType === "stickerMessage"
         ) {
-          const { downloadMediaMessage } = await import("ourin");
+          const { downloadMediaMessage } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
           const fakeMsg = {
             key: cached.key,
             message: { [msgType]: msgContent[msgType] },
@@ -913,7 +913,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
             await sock.sendMessage(chatId, sendContent, { quoted: headerMsg });
           }
         } else {
-          const { generateWAMessageFromContent } = await import("ourin");
+          const { generateWAMessageFromContent } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
           const cleanContent = {};
           for (const k of contentKeys) {
             if (typeof msgContent[k] === "object" && msgContent[k] !== null) {
@@ -925,7 +925,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
               chatId,
               cleanContent,
               {
-                userJid: sock.user?.id,
+                userJid: _optionalChain([sock, 'access', _78 => _78.user, 'optionalAccess', _79 => _79.id]),
               },
             );
             await sock.relayMessage(chatId, forwarded.message, {
@@ -936,7 +936,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
       }
     } catch (e) {
       try {
-        const msgContent = cached.message?.message || cached.message;
+        const msgContent = _optionalChain([cached, 'access', _80 => _80.message, 'optionalAccess', _81 => _81.message]) || cached.message;
         const msgType = Object.keys(msgContent || {}).filter(
           (k) => k !== "messageContextInfo",
         )[0];
@@ -950,7 +950,7 @@ async function handleAntiRemove(messageUpdate, sock, db) {
           await sock.sendMessage(
             chatId,
             {
-              text: msgContent.extendedTextMessage?.text || "[deleted message]",
+              text: _optionalChain([msgContent, 'access', _82 => _82.extendedTextMessage, 'optionalAccess', _83 => _83.text]) || "[deleted message]",
             },
             { quoted: headerMsg },
           );
@@ -973,37 +973,37 @@ async function handleAntiRemove(messageUpdate, sock, db) {
 
 async function handleAntiRemoveFromUpsert(msg, sock, db) {
   try {
-    const chatId = msg.key?.remoteJid;
-    if (!chatId?.endsWith("@g.us")) return false;
+    const chatId = _optionalChain([msg, 'access', _84 => _84.key, 'optionalAccess', _85 => _85.remoteJid]);
+    if (!_optionalChain([chatId, 'optionalAccess', _86 => _86.endsWith, 'call', _87 => _87("@g.us")])) return false;
 
     const group = db.getGroup(chatId) || {};
     if (group.antiremove !== "on") return false;
 
     if (msg.messageStubType !== 1 && msg.messageStubType !== 132) return false;
 
-    const deletedMsgId = msg.key?.id;
+    const deletedMsgId = _optionalChain([msg, 'access', _88 => _88.key, 'optionalAccess', _89 => _89.id]);
     if (!deletedMsgId) return false;
 
     const cached = getCachedMessage(deletedMsgId);
     if (!cached) return false;
 
     let deleterJid =
-      msg.key?.participant || (msg.key?.fromMe ? sock.user?.id : chatId);
-    if (isLid(deleterJid)) {
-      const safe = lidToJidSafe(deleterJid);
-      deleterJid = safe || lidToJid(deleterJid);
+      _optionalChain([msg, 'access', _90 => _90.key, 'optionalAccess', _91 => _91.participant]) || (_optionalChain([msg, 'access', _92 => _92.key, 'optionalAccess', _93 => _93.fromMe]) ? _optionalChain([sock, 'access', _94 => _94.user, 'optionalAccess', _95 => _95.id]) : chatId);
+    if (_ourinlidjs.isLid.call(void 0, deleterJid)) {
+      const safe = _ourinlidjs.lidToJidSafe.call(void 0, deleterJid);
+      deleterJid = safe || _ourinlidjs.lidToJid.call(void 0, deleterJid);
     }
-    const deleterTag = deleterJid?.split("@")[0] || "Unknown";
+    const deleterTag = _optionalChain([deleterJid, 'optionalAccess', _96 => _96.split, 'call', _97 => _97("@"), 'access', _98 => _98[0]]) || "Unknown";
 
     const headerText = gpMsg("antiremove", { user: deleterTag });
 
     const headerMsg = await sock.sendMessage(chatId, {
       text: headerText,
-      mentions: deleterJid?.includes("@") ? [deleterJid] : [],
+      mentions: _optionalChain([deleterJid, 'optionalAccess', _99 => _99.includes, 'call', _100 => _100("@")]) ? [deleterJid] : [],
     });
 
     try {
-      const msgContent = cached.message?.message || cached.message;
+      const msgContent = _optionalChain([cached, 'access', _101 => _101.message, 'optionalAccess', _102 => _102.message]) || cached.message;
       if (msgContent) {
         const contentKeys = Object.keys(msgContent).filter(
           (k) => k !== "messageContextInfo",
@@ -1021,7 +1021,7 @@ async function handleAntiRemoveFromUpsert(msg, sock, db) {
           );
         } else if (
           msgType === "extendedTextMessage" &&
-          msgContent.extendedTextMessage?.text
+          _optionalChain([msgContent, 'access', _103 => _103.extendedTextMessage, 'optionalAccess', _104 => _104.text])
         ) {
           const ext = msgContent.extendedTextMessage;
           await sock.sendMessage(
@@ -1036,7 +1036,7 @@ async function handleAntiRemoveFromUpsert(msg, sock, db) {
           msgType === "audioMessage" ||
           msgType === "stickerMessage"
         ) {
-          const { downloadMediaMessage } = await import("ourin");
+          const { downloadMediaMessage } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
           const fakeMsg = {
             key: cached.key,
             message: { [msgType]: msgContent[msgType] },
@@ -1075,7 +1075,7 @@ async function handleAntiRemoveFromUpsert(msg, sock, db) {
             await sock.sendMessage(chatId, sendContent, { quoted: headerMsg });
           }
         } else {
-          const { generateWAMessageFromContent } = await import("ourin");
+          const { generateWAMessageFromContent } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
           const cleanContent = {};
           for (const k of contentKeys) {
             if (typeof msgContent[k] === "object" && msgContent[k] !== null) {
@@ -1086,7 +1086,7 @@ async function handleAntiRemoveFromUpsert(msg, sock, db) {
             const forwarded = generateWAMessageFromContent(
               chatId,
               cleanContent,
-              { userJid: sock.user?.id },
+              { userJid: _optionalChain([sock, 'access', _105 => _105.user, 'optionalAccess', _106 => _106.id]) },
             );
             await sock.relayMessage(chatId, forwarded.message, {
               messageId: forwarded.key.id,
@@ -1119,7 +1119,7 @@ async function cacheMessageForAntiRemove(m, sock, db) {
     )
       return;
 
-    const msgId = m.key?.id;
+    const msgId = _optionalChain([m, 'access', _107 => _107.key, 'optionalAccess', _108 => _108.id]);
     if (!msgId) return;
 
     const rawMsg = {
@@ -1130,7 +1130,7 @@ async function cacheMessageForAntiRemove(m, sock, db) {
     };
 
     cacheMessage(msgId, rawMsg, null);
-  } catch {}
+  } catch (e6) {}
 }
 
 const WA_SPECIFIC_PATTERNS = [
@@ -1174,14 +1174,14 @@ async function handleAntilinkGc(m, sock, db) {
   const { hasLink, link } = containsWaSpecificLink(text);
   if (!hasLink) return false;
 
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _109 => _109.user, 'optionalAccess', _110 => _110.id, 'optionalAccess', _111 => _111.split, 'call', _112 => _112(":"), 'access', _113 => _113[0]]) + "@s.whatsapp.net";
   const selfMode = db.setting("selfMode") === true;
   if (!selfMode && m.sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(m.chat);
-    const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([m, 'access', _114 => _114.sender, 'optionalAccess', _115 => _115.replace, 'call', _116 => _116(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _117 => _117.replace, 'call', _118 => _118(/[^0-9]/g, "")]) || "";
     const senderTag = m.sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -1236,14 +1236,14 @@ async function handleAntilinkAll(m, sock, db) {
   const { hasLink, link } = containsAnyLink(text);
   if (!hasLink) return false;
 
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _119 => _119.user, 'optionalAccess', _120 => _120.id, 'optionalAccess', _121 => _121.split, 'call', _122 => _122(":"), 'access', _123 => _123[0]]) + "@s.whatsapp.net";
   const selfMode = db.setting("selfMode") === true;
   if (!selfMode && m.sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(m.chat);
-    const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([m, 'access', _124 => _124.sender, 'optionalAccess', _125 => _125.replace, 'call', _126 => _126(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _127 => _127.replace, 'call', _128 => _128(/[^0-9]/g, "")]) || "";
     const senderTag = m.sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -1324,14 +1324,14 @@ async function handleAntiCustom(m, sock, db) {
   const rule = matchCustomRule(text, group.anticustomRules || []);
   if (!rule) return false;
 
-  const botNumber = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
+  const botNumber = _optionalChain([sock, 'access', _129 => _129.user, 'optionalAccess', _130 => _130.id, 'optionalAccess', _131 => _131.split, 'call', _132 => _132(":"), 'access', _133 => _133[0]]) + "@s.whatsapp.net";
   const selfMode = db.setting("selfMode") === true;
   if (!selfMode && m.sender === botNumber) return false;
 
   try {
     const groupMeta = await sock.groupMetadata(m.chat);
-    const senderNum = m.sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([m, 'access', _134 => _134.sender, 'optionalAccess', _135 => _135.replace, 'call', _136 => _136(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _137 => _137.replace, 'call', _138 => _138(/[^0-9]/g, "")]) || "";
     const senderTag = m.sender.split("@")[0];
 
     if (isAdminCheck(groupMeta.participants, senderNum)) return false;
@@ -1360,14 +1360,14 @@ async function handleAntiCustom(m, sock, db) {
         rule: rule.name || rule.pattern || "custom-rule",
       },
     });
-  } catch {
+  } catch (e7) {
     return false;
   }
 }
 
 async function handleAntiSwGc(rawMsg, sock, db) {
-  const key = rawMsg?.key;
-  if (!key?.remoteJid) return false;
+  const key = _optionalChain([rawMsg, 'optionalAccess', _139 => _139.key]);
+  if (!_optionalChain([key, 'optionalAccess', _140 => _140.remoteJid])) return false;
 
   const chatId = key.remoteJid;
   if (!chatId.endsWith("@g.us")) return false;
@@ -1380,15 +1380,15 @@ async function handleAntiSwGc(rawMsg, sock, db) {
 
   const sender = resolveMessageSenderJid(key, sock);
   const botNumber = normalizeComparableJid(
-    sock.user?.id?.split(":")[0] + "@s.whatsapp.net",
+    _optionalChain([sock, 'access', _141 => _141.user, 'optionalAccess', _142 => _142.id, 'optionalAccess', _143 => _143.split, 'call', _144 => _144(":"), 'access', _145 => _145[0]]) + "@s.whatsapp.net",
   );
   const isSelfSender =
     key.fromMe === true || isSameParticipant(sender, botNumber);
 
   try {
     const groupMeta = await sock.groupMetadata(chatId);
-    const senderNum = sender?.replace(/[^0-9]/g, "") || "";
-    const botNum = botNumber?.replace(/[^0-9]/g, "") || "";
+    const senderNum = _optionalChain([sender, 'optionalAccess', _146 => _146.replace, 'call', _147 => _147(/[^0-9]/g, "")]) || "";
+    const botNum = _optionalChain([botNumber, 'optionalAccess', _148 => _148.replace, 'call', _149 => _149(/[^0-9]/g, "")]) || "";
     const senderTag = (sender || botNumber || "Unknown").split("@")[0];
 
     if (!isSelfSender && isAdminCheck(groupMeta.participants, senderNum))
@@ -1396,7 +1396,7 @@ async function handleAntiSwGc(rawMsg, sock, db) {
     if (!isBotAdminCheck(groupMeta.participants, botNum)) {
       await sock.sendMessage(chatId, {
         text: gpMsg("notAdmin"),
-        mentions: sender?.includes("@") ? [sender] : [],
+        mentions: _optionalChain([sender, 'optionalAccess', _150 => _150.includes, 'call', _151 => _151("@")]) ? [sender] : [],
       });
       return true;
     }
@@ -1405,7 +1405,7 @@ async function handleAntiSwGc(rawMsg, sock, db) {
       await sock.sendMessage(chatId, {
         delete: key,
       });
-    } catch {
+    } catch (e8) {
       await sock.sendMessage(chatId, {
         delete: {
           remoteJid: chatId,
@@ -1418,11 +1418,11 @@ async function handleAntiSwGc(rawMsg, sock, db) {
 
     await sock.sendMessage(chatId, {
       text: gpMsg("antiswgc", { user: senderTag, type: detectedType }),
-      mentions: sender?.includes("@") ? [sender] : [],
+      mentions: _optionalChain([sender, 'optionalAccess', _152 => _152.includes, 'call', _153 => _153("@")]) ? [sender] : [],
     });
 
     return true;
-  } catch {
+  } catch (e9) {
     return false;
   }
 }
@@ -1464,18 +1464,27 @@ async function handleAntiHidetag(m, sock, db) {
   }
 }
 
-export {
-  handleAntilink,
-  handleAntiTagSW,
-  handleAntiSwGc,
-  handleAntiJudol,
-  handleAntiPhising,
-  handleAntiCustom,
-  handleAntiViewOnce,
-  handleAntiRemove,
-  handleAntiRemoveFromUpsert,
-  cacheMessageForAntiRemove,
-  handleAntilinkGc,
-  handleAntilinkAll,
-  handleAntiHidetag,
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.handleAntilink = handleAntilink; exports.handleAntiTagSW = handleAntiTagSW; exports.handleAntiSwGc = handleAntiSwGc; exports.handleAntiJudol = handleAntiJudol; exports.handleAntiPhising = handleAntiPhising; exports.handleAntiCustom = handleAntiCustom; exports.handleAntiViewOnce = handleAntiViewOnce; exports.handleAntiRemove = handleAntiRemove; exports.handleAntiRemoveFromUpsert = handleAntiRemoveFromUpsert; exports.cacheMessageForAntiRemove = cacheMessageForAntiRemove; exports.handleAntilinkGc = handleAntilinkGc; exports.handleAntilinkAll = handleAntilinkAll; exports.handleAntiHidetag = handleAntiHidetag;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

@@ -1,10 +1,10 @@
-import fs from 'fs';
-import path from 'path';
-import crypto from 'crypto';
-import config from '../../config.js';
-import { getDatabase } from '../../src/lib/ourin-database.js';
-import te from '../../src/lib/ourin-error.js';
-import { prepareWAMessageMedia, generateWAMessageFromContent, generateWAMessage, jidNormalizedUser } from 'ourin';
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
+var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
+var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+var _ourin = require('ourin');
 
 const pluginConfig = {
     name: 'srt',
@@ -26,18 +26,18 @@ if (!global.srtSession) {
     global.srtSession = {};
 }
 
-const SHUFFLE_DIR = path.join(process.cwd(), 'assets', 'image', 'shuffle');
+const SHUFFLE_DIR = _path2.default.join(process.cwd(), 'assets', 'image', 'shuffle');
 
 function countShuffleImages() {
-    if (!fs.existsSync(SHUFFLE_DIR)) return 0;
-    const files = fs.readdirSync(SHUFFLE_DIR);
+    if (!_fs2.default.existsSync(SHUFFLE_DIR)) return 0;
+    const files = _fs2.default.readdirSync(SHUFFLE_DIR);
     return files.filter(f => f.endsWith('.jpg') || f.endsWith('.png') || f.endsWith('.jpeg')).length;
 }
 
 async function handler(m, { sock, args }) {
     try {
-        const db = getDatabase();
-        const action = args[0]?.toLowerCase();
+        const db = _ourindatabasejs.getDatabase.call(void 0, );
+        const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
 
         if (!action) {
             return m.reply(`🛠️ *SISTEM SHUFFLE REPLY THUMB (SRT)*\n\nSelamat datang di menu pengelolaan gambar balasan otomatis. Sistem ini memungkinkan bot untuk membalas dengan gambar *thumbnail* yang diacak secara otomatis dari koleksi yang kamu simpan.\n\nBerikut adalah daftar perintah yang tersedia:\n- *.srt on* : Mengaktifkan fitur shuffle secara global.\n- *.srt off* : Menonaktifkan fitur shuffle dan kembali ke pengaturan awal.\n- *.srt c* : Membuka sesi tangkapan gambar untuk menambahkan koleksi baru ke dalam database.\n- *.srt d* : Menutup sesi tangkapan gambar.\n- *.srt list* : Menampilkan seluruh koleksi gambar yang telah tersimpan di dalam database bot.\n- *.srt del* : Menghapus gambar dari database (Gunakan *.srt list* terlebih dahulu untuk memunculkan gambarnya, lalu *reply* salah satu gambar tersebut dengan perintah ini).`);
@@ -66,24 +66,24 @@ async function handler(m, { sock, args }) {
             await m.reply(`✅ *SESI TANGKAPAN GAMBAR SELESAI*\n\nSesi telah dihentikan dan seluruh gambar telah diproses.\n- Total gambar baru yang ditambahkan: *${count}*\n- Total keseluruhan gambar di sistem: *${totalImages}*`);
         } 
         else if (action === 'list') {
-            if (!fs.existsSync(SHUFFLE_DIR)) return m.reply('❌ Belum ada satu pun gambar yang tersimpan di dalam direktori *shuffle*. Silakan lakukan penangkapan gambar terlebih dahulu.');
-            const files = fs.readdirSync(SHUFFLE_DIR).filter(f => f.endsWith('.jpg') || f.endsWith('.png') || f.endsWith('.jpeg'));
+            if (!_fs2.default.existsSync(SHUFFLE_DIR)) return m.reply('❌ Belum ada satu pun gambar yang tersimpan di dalam direktori *shuffle*. Silakan lakukan penangkapan gambar terlebih dahulu.');
+            const files = _fs2.default.readdirSync(SHUFFLE_DIR).filter(f => f.endsWith('.jpg') || f.endsWith('.png') || f.endsWith('.jpeg'));
             if (files.length === 0) return m.reply('❌ Direktori *shuffle* masih kosong. Silakan gunakan perintah tangkapan gambar untuk mulai menambahkan.');
             
             await m.reply(`📂 *DAFTAR GAMBAR SHUFFLE*\n\nSistem menemukan *${files.length}* gambar yang tersimpan. Sedang memproses dan merangkai album untuk ditampilkan, harap tunggu sebentar.`);
             
             try {
-                const opener = generateWAMessageFromContent(
+                const opener = _ourin.generateWAMessageFromContent.call(void 0, 
                     m.chat,
                     {
-                        messageContextInfo: { messageSecret: crypto.randomBytes(32) },
+                        messageContextInfo: { messageSecret: _crypto2.default.randomBytes(32) },
                         albumMessage: {
                             expectedImageCount: files.length,
                             expectedVideoCount: 0,
                         },
                     },
                     {
-                        userJid: jidNormalizedUser(sock.user.id),
+                        userJid: _ourin.jidNormalizedUser.call(void 0, sock.user.id),
                         quoted: m,
                         upload: sock.waUploadToServer,
                     }
@@ -94,15 +94,15 @@ async function handler(m, { sock, args }) {
                 });
 
                 for (let i = 0; i < files.length; i++) {
-                    const imgPath = path.join(SHUFFLE_DIR, files[i]);
-                    const imgBuffer = fs.readFileSync(imgPath);
+                    const imgPath = _path2.default.join(SHUFFLE_DIR, files[i]);
+                    const imgBuffer = _fs2.default.readFileSync(imgPath);
 
-                    const msg = await generateWAMessage(opener.key.remoteJid, { image: imgBuffer }, {
+                    const msg = await _ourin.generateWAMessage.call(void 0, opener.key.remoteJid, { image: imgBuffer }, {
                         upload: sock.waUploadToServer,
                     });
 
                     msg.message.messageContextInfo = {
-                        messageSecret: crypto.randomBytes(32),
+                        messageSecret: _crypto2.default.randomBytes(32),
                         messageAssociation: {
                             associationType: 1,
                             parentMessageKey: opener.key,
@@ -137,12 +137,12 @@ async function handler(m, { sock, args }) {
             }
 
             if (buffer) {
-                const hash = crypto.createHash('md5').update(buffer).digest('hex').substring(0, 10);
+                const hash = _crypto2.default.createHash('md5').update(buffer).digest('hex').substring(0, 10);
                 const filename = `srt_${hash}.jpg`;
-                const filepath = path.join(SHUFFLE_DIR, filename);
+                const filepath = _path2.default.join(SHUFFLE_DIR, filename);
 
-                if (fs.existsSync(filepath)) {
-                    fs.unlinkSync(filepath);
+                if (_fs2.default.existsSync(filepath)) {
+                    _fs2.default.unlinkSync(filepath);
                     await m.reply(`✅ *GAMBAR BERHASIL DIHAPUS*\n\nGambar berhasil dihapus dari database shuffle.`);
                 } else {
                     await m.reply('❌ *GAMBAR TIDAK DITEMUKAN*\n\nGambar ini tidak cocok dengan yang ada di dalam database shuffle (atau sudah dihapus sebelumnya).');
@@ -156,7 +156,7 @@ async function handler(m, { sock, args }) {
         
     } catch (error) {
         console.error('SRT List Error:', error);
-        m.reply(te(m.prefix, m.command, m.pushName));
+        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
     }
 }
 
@@ -180,17 +180,17 @@ async function srtAnswerHandler(m, sock) {
         }
 
         if (buffer) {
-            if (!fs.existsSync(SHUFFLE_DIR)) fs.mkdirSync(SHUFFLE_DIR, { recursive: true });
+            if (!_fs2.default.existsSync(SHUFFLE_DIR)) _fs2.default.mkdirSync(SHUFFLE_DIR, { recursive: true });
             
-            const hash = crypto.createHash('md5').update(buffer).digest('hex').substring(0, 10);
+            const hash = _crypto2.default.createHash('md5').update(buffer).digest('hex').substring(0, 10);
             const ext = '.jpg';
             const filename = `srt_${hash}${ext}`;
-            const filepath = path.join(SHUFFLE_DIR, filename);
+            const filepath = _path2.default.join(SHUFFLE_DIR, filename);
 
-            if (fs.existsSync(filepath)) {
+            if (_fs2.default.existsSync(filepath)) {
                 await m.reply('⚠️ Gambar yang sama terdeteksi telah tersimpan di dalam database.');
             } else {
-                fs.writeFileSync(filepath, buffer);
+                _fs2.default.writeFileSync(filepath, buffer);
                 session.count++;
                 await m.reply(`✅ *GAMBAR BERHASIL DISIMPAN*\n\nGambar telah diamankan ke dalam penyimpanan lokal bot.\n- Total gambar ditambahkan pada sesi ini: *${session.count}*`);
             }
@@ -204,4 +204,9 @@ async function srtAnswerHandler(m, sock) {
     }
 }
 
-export { pluginConfig as config, handler, srtAnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.srtAnswerHandler = srtAnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

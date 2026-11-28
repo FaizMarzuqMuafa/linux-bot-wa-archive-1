@@ -1,9 +1,9 @@
-import axios from 'axios'
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
 async function likee(url){
     try{
         if(!/likee\.video|likee\.com|likee\.video/.test(url)) throw new Error('Invalid url')
 
-        const res = await axios.post(
+        const res = await _axios2.default.post(
             'https://likeedownloader.com/process',
             new URLSearchParams({ id:url, locale:'en' }),
             {
@@ -38,4 +38,12 @@ async function likee(url){
     }
 }
 
-export default likee
+exports. default = likee
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

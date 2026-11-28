@@ -1,4 +1,4 @@
-/**
+"use strict";Object.defineProperty(exports, "__esModule", {value: true});/**
  * Mimpi / Dream World - Fun dream interpretation generator
  * Ported from RTXZY-MD-pro
  */
@@ -135,4 +135,8 @@ async function handler(m, { sock }) {
     await m.reply(txt)
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

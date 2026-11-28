@@ -1,12 +1,12 @@
-import axios from "axios";
-import FormData from "form-data";
-import crypto from "node:crypto";
-import fs from "node:fs";
-import fsp from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
-import { CookieJar } from "tough-cookie";
-import { wrapper } from "axios-cookiejar-support";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+var _formdata = require('form-data'); var _formdata2 = _interopRequireDefault(_formdata);
+var _nodecrypto = require('node:crypto'); var _nodecrypto2 = _interopRequireDefault(_nodecrypto);
+var _nodefs = require('node:fs'); var _nodefs2 = _interopRequireDefault(_nodefs);
+var _promises = require('node:fs/promises'); var _promises2 = _interopRequireDefault(_promises);
+var _nodeos = require('node:os'); var _nodeos2 = _interopRequireDefault(_nodeos);
+var _nodepath = require('node:path'); var _nodepath2 = _interopRequireDefault(_nodepath);
+var _toughcookie = require('tough-cookie');
+var _axioscookiejarsupport = require('axios-cookiejar-support');
 
 const BASE_URL = "https://wink.ai";
 const STRATEGY_URL = "https://strategy.app.meitudata.com";
@@ -28,8 +28,8 @@ let _api = null;
 async function getApi() {
   if (_api) return _api;
 
-  const gnum = crypto.randomUUID();
-  const jar = new CookieJar();
+  const gnum = _nodecrypto2.default.randomUUID();
+  const jar = new (0, _toughcookie.CookieJar)();
 
   await jar.setCookie(`_sm=${gnum}; Path=/; Domain=wink.ai`, BASE_URL);
   await jar.setCookie(
@@ -38,8 +38,8 @@ async function getApi() {
   );
 
   _api = {
-    client: wrapper(
-      axios.create({
+    client: _axioscookiejarsupport.wrapper.call(void 0, 
+      _axios2.default.create({
         baseURL: BASE_URL,
         jar,
         withCredentials: true,
@@ -67,7 +67,7 @@ async function getApi() {
 }
 
 function extToMime(file) {
-  const ext = path.extname(file).toLowerCase();
+  const ext = _nodepath2.default.extname(file).toLowerCase();
 
   if (ext === ".mp4") return "video/mp4";
   if (ext === ".mov") return "video/quicktime";
@@ -82,7 +82,7 @@ function sleep(ms) {
 }
 
 function makeTrace() {
-  return `${crypto.randomBytes(16).toString("hex")}-${crypto.randomBytes(8).toString("hex")}-1`;
+  return `${_nodecrypto2.default.randomBytes(16).toString("hex")}-${_nodecrypto2.default.randomBytes(8).toString("hex")}-1`;
 }
 
 function traceHeaders() {
@@ -130,7 +130,7 @@ async function getMaatSign() {
     },
   );
 
-  if (res.status >= 400 || res.data?.code !== 0) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _ => _.data, 'optionalAccess', _2 => _2.code]) !== 0) {
     throw new Error(`get_maat_sign gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -148,7 +148,7 @@ async function getUploadPolicy(sign) {
     type: sign.type,
   });
 
-  const res = await axios.get(
+  const res = await _axios2.default.get(
     `${STRATEGY_URL}/upload/policy?${params.toString()}`,
     {
       headers: {
@@ -165,7 +165,7 @@ async function getUploadPolicy(sign) {
     },
   );
 
-  if (res.status >= 400 || !Array.isArray(res.data) || !res.data[0]?.qiniu) {
+  if (res.status >= 400 || !Array.isArray(res.data) || !_optionalChain([res, 'access', _3 => _3.data, 'access', _4 => _4[0], 'optionalAccess', _5 => _5.qiniu])) {
     throw new Error(`upload policy gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -173,18 +173,18 @@ async function getUploadPolicy(sign) {
 }
 
 async function uploadToQiniu(policy, filePath) {
-  const form = new FormData();
+  const form = new (0, _formdata2.default)();
 
-  form.append("file", fs.createReadStream(filePath), {
-    filename: path.basename(filePath),
+  form.append("file", _nodefs2.default.createReadStream(filePath), {
+    filename: _nodepath2.default.basename(filePath),
     contentType: extToMime(filePath),
   });
 
   form.append("token", policy.token);
   form.append("key", policy.key);
-  form.append("fname", path.basename(filePath));
+  form.append("fname", _nodepath2.default.basename(filePath));
 
-  const res = await axios.post(policy.url, form, {
+  const res = await _axios2.default.post(policy.url, form, {
     headers: form.getHeaders({
       origin: BASE_URL,
       referer: `${BASE_URL}/`,
@@ -202,7 +202,7 @@ async function uploadToQiniu(policy, filePath) {
     );
   }
 
-  if (!res.data?.url && !res.data?.data) {
+  if (!_optionalChain([res, 'access', _6 => _6.data, 'optionalAccess', _7 => _7.url]) && !_optionalChain([res, 'access', _8 => _8.data, 'optionalAccess', _9 => _9.data])) {
     throw new Error(
       `upload qiniu response tidak valid: ${JSON.stringify(res.data)}`,
     );
@@ -233,7 +233,7 @@ async function getVideoInfo(fileKey) {
     },
   );
 
-  if (res.status >= 400 || res.data?.code !== 0) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _10 => _10.data, 'optionalAccess', _11 => _11.code]) !== 0) {
     throw new Error(`video info gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -257,7 +257,7 @@ async function startTranscode(fileKey) {
     },
   );
 
-  if (res.status >= 400 || res.data?.code !== 0 || !res.data?.data?.id) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _12 => _12.data, 'optionalAccess', _13 => _13.code]) !== 0 || !_optionalChain([res, 'access', _14 => _14.data, 'optionalAccess', _15 => _15.data, 'optionalAccess', _16 => _16.id])) {
     throw new Error(`transcode start gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -277,7 +277,7 @@ async function queryTranscode(id) {
     },
   );
 
-  if (res.status >= 400 || res.data?.code !== 0) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _17 => _17.data, 'optionalAccess', _18 => _18.code]) !== 0) {
     throw new Error(`transcode query gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -296,12 +296,12 @@ async function waitTranscode(
     const data = await queryTranscode(id);
     last = data;
 
-    const video = data?.video || data?.url || data?.source_url || "";
+    const video = _optionalChain([data, 'optionalAccess', _19 => _19.video]) || _optionalChain([data, 'optionalAccess', _20 => _20.url]) || _optionalChain([data, 'optionalAccess', _21 => _21.source_url]) || "";
     const videoTranscoded =
-      data?.video_transcoded ||
-      data?.transcoded_video ||
-      data?.transcoded_url ||
-      data?.video_url ||
+      _optionalChain([data, 'optionalAccess', _22 => _22.video_transcoded]) ||
+      _optionalChain([data, 'optionalAccess', _23 => _23.transcoded_video]) ||
+      _optionalChain([data, 'optionalAccess', _24 => _24.transcoded_url]) ||
+      _optionalChain([data, 'optionalAccess', _25 => _25.video_url]) ||
       "";
 
     if (videoTranscoded) {
@@ -356,7 +356,7 @@ async function delivery(sourceUrl, videoTranscoded, taskName) {
     },
   });
 
-  if (res.status >= 400 || res.data?.code !== 0) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _26 => _26.data, 'optionalAccess', _27 => _27.code]) !== 0) {
     throw new Error(`delivery gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -385,7 +385,7 @@ async function queryBatch(msgId) {
     },
   );
 
-  if (res.status >= 400 || res.data?.code !== 0) {
+  if (res.status >= 400 || _optionalChain([res, 'access', _28 => _28.data, 'optionalAccess', _29 => _29.code]) !== 0) {
     throw new Error(`query batch gagal: ${JSON.stringify(res.data)}`);
   }
 
@@ -393,22 +393,22 @@ async function queryBatch(msgId) {
 }
 
 function extractResultUrl(data) {
-  const item = data?.item_list?.[0];
-  const media = item?.result?.media_info_list?.[0];
+  const item = _optionalChain([data, 'optionalAccess', _30 => _30.item_list, 'optionalAccess', _31 => _31[0]]);
+  const media = _optionalChain([item, 'optionalAccess', _32 => _32.result, 'optionalAccess', _33 => _33.media_info_list, 'optionalAccess', _34 => _34[0]]);
 
   return (
-    media?.media_data ||
-    item?.result?.result_url ||
-    item?.result?.url ||
-    item?.client_ext_params?.video_transcoded ||
+    _optionalChain([media, 'optionalAccess', _35 => _35.media_data]) ||
+    _optionalChain([item, 'optionalAccess', _36 => _36.result, 'optionalAccess', _37 => _37.result_url]) ||
+    _optionalChain([item, 'optionalAccess', _38 => _38.result, 'optionalAccess', _39 => _39.url]) ||
+    _optionalChain([item, 'optionalAccess', _40 => _40.client_ext_params, 'optionalAccess', _41 => _41.video_transcoded]) ||
     ""
   );
 }
 
 function extractNextMsgId(data, currentMsgId) {
-  const item = data?.item_list?.[0];
-  const resultValue = item?.result?.result || "";
-  const realMsgId = item?.result?.msg_id || item?.msg_id || "";
+  const item = _optionalChain([data, 'optionalAccess', _42 => _42.item_list, 'optionalAccess', _43 => _43[0]]);
+  const resultValue = _optionalChain([item, 'optionalAccess', _44 => _44.result, 'optionalAccess', _45 => _45.result]) || "";
+  const realMsgId = _optionalChain([item, 'optionalAccess', _46 => _46.result, 'optionalAccess', _47 => _47.msg_id]) || _optionalChain([item, 'optionalAccess', _48 => _48.msg_id]) || "";
 
   if (
     resultValue &&
@@ -447,8 +447,8 @@ async function waitResult(firstMsgId, maxTry = 120, delayMs = 5000) {
     }
 
     const url = extractResultUrl(data);
-    const errorCode = data?.item_list?.[0]?.result?.error_code;
-    const errorMsg = data?.item_list?.[0]?.result?.error_msg;
+    const errorCode = _optionalChain([data, 'optionalAccess', _49 => _49.item_list, 'optionalAccess', _50 => _50[0], 'optionalAccess', _51 => _51.result, 'optionalAccess', _52 => _52.error_code]);
+    const errorMsg = _optionalChain([data, 'optionalAccess', _53 => _53.item_list, 'optionalAccess', _54 => _54[0], 'optionalAccess', _55 => _55.result, 'optionalAccess', _56 => _56.error_msg]);
 
     if (url && url.startsWith("http") && errorCode === 0) {
       return url;
@@ -467,22 +467,22 @@ async function waitResult(firstMsgId, maxTry = 120, delayMs = 5000) {
 async function winkEnhance(video, { filename } = {}) {
   if (!video) throw new Error("video is required");
 
-  const safeName = filename || `wink-${crypto.randomUUID()}.mp4`;
+  const safeName = filename || `wink-${_nodecrypto2.default.randomUUID()}.mp4`;
   const filePath = Buffer.isBuffer(video)
-    ? path.join(os.tmpdir(), safeName)
+    ? _nodepath2.default.join(_nodeos2.default.tmpdir(), safeName)
     : video;
   const shouldCleanup = Buffer.isBuffer(video);
 
   if (shouldCleanup) {
-    await fsp.writeFile(filePath, video);
+    await _promises2.default.writeFile(filePath, video);
   }
 
-  if (!fs.existsSync(filePath)) {
+  if (!_nodefs2.default.existsSync(filePath)) {
     throw new Error(`File tidak ditemukan: ${filePath}`);
   }
 
   try {
-    const taskName = `Enhancer-Ultra HD-${path.parse(filePath).name}`;
+    const taskName = `Enhancer-Ultra HD-${_nodepath2.default.parse(filePath).name}`;
 
     const sign = await getMaatSign();
     const policy = await getUploadPolicy(sign);
@@ -514,10 +514,19 @@ async function winkEnhance(video, { filename } = {}) {
   } finally {
     if (shouldCleanup) {
       try {
-        await fsp.unlink(filePath);
-      } catch {}
+        await _promises2.default.unlink(filePath);
+      } catch (e) {}
     }
   }
 }
 
-export default winkEnhance;
+exports. default = winkEnhance;
+
+if (exports.default !== undefined) {
+  if (typeof exports.default === 'object' && exports.default !== null) {
+    module.exports = Object.assign(exports.default, exports);
+  } else {
+    module.exports = exports.default;
+  }
+  module.exports.default = exports.default;
+}

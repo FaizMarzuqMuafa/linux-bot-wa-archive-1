@@ -1,4 +1,4 @@
-const pluginConfig = {
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const pluginConfig = {
     name: ['hapusgrup', 'deletegrup', 'delgrup'],
     alias: [],
     category: 'owner',
@@ -32,7 +32,7 @@ async function handler(m, { sock }) {
 
     try {
         const metadata = await sock.groupMetadata(targetJid).catch(() => null)
-        const groupName = metadata?.subject || targetJid
+        const groupName = _optionalChain([metadata, 'optionalAccess', _ => _.subject]) || targetJid
 
         await sock.groupLeave(targetJid)
         await m.react('✅')
@@ -46,4 +46,9 @@ async function handler(m, { sock }) {
     }
 }
 
-export { pluginConfig as config, handler }
+exports.config = pluginConfig; exports.handler = handler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}

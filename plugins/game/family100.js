@@ -1,18 +1,18 @@
-import {
-  getRandomItem,
-  createSession,
-  getSession,
-  endSession,
-  hasActiveSession,
-  setSessionTimer,
-  getRemainingTime,
-  formatRemainingTime,
-  isSurrender,
-  isReplyToGame,
-  getRandomReward,
-} from "../../src/lib/ourin-game-data.js";
-import { getDatabase } from "../../src/lib/ourin-database.js";
-import { addExpWithLevelCheck } from "../../src/lib/ourin-level.js";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }
+
+
+
+
+
+
+
+
+
+
+
+var _ouringamedatajs = require('../../src/lib/ourin-game-data.js');
+var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+var _ourinleveljs = require('../../src/lib/ourin-level.js');
 
 const pluginConfig = {
   name: "family100",
@@ -33,10 +33,10 @@ const pluginConfig = {
 async function handler(m, { sock }) {
   const chatId = m.chat;
 
-  if (hasActiveSession(chatId)) {
-    const session = getSession(chatId);
+  if (_ouringamedatajs.hasActiveSession.call(void 0, chatId)) {
+    const session = _ouringamedatajs.getSession.call(void 0, chatId);
     if (session && session.gameType === "family100") {
-      const remaining = getRemainingTime(chatId);
+      const remaining = _ouringamedatajs.getRemainingTime.call(void 0, chatId);
       const answered = session.answered || [];
       const total = session.question.jawaban.length;
 
@@ -49,14 +49,14 @@ async function handler(m, { sock }) {
       for (let i = answered.length; i < total; i++) {
         text += `${i + 1}. ❓ ???\n`;
       }
-      text += `\nSisa waktu: *${formatRemainingTime(remaining)}* ⏳\n`;
+      text += `\nSisa waktu: *${_ouringamedatajs.formatRemainingTime.call(void 0, remaining)}* ⏳\n`;
       text += `Buruan di-reply pesannya buat jawab! 🔥`;
       await m.reply(text);
       return;
     }
   }
 
-  const question = getRandomItem("family100.json");
+  const question = _ouringamedatajs.getRandomItem.call(void 0, "family100.json");
   if (!question) {
     await m.reply("Yah maaf banget kak, soal gamenya lagi kosong nih 😭💔");
     return;
@@ -76,7 +76,7 @@ async function handler(m, { sock }) {
 
   const sentMsg = await m.reply(text);
 
-  const session = createSession(
+  const session = _ouringamedatajs.createSession.call(void 0, 
     chatId,
     "family100",
     question,
@@ -86,9 +86,9 @@ async function handler(m, { sock }) {
   session.answered = [];
   session.answeredBy = {};
 
-  setSessionTimer(chatId, async () => {
-    const sess = getSession(chatId);
-    const answered = sess?.answered || [];
+  _ouringamedatajs.setSessionTimer.call(void 0, chatId, async () => {
+    const sess = _ouringamedatajs.getSession.call(void 0, chatId);
+    const answered = _optionalChain([sess, 'optionalAccess', _ => _.answered]) || [];
     const remaining = question.jawaban.filter(
       (j) => !answered.includes(j.toLowerCase()),
     );
@@ -103,14 +103,14 @@ async function handler(m, { sock }) {
     }
     timeoutText += `\nMakasih udah main ya, ditunggu sesi berikutnya! 💖🎉`;
 
-    endSession(chatId);
+    _ouringamedatajs.endSession.call(void 0, chatId);
     await sock.sendMessage(chatId, { text: timeoutText }, { quoted: sentMsg });
   });
 }
 
 async function family100AnswerHandler(m, sock) {
   const chatId = m.chat;
-  const session = getSession(chatId);
+  const session = _ouringamedatajs.getSession.call(void 0, chatId);
 
   if (!session || session.gameType !== "family100") return false;
   if (!m.body || m.isCommand) return false;
@@ -118,9 +118,9 @@ async function family100AnswerHandler(m, sock) {
   const userAnswer = m.body.toLowerCase().trim();
   if (!userAnswer) return false;
 
-  const isQuotingGame = isReplyToGame(m, session);
+  const isQuotingGame = _ouringamedatajs.isReplyToGame.call(void 0, m, session);
 
-  if (isSurrender(userAnswer)) {
+  if (_ouringamedatajs.isSurrender.call(void 0, userAnswer)) {
     const answered = session.answered || [];
     const remaining = session.question.jawaban.filter(
       (j) => !answered.includes(j.toLowerCase()),
@@ -136,7 +136,7 @@ async function family100AnswerHandler(m, sock) {
     }
     text += `\nGapapa, next time pasti bisa full senyum! 💖✨`;
 
-    endSession(chatId);
+    _ouringamedatajs.endSession.call(void 0, chatId);
     await m.reply(text);
     return true;
   }
@@ -167,17 +167,17 @@ async function family100AnswerHandler(m, sock) {
       session.answered.push(originalAnswer.toLowerCase());
       session.answeredBy[originalAnswer.toLowerCase()] = m.sender;
 
-      const db = getDatabase();
+      const db = _ourindatabasejs.getDatabase.call(void 0, );
       const user = db.getUser(m.sender);
 
-      const answerReward = getRandomReward();
+      const answerReward = _ouringamedatajs.getRandomReward.call(void 0, );
       if (!user.rpg) user.rpg = {};
-      await addExpWithLevelCheck(sock, m, db, user, answerReward.exp);
+      await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, answerReward.exp);
       db.updateKoin(m.sender, answerReward.koin);
       db.save();
 
       if (session.answered.length === correctAnswers.length) {
-        endSession(chatId);
+        _ouringamedatajs.endSession.call(void 0, chatId);
 
         const participants = Object.values(session.answeredBy);
         const uniqueParticipants = [...new Set(participants)];
@@ -186,7 +186,7 @@ async function family100AnswerHandler(m, sock) {
         text += `*Pertanyaan:* ${session.question.soal}\n\n`;
         session.question.jawaban.forEach((ans, i) => {
           const who = session.answeredBy[ans.toLowerCase()];
-          text += `${i + 1}. ✅ ${ans} - @${who?.split("@")[0] || "?"}\n`;
+          text += `${i + 1}. ✅ ${ans} - @${_optionalChain([who, 'optionalAccess', _2 => _2.split, 'call', _3 => _3("@"), 'access', _4 => _4[0]]) || "?"}\n`;
         });
         text += `\n🎊 Selamat buat kalian semua yang udah ikutan mikir! Gacor banget otaknya! 🧠💯`;
 
@@ -249,4 +249,9 @@ function getSimilarity(str1, str2) {
   return (longer.length - costs[shorter.length]) / longer.length;
 }
 
-export { pluginConfig as config, handler, family100AnswerHandler };
+exports.config = pluginConfig; exports.handler = handler; exports.family100AnswerHandler = family100AnswerHandler;
+
+if (exports.default && typeof exports.default === 'object') {
+  module.exports = exports.default;
+  module.exports.default = exports.default;
+}
