@@ -106,8 +106,9 @@ async function checkChannelSecurity(m, sock, db, config) {
     return true;
   }
 
-  // 4. Check if user is already verified
-  if (isUserVerified(m.sender)) {
+  // 4. Check if user is already verified (in-memory or database)
+  const dbUser = db && typeof db.getUser === 'function' ? db.getUser(m.sender) : null;
+  if (isUserVerified(m.sender) || (dbUser && (dbUser.isChannelVerified || dbUser.isVerified))) {
     return true;
   }
 
@@ -115,7 +116,7 @@ async function checkChannelSecurity(m, sock, db, config) {
   try {
     await m.reply(ACCESS_DENIED_MESSAGE);
   } catch (err) {
-    console.error('[SECURITY] Failed to send follow required message:', err.message);
+    console.error('[SECURITY] Failed to send follow required message:', err ? (err.stack || err.message || err) : 'Unknown error');
   }
 
   return false;

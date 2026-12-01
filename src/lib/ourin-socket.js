@@ -580,6 +580,32 @@ async function extendSocket(sock) {
     return await sock.sendMessage(jid, { text, ...options }, { quoted });
   };
 
+  sock.sendPreview = async function (jid, data = {}, options = {}) {
+    const text = data.caption || data.text || "";
+    const thumbnail = data.jpegThumbnail || data.image || data.thumbnail || null;
+    const adReply = {
+      title: data.title || "",
+      body: data.description || "",
+      sourceUrl: data.url || "",
+      mediaType: 1,
+      previewType: data.previewType !== undefined ? data.previewType : 0,
+      renderLargerThumbnail: data.renderLargerThumbnail || false,
+    };
+    if (thumbnail) {
+      if (typeof thumbnail === "string" && /^https?:\/\//.test(thumbnail)) {
+        adReply.thumbnailUrl = thumbnail;
+      } else {
+        adReply.thumbnail = thumbnail;
+      }
+    }
+    const contextInfo = {
+      ...(options.contextInfo || {}),
+      externalAdReply: adReply,
+    };
+    const res = await sock.sendMessage(jid, { text, contextInfo }, { quoted: options.quoted });
+    return (res && res.key && res.key.id) ? res.key.id : (res && res.key) ? res.key : res;
+  };
+
   sock.sendContact = async (jid, contacts, options = {}) => {
     const contactArray = Array.isArray(contacts) ? contacts : [contacts];
     const vcards = contactArray.map((c) => {

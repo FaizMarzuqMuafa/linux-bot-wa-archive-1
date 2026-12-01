@@ -1,6 +1,10 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _ytsearch = require('yt-search'); var _ytsearch2 = _interopRequireDefault(_ytsearch);
-var _ytdljs = require('../../src/scraper/ytdl.js'); var _ytdljs2 = _interopRequireDefault(_ytdljs);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+const axios = require('axios');
+const yts = require('yt-search');
+const btch = require('btch-downloader');
+const ytdl = require('../../src/scraper/ytdl.js');
 
 const pluginConfig = {
   name: "playvid",
@@ -22,87 +26,112 @@ function formatViews(n) {
 }
 
 async function getVideoDownloadUrl(url) {
+  // Provider 1: btch-downloader
   try {
-    const { data } = await _axios2.default.get(
-      `https://my.izuka-api.xyz/api/downloader/ytmp4?url=${encodeURIComponent(url)}`
-    );
+    const bRes = await btch.youtube(url);
+    if (bRes && bRes.mp4) {
+      return bRes.mp4;
+    }
+  } catch (e) {
+    console.error("[PlayVid btch error]", e.message);
+  }
 
-    if (_optionalChain([data, 'optionalAccess', _ => _.status]) && _optionalChain([data, 'optionalAccess', _2 => _2.result, 'optionalAccess', _3 => _3.video_normal])) {
+  // Provider 2: Izuka API
+  try {
+    const { data } = await axios.get(
+      `https://my.izuka-api.xyz/api/downloader/ytmp4?url=${encodeURIComponent(url)}`,
+      { timeout: 30000 }
+    );
+    if (data?.status && data?.result?.video_normal) {
       const videos = data.result.video_normal.filter(v => v.ext === "mp4");
       if (videos.length > 0) {
-        videos.sort((a, b) => parseInt(b.quality) - parseInt(a.quality));
-        if (videos[0] && videos[0].url) {
-          return videos[0].url;
-        }
+        videos.sort((a, b) => parseInt(b.quality || 0) - parseInt(a.quality || 0));
+        if (videos[0]?.url) return videos[0].url;
       }
     }
   } catch (e) {
-    console.error("[YTMP4 Izuka API Error]", e.message);
+    console.error("[PlayVid Izuka error]", e.message);
   }
 
-  const fallback = await _ytdljs2.default.call(void 0, url, "mp4");
-  if (_optionalChain([fallback, 'optionalAccess', _4 => _4.status]) && _optionalChain([fallback, 'optionalAccess', _5 => _5.dl])) {
-    return fallback.dl;
+  // Provider 3: Scraper ytdl fallback
+  try {
+    const ytdlFn = ytdl.default || ytdl;
+    const fallback = await ytdlFn(url, "mp4");
+    if (fallback?.status && fallback?.dl) return fallback.dl;
+  } catch (e) {
+    console.error("[PlayVid ytdl error]", e.message);
   }
 
-  throw new Error(_optionalChain([fallback, 'optionalAccess', _6 => _6.mess]) || "Gagal mendapatkan video download URL");
+  throw new Error("Gagal mendapatkan link video dari semua provider");
 }
 
 async function handler(m, { sock, text }) {
-  const query = _optionalChain([m, 'access', _7 => _7.text, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]);
+  const query = (text || m.text || "").trim();
   if (!query) {
-    return m.reply(`Halo *${m.pushName}* 👋\n\nUntuk mencari dan memutar video dari YouTube, silakan gunakan format:\n- \`${m.prefix}playvid <judul video>\`\n\nContoh:\n- \`${m.prefix}playvid windah basudara\``);
+    return m.reply(`Halo *${m.pushName}* 👋\n\nFormat:\n- \`${m.prefix}playvid <judul video>\`\n\nContoh:\n- \`${m.prefix}playvid windah basudara\``);
   }
 
   m.react("🕕");
 
   try {
-    const search = await _ytsearch2.default.call(void 0, query);
-    if (!search.videos.length) throw new Error("Video tidak ditemukan");
+    const search = await yts(query);
+    if (!search || !search.videos || !search.videos.length) {
+      throw new Error("Video tidak ditemukan");
+    }
     const video = search.videos[0];
 
     let info = `Halo *${m.pushName}*, ini video yang kamu cari:\n\n`;
     info += `📌 *Judul:* ${video.title}\n`;
-    info += `👤 *Channel:* ${video.author.name}\n`;
-    info += `⏱️ *Durasi:* ${video.duration.timestamp}\n`;
+    info += `👤 *Channel:* ${video.author?.name || "-"}\n`;
+    info += `⏱️ *Durasi:* ${video.duration?.timestamp || "-"}\n`;
     info += `👀 *Views:* ${formatViews(video.views)}\n`;
-    info += `📅 *Upload:* ${video.ago}\n\n`;
+    info += `📅 *Upload:* ${video.ago || "-"}\n\n`;
     info += `_⏳ Sedang mengunduh video, harap tunggu sebentar ya..._`;
 
-    await sock.sendPreview(
-      m.chat,
-      {
-        caption: video.url + "\n" + info,
-        url: video.url,
-        title: video.title,
-        description: "YouTube Video",
-        image: video.thumbnail,
-        previewType: 1,
-      },
-      {
-        quoted: m,
-      },
-    );
+    try {
+      if (typeof sock.sendPreview === "function") {
+        await sock.sendPreview(
+          m.chat,
+          {
+            caption: video.url + "\n\n" + info,
+            url: video.url,
+            title: video.title,
+            description: "YouTube Video",
+            image: video.thumbnail,
+            previewType: 1,
+          },
+          { quoted: m }
+        );
+      } else {
+        await m.reply(info);
+      }
+    } catch (e) {
+      await m.reply(info).catch(() => {});
+    }
 
     const downloadUrl = await getVideoDownloadUrl(video.url);
 
-    await sock.sendMedia(m.chat, downloadUrl, null, m, {
-      type: "video",
-    });
+    if (typeof sock.sendMedia === "function") {
+      await sock.sendMedia(m.chat, downloadUrl, `🎬 *${video.title}*`, m, {
+        type: "video",
+        fileName: `${video.title}.mp4`,
+      });
+    } else {
+      await sock.sendMessage(m.chat, { video: { url: downloadUrl }, caption: `🎬 *${video.title}*` }, { quoted: m });
+    }
 
     m.react("✅");
   } catch (err) {
-    console.error("[PlayVid]", err);
+    console.error("[PlayVid Error]", err.message);
     m.react("❌");
-    m.reply(
-      `Maaf *${m.pushName}*, fitur putar videonya sedang ada kendala atau video tersebut terlalu besar. Silakan coba lagi nanti ya!`,
-    );
+    m.reply(`Maaf *${m.pushName}*, fitur putar videonya sedang ada kendala: ${err.message}.`);
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+exports.config = pluginConfig;
+exports.handler = handler;
 
-if (exports.default && typeof exports.default === 'object') {
+if (exports.default && typeof exports.default === "object") {
   module.exports = exports.default;
   module.exports.default = exports.default;
 }

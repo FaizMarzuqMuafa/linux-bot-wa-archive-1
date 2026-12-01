@@ -159,7 +159,9 @@ const connectionState = {
   sock: null,
   reconnectAttempts: 0,
   connectedAt: null,
+  isAuthenticating: false,
 };
+let activeReconnectTimer = null;
 
 /**
  * Logger instance dengan level minimal
@@ -317,8 +319,10 @@ async function waitForSocketReady(sock, maxWaitMs = 25000) {
 async function startConnection(options = {}) {
   if (connectionState.sock) {
     try {
+      // Lepaskan listener agar socket lama tidak men-trigger reconnect ganda saat di-end
+      connectionState.sock.ev.removeAllListeners("connection.update");
       connectionState.sock.end();
-      colors.logger.debug("whatsapp", "koneksi sebelumnya ditutup");
+      colors.logger.debug("whatsapp", `[${new Date().toISOString()}] 🔌 Koneksi socket sebelumnya ditutup dengan aman`);
     } catch (e) { }
     connectionState.sock = null;
   }
@@ -330,11 +334,12 @@ async function startConnection(options = {}) {
   }
 
   const { state, saveCreds } = await _ourin.useMultiFileAuthState.call(void 0, sessionPath);
-  const { version, isLatest } = await _ourin.fetchLatestBaileysVersion.call(void 0);
+  const WA_WEB_VERSION = [2, 3000, 1056402182];
+  const version = WA_WEB_VERSION;
   const usePairingCode = _optionalChain([_configjs2.default, 'access', _24 => _24.session, 'optionalAccess', _25 => _25.usePairingCode]) !== false;
   const rawPairingNumber = _optionalChain([_configjs2.default, 'access', _26 => _26.session, 'optionalAccess', _27 => _27.pairingNumber]) || "";
   const sock = _ourin.makeWASocket.call(void 0, {
-    version: version,
+    version: WA_WEB_VERSION,
     logger,
     printQRInTerminal:
       !usePairingCode && (_nullishCoalesce(_optionalChain([_configjs2.default, 'access', _28 => _28.session, 'optionalAccess', _29 => _29.printQRInTerminal]), () => ( true))),
@@ -374,7 +379,20 @@ async function startConnection(options = {}) {
   connectionState.sock = sock;
   _ourinsocketjs.extendSocket.call(void 0, sock);
 
-  sock.ev.on("creds.update", saveCreds);
+  sock.ev.on("pairing.submitted", () => {
+    colors.logger.info("pairing", `[${new Date().toISOString()}] 📲 Pairing submitted: Kode telah dimasukkan di ponsel, memproses handshake companion...`);
+    connectionState.isAuthenticating = true;
+  });
+
+  sock.ev.on("pairing.authenticated", () => {
+    colors.logger.success("pairing", `[${new Date().toISOString()}] 🔐 Authentication update received: Kunci companion berhasil dinegosiasi!`);
+    connectionState.isAuthenticating = true;
+  });
+
+  sock.ev.on("creds.update", async (creds) => {
+    colors.logger.info("auth", `[${new Date().toISOString()}] 💾 Credentials updated: Sesi disimpan ke disk (registered: ${Boolean(sock.authState?.creds?.registered)})`);
+    await saveCreds();
+  });
 
   sock.ev.on("connection.update", async (u) => {
     const { connection: c, lastDisconnect: d, qr: q } = u;
@@ -442,13 +460,42 @@ Silakan scan QR code berikut menggunakan WhatsApp di ponsel Anda:
       };
 
       const statusMsg = STATUS_MESSAGES[sc] || `❔ Unknown (kode: ${sc})`;
-      colors.logger.warn("whatsapp", `terputus — ${statusMsg}`);
+      const timeStr = new Date().toISOString();
+      colors.logger.warn("whatsapp", `[${timeStr}] ⚠️ Connection closed — Disconnect reason: ${statusMsg} (statusCode: ${sc})`);
+
+      // WhatsApp mewajibkan reconnect cepat (< 1-2 detik) setelah pairing code disubmit (status 515)
+      // JANGAN tunggu 15 detik karena ponsel akan timeout pada status "Masuk..."
+      if (sc === 515) {
+        colors.logger.info(
+          "whatsapp",
+          `[${timeStr}] 🔁 Restart Required (515) — Transisi autentikasi companion berhasil! Menyambung ulang dalam 1 detik...`,
+        );
+        connectionState.isAuthenticating = true;
+        if (activeReconnectTimer) clearTimeout(activeReconnectTimer);
+        activeReconnectTimer = setTimeout(() => {
+          activeReconnectTimer = null;
+          startConnection(options);
+        }, 1000);
+        return;
+      }
+
       if (sc === _ourin.DisconnectReason.loggedOut || sc === 401) {
         colors.logger.error(
           "whatsapp",
-          "Sesi WhatsApp telah habis (logged out). Hapus file di dalam folder session lalu restart untuk login ulang.",
+          `[${timeStr}] 🔐 Unauthorized (401 / Logged Out) — Sesi WhatsApp ditolak. Hapus file di dalam folder session lalu restart untuk login ulang.`,
         );
         connectionState.reconnectAttempts = 0;
+        connectionState.isAuthenticating = false;
+        return;
+      }
+
+      if (sc === 405) {
+        colors.logger.error(
+          "whatsapp",
+          `[${timeStr}] 🚧 Method Not Allowed (405) — WhatsApp Web Version ditolak oleh server WhatsApp. Menghentikan reconnect loop.`,
+        );
+        connectionState.reconnectAttempts = 0;
+        connectionState.isAuthenticating = false;
         return;
       }
 
@@ -457,15 +504,20 @@ Silakan scan QR code berikut menggunakan WhatsApp di ponsel Anda:
         if (connectionState.reconnectAttempts <= 3) {
           colors.logger.info(
             "whatsapp",
-            `percobaan sambung ulang ${connectionState.reconnectAttempts}/3 dalam 10 detik`,
+            `[${timeStr}] ⚡ Percobaan sambung ulang 440: ${connectionState.reconnectAttempts}/3 dalam 5 detik`,
           );
-          setTimeout(() => startConnection(options), 1e4);
+          if (activeReconnectTimer) clearTimeout(activeReconnectTimer);
+          activeReconnectTimer = setTimeout(() => {
+            activeReconnectTimer = null;
+            startConnection(options);
+          }, 5000);
         } else {
           colors.logger.error(
             "whatsapp",
-            "konflik sesi — perangkat lain terdeteksi, matikan bot yang lain",
+            `[${timeStr}] ⚡ Konflik sesi (440) — perangkat lain terdeteksi, matikan bot yang lain`,
           );
           connectionState.reconnectAttempts = 0;
+          connectionState.isAuthenticating = false;
         }
         return;
       }
@@ -474,30 +526,36 @@ Silakan scan QR code berikut menggunakan WhatsApp di ponsel Anda:
         connectionState.reconnectAttempts++;
         const m = _optionalChain([_configjs2.default, 'access', _43 => _43.session, 'optionalAccess', _44 => _44.maxReconnectAttempts]) || 5;
         if (connectionState.reconnectAttempts <= m) {
+          const delayMs = connectionState.isAuthenticating ? 1500 : (_optionalChain([_configjs2.default, 'access', _45 => _45.session, 'optionalAccess', _46 => _46.reconnectInterval]) || 15e3);
           colors.logger.info(
             "whatsapp",
-            `percobaan sambung ulang ${connectionState.reconnectAttempts}/${m}`,
+            `[${timeStr}] 🔄 Percobaan sambung ulang ${connectionState.reconnectAttempts}/${m} dalam ${Math.round(delayMs / 1000)}s...`,
           );
-          setTimeout(
-            () => startConnection(options),
-            _optionalChain([_configjs2.default, 'access', _45 => _45.session, 'optionalAccess', _46 => _46.reconnectInterval]) || 15e3,
-          );
+          if (activeReconnectTimer) clearTimeout(activeReconnectTimer);
+          activeReconnectTimer = setTimeout(() => {
+            activeReconnectTimer = null;
+            startConnection(options);
+          }, delayMs);
         } else {
           colors.logger.error(
             "whatsapp",
-            `gagal sambung ulang setelah ${m} percobaan`,
+            `[${timeStr}] ❌ Gagal sambung ulang setelah ${m} percobaan`,
           );
+          connectionState.isAuthenticating = false;
         }
       } else {
         connectionState.reconnectAttempts = 0;
+        connectionState.isAuthenticating = false;
       }
     }
 
     if (c === S.O) {
       connectionState.isConnected = true;
       connectionState.isReady = true;
+      connectionState.isAuthenticating = false;
       connectionState.reconnectAttempts = 0;
       connectionState.connectedAt = new Date();
+      colors.logger.success("whatsapp", `[${new Date().toISOString()}] 🚀 Connection opened: WhatsApp berhasil terhubung & terautentikasi penuh!`);
 
       console.log(`
 ================================
@@ -524,7 +582,7 @@ Authentication : Successful
 
       colors.logger.info(
         "bot",
-        `Tersambung ke: ${_optionalChain([_configjs2.default, 'access', _57 => _57.bot, 'optionalAccess', _58 => _58.name]) || "Ourin-AI"} (${n || "?"}) · WA v${version.join(".")}`,
+        `Tersambung ke: ${_optionalChain([_configjs2.default, 'access', _57 => _57.bot, 'optionalAccess', _58 => _58.name]) || "Ourin-AI"} (${n || "?"}) · WA v${(WA_WEB_VERSION || version || []).join(".")}`,
       );
 
       setTimeout(async () => {
@@ -1312,7 +1370,7 @@ Authentication : Successful
 
   // Handle Pairing Code flow asynchronously after all listeners are registered
   const isRegistered = Boolean(sock.authState && sock.authState.creds && sock.authState.creds.registered);
-  if (usePairingCode && !isRegistered) {
+  if (usePairingCode && !isRegistered && !connectionState.isAuthenticating) {
     (async () => {
       let rawNumber = rawPairingNumber;
       let validNumber = cleanWhatsAppNumber(rawNumber);
@@ -1334,7 +1392,7 @@ Authentication : Successful
       if (!isPhoneNumberValid(rawNumber, validNumber)) {
         console.log(`
 ======================================================
-         ⚠️  OURIN 3.5 — SETUP PAIRING CODE  ⚠️
+         ⚠️  OURIN 3.7 — SETUP PAIRING CODE  ⚠️
 ======================================================
 
 Nomor WhatsApp untuk pairing belum diatur di config.js!
@@ -1355,7 +1413,7 @@ PETUNJUK PENGISIAN DI PTERODACTYL:
         return;
       }
 
-      colors.logger.info("pairing", `Menyiapkan permintaan Pairing Code untuk ${validNumber}...`);
+      colors.logger.info("pairing", `[${new Date().toISOString()}] ⏳ Pairing code requested untuk ${validNumber}...`);
 
       let pairingCode = null;
       for (let attempt = 1; attempt <= 3; attempt++) {
@@ -1369,7 +1427,7 @@ PETUNJUK PENGISIAN DI PTERODACTYL:
           pairingCode = await sock.requestPairingCode(validNumber, "");
           if (pairingCode) break;
         } catch (error) {
-          colors.logger.warn("pairing", `Percobaan ${attempt}/3 gagal (${error.message})`);
+          colors.logger.warn("pairing", `[${new Date().toISOString()}] Percobaan ${attempt}/3 gagal (${error.message})`);
           if (attempt < 3) {
             await new Promise((resolve) => setTimeout(resolve, 3000));
           }
@@ -1378,6 +1436,7 @@ PETUNJUK PENGISIAN DI PTERODACTYL:
 
       if (pairingCode) {
         const formattedCode = pairingCode.match(/.{1,4}/g)?.join("-") || pairingCode;
+        colors.logger.success("pairing", `[${new Date().toISOString()}] 🔑 Pairing code generated: ${formattedCode}`);
         console.log(`
 ================================
        OURIN WHATSAPP LOGIN

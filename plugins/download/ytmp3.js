@@ -1,5 +1,10 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _ytdljs = require('../../src/scraper/ytdl.js'); var _ytdljs2 = _interopRequireDefault(_ytdljs);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+const axios = require('axios');
+const btch = require('btch-downloader');
+const ytdl = require('../../src/scraper/ytdl.js');
+
 const pluginConfig = {
   name: "ytmp3",
   alias: ["youtubemp3", "ytaudio"],
@@ -13,39 +18,61 @@ const pluginConfig = {
 };
 
 async function getAudioDownload(url) {
+  // Provider 1: btch-downloader
   try {
-    const { data } = await _axios2.default.get(
-      `https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(url)}`, { timeout: 60000 }
+    const bRes = await btch.youtube(url);
+    if (bRes && bRes.mp3) {
+      return { download: bRes.mp3, title: bRes.title };
+    }
+  } catch (e) {
+    console.error("[YTMP3 btch error]", e.message);
+  }
+
+  // Provider 2: Izuka API
+  try {
+    const { data } = await axios.get(
+      `https://my.izuka-api.xyz/api/downloader/ytmp3?url=${encodeURIComponent(url)}`,
+      { timeout: 30000 }
     );
-    const download = _optionalChain([data, 'optionalAccess', _ => _.result, 'optionalAccess', _2 => _2.download_url]);
-    const title = _optionalChain([data, 'optionalAccess', _3 => _3.result, 'optionalAccess', _4 => _4.title]);
+    const download = data?.result?.download_url;
+    const title = data?.result?.title;
     if (download) {
       return { download, title };
     }
-  } catch (e) {}
-
-  const fallback = await _ytdljs2.default.call(void 0, url, "mp3");
-  if (_optionalChain([fallback, 'optionalAccess', _5 => _5.status]) && _optionalChain([fallback, 'optionalAccess', _6 => _6.dl])) {
-    return { download: fallback.dl, title: fallback.title, isFallback: true };
+  } catch (e) {
+    console.error("[YTMP3 Izuka error]", e.message);
   }
 
-  throw new Error(_optionalChain([fallback, 'optionalAccess', _7 => _7.mess]) || "Gagal mendapatkan audio download URL");
+  // Provider 3: Fallback scraper
+  try {
+    const ytdlFn = ytdl.default || ytdl;
+    const fallback = await ytdlFn(url, "mp3");
+    if (fallback?.status && fallback?.dl) {
+      return { download: fallback.dl, title: fallback.title, isFallback: true };
+    }
+  } catch (e) {
+    console.error("[YTMP3 fallback error]", e.message);
+  }
+
+  throw new Error("Gagal mendapatkan link download audio");
 }
 
 async function handler(m, { sock }) {
-  const url = _optionalChain([m, 'access', _8 => _8.text, 'optionalAccess', _9 => _9.trim, 'call', _10 => _10()]);
-  if (!url)
+  const url = (m.text || "").trim();
+  if (!url) {
     return m.reply(`Contoh: ${m.prefix}ytmp3 https://youtube.com/watch?v=xxx`);
-  if (!url.includes("youtube.com") && !url.includes("youtu.be"))
-    return m.reply("❌ URL harus YouTube");
+  }
+  if (!url.includes("youtube.com") && !url.includes("youtu.be")) {
+    return m.reply("❌ URL harus link YouTube valid");
+  }
 
   m.react("🕕");
 
   try {
     const result = await getAudioDownload(url);
 
-    if (result.isFallback) {
-      const mp3Buffer = await _ytdljs.fallbackToMp3Buffer.call(void 0, result.download);
+    if (result.isFallback && typeof ytdl.fallbackToMp3Buffer === "function") {
+      const mp3Buffer = await ytdl.fallbackToMp3Buffer(result.download);
       await sock.sendMessage(
         m.chat,
         {
@@ -54,27 +81,37 @@ async function handler(m, { sock }) {
           ptt: false,
           fileName: `${result.title || "audio"}.mp3`,
         },
-        { quoted: m },
+        { quoted: m }
       );
     } else {
-      await sock.sendMedia(m.chat, result.download, null, m, {
-        type: "audio",
-        mimetype: "audio/mpeg",
-        ptt: false,
-        fileName: result.title || "audio.mp3",
+      const audioRes = await axios.get(result.download, {
+        responseType: "arraybuffer",
+        timeout: 90000,
+        maxContentLength: 60 * 1024 * 1024,
       });
+      await sock.sendMessage(
+        m.chat,
+        {
+          audio: Buffer.from(audioRes.data),
+          mimetype: "audio/mpeg",
+          ptt: false,
+          fileName: `${result.title || "audio"}.mp3`,
+        },
+        { quoted: m }
+      );
     }
     m.react("✅");
   } catch (err) {
-    console.error("[YTMP3]", err);
+    console.error("[YTMP3 Error]", err.message);
     m.react("❌");
-    m.reply("Gagal mengunduh audio.");
+    m.reply(`Gagal mengunduh audio: ${err.message}`);
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+exports.config = pluginConfig;
+exports.handler = handler;
 
-if (exports.default && typeof exports.default === 'object') {
+if (exports.default && typeof exports.default === "object") {
   module.exports = exports.default;
   module.exports.default = exports.default;
 }

@@ -1,6 +1,10 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _ytdljs = require('../../src/scraper/ytdl.js'); var _ytdljs2 = _interopRequireDefault(_ytdljs);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+const axios = require('axios');
+const btch = require('btch-downloader');
+const ytdl = require('../../src/scraper/ytdl.js');
+
 const pluginConfig = {
   name: "ytmp4",
   alias: ["youtubemp4", "ytvideo"],
@@ -13,60 +17,82 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-
 async function getVideoDownloadUrl(url) {
+  // Provider 1: btch-downloader
   try {
-    const { data } = await _axios2.default.get(
-      `https://my.izuka-api.xyz/api/downloader/ytmp4?url=${encodeURIComponent(url)}`
-    );
+    const bRes = await btch.youtube(url);
+    if (bRes && bRes.mp4) {
+      return { download: bRes.mp4, title: bRes.title };
+    }
+  } catch (e) {
+    console.error("[YTMP4 btch error]", e.message);
+  }
 
-    if (_optionalChain([data, 'optionalAccess', _ => _.status]) && _optionalChain([data, 'optionalAccess', _2 => _2.result, 'optionalAccess', _3 => _3.video_normal])) {
+  // Provider 2: Izuka API
+  try {
+    const { data } = await axios.get(
+      `https://my.izuka-api.xyz/api/downloader/ytmp4?url=${encodeURIComponent(url)}`,
+      { timeout: 30000 }
+    );
+    if (data?.status && data?.result?.video_normal) {
       const videos = data.result.video_normal.filter(v => v.ext === "mp4");
       if (videos.length > 0) {
-        videos.sort((a, b) => parseInt(b.quality) - parseInt(a.quality));
-        if (videos[0] && videos[0].url) {
-          return videos[0].url;
-        }
+        videos.sort((a, b) => parseInt(b.quality || 0) - parseInt(a.quality || 0));
+        if (videos[0]?.url) return { download: videos[0].url, title: data.result.title };
       }
     }
   } catch (e) {
-    console.error("[YTMP4 Izuka API Error]", e.message);
+    console.error("[YTMP4 Izuka error]", e.message);
   }
 
-  const fallback = await _ytdljs2.default.call(void 0, url, "mp4");
-  if (_optionalChain([fallback, 'optionalAccess', _4 => _4.status]) && _optionalChain([fallback, 'optionalAccess', _5 => _5.dl])) {
-    return fallback.dl;
+  // Provider 3: Fallback scraper
+  try {
+    const ytdlFn = ytdl.default || ytdl;
+    const fallback = await ytdlFn(url, "mp4");
+    if (fallback?.status && fallback?.dl) {
+      return { download: fallback.dl, title: fallback.title };
+    }
+  } catch (e) {
+    console.error("[YTMP4 fallback error]", e.message);
   }
 
-  throw new Error(_optionalChain([fallback, 'optionalAccess', _6 => _6.mess]) || "Gagal mendapatkan video download URL");
+  throw new Error("Gagal mendapatkan link download video");
 }
 
 async function handler(m, { sock }) {
-  const url = _optionalChain([m, 'access', _7 => _7.text, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]);
-  if (!url)
+  const url = (m.text || "").trim();
+  if (!url) {
     return m.reply(`Contoh: ${m.prefix}ytmp4 https://youtube.com/watch?v=xxx`);
-  if (!url.includes("youtube.com") && !url.includes("youtu.be"))
-    return m.reply("❌ URL harus YouTube");
+  }
+  if (!url.includes("youtube.com") && !url.includes("youtu.be")) {
+    return m.reply("❌ URL harus link YouTube valid");
+  }
 
   m.react("🕕");
 
   try {
-    const downloadUrl = await getVideoDownloadUrl(url);
+    const result = await getVideoDownloadUrl(url);
 
-    await sock.sendMedia(m.chat, downloadUrl, null, m, {
-      type: "video",
-    });
+    if (typeof sock.sendMedia === "function") {
+      await sock.sendMedia(m.chat, result.download, `🎬 *${result.title || "YouTube Video"}*`, m, {
+        type: "video",
+        fileName: `${result.title || "video"}.mp4`,
+      });
+    } else {
+      await sock.sendMessage(m.chat, { video: { url: result.download }, caption: `🎬 *${result.title || "YouTube Video"}*` }, { quoted: m });
+    }
     m.react("✅");
   } catch (err) {
-    console.error("[YTMP4]", err);
+    console.error("[YTMP4 Error]", err.message);
     m.react("❌");
-    m.reply("Gagal mengunduh video.");
+    m.reply(`Gagal mengunduh video: ${err.message}`);
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+exports.config = pluginConfig;
+exports.handler = handler;
 
-if (exports.default && typeof exports.default === 'object') {
+if (exports.default && typeof exports.default === "object") {
   module.exports = exports.default;
   module.exports.default = exports.default;
 }

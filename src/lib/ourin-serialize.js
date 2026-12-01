@@ -354,7 +354,10 @@ async function serializeQuotedMessage(
   const isViewOnce = !!(
     _optionalChain([rawQuotedMessage, 'optionalAccess', _11 => _11.viewOnceMessage]) ||
     _optionalChain([rawQuotedMessage, 'optionalAccess', _12 => _12.viewOnceMessageV2]) ||
-    _optionalChain([rawQuotedMessage, 'optionalAccess', _13 => _13.viewOnceMessageV2Extension])
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _13 => _13.viewOnceMessageV2Extension]) ||
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _x1 => _x1.ephemeralMessage, 'optionalAccess', _x2 => _x2.message, 'optionalAccess', _x3 => _x3.viewOnceMessage]) ||
+    _optionalChain([rawQuotedMessage, 'optionalAccess', _y1 => _y1.ephemeralMessage, 'optionalAccess', _y2 => _y2.message, 'optionalAccess', _y3 => _y3.viewOnceMessageV2]) ||
+    _optionalChain([quotedMessage, 'optionalAccess', _z1 => _z1[quotedType], 'optionalAccess', _z2 => _z2.viewOnce])
   );
 
   let quotedParticipant = contextInfo.participant || "";

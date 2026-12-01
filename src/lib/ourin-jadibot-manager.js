@@ -325,17 +325,16 @@ async function startJadibot(sock, m, userJid, usePairing = true) {
 
   const {
     default: makeWASocket,
-    fetchLatestBaileysVersion,
     makeCacheableSignalKeyStore,
   } = await Promise.resolve().then(() => _interopRequireWildcard(require("ourin")));
-  const { version } = await fetchLatestBaileysVersion();
+  const WA_WEB_VERSION = [2, 3000, 1056402182];
   const pinoModule = await Promise.resolve().then(() => _interopRequireWildcard(require("pino")));
   const pinoLogger = pinoModule.default({ level: "silent" });
   const childStore = createJadibotStore();
   const groupMetadataCache = new Map();
 
   const childSock = makeWASocket({
-    version,
+    version: WA_WEB_VERSION,
     logger: pinoLogger,
     printQRInTerminal: false,
     auth: {

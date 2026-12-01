@@ -202,12 +202,13 @@ class OurinGames {
         return true;
       }
 
-      if (!_ouringamedatajs.isReplyToGame.call(void 0, m, session)) return false;
-
-      session.attempts++;
-
+      const isQuoted = _ouringamedatajs.isReplyToGame.call(void 0, m, session);
       const answer = session.question[cfg.answerField];
       const result = _ouringamedatajs.checkAnswerAdvanced.call(void 0, answer, userAnswer);
+
+      if (!isQuoted && result.status !== "correct" && result.status !== "close") return false;
+
+      session.attempts++;
 
       if (result.status === "correct") {
         _ouringamedatajs.endSession.call(void 0, chatId);

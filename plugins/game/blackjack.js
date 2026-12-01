@@ -215,14 +215,15 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-async function handler(m, context) {
-  const { sock, args, command, prefix } = context;
+async function handler(m, context = {}) {
+  const { sock, prefix } = context;
+  const args = context.args || (context.text ? context.text.trim().split(/\s+/) : m.args || []);
   const p = prefix || '.';
   const jid = m.chat;
   const db = getDatabase();
 
   let sub = (args[0] || '').toLowerCase();
-  let cmd = command.toLowerCase();
+  let cmd = (context.command || m.command || '').toLowerCase();
 
   if (cmd.startsWith('bj-')) {
     sub = cmd.replace('bj-', '');

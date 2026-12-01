@@ -1833,8 +1833,12 @@ async function messageHandler(msg, sock, options = {}) {
       sock.sendPresenceUpdate("paused", m.chat).catch(() => { });
     }
   } catch (error) {
-    _ourinloggerjs.logger.error("handler", `${error.message}`);
-    console.error("[Handler Stack]", error.stack);
+    const rawError = error?.message || String(error || "Unknown error");
+    // Mask sensitive API keys / tokens from logs and responses
+    const cleanErrMsg = rawError.replace(/(sk-[a-zA-Z0-9_\-]{15,}|token=[a-zA-Z0-9_\-\.]{15,}|key=[a-zA-Z0-9_\-]{15,}|Bearer\s+[a-zA-Z0-9_\-\.]{15,})/gi, "[REDACTED]");
+    const cmdName = m?.command || plugin?.config?.name || "unknown";
+
+    _ourinloggerjs.logger.error("plugin", `[${cmdName}] ${cleanErrMsg}`);
 
     try {
       const db = _ourindatabasejs.getDatabase.call(void 0, );
@@ -1842,8 +1846,10 @@ async function messageHandler(msg, sock, options = {}) {
         db.incrementStat("commandErrors");
         const errorLog = db.setting("errorLog") || [];
         errorLog.unshift({
-          cmd: "unknown",
-          err: _optionalChain([error, 'access', _178 => _178.message, 'optionalAccess', _179 => _179.substring, 'call', _180 => _180(0, 200)]),
+          cmd: cmdName,
+          err: cleanErrMsg.substring(0, 200),
+          chat: m?.chat || "unknown",
+          sender: m?.sender || "unknown",
           at: Date.now(),
         });
         if (errorLog.length > 50) errorLog.splice(50);
@@ -1852,9 +1858,8 @@ async function messageHandler(msg, sock, options = {}) {
     } catch (e48) { }
 
     try {
-      const m = await _ourinserializejs.serialize.call(void 0, sock, msg);
-      if (m) {
-        await m.reply(`Sepertinya ada kendala, coba hubungi owner`);
+      if (m && typeof m.reply === "function") {
+        await m.reply(`⚠️ *Terjadi kendala pada command [${m.prefix || '.'}${cmdName}]*\n\n> Alasan: ${cleanErrMsg.substring(0, 150)}\n_Silakan coba lagi nanti atau laporkan ke owner._`);
       }
     } catch (e49) {
       _ourinloggerjs.logger.error("Failed to send error message");

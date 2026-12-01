@@ -260,7 +260,7 @@ async function answerHandler(m, sock) {
             await sock.sendMessage(room.chat, {
                 text: resultTxt,
                 mentions: [room.p, room.p2]
-            }, { quoted: m })
+            })
             
             delete global.suitGames[roomId]
         }

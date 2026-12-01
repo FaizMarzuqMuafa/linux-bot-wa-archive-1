@@ -229,7 +229,7 @@ async function buildMenuText(
   useBracketBoxStyle = false,
 ) {
   const prefix = _optionalChain([botConfig, 'access', _ => _.command, 'optionalAccess', _2 => _2.prefix]) || ".";
-  const user = db.getUser(m.sender);
+  const user = (db && db.getUser ? db.getUser(m.sender) : null) || {};
   const timeHelper = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-time.js")));
   const timeStr = timeHelper.formatTime("HH:mm");
   const dateStr = timeHelper.formatFull("dddd, DD MMMM YYYY");
@@ -253,7 +253,7 @@ async function buildMenuText(
   }
   const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
   const uptimeFormatted = _ourinformatterjs.formatUptime.call(void 0, uptime);
-  const totalUsers = db.getUserCount();
+  const totalUsers = (db && db.getUserCount ? db.getUserCount() : 0);
   let txt = `${greeting}\n\n`;
   txt += `      ${m.pushName || "User"}\n\n`;
   txt += `Halo Kawan 🌱\n`;
@@ -430,14 +430,15 @@ function getVerifiedQuoted(botConfig, m) {
 }
 
 async function handler(m, { sock, config: botConfig, db, uptime }) {
-  const savedVariant = db.setting("menuVariant");
+  const database = db || _ourindatabasejs.getDatabase.call(void 0, );
+  const savedVariant = database ? database.setting("menuVariant") : null;
   const menuVariant = savedVariant || _optionalChain([botConfig, 'access', _27 => _27.ui, 'optionalAccess', _28 => _28.menuVariant]) || 1;
-  const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
+  const groupData = m.isGroup && database ? database.getGroup(m.chat) || {} : {};
   const botMode = groupData.botMode || "md";
   const text = await buildMenuText(
     m,
     botConfig,
-    db,
+    database,
     uptime,
     botMode,
     menuVariant === 9,
@@ -467,7 +468,7 @@ async function handler(m, { sock, config: botConfig, db, uptime }) {
   } = getSortedCategories(m, botMode);
   const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
   const uptimeFormatted = _ourinformatterjs.formatUptime.call(void 0, uptime);
-  const user = await db.getUser(m.sender) || {}
+  const user = (database && database.getUser ? await database.getUser(m.sender) : null) || {};
   try {
     const categories = getSortedCategories(m, botMode);
     const availableCats = new Set(categories.sorted.map(({ cat }) => cat.toLowerCase()));
@@ -1386,7 +1387,7 @@ ${readmore}${s}`
         const userName = m.pushName || "User";
         const userStatus = m.isPremium ? "premium" : "free";
         const userRole = m.isOwner ? "owner" : "user";
-        const dbUser = db.getUser(m.sender);
+        const dbUser = database && database.getUser ? database.getUser(m.sender) : null;
         const userLimit = (_optionalChain([dbUser, 'optionalAccess', _131 => _131.limit]) === Infinity || _optionalChain([dbUser, 'optionalAccess', _132 => _132.limit]) === null || _optionalChain([dbUser, 'optionalAccess', _133 => _133.limit]) === undefined) ? "unlimited" : dbUser.limit;
 
         let case7Text = `Hey, *${m.pushName}*! ✨
@@ -1542,7 +1543,7 @@ I'm ${botName}, your intelligent assistant powered by ${_optionalChain([_configj
         const userName = m.pushName || "User";
         const userStatus = m.isPremium ? "premium" : "free";
         const userRole = m.isOwner ? "owner" : "user";
-        const dbUser = db.getUser(m.sender);
+        const dbUser = database && database.getUser ? database.getUser(m.sender) : null;
         const userLimit = (_optionalChain([dbUser, 'optionalAccess', _141 => _141.limit]) === Infinity || _optionalChain([dbUser, 'optionalAccess', _142 => _142.limit]) === null || _optionalChain([dbUser, 'optionalAccess', _143 => _143.limit]) === undefined) ? "unlimited" : dbUser.limit;
 
         const userLevel = _optionalChain([dbUser, 'optionalAccess', _144 => _144.level]) || 1;
@@ -1686,7 +1687,7 @@ I'm ${botName}, your intelligent assistant powered by ${_optionalChain([_configj
       default:
         await m.reply(text);
     }
-    const audioEnabled = db.setting("audioMenu") !== false;
+    const audioEnabled = (database && database.setting ? database.setting("audioMenu") : true) !== false;
     if (audioEnabled) {
       const audioUrl = botConfig.assets["ourin-mp3"];
       try {

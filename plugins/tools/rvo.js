@@ -1,11 +1,14 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+const { downloadContentFromMessage } = require('ourin');
+const config = require('../../config.js');
 
 const pluginConfig = {
   name: "rvo",
   alias: ["readvo", "readviewonce", "readview"],
   category: "tools",
-  description: "Baca pesan sekali lihat (view once)",
+  description: "Buka dan simpan pesan sekali lihat (view once) yang di-reply",
   usage: ".rvo (reply pesan view once)",
   example: ".rvo",
   isOwner: false,
@@ -17,98 +20,188 @@ const pluginConfig = {
   isEnabled: true,
 };
 
+function unwrapMessage(msg) {
+  let cur = msg;
+  let isViewOnce = false;
+
+  for (let i = 0; i < 5; i++) {
+    if (!cur || typeof cur !== "object") break;
+    if (cur.ephemeralMessage?.message) {
+      cur = cur.ephemeralMessage.message;
+      continue;
+    }
+    if (cur.viewOnceMessage?.message) {
+      isViewOnce = true;
+      cur = cur.viewOnceMessage.message;
+      continue;
+    }
+    if (cur.viewOnceMessageV2?.message) {
+      isViewOnce = true;
+      cur = cur.viewOnceMessageV2.message;
+      continue;
+    }
+    if (cur.viewOnceMessageV2Extension?.message) {
+      isViewOnce = true;
+      cur = cur.viewOnceMessageV2Extension.message;
+      continue;
+    }
+    if (cur.documentWithCaptionMessage?.message) {
+      cur = cur.documentWithCaptionMessage.message;
+      continue;
+    }
+    break;
+  }
+
+  return { message: cur, isViewOnce };
+}
+
+function findMediaContent(unwrapped) {
+  if (!unwrapped || typeof unwrapped !== "object") return null;
+
+  const types = [
+    { key: "imageMessage", type: "image", isImage: true },
+    { key: "videoMessage", type: "video", isVideo: true },
+    { key: "audioMessage", type: "audio", isAudio: true },
+    { key: "documentMessage", type: "document", isDocument: true },
+  ];
+
+  for (const t of types) {
+    if (unwrapped[t.key]) {
+      return {
+        key: t.key,
+        mediaType: t.type,
+        data: unwrapped[t.key],
+        isImage: t.isImage || false,
+        isVideo: t.isVideo || false,
+        isAudio: t.isAudio || false,
+        isDocument: t.isDocument || false,
+        viewOnce: Boolean(unwrapped[t.key].viewOnce),
+      };
+    }
+  }
+
+  return null;
+}
+
 async function handler(m, { sock }) {
   const quoted = m.quoted;
   if (!quoted) {
     return m.reply(
-      `Reply pesan sekali lihat (view once) untuk membukanya.\n\n\`Contoh: ${m.prefix}rvo\` (reply pesan view once)`,
+      `Reply pesan sekali lihat (view once) untuk membukanya.\n\n\`Contoh: ${m.prefix}rvo\` (reply pesan view once)`
     );
   }
 
-  if (!quoted.isViewOnce && !quoted.isMedia) {
-    return m.reply("❌ Reply pesan view once (sekali lihat) untuk membukanya.");
+  // 1. Audit dan unwrapping struktur pesan quoted asli
+  const rawQuoted = quoted.message || quoted.rawMessage || quoted;
+  const { message: unwrappedMsg, isViewOnce: isWrappedVO } = unwrapMessage(rawQuoted);
+  const mediaInfo = findMediaContent(unwrappedMsg);
+
+  const isActuallyVO = quoted.isViewOnce || isWrappedVO || Boolean(mediaInfo?.viewOnce);
+
+  if (!mediaInfo) {
+    return m.reply("❌ Pesan yang di-reply bukan berupa media (gambar, video, atau audio).");
+  }
+
+  if (!isActuallyVO) {
+    return m.reply("❌ Pesan yang di-reply bukan pesan View Once (sekali lihat). Fitur RVO khusus untuk membuka pesan sekali lihat.");
+  }
+
+  // 2. Validasi kelengkapan metadata Baileys asli (mediaKey & directPath)
+  const mediaData = mediaInfo.data;
+  if (!mediaData.mediaKey || (!mediaData.directPath && !mediaData.url)) {
+    return m.reply(
+      "❌ *Metadata View Once Tidak Lengkap*\n\n" +
+      "> Pesan View Once ini tidak lagi memiliki kunci dekripsi (`mediaKey`/`directPath`) yang valid.\n" +
+      "> Hal ini umumnya terjadi karena media sudah dibuka terlebih dahulu di aplikasi WhatsApp penerima sehingga kuncinya otomatis dihanguskan oleh server WhatsApp."
+    );
   }
 
   m.react("⏱️");
 
   try {
-    let originalCaption = "";
-    if (_optionalChain([quoted, 'access', _ => _.message, 'optionalAccess', _2 => _2[quoted.type], 'optionalAccess', _3 => _3.caption])) {
-      originalCaption = quoted.message[quoted.type].caption;
-    } else if (quoted.body) {
-      originalCaption = quoted.body;
+    // 3. Download dan dekripsi media menggunakan metadata asli
+    const stream = await downloadContentFromMessage(mediaData, mediaInfo.mediaType);
+    let buffer = Buffer.from([]);
+    for await (const chunk of stream) {
+      buffer = Buffer.concat([buffer, chunk]);
     }
 
-    const buffer = await quoted.download();
-    if (!buffer) throw new Error("Gagal download media");
+    if (!buffer || buffer.length === 0) {
+      throw new Error("Hasil dekripsi media kosong (0 bytes)");
+    }
 
-    const caption = originalCaption ? `\`Pesan :\`\n> ${originalCaption}` : "";
+    const caption = mediaData.caption ? `\`Caption Asli:\`\n> ${mediaData.caption}` : "";
 
-    if (quoted.isImage) {
+    // 4. Kirim ulang media sesuai tipe aslinya
+    if (mediaInfo.isImage) {
       await sock.sendMessage(
         m.chat,
         {
           image: buffer,
-          caption,
+          caption: caption || undefined,
         },
-        { quoted: m },
+        { quoted: m }
       );
-    } else if (quoted.isVideo) {
+    } else if (mediaInfo.isVideo) {
       await sock.sendMessage(
         m.chat,
         {
           video: buffer,
-          caption,
+          caption: caption || undefined,
+          mimetype: mediaData.mimetype || "video/mp4",
         },
-        { quoted: m },
+        { quoted: m }
       );
-    } else if (quoted.isAudio) {
+    } else if (mediaInfo.isAudio) {
       await sock.sendMessage(
         m.chat,
         {
           audio: buffer,
-          mimetype: _optionalChain([quoted, 'access', _4 => _4.message, 'optionalAccess', _5 => _5[quoted.type], 'optionalAccess', _6 => _6.mimetype]) || "audio/mpeg",
+          mimetype: mediaData.mimetype || "audio/ogg; codecs=opus",
+          ptt: Boolean(mediaData.ptt),
         },
-        { quoted: m },
+        { quoted: m }
       );
     } else {
-      const ext = _optionalChain([quoted, 'access', _7 => _7.type, 'optionalAccess', _8 => _8.replace, 'call', _9 => _9("Message", "")]) || "bin";
       await sock.sendMessage(
         m.chat,
         {
           document: buffer,
-          fileName: `rvo_${Date.now()}.${ext}`,
-          mimetype:
-            _optionalChain([quoted, 'access', _10 => _10.message, 'optionalAccess', _11 => _11[quoted.type], 'optionalAccess', _12 => _12.mimetype]) ||
-            "application/octet-stream",
-          caption: caption || "📎 View once media",
+          fileName: mediaData.fileName || `rvo_${Date.now()}.bin`,
+          mimetype: mediaData.mimetype || "application/octet-stream",
+          caption: caption || undefined,
         },
-        { quoted: m },
+        { quoted: m }
       );
     }
 
     m.react("✅");
-  } catch (e) {
-    m.react("☢");
-    let msg = e.message;
+  } catch (err) {
+    console.error("[RVO Error]", err.message);
+    m.react("❌");
+
+    let userMsg = err.message;
     if (
-      msg.includes("Gagal download") ||
-      msg.includes("decrypt") ||
-      msg.includes("download") ||
-      msg.includes("Timeout") ||
-      msg.includes("404") ||
-      msg.includes("Gone")
+      userMsg.includes("decrypt") ||
+      userMsg.includes("MAC") ||
+      userMsg.includes("404") ||
+      userMsg.includes("Gone") ||
+      userMsg.includes("mediaKey") ||
+      userMsg.includes("kosong")
     ) {
-      msg =
-        "Media sudah kadaluarsa atau sudah dihapus dari server WhatsApp.\n\n_Pesan View Once yang terlalu lama atau sering dibuka biasanya akan otomatis hangus dari sistem WhatsApp dan tidak bisa diunduh lagi._";
+      userMsg =
+        "Media View Once gagal didekripsi dari server WhatsApp.\n\n" +
+        "_Penyebab: File media di server WhatsApp sudah kadaluarsa atau token otentikasi unduhan telah ditarik setelah dilihat._";
     }
-    m.reply(`❌ *Gagal Membuka View Once*\n\n> ${msg}`);
+
+    m.reply(`❌ *Gagal Membuka View Once*\n\n> ${userMsg}`);
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+exports.config = pluginConfig;
+exports.handler = handler;
 
-if (exports.default && typeof exports.default === 'object') {
+if (exports.default && typeof exports.default === "object") {
   module.exports = exports.default;
   module.exports.default = exports.default;
 }
