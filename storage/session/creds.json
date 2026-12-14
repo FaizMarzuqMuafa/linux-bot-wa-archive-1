@@ -1,0 +1,84 @@
+{
+  "noiseKey": {
+    "private": {
+      "type": "Buffer",
+      "data": "GAtgyhkA84v3RK5HX6J6i6Ze80gx+BMDSDWeV2mB3kw="
+    },
+    "public": {
+      "type": "Buffer",
+      "data": "BnxZWMntSKT85esiawyVXNT785kCr6u/+Y3zpWDDv0A="
+    }
+  },
+  "pairingEphemeralKeyPair": {
+    "private": {
+      "type": "Buffer",
+      "data": "CCR/aMAr3ksIyLCSUVFDcZ6P8futb8Q8uIlZqEIhhlw="
+    },
+    "public": {
+      "type": "Buffer",
+      "data": "e38uR00pm8LFGn1PCSQ2T6N96dv37OTecMeu2wSZ1gk="
+    }
+  },
+  "signedIdentityKey": {
+    "private": {
+      "type": "Buffer",
+      "data": "MF1hajQqdowD3L4iEdJbeNoCuFHjJ81X5ZRj1cOliUc="
+    },
+    "public": {
+      "type": "Buffer",
+      "data": "fFMNToKyEMPalPTKNH2Hv74G9dR0tfpPQfBLNyUl5CE="
+    }
+  },
+  "signedPreKey": {
+    "keyPair": {
+      "private": {
+        "type": "Buffer",
+        "data": "iD3HENkiyXBN6lhL3/shgn0QsmI4t457rt/yKXXaKlQ="
+      },
+      "public": {
+        "type": "Buffer",
+        "data": "hmqIEuzv7bH7tqSOaaE7PtILogLLJZcQnNhYRXTUOiE="
+      }
+    },
+    "signature": {
+      "type": "Buffer",
+      "data": "wg6UodQUeRqqga7DUWBiYR/9Xq2iWjbXl9NmzZnnOXYmt9aPpxH07edRm4oAEU4LhZ5ZZMzpC/Y5V1G940kZgw=="
+    },
+    "keyId": 1
+  },
+  "registrationId": 91,
+  "advSecretKey": "2WJ6Xa44MyCyGhBmBYh5l6xXzHQ11f1+ZBohyPVx00k=",
+  "processedHistoryMessages": [],
+  "nextPreKeyId": 1,
+  "firstUnuploadedPreKeyId": 1,
+  "accountSyncCounter": 0,
+  "accountSettings": {
+    "unarchiveChats": false
+  },
+  "registered": true,
+  "pairingCode": "ARTHAZYY",
+  "me": {
+    "id": "62887435190192:7@s.whatsapp.net",
+    "name": "kelontong",
+    "lid": "202517220691993:7@lid"
+  },
+  "account": {
+    "details": "CN73kcsDEIOf/9gGGAEgACgA",
+    "accountSignatureKey": "ZpP9oTzmYTjYtp6Wxf7oTtBmxOMKnItMy81DXyii4UY=",
+    "accountSignature": "rOAj8XvjDTyF2WEdu+EeUY5yjZumti/p4F3dveSBKG/hUdXlZ2EAppJHzT4PI9cBF1GFHNK6EJQS+1zVc7OqCQ==",
+    "deviceSignature": "7IX7clkRWOWzncHxV4SEkZ9Z27VDAYwFrhnt7x/zs4iXU9SBB335TDm6N/wdq+9UaQpPR5WUpK6TwnFCkNROgQ=="
+  },
+  "signalIdentities": [
+    {
+      "identifier": {
+        "name": "202517220691993:7@lid",
+        "deviceId": 0
+      },
+      "identifierKey": {
+        "type": "Buffer",
+        "data": "BWaT/aE85mE42LaelsX+6E7QZsTjCpyLTMvNQ18oouFG"
+      }
+    }
+  ],
+  "platform": "smba"
+}
