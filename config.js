@@ -34,12 +34,12 @@ import {
 //  utamakan baca object config sampai bawah
 const config = {
   owner: {
-    name: "Hawiyaaa", // Nama owner
-    number: ["6289677587355"], // Format: 628xxx (tanpa + atau 0)
+    name: "pais", // Nama owner
+    number: ["6288212949095"], // Format: 628xxx (tanpa + atau 0)
   },
 
   session: {
-    pairingNumber: "62895420181280", // Kosongkan agar terminal meminta nomor WhatsApp saat startup
+    pairingNumber: "62887435190192", // Kosongkan agar terminal meminta nomor WhatsApp saat startup
     usePairingCode: true, // true = Pairing Code, false = QR Code
     folderName: "session", // Folder session di dalam ./storage
     compact: true, // true = key session digabung per tipe (folder session hanya beberapa file)
@@ -53,9 +53,9 @@ const config = {
   },
 
   bot: {
-    name: "Rimuru", // Nama bot
+    name: "justfriend mania", // Nama bot
     version: "2.0", // Versi bot
-    developer: "Hawiyaa Dev", // Nama developer
+    developer: "pais", // Nama developer
   },
 
   info: {
