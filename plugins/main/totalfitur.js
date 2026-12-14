@@ -1,6 +1,14 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getAllPlugins } from '../../src/lib/core/plugins.js'
+import config from '../../config.js'
+import te from '../../src/lib/core/error.js'
 
 const pluginConfig = {
     name: 'totalfitur',
@@ -20,7 +28,7 @@ const pluginConfig = {
 
 const ICONS = {
     main: '🏠', tools: '🔧', downloader: '📥', download: '📥', sticker: '🎨',
-    ai: '🤖', media: '📷', game: '🎮', rpg: '⚔️', maker: '🖼️', fun: '🎭',
+    ai: '🤖', media: '📷', game: '🎮', maker: '🖼️', fun: '🎭',
     group: '👥', owner: '👑', premium: '💎', info: '📊', search: '🔍',
     canvas: '🎨', anime: '🌸', nsfw: '🔞', utility: '🛠️', economy: '💰',
     stalker: '🔎', random: '🎲', religi: '🕌', islamic: '☪️', cek: '✅',
@@ -31,7 +39,7 @@ const ICONS = {
 
 async function handler(m, { sock }) {
     try {
-        const allPlugins = _ourinpluginsjs.getAllPlugins.call(void 0, )
+        const allPlugins = getAllPlugins()
         const cats = {}
         let total = 0, enabled = 0
 
@@ -51,35 +59,30 @@ async function handler(m, { sock }) {
 
         const sorted = Object.entries(cats).sort((a, b) => b[1].total - a[1].total)
 
-        const tableData = sorted.map(([cat, data]) => {
-            const pct = ((data.total / total) * 100).toFixed(1)
-            return [
-                `${ICONS[cat] || '📦'} ${cat.toUpperCase()}`,
-                data.total.toString(),
-                `${pct}%`
-            ]
-        })
+        let text = `📊 *DISTRIBUSI FITUR*\n\n`
+        text += `╭┈┈⬡「 📈 *RINGKASAN* 」\n`
+        text += `┃ • Total Fitur : *${total}*\n`
+        text += `┃ • Fitur Aktif : *${enabled}*\n`
+        text += `┃ • Kategori    : *${sorted.length}*\n`
+        text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
+        text += `╭┈┈⬡「 📂 *DETAIL KATEGORI* 」\n`
 
-        await sock.sendTable(
-            m.chat,
-            'Distribusi Fitur',
-            ['Kategori', 'Jumlah', 'Persen'],
-            tableData,
-            m,
-            {
-                headerText: `Total: ${total} | Aktif: ${enabled} | Kategori: ${sorted.length}`,
-                footer: `Total ${total} fitur tersedia`
-            }
-        )
+        for (const [cat, data] of sorted) {
+            const pct = total > 0 ? ((data.total / total) * 100).toFixed(1) : '0.0'
+            const icon = ICONS[cat.toLowerCase()] || '📦'
+            text += `┃ ${icon} *${cat.toUpperCase()}* : ${data.total} (${pct}%)\n`
+        }
+
+        text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
+        text += `> _${config.bot?.name || 'Elysia Assistant'}_`
+
+        await m.reply(text)
 
     } catch (error) {
+        console.error('[TotalFitur Error]', error)
         await m.react('☢')
-        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+        m.reply(te(m.prefix, m.command, m.pushName))
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

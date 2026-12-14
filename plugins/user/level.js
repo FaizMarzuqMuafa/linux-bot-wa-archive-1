@@ -1,116 +1,107 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-
-const EXP_PER_LEVEL = 10000;
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js";
+import { getDatabase } from "../../src/lib/data/database.js";
+import {
+  EXP_PER_LEVEL,
+  calculateLevel,
+  expForLevel,
+  expToNextLevel,
+  getRankInfo,
+  getRole,
+  getLevelBar,
+} from "../../src/lib/data/level.js";
 
 const pluginConfig = {
   name: "level",
-  alias: ["lvl", "ceklevel"],
+  alias: ["lvl", "ceklevel", "rank", "pangkat"],
   category: "user",
-  description: "Cek level user",
+  description: "Cek detail level, pangkat Astral, bintang, dan progres EXP",
   usage: ".level [@user]",
   example: ".level",
   isOwner: false,
   isPremium: false,
   isGroup: false,
   isPrivate: false,
+  isRegistered: true,
   cooldown: 3,
   energi: 0,
   isEnabled: true,
 };
 
-function calculateLevel(exp) {
-  return Math.floor(exp / EXP_PER_LEVEL) + 1;
-}
-
-function expForLevel(level) {
-  return (level - 1) * EXP_PER_LEVEL;
-}
-
-function expToNextLevel(exp) {
-  const currentLevel = calculateLevel(exp);
-  const nextLevelExp = expForLevel(currentLevel + 1);
-  return nextLevelExp - exp;
-}
-
-function getRole(level) {
-  if (level >= 100) return "🐉 Mythic";
-  if (level >= 80) return "⚔️ Legend";
-  if (level >= 60) return "💜 Epic";
-  if (level >= 40) return "💪 Grandmaster";
-  if (level >= 20) return "🎖️ Master";
-  if (level >= 10) return "⭐ Elite";
-  return "🛡️ Warrior";
-}
-
-function getLevelBar(current, target) {
-  const totalBars = 10;
-  const filledBars = Math.min(
-    Math.floor((current / target) * totalBars),
-    totalBars,
-  );
-  const emptyBars = totalBars - filledBars;
-  return "▰".repeat(filledBars) + "▱".repeat(emptyBars);
-}
-
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
+  const p = m.prefix || ".";
 
   let targetJid = m.sender;
-  let targetName = m.pushName || "Kamu";
+  let targetName = m.pushName || "Petualang";
 
   if (m.quoted) {
     targetJid = m.quoted.sender;
     targetName = m.quoted.pushName || targetJid.split("@")[0];
-  } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) {
+  } else if (m.mentionedJid?.length) {
     targetJid = m.mentionedJid[0];
     targetName = targetJid.split("@")[0];
   }
 
   const user = db.getUser(targetJid) || db.setUser(targetJid);
-  if (!user.rpg) user.rpg = {};
-
-  const exp = user.exp || 0;
+  const rpgGlobal = global.db?.data?.users?.[targetJid] || {};
+  const exp = Math.max(Number(user.exp) || 0, Number(rpgGlobal.exp) || 0);
   const level = calculateLevel(exp);
-  const role = getRole(level);
+  const rank = getRankInfo(level);
   const currentLevelExp = expForLevel(level);
   const nextLevelExp = expForLevel(level + 1);
-  const expInLevel = exp - currentLevelExp;
-  const expNeeded = nextLevelExp - currentLevelExp;
-  const progress = getLevelBar(expInLevel, expNeeded);
+  const expInLevel = Math.max(0, exp - currentLevelExp);
+  const expNeeded = Math.max(1, nextLevelExp - currentLevelExp);
+  const pct = Math.min(100, Math.floor((expInLevel / expNeeded) * 100));
+  const bar = getLevelBar(expInLevel, expNeeded, 12);
 
-  let txt = `╭━━━━━━━━━━━━━━━━━╮\n`;
-  txt += `┃ 📊 *ʟᴇᴠᴇʟ ɪɴꜰᴏ*\n`;
-  txt += `╰━━━━━━━━━━━━━━━━━╯\n\n`;
+  const claimedMilestones = Array.isArray(user.claimedLevelMilestones) ? user.claimedLevelMilestones.length : 0;
+  const availableMilestones = Math.floor(level / 5) - claimedMilestones;
 
-  txt += `╭┈┈⬡「 👤 *ᴜsᴇʀ* 」\n`;
-  txt += `┃ 🏷️ Name: *${targetName}*\n`;
-  txt += `┃ 🆔 Tag: @${targetJid.split("@")[0]}\n`;
-  txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
-
-  txt += `╭┈┈⬡「 📈 *sᴛᴀᴛs* 」\n`;
-  txt += `┃ 📊 Level: *${level}*\n`;
-  txt += `┃ ${role}\n`;
-  txt += `┃ 🚄 Exp: *${exp.toLocaleString("id-ID")}*\n`;
-  txt += `┃ 📊 Progress:\n`;
-  txt += `┃ ${progress}\n`;
-  txt += `┃ ${expInLevel.toLocaleString("id-ID")} / ${expNeeded.toLocaleString("id-ID")}\n`;
-  txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
-
-  txt += `> Next level: *${expToNextLevel(exp).toLocaleString("id-ID")} exp* lagi!`;
+  const txt =
+    `╭─── ❖ 『 📊 *ASTRAL LEVEL & RANK* 』 ❖\n` +
+    `│ 👤 *Petualang:* *${user.regName || user.name || targetName}*\n` +
+    `│ 🏷️ *Tag:* @${targetJid.split("@")[0]}\n` +
+    `├─── ❖ 『 🎖️ *STATUS PANGKAT* 』 ❖\n` +
+    `│ 🏆 *Pangkat:* *${rank.title}*\n` +
+    `│ ⭐ *Tier Star:* ${rank.starBar} (${rank.stars}/5)\n` +
+    `│ 📈 *Level Saat Ini:* *Lv.${level}*\n` +
+    `│ ✨ *Total EXP:* ${exp.toLocaleString("id-ID")} XP\n` +
+    `│ 🔋 *Progres Level ${level + 1}:*\n` +
+    `│ [${bar}] *${pct}%*\n` +
+    `│ ◦ _${expInLevel.toLocaleString("id-ID")} / ${expNeeded.toLocaleString("id-ID")} XP (Kurang ${expToNextLevel(exp).toLocaleString("id-ID")} XP)_\n` +
+    `├─── ❖ 『 🎁 *PRIVILEGE & REWARD* 』 ❖\n` +
+    `│ 💰 *Bonus Naik Level:* +Rp ${rank.bonusKoin.toLocaleString("id-ID")} / level\n` +
+    `│ ⚡ *Bonus Energi:* +${rank.bonusEnergi} Energi / level\n` +
+    (rank.nextRank
+      ? `│ 🚀 *Rank Berikutnya:* ${rank.nextRank.title} (Lv.${rank.nextRank.min})\n`
+      : `│ 🌌 *Status Tier:* Pangkat Tertinggi Tercapai!\n`) +
+    (availableMilestones > 0
+      ? `│ 🎉 *Peti Milestone:* *${availableMilestones} Peti Siap Diklaim!* (\`${p}claimlevel\`)\n`
+      : `│ 📦 *Peti Milestone:* Terbuka setiap kelipatan 5 level\n`) +
+    `├─── ❖ 『 🧭 *MENU LEVEL LAINNYA* 』 ❖\n` +
+    `│ ◦ \`${p}claimlevel\` — Klaim hadiah milestone level\n` +
+    `│ ◦ \`${p}boostexp\` — Latihan astral (+EXP gratis)\n` +
+    `│ ◦ \`${p}ranklist\` — Daftar seluruh 21 pangkat Astral\n` +
+    `│ ◦ \`${p}toplevel\` — Peringkat level tertinggi\n` +
+    `╰──────────────────────────❖\n` +
+    `_✦ Elysia Assistant • by Arthazy_`;
 
   await m.reply(txt, { mentions: [targetJid] });
 }
 
-
-
-
-
-
-
-
-exports.config = pluginConfig; exports.handler = handler; exports.calculateLevel = calculateLevel; exports.expForLevel = expForLevel; exports.expToNextLevel = expToNextLevel; exports.getRole = getRole;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export {
+  pluginConfig as config,
+  handler,
+  calculateLevel,
+  expForLevel,
+  expToNextLevel,
+  getRole,
+};

@@ -1,14 +1,21 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getAssetBuffer } from "../../src/lib/core/media.js";
+import config from "../../config.js";
+
 const pluginConfig = {
   name: "setreply",
   alias: ["replyvariant", "replystyle"],
   category: "owner",
   description: "Mengatur variant tampilan reply",
-  usage: ".setreply <v1-v11>",
-  example: ".setreply v5",
+  usage: ".setreply <variant>",
+  example: ".setreply v1",
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -37,18 +44,6 @@ const VARIANTS = {
     desc: "",
     emoji: "📨",
   },
-  v4: {
-    id: 4,
-    name: "LV",
-    desc: "",
-    emoji: "💼",
-  },
-  v5: {
-    id: 5,
-    name: "FAKE ORDER",
-    desc: "Teks dengan fake quoted order message",
-    emoji: "🛒",
-  },
   v6: {
     id: 6,
     name: "SIMPLE DOCUMENT",
@@ -67,47 +62,39 @@ const VARIANTS = {
     desc: "Teks dengan fake quoted signup message",
     emoji: "🥠",
   },
-  v9: {
-    id: 9,
-    name: "FAKE ORDER",
-    desc: "Teks dengan fake quoted order message ( gak direkomendasikan )",
-    emoji: "🍙",
-  },
   v10: {
     id: 10,
     name: "TAGIHAN / PAYMENT",
     desc: "Tampilan struk tagihan (Payment Request)",
     emoji: "💳",
   },
-  v11: {
-    id: 11,
-    name: "PREVIEW",
-    desc: "Link preview",
-    emoji: "🌀",
-  },
 };
 
 async function handler(m, { sock, db }) {
-  const variant = m.text
+  const variant = String(m.text || "").trim().toLowerCase();
 
   if (variant) {
     const selected = VARIANTS[variant];
     if (!selected) {
-      await m.reply(`❌ *VARIANT TIDAK VALID*\n\nGunakan: *v1* s/d *v11*`);
+      await m.reply(
+        `❌ *VARIANT TIDAK VALID*\n\nGunakan: *v1, v2, v3, v6, v7, v8, v10*`
+      );
       return;
     }
 
     db.setting("replyVariant", selected.id);
     await db.save();
+
     await m.reply(
       `✅ *REPLY VARIANT DIUBAH*\n\n` +
-      `${selected.emoji} *V${selected.id} — ${selected.name}*\n` +
-      `_${selected.desc}_`,
+        `${selected.emoji} *V${selected.id} — ${selected.name}*` +
+        (selected.desc ? `\n_${selected.desc}_` : "")
     );
     return;
   }
 
-  const current = db.setting("replyVariant") || _optionalChain([_configjs2.default, 'access', _ => _.ui, 'optionalAccess', _2 => _2.replyVariant]) || 1;
+  let current = db.setting("replyVariant") || config.ui?.replyVariant || 1;
+  if (!VARIANTS[`v${current}`]) current = 1;
 
   const rows = [];
   for (const [key, val] of Object.entries(VARIANTS)) {
@@ -131,20 +118,15 @@ async function handler(m, { sock, db }) {
   const bodys =
     `💬📨 *REPLY VARIANT*\n\n` +
     `Atur tampilan balasan bot ketika membalas pesan user 💬✨\n` +
-    `Variant aktif saat ini: *V${current} — ${_optionalChain([VARIANTS, 'access', _3 => _3[`v${current}`], 'optionalAccess', _4 => _4.name]) || "Unknown"}* 🎯\n\n`
+    `Variant aktif saat ini: *V${current} — ${VARIANTS[`v${current}`]?.name || "BASIC"}* 🎯\n`;
 
   await sock.sendButton(
     m.chat,
-    _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin"),
+    getAssetBuffer("reply"),
     bodys,
     m,
-    { buttons },
+    { buttons }
   );
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

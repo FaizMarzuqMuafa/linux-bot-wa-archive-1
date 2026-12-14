@@ -1,7 +1,15 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import fs from "fs";
+import path from "path";
+import { hotReloadPlugin } from "../../src/lib/core/plugins.js";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "ganticode",
@@ -29,19 +37,19 @@ function extractPluginInfo(code) {
 }
 
 function findPluginFile(pluginsDir, name) {
-  const folders = _fs2.default
+  const folders = fs
     .readdirSync(pluginsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
   for (const folder of folders) {
-    const folderPath = _path2.default.join(pluginsDir, folder);
-    const files = _fs2.default.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
+    const folderPath = path.join(pluginsDir, folder);
+    const files = fs.readdirSync(folderPath).filter((f) => f.endsWith(".js"));
 
     for (const file of files) {
       const baseName = file.replace(".js", "");
       if (baseName.toLowerCase() === name.toLowerCase()) {
-        return { folder, file, path: _path2.default.join(folderPath, file) };
+        return { folder, file, path: path.join(folderPath, file) };
       }
     }
   }
@@ -54,12 +62,12 @@ async function handler(m, { sock }) {
 
   if (!quoted) {
     return m.reply(
-      `Halo *${m.pushName}*, sepertinya kamu belum mereply kode plugin barunya.\n\n` +
-      `Silakan reply kode plugin yang baru dengan perintah:\n` +
-      `- .ganticode (untuk deteksi otomatis)\n` +
-      `- .ganticode <nama file> (untuk nama kustom)\n` +
-      `- .ganticode <nama file> <folder> (untuk kustom nama dan folder)\n\n` +
-      `Tenang saja, kode yang lama akan otomatis dibackup sebelum diganti.`
+      `🔄 *GANTI CODE*\n\n` +
+        `Reply code plugin baru dengan caption:\n` +
+        `\`${m.prefix}ganticode\` - Auto detect\n` +
+        `\`${m.prefix}ganticode namafile\` - Custom nama\n` +
+        `\`${m.prefix}ganticode namafile folder\` - Custom nama + folder\n\n` +
+        `⚠️ *PERINGATAN:*\nCode lama akan di-backup sebelum diganti`,
     );
   }
 
@@ -67,24 +75,24 @@ async function handler(m, { sock }) {
 
   if (
     quoted.mimetype === "application/javascript" ||
-    _optionalChain([quoted, 'access', _ => _.filename, 'optionalAccess', _2 => _2.endsWith, 'call', _3 => _3(".js")])
+    quoted.filename?.endsWith(".js")
   ) {
     try {
       code = (await quoted.download()).toString();
     } catch (e) {
-      return m.reply(`Maaf *${m.pushName}*, proses gagal karena file tidak dapat diunduh.`);
+      return m.reply(`❌ *GAGAL*\n\nGagal download file`);
     }
   }
 
   if (!code || code.length < 50) {
-    return m.reply(`Maaf *${m.pushName}*, proses gagal karena kode terlalu pendek atau tidak valid.`);
+    return m.reply(`❌ *GAGAL*\n\nCode terlalu pendek atau tidak valid`);
   }
 
   const hasExport = code.includes("module.exports") || code.includes("export ");
   const hasConfig = code.includes("pluginConfig") || code.includes("config");
   if (!hasExport || !hasConfig) {
     return m.reply(
-      `Maaf *${m.pushName}*, proses gagal karena kode bukan format plugin yang valid. Pastikan ada export dan config di dalamnya.`
+      `❌ *GAGAL*\n\nCode bukan format plugin yang valid\nHarus ada export dan config`,
     );
   }
 
@@ -96,20 +104,20 @@ async function handler(m, { sock }) {
 
   if (!fileName) {
     return m.reply(
-      `Maaf *${m.pushName}*, aku tidak bisa mendeteksi nama pluginnya. Silakan gunakan perintah dengan format .ganticode <nama file>.`
+      `❌ *GAGAL*\n\nTidak bisa mendeteksi nama plugin\nGunakan \`${m.prefix}ganticode <namafile>\``,
     );
   }
 
   fileName = fileName.toLowerCase().replace(/[^a-z0-9\-_]/g, "");
 
   if (!fileName) {
-    return m.reply(`Maaf *${m.pushName}*, proses gagal karena nama file tidak valid.`);
+    return m.reply(`❌ *GAGAL*\n\nNama file tidak valid`);
   }
 
   await m.react("🕕");
 
   try {
-    const pluginsDir = _path2.default.join(process.cwd(), "plugins");
+    const pluginsDir = path.join(process.cwd(), "plugins");
     const existing = findPluginFile(pluginsDir, fileName);
 
     let filePath;
@@ -121,73 +129,70 @@ async function handler(m, { sock }) {
     if (existing) {
       filePath = existing.path;
       targetFolder = existing.folder;
-      oldSize = _fs2.default.statSync(filePath).size;
+      oldSize = fs.statSync(filePath).size;
 
-      const backupDir = _path2.default.join(process.cwd(), "backup", "plugins");
-      if (!_fs2.default.existsSync(backupDir)) {
-        _fs2.default.mkdirSync(backupDir, { recursive: true });
+      const backupDir = path.join(process.cwd(), "backup", "plugins");
+      if (!fs.existsSync(backupDir)) {
+        fs.mkdirSync(backupDir, { recursive: true });
       }
 
       const timestamp = new Date()
         .toISOString()
         .replace(/[:.]/g, "-")
         .slice(0, 19);
-      backupPath = _path2.default.join(backupDir, `${fileName}_${timestamp}.js`);
-      _fs2.default.copyFileSync(filePath, backupPath);
+      backupPath = path.join(backupDir, `${fileName}_${timestamp}.js`);
+      fs.copyFileSync(filePath, backupPath);
     } else {
       if (!folderName) folderName = "other";
       folderName = folderName.toLowerCase().replace(/[^a-z0-9\-_]/g, "");
 
       targetFolder = folderName;
-      const folderPath = _path2.default.join(pluginsDir, targetFolder);
+      const folderPath = path.join(pluginsDir, targetFolder);
 
-      if (!_fs2.default.existsSync(folderPath)) {
-        _fs2.default.mkdirSync(folderPath, { recursive: true });
+      if (!fs.existsSync(folderPath)) {
+        fs.mkdirSync(folderPath, { recursive: true });
       }
 
-      filePath = _path2.default.join(folderPath, `${fileName}.js`);
+      filePath = path.join(folderPath, `${fileName}.js`);
       isNewFile = true;
     }
 
-    _fs2.default.writeFileSync(filePath, code);
+    fs.writeFileSync(filePath, code);
 
     let reloadResult = { success: false };
     try {
-      reloadResult = (await _ourinpluginsjs.hotReloadPlugin.call(void 0, filePath)) || { success: true };
-    } catch (e2) {}
+      reloadResult = (await hotReloadPlugin(filePath)) || { success: true };
+    } catch {}
 
     await m.react("✅");
 
     let replyText =
-      `Proses selesai! Kode plugin berhasil ${isNewFile ? "ditambahkan" : "diperbarui"}.\n\n` +
-      `- File: ${fileName}.js\n` +
-      `- Folder: ${targetFolder}\n` +
-      `- Ukuran: ${code.length} bytes\n`;
+      `✅ *CODE ${isNewFile ? "DITAMBAH" : "DIGANTI"}*\n\n` +
+      `╭─〔 *DETAIL* 〕───⬣\n` +
+      `│ File: \`${fileName}.js\`\n` +
+      `│ Folder: \`${targetFolder}\`\n` +
+      `│ Size: \`${code.length} bytes\`\n`;
 
     if (!isNewFile) {
-      replyText += `- Ukuran Lama: ${oldSize} bytes\n`;
+      replyText += `│ Old Size: \`${oldSize} bytes\`\n`;
     }
 
     replyText +=
-      `- Status Reload: ${reloadResult.success ? "Berhasil" : "Pending"}\n\n`;
+      ` │ 🔄 Hot Reload: ${reloadResult.success ? "✅ Sukses" : "⚠️ Pending"}\n` +
+      `╰───────⬣\n\n`;
 
     if (backupPath) {
-      const relBackup = _path2.default.relative(process.cwd(), backupPath);
-      replyText += `File lama sudah dibackup dengan aman di lokasi berikut:\n${relBackup}\n\n`;
+      const relBackup = path.relative(process.cwd(), backupPath);
+      replyText += `💾 *Backup:*\n\`${relBackup}\`\n\n`;
     }
 
-    replyText += `Plugin sudah aktif dan siap digunakan, silakan dicoba ya!`;
+    replyText += `Plugin sudah aktif dan siap digunakan!`;
 
     return m.reply(replyText);
   } catch (error) {
     await m.react("☢");
-    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    await m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

@@ -1,50 +1,64 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const pluginConfig = {
-    name: 'cekberat',
-    alias: ['berat', 'weight'],
-    category: 'cek',
-    description: 'Cek berat badan random',
-    usage: '.cekberat <nama>',
-    example: '.cekberat Budi',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
+  name: 'cekberat',
+  alias: ['berat', 'weight'],
+  category: 'cek',
+  description: 'Timbangan ghaib cek berat badan kocak',
+  usage: '.cekberat [@tag/nama]',
+  example: '.cekberat @user',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true
 }
 
-async function handler(m) {
-    const berat = Math.floor(Math.random() * 60) + 40
-    const mentioned = _optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]]) || m.sender
-    
-    let desc = ''
-    if (berat >= 90) {
-        desc = 'Big boy/girl! 💪'
-    } else if (berat >= 70) {
-        desc = 'Berisi dan sehat! 😊'
-    } else if (berat >= 55) {
-        desc = 'Ideal banget! 👍'
-    } else if (berat >= 45) {
-        desc = 'Langsing nih~ 🌸'
-    } else {
-        desc = 'Kurus banget, makan yang banyak! 🍔'
-    }
-    
-    let txt = mentioned === m.sender ? `Hai @${mentioned.split('@')[0]}
-    
-Berat badan kamu *${berat} kg*
-\`\`\`${desc}\`\`\`` : `Kamu ingin ngecek berat badan @${mentioned.split('@')[0]} yak? 
-    
-Berat badan dia sebesar *${berat} kg*
-\`\`\`${desc}\`\`\``
-    
-    await m.reply(txt, { mentions: [mentioned] })
+async function handler(m, { text }) {
+  const jid = m.mentionedJid?.[0] || m.quoted?.sender || m.sender
+  const label = (text && !m.mentionedJid?.length && !m.quoted?.sender) ? text.trim() : `@${jid.split('@')[0]}`
+  const mentions = label.startsWith('@') ? [jid] : []
+
+  const berat = Math.floor(Math.random() * 65) + 38
+  let gelar = ''
+  let komen = ''
+
+  if (berat >= 90) {
+    gelar = '🐻 Titan Penguasa Prasmanan'
+    komen = 'Mantap berwibawa! Sekali duduk di kursi plastik, kursinya langsung berdoa minta kekuatan.'
+  } else if (berat >= 72) {
+    gelar = '🍔 Gemoy Makmur Sejahtera'
+    komen = 'Bukti nyata hidup bahagia dan pantang menolak ajakan makan malam!'
+  } else if (berat >= 55) {
+    gelar = '✨ Ideal Proporsional'
+    komen = 'Passs banget! Mau lari dikejar kenyataan atau rebahan tetep seimbang.'
+  } else if (berat >= 45) {
+    gelar = '🌿 Langsing Aerodinamis'
+    komen = 'Ramping banget, jalan di tengah kerumunan bisa selap-selip kayak motor matic.'
+  } else {
+    gelar = '🍃 Ringan Melayang'
+    komen = 'Awas kalau keluar pas angin kencang, pegangan tiang listrik biar gak ikut terbang!'
+  }
+
+  const msg =
+    `╭───〔 ⚖️ *TIMBANGAN GHAIB DIGITAL* ⚖️ 〕───╮\n` +
+    `│ 👤 *Target* : ${label}\n` +
+    `│ 🏋️ *Bobot*  : *${berat} KG*\n` +
+    `│ 🏷️ *Status* : *${gelar}*\n` +
+    `╰────────────────────────────────────╯\n\n` +
+    `💬 *Komentar Timbangan:*\n` +
+    `> _"${komen}"_`
+
+  await m.reply(msg, { mentions })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

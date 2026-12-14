@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _antitoxicjs = require('./antitoxic.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import { DEFAULT_TOXIC_WORDS } from './antitoxic.js'
 const pluginConfig = {
     name: 'listtoxic',
     alias: ['toxiclist', 'katatoxic', 'lihatkata'],
@@ -18,14 +26,14 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const groupData = db.getGroup(m.chat) || {}
-    
+
     const customWords = groupData.toxicWords || []
-    const defaultWords = _antitoxicjs.DEFAULT_TOXIC_WORDS || []
-    
+    const defaultWords = DEFAULT_TOXIC_WORDS || []
+
     let text = `📋 *ᴅᴀꜰᴛᴀʀ ᴋᴀᴛᴀ ᴛᴏxɪᴄ*\n\n`
-    
+
     if (customWords.length > 0) {
         text += `╭┈┈⬡「 ✏️ *ᴄᴜsᴛᴏᴍ* (${customWords.length}) 」\n`
         for (let i = 0; i < customWords.length; i++) {
@@ -33,23 +41,19 @@ async function handler(m, { sock }) {
         }
         text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
     }
-    
+
     text += `╭┈┈⬡「 📦 *ᴅᴇꜰᴀᴜʟᴛ* (${defaultWords.length}) 」\n`
-    
+
     for (let i = 0; i < defaultWords.length; i++) {
         text += `┃ ${i + 1}. ${defaultWords[i]}\n`
     }
     text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
-    
+
     text += `Total: *${customWords.length + defaultWords.length}* kata\n`
     text += `\`.addtoxic <kata>\` untuk tambah\n`
     text += `\`.deltoxic <kata>\` untuk hapus`
-    
+
     await m.reply(text)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

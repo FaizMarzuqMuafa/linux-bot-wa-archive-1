@@ -1,7 +1,15 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourin = require('ourin');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourincontextjs = require('../../src/lib/ourin-context.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { generateWAMessageFromContent } from "@rexxhayanasi/elaina-baileys";
+import config from "../../config.js";
+import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "tam",
@@ -21,7 +29,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const limit = Math.min(Math.max(parseInt(m.text) || 10, 1), 20);
   const group = db.getGroup(m.chat) || {};
   const chatName = group.name || "Grup";
@@ -41,7 +49,7 @@ async function handler(m, { sock }) {
   const pollVotes = sorted.map((u, i) => {
     const rank = i + 1;
     const user = db.getUser(u.jid);
-    const name = u.name || _optionalChain([user, 'optionalAccess', _ => _.name]) || u.jid.split("@")[0];
+    const name = u.name || user?.name || u.jid.split("@")[0];
     return {
       optionName: `${rank}. ${name}${i === 0 ? " 🏆" : ""}`,
       optionVoteCount: u.count,
@@ -54,18 +62,13 @@ async function handler(m, { sock }) {
       pollVotes,
       pollType: 0,
       contextInfo: {
-        ..._ourincontextjs.saluranCtx.call(void 0, ),
+        ...saluranCtx(),
       },
     },
   };
 
-  const msg = _ourin.generateWAMessageFromContent.call(void 0, m.chat, content, {});
+  const msg = generateWAMessageFromContent(m.chat, content, {});
   await sock.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

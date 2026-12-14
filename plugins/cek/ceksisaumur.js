@@ -1,52 +1,55 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
-    name: 'ceksisaumur',
-    alias: ['sisaumur', 'umur'],
-    category: 'cek',
-    description: 'Cek sisa umur kamu',
-    usage: '.ceksisaumur <nama>',
-    example: '.ceksisaumur Budi',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
+  name: 'ceksisaumur',
+  alias: ['sisaumur'],
+  category: 'cek',
+  description: 'Kalkulator sisa kuota umur (hiburan bercanda)',
+  usage: '.ceksisaumur [@tag/nama]',
+  example: '.ceksisaumur @user',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true
 }
 
-async function handler(m) {
-        
-    const mentioned = m.mentionedJid[0] || m.sender
+async function handler(m, { text }) {
+  const jid = m.mentionedJid?.[0] || m.quoted?.sender || m.sender
+  const label = (text && !m.mentionedJid?.length && !m.quoted?.sender) ? text.trim() : `@${jid.split('@')[0]}`
+  const mentions = label.startsWith('@') ? [jid] : []
 
-        
-    const tahun = Math.floor(Math.random() * 80) + 20
-    const bulan = Math.floor(Math.random() * 12)
-    const hari = Math.floor(Math.random() * 30)
-    
-    let desc = ''
-    if (tahun > 80) {
-        desc = 'Panjang umur banget! 🎉'
-    } else if (tahun > 60) {
-        desc = 'Lumayan panjang~ ✨'
-    } else if (tahun > 40) {
-        desc = 'Cukup lah ya 😊'
-    } else {
-        desc = 'Jaga kesehatan ya! 🙏'
-    }
-    
-    let txt = mentioned === m.sender ? `Hai @${mentioned.split('@')[0]}
-    
-Sisa umur kamu *${tahun} Tahun ${bulan} Bulan ${hari} Hari*
-\`\`\`${desc}\`\`\`` : `Kamu ingin ngecek tingkat kesisaumuran @${mentioned.split('@')[0]} yak? 
-    
-Sisa umur dia sebesar *${tahun} Tahun ${bulan} Bulan ${hari} Hari*
-\`\`\`${desc}\`\`\``
-    
-    await m.reply(txt, { mentions: [mentioned] })
+  const tahun = Math.floor(Math.random() * 75) + 25
+  const bulan = Math.floor(Math.random() * 12)
+  const hari = Math.floor(Math.random() * 29) + 1
+  const jam = Math.floor(Math.random() * 24)
+
+  let pesan = ''
+  if (tahun >= 75) {
+    pesan = 'Panjang umur banget! Bakal sempat liat cucu-cicit main robot terbang.'
+  } else if (tahun >= 50) {
+    pesan = 'Masih lama banget! Jangan lupa kurangi begadang dan perbanyak senyum.'
+  } else {
+    pesan = 'Tetap jaga kesehatan, rajin olahraga, dan jangan telat makan ya!'
+  }
+
+  const msg =
+    `╭───〔 ⏳ *PREDIKSI KUOTA UMUR (HIBURAN)* ⏳ 〕───╮\n` +
+    `│ 👤 *Target*  : ${label}\n` +
+    `│ 🗓️ *Estimasi*: *${tahun} Thn, ${bulan} Bln, ${hari} Hari, ${jam} Jam*\n` +
+    `╰──────────────────────────────────────────╯\n\n` +
+    `💡 *Catatan:* Umur sejati hanya Tuhan yang tahu. ${pesan}`
+
+  await m.reply(msg, { mentions })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

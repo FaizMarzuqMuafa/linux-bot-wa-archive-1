@@ -1,27 +1,32 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _botmodejs = require('../group/botmode.js'); var botmodePlugin = _interopRequireWildcard(_botmodejs);
-var _ourin = require('ourin');
-var _sharp2 = require('sharp'); var _sharp3 = _interopRequireDefault(_sharp2);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getThumb, getJpegThumb } from "../../src/lib/core/media.js";
+import fs from "fs";
+import sharp from "sharp";
+import { convertToVoiceNote } from "../../src/lib/core/vn-audio.js";
+import { prepareWAMessageMedia, generateWAMessageFromContent } from "@rexxhayanasi/elaina-baileys";
+import config from "../../config.js";
+import { getTimeGreeting } from "../../src/lib/core/formatter.js";
+import {
+  getCommandsByCategory,
+  getCategories,
+  getPlugin,
+} from "../../src/lib/core/plugins.js";
+import { getCasesByCategory, getCaseCount } from "../../src/case/elysia.js";
 
-
-var _ourinformatterjs = require('../../src/lib/ourin-formatter.js');
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-
-
-
-
-
-
-var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _ourinjs = require('../../case/ourin.js');
 const pluginConfig = {
   name: "allmenu",
   alias: ["fullmenu", "am", "allcommand", "semua"],
   category: "main",
-  description: "Menampilkan semua command lengkap per kategori",
-  usage: ".allmenu",
-  example: ".allmenu",
+  description: "Menampilkan semua fitur bot dengan tampilan ringkas dan rapi",
+  usage: ".allmenu [kategori]",
+  example: ".allmenu ai",
   isOwner: false,
   isPremium: false,
   isGroup: false,
@@ -30,612 +35,286 @@ const pluginConfig = {
   energi: 0,
   isEnabled: true,
 };
+
 const CATEGORY_EMOJIS = {
   owner: "👑",
+  rpg: "⚔️",
+  rich: "🕹️",
+  stalker: "🔎",
+  roleplay: "🎭",
+  tebak: "🧩",
+  vercel: "▲",
+  audio: "🎧",
+  maker: "🎨",
+  channel: "📢",
+  clan: "🏰",
+  pushkontak: "📲",
   main: "🏠",
   utility: "🔧",
-  fun: "🎮",
-  group: "👥",
-  download: "📥",
-  search: "🔍",
   tools: "🛠️",
-  sticker: "🖼️",
-  ai: "🤖",
+  fun: "🎮",
   game: "🎯",
+  download: "📥",
+  downloader: "📥",
+  search: "🔍",
+  sticker: "🖼️",
   media: "🎬",
-  info: "ℹ️",
+  ai: "🤖",
+  group: "👥",
   religi: "☪️",
-  panel: "🖥️",
+  islamic: "🕌",
+  info: "ℹ️",
+  cek: "🔮",
+  menfess: "💌",
   user: "📊",
-  linode: "☁️",
-  random: "🎲",
   canvas: "🎨",
-  vps: "🌊",
-  store: "🏪",
+  random: "🎲",
   premium: "💎",
+  ephoto: "🖌️",
+  jpm: "📨",
+  pushkontak: "📨",
+  store: "🛍️",
   convert: "🔄",
-  economy: "💰",
-  cek: "📋",
-  ephoto: "🎨",
-  jpm: "📢",
-  pushkontak: "📱",
+  vps: "☁️",
+  linode: "☁️",
+  primbon: "🔮",
+  tts: "🗣️",
+  anime: "🍥",
+  berita: "📰",
 };
 
-function createBracketBox(emoji, title, lines = []) {
-  let text = `╭➤--「${title} MENU 」\n`;
-  for (const line of lines) {
-    text += `┆ ⇝ ${line}\n`;
-  }
-  text += `╰➤-------------------------------\n\n`;
-  return text;
-}
-function getCommandSymbols(cmdName) {
-  const plugin = _ourinpluginsjs.getPlugin.call(void 0, cmdName);
-  if (!plugin || !plugin.config) return "";
-  const symbols = [];
-  if (plugin.config.isOwner) symbols.push("🅞");
-  if (plugin.config.isPremium) symbols.push("🅟");
-  if (plugin.config.limit && plugin.config.limit > 0) symbols.push("🅛");
-  if (plugin.config.isAdmin) symbols.push("🅐");
-  if (plugin.config.isGroup) symbols.push("🅖");
-  if (plugin.config.isPrivate) symbols.push("🅟🅡");
-  return symbols.length > 0 ? " " + symbols.join(" ") : "";
-}
-function getContextInfo(botConfig, m, thumbBuffer) {
-  const saluranId = _optionalChain([botConfig, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
-  const saluranName =
-    _optionalChain([botConfig, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([botConfig, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
-  const saluranLink = _optionalChain([botConfig, 'access', _7 => _7.saluran, 'optionalAccess', _8 => _8.link]) || "";
-  return {
-    mentionedJid: [m.sender],
-    forwardingScore: 9999,
-    isForwarded: true,
-    forwardedNewsletterMessageInfo: {
-      newsletterJid: saluranId,
-      newsletterName: saluranName,
-      serverMessageId: 127,
-    },
+const CATEGORY_ORDER = [
+  "main", "utility", "tools", "ai", "download", "search", "media",
+  "sticker", "game",
+    "rich", "fun", "group", "religi", "economy", "canvas",
+  "random", "convert", "info", "cek", "menfess", "user", "premium", "store",
+  "ephoto", "jpm", "pushkontak", "vps", "linode", "primbon", "tts",
+  "anime", "berita", "owner",
+];
+
+function getModeFilter(m, botMode) {
+  const modeConfig = {
+    md: { allowed: null, excluded: ["store", "panel", "otp"] },
+    store: { allowed: ["main", "group", "sticker", "owner", "store"], excluded: [] },
+    pushkontak: { allowed: ["main", "group", "sticker", "owner", "pushkontak"], excluded: [] },
+    all: { allowed: null, excluded: [] },
+  };
+
+  const current = modeConfig[botMode] || modeConfig.md;
+  return (category) => {
+    const cat = category.toLowerCase();
+    if (cat === "owner" && !m.isOwner) return false;
+    if (current.allowed && !current.allowed.includes(cat)) return false;
+    if (current.excluded?.includes(cat)) return false;
+    return true;
   };
 }
-async function handler(m, { sock, config: botConfig, db, uptime }) {
-  const prefix = _optionalChain([botConfig, 'access', _9 => _9.command, 'optionalAccess', _10 => _10.prefix]) || ".";
-  const user = db.getUser(m.sender);
+
+function sortCategories(categories) {
+  return [...categories].sort((a, b) => {
+    const ai = CATEGORY_ORDER.indexOf(a.toLowerCase());
+    const bi = CATEGORY_ORDER.indexOf(b.toLowerCase());
+    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.localeCompare(b);
+  });
+}
+
+function normalizeCommands(commands) {
+  return [...new Set((commands || []).map(String).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+}
+
+function formatCommandList(commands, prefix) {
+  return commands.map((cmd) => `${prefix}${cmd}`);
+}
+
+function categoryBlock(category, commands, prefix) {
+  const emoji = CATEGORY_EMOJIS[category.toLowerCase()] || "📋";
+  const title = `${category.toUpperCase()} (${commands.length})`;
+  const rows = formatCommandList(commands, prefix);
+  let text = `✦「 ${emoji} ${title} 」\n`;
+  for (const row of rows) text += `   ✧ ${row}\n`;
+  return text.trimEnd();
+}
+
+function findRequestedCategory(input, categories) {
+  if (!input) return null;
+  const wanted = input.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  return categories.find((cat) => cat.toLowerCase() === wanted) || null;
+}
+
+async function handler(m, { sock, config: botConfig, db }) {
+  const prefix = botConfig.command?.prefix || ".";
   const groupData = m.isGroup ? db.getGroup(m.chat) || {} : {};
   const botMode = groupData.botMode || "md";
-  const categories = _ourinpluginsjs.getCategories.call(void 0, );
-  const commandsByCategory = _ourinpluginsjs.getCommandsByCategory.call(void 0, );
-  const casesByCategory = _ourinjs.getCasesByCategory.call(void 0, );
+  const commandsByCategory = getCommandsByCategory();
+  const casesByCategory = getCasesByCategory();
+  const visible = getModeFilter(m, botMode);
+  const categories = sortCategories(getCategories()).filter(visible);
+
+  const requestedCategory = findRequestedCategory(m.args?.[0], categories);
+  const sections = [];
   let totalCommands = 0;
+
   for (const category of categories) {
-    totalCommands += (commandsByCategory[category] || []).length;
-  }
-  const totalCases = _ourinjs.getCaseCount.call(void 0, );
-  const totalFeatures = totalCommands + totalCases;
-  let userRole = "User",
-    roleEmoji = "👤";
-  if (m.isOwner) {
-    userRole = "Owner";
-    roleEmoji = "👑";
-  } else if (m.isPremium) {
-    userRole = "Premium";
-    roleEmoji = "💎";
-  }
-  const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
-  let txt = ``;
+    if (requestedCategory && category !== requestedCategory) continue;
 
-  const weatherCodeMap = {
-    0: "☀️ Cerah", 1: "🌤️ Cerah Berawan", 2: "⛅ Berawan", 3: "☁️ Mendung", 45: "🌫️ Berkabut", 48: "🌫️ Kabut Tebal", 51: "🌦️ Gerimis", 61: "🌧️ Hujan Ringan", 63: "🌧️ Hujan", 65: "⛈️ Hujan Lebat", 80: "🌦️ Hujan Lokal", 95: "⛈️ Badai Petir"
-  };
+    const pluginCommands = normalizeCommands(commandsByCategory[category]);
+    const caseCommands = normalizeCommands(casesByCategory[category]);
+    const commands = normalizeCommands([...pluginCommands, ...caseCommands]);
+    if (!commands.length) continue;
 
-  let weatherText = "Merangin Cerah Berawan 22°C ☀️";
+    totalCommands += commands.length;
+    sections.push(categoryBlock(category, commands, prefix));
+  }
+
+  if (m.args?.[0] && !requestedCategory) {
+    const available = categories.map((cat) => cat).join(", ");
+    return m.reply(
+      `❌ *KATEGORI TIDAK DITEMUKAN*\n\n` +
+      `Gunakan *${prefix}allmenu* untuk semua fitur.\n` +
+      `Atau *${prefix}allmenu ai* untuk melihat satu kategori.\n\n` +
+      `Kategori: ${available}`,
+    );
+  }
+
+  if (!sections.length) {
+    return m.reply("⚠️ *Belum ada fitur yang tersedia pada mode ini.*");
+  }
+
+  const user = db.getUser(m.sender) || {};
+  const botName = botConfig.bot?.name || "Elysia Assistant";
+  const version = botConfig.bot?.version || "1.0.0";
+  const greeting = getTimeGreeting();
+  const role = m.isOwner ? "Owner" : m.isPremium ? "Premium" : "Member";
+  const caseCount = getCaseCount();
+  const title = requestedCategory
+    ? `${CATEGORY_EMOJIS[requestedCategory.toLowerCase()] || "▪"} ${requestedCategory.toUpperCase()}`
+    : "ALL MENU";
+
+  const ownerNameFallback = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
+  const statusEmojiFallback = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
+  const remainingFallback = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
+  let text = `ɪ ᴀᴍ ᴇʟʏꜱɪᴀ ʏᴏᴜʀ ᴘᴇʀꜱᴏɴᴀʟ ᴀᴜᴛᴏᴍᴀᴛᴇᴅ ᴀꜱꜱɪꜱᴛᴀɴᴛ ᴏɴ ᴡʜᴀᴛꜱᴀᴘᴘ, ʜᴇʀᴇ ᴛᴏ ʜᴇʟᴘ ʏᴏᴜ ᴡɪᴛʜ ᴄᴏᴍᴍᴀɴᴅꜱ, ᴛᴏᴏʟꜱ, ᴀɴᴅ ᴀʟʟ ᴛʜᴇ ꜰᴇᴀᴛᴜʀᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴛʜɪꜱ ʙᴏᴛ.\n\n`;
+  text += `—–·「 PROFILE 」·–—\n`;
+  text += `   ✧ Username : ${m.pushName || "User"}\n`;
+  text += `   ✧ Status   : ${statusEmojiFallback} ${role}\n`;
+  text += `   ✧ Limit    : ${remainingFallback}\n\n`;
+  text += `—–·「 SYSTEM 」·–—\n`;
+  text += `   ✧ Bot Name      : ${botName}\n`;
+  text += `   ✧ Owner         : ${ownerNameFallback}\n`;
+  text += `   ✧ Version       : v${version}\n`;
+  text += `   ✧ Total Feature : ${totalCommands}\n\n`;
+  text += sections.join("\n\n");
+  text += `\n\n Enjoy the bot's features`;
+
+  // Gaya All Menu disamakan dengan uji.zip: pesan daftar panjang
+  // dengan satu tombol lebar "☰ Menu" untuk membuka pilihan kategori.
   try {
-    const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=Merangin&count=1`);
-    const loc = _optionalChain([geo, 'access', _11 => _11.data, 'access', _12 => _12.results, 'optionalAccess', _13 => _13[0]]);
-    if (loc) {
-      const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`);
-      const current = res.data.current;
-      const kondisi = weatherCodeMap[current.weather_code] || "Cerah Berawan";
-      weatherText = `Merangin ${kondisi} ${Math.round(current.temperature_2m)}°C`;
+    const thumbnail8 = await getJpegThumb("allmenu", { width: 300, height: 170 });
+
+    const categoryRows8 = categories.map((category) => {
+      const categoryCommands = normalizeCommands([
+        ...(commandsByCategory[category] || []),
+        ...(casesByCategory[category] || []),
+      ]);
+      const emoji = CATEGORY_EMOJIS[category.toLowerCase()] || "▪";
+      return {
+        title: `${emoji} ${category.toUpperCase()}`,
+        description: `${categoryCommands.length} fitur tersedia`,
+        id: `${prefix}allmenu ${category}`,
+      };
+    }).filter((row) => row.description !== "0 fitur tersedia");
+
+    const categorySections8 = [];
+    const chunkSize8 = 10;
+    for (let i = 0; i < categoryRows8.length; i += chunkSize8) {
+      categorySections8.push({
+        title: i === 0 ? "📋 PILIH KATEGORI" : `📋 KATEGORI LANJUTAN ${Math.floor(i / chunkSize8) + 1}`,
+        rows: categoryRows8.slice(i, i + chunkSize8),
+      });
     }
-  } catch (e) { }
+    const paramsJson8 = JSON.stringify({ title: "☰ Menu", sections: categorySections8 });
 
-  const userLimit = (m.isPremium || m.isOwner) ? "∞ Unlimited" : (_optionalChain([user, 'optionalAccess', _14 => _14.limit]) || 0);
-  const botName = _optionalChain([botConfig, 'access', _15 => _15.bot, 'optionalAccess', _16 => _16.name]) || "Remi AI";
-  const devName = _optionalChain([botConfig, 'access', _17 => _17.bot, 'optionalAccess', _18 => _18.developer]) || "Ell";
-  const botVersion = _optionalChain([botConfig, 'access', _19 => _19.bot, 'optionalAccess', _20 => _20.version]) || "11.0.0";
-  const pushName = m.pushName || "User";
-  const timeNow = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+    const now8 = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+    const time8 = `${String(now8.getHours()).padStart(2, "0")}.${String(now8.getMinutes()).padStart(2, "0")}`;
+    const messageTime8 = m.messageTimestamp ? m.messageTimestamp * 1000 : Date.now();
+    const ping8 = Math.max(1, Date.now() - messageTime8);
+    const uptimeSeconds8 = Math.floor(process.uptime());
+    const days8 = Math.floor(uptimeSeconds8 / 86400);
+    const hours8 = Math.floor((uptimeSeconds8 % 86400) / 3600);
+    const minutes8 = Math.floor((uptimeSeconds8 % 3600) / 60);
+    const uptimeText8 = days8 ? `${days8} hari ${hours8} jam` : hours8 ? `${hours8} jam ${minutes8} menit` : `${minutes8} menit`;
+    const ownerNumber8 = String(
+      Array.isArray(botConfig.owner?.number)
+        ? (botConfig.owner.number[0] || "")
+        : (botConfig.owner?.number || ""),
+    ).replace(/\D/g, "");
 
-  txt += `✦ *Informasi User*\n`;
-  txt += `• Nama   : ${pushName}\n`;
-  txt += `• Status : ${userRole}\n`;
-  txt += `• Limit  : ${userLimit}\n\n`;
-  txt += `✦ *Informasi Bot*\n`;
-  txt += `• Nama   : ${botName}\n`;
-  txt += `• Fitur  : ${totalFeatures} fitur\n`;
-  txt += `• Versi  : ${botVersion}\n`;
-  txt += `• Waktu  : ${timeNow} WIB\n\n`;
-  txt += `✦ *Kelebihan Bot Ini*\n`;
-  txt += `• Fast response\n`;
-  txt += `• Stable system\n`;
-  txt += `• Multi feature\n`;
-  txt += `• User friendly\n\n`;
-  txt += `Silakan pilih menu di bawah ini.\n`;
-  txt += `Gunakan sesuai kebutuhan dan jangan lupa gunakan dengan bijak.\n\n`;
-  const categoryOrder = [
-    "owner",
-    "main",
-    "utility",
-    "tools",
-    "fun",
-    "game",
-    "download",
-    "search",
-    "sticker",
-    "media",
-    "ai",
-    "group",
-    "religi",
-    "info",
-    "cek",
-    "economy",
-    "user",
-    "canvas",
-    "random",
-    "premium"
-  ];
-  const sortedCategories = [...categories].sort((a, b) => {
-    const indexA = categoryOrder.indexOf(a);
-    const indexB = categoryOrder.indexOf(b);
-    return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
-  });
-  let modeAllowedMap = {
-    md: null,
-    cpanel: ["main", "group", "sticker", "owner", "tools", "panel"],
-    store: ["main", "group", "sticker", "owner", "store"],
-    pushkontak: ["main", "group", "sticker", "owner", "pushkontak"],
-  };
-  let modeExcludeMap = {
-    md: ["panel", "pushkontak", "store"],
-    cpanel: null,
-    store: null,
-    pushkontak: null,
-  };
-  try {
-    if (botmodePlugin && botmodePlugin.MODES) {
-      const modes = botmodePlugin.MODES;
-      modeAllowedMap = {};
-      modeExcludeMap = {};
-      for (const [key, val] of Object.entries(modes)) {
-        modeAllowedMap[key] = val.allowedCategories;
-        modeExcludeMap[key] = val.excludeCategories;
-      }
-    }
-  } catch (e) { }
-  const allowedCategories = modeAllowedMap[botMode];
-  const excludeCategories = modeExcludeMap[botMode] || [];
-  for (const category of sortedCategories) {
-    if (category === "owner" && !m.isOwner) continue;
-    if (
-      allowedCategories &&
-      !allowedCategories.includes(category.toLowerCase())
-    )
-      continue;
-    if (excludeCategories && excludeCategories.includes(category.toLowerCase()))
-      continue;
-    const pluginCmds = commandsByCategory[category] || [];
-    const caseCmds = casesByCategory[category] || [];
-    const allCmds = [...pluginCmds, ...caseCmds];
-    if (allCmds.length === 0) continue;
-    const emoji = CATEGORY_EMOJIS[category] || "📋";
-    const categoryName = category.toUpperCase();
-    const commandLines = allCmds.map((cmd) => {
-      const symbols = getCommandSymbols(cmd);
-      return `${prefix}${cmd}${symbols}`;
-    });
-    txt += createBracketBox(emoji, categoryName, commandLines);
-  }
-  const savedVariant = db.setting("allmenuVariant");
-  const allmenuVariant = savedVariant || _optionalChain([botConfig, 'access', _21 => _21.ui, 'optionalAccess', _22 => _22.allmenuVariant]) || 2;
-  try {
-    switch (allmenuVariant) {
-      case 1:
-        await m.reply(txt);
-        break;
-      case 2:
-        const media = await _ourin.prepareWAMessageMedia.call(void 0, {
-          image: _fs2.default.readFileSync(_configjs2.default.assets["ourin"])
-        }, { upload: sock.waUploadToServer })
-        await sock.relayMessage(
-          m.chat,
-          {
-            viewOnceMessage: {
-              message: {
-                messageContextInfo: {},
-                interactiveMessage: {
-                  header: {
-                    title: "",
-                    subtitle: "",
-                    hasMediaAttachment: true,
-                    imageMessage: media.imageMessage
-                  },
-                  body: {
-                    text: `> Halo *${pushName}* 👋 Perkenalkan aku *${botName}*, buatan *${devName}* Saya siap membantu kebutuhanmu, mulai dari download video, main game, tanya jawab, nyari info/sesuatu, bikin sticker, dan lain-lain.\n\n`,
-                  },
-                  footer: {
-                    text: txt
-                  },
-                  contextInfo: {
-                    isForwarded: true,
-                    fprwardingScore: 9,
-                    participant: "0@s.whatsapp.net",
-                    quotedMessage: {
-                      conversation: `${_optionalChain([_configjs2.default, 'access', _23 => _23.bot, 'optionalAccess', _24 => _24.name])}`
-                    },
-                    mentionedJid: [
-                      `${m.sender}`
-                    ]
-                  },
-                  nativeFlowMessage: {
-                    messageParamsJson: JSON.stringify({
-                      limited_time_offer: {
-                        text: `${greeting}`,
-                        url: "Hai",
-                        copy_code: "Dibuat oleh " + _optionalChain([_configjs2.default, 'access', _25 => _25.bot, 'optionalAccess', _26 => _26.developer]),
-                        expiration_time: Date.now() + 1000000,
-                      },
-                    }),
-                    buttons: [
-                      {
-                        name: "quick_reply",
-                        buttonParamsJson: JSON.stringify({
-                          display_text: "🍅 Kembali Ke Menu Utama",
-                          id: m.prefix + "menu"
-                        })
-                      }
-                    ]
-                  }
-                }
-              }
-            }
+    const ownerName8 = botConfig.owner?.name || botConfig.bot?.developer || "Arthazy";
+    const statusEmoji8 = m.isOwner ? "👑" : m.isPremium ? "💎" : "🆓";
+    const remaining8 = m.isOwner || m.isPremium ? "∞" : (user.energi ?? 0);
+    const profileSystem8 = [
+      "—–·「 PROFILE 」·–—",
+      `   ✧ Username : ${m.pushName || "User"}`,
+      `   ✧ Status   : ${statusEmoji8} ${role}`,
+      `   ✧ Limit    : ${remaining8}`,
+      "",
+      "—–·「 SYSTEM 」·–—",
+      `   ✧ Bot Name      : ${botName}`,
+      `   ✧ Owner         : ${ownerName8}`,
+      `   ✧ Version       : v${version}`,
+      `   ✧ Total Feature : ${totalCommands}`,
+      `   ✧ Time          : ${time8} WITA`,
+      `   ✧ Active since  : ${uptimeText8}`,
+      "",
+    ].join("\n");
+    const longList8 = `${profileSystem8}\n${sections.join("\n\n")}\n\n Enjoy the bot's features`;
+    const saluranId8 = botConfig.saluran?.id || "120363393471527483@newsletter";
+    const saluranName8 = botConfig.saluran?.name || botName;
+
+    await sock.relayMessage(
+      m.chat,
+      {
+        buttonsMessage: {
+          buttons: [{
+            buttonId: "pilihan_menu",
+            buttonText: { displayText: "☰ Menu" },
+            type: 1,
+            nativeFlowInfo: {
+              name: "single_select",
+              paramsJson: paramsJson8,
+            },
+          }],
+          locationMessage: {
+            name: `──「 ${botName} 」──`,
+            address: `⏱ ${uptimeText8} · ◷ ${time8} WITA · ⌁ ${ping8}ms`,
+            ...(thumbnail8 ? { jpegThumbnail: thumbnail8 } : {}),
           },
-          {}
-        )
-        break;
-      case 5: {
-        function runtime(seconds) {
-          seconds = Number(seconds);
-          const d = Math.floor(seconds / (3600 * 24));
-          const h = Math.floor(seconds % (3600 * 24) / 3600);
-          const m = Math.floor(seconds % 3600 / 60);
-          const s = Math.floor(seconds % 60);
-          return `${d} Jam ${m} Menit ${s} Detik`;
-        }
-
-        const weatherCode = {
-          0: "☀️ Cerah", 1: "🌤️ Cerah Berawan", 2: "⛅ Berawan", 3: "☁️ Mendung", 45: "🌫️ Berkabut", 48: "🌫️ Kabut Tebal", 51: "🌦️ Gerimis", 61: "🌧️ Hujan Ringan", 63: "🌧️ Hujan", 65: "⛈️ Hujan Lebat", 80: "🌦️ Hujan Lokal", 95: "⛈️ Badai Petir"
-        }
-
-        async function weatherMenu(city = "Jakarta") {
-          try {
-            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = _optionalChain([geo, 'access', _27 => _27.data, 'access', _28 => _28.results, 'optionalAccess', _29 => _29[0]])
-            if (!loc) return "Cuaca tidak tersedia"
-            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
-            const current = res.data.current
-            const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
-            return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch (e2) {
-            return "Cuaca tidak tersedia"
-          }
-        }
-
-        const thumbnail = await _sharp3.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
-        const qOrder = {
-          key: { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: m.sender },
-          message: { locationMessage: { degreesLatitude: 0, degreesLongitude: 0, name: await weatherMenu(), jpegThumbnail: thumbnail } }
-        }
-        const media4 = await _ourin.prepareWAMessageMedia.call(void 0, { video: _fs2.default.readFileSync(_configjs2.default.assets["ourin-mp4"]), gifPlayback: true }, { upload: sock.waUploadToServer });
-        const msg4 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
-          viewOnceMessage: {
-            message: {
-              messageContextInfo: {},
-              interactiveMessage: {
-                header: { title: "", subtitle: "", hasMediaAttachment: true, videoMessage: media4.videoMessage },
-                footer: { text: `Please select the button in below` },
-                body: { text: txt },
-                contextInfo: {
-                  mentionedJid: [m.sender],
-                  isForwarded: true,
-                  forwardingScore: 9,
-                  forwardedNewsletterMessageInfo: {
-                    newsletterJid: _optionalChain([_configjs2.default, 'access', _30 => _30.saluran, 'optionalAccess', _31 => _31.id]) || "120363400911374213@newsletter",
-                    newsletterName: _optionalChain([_configjs2.default, 'access', _32 => _32.saluran, 'optionalAccess', _33 => _33.name]) || _optionalChain([_configjs2.default, 'access', _34 => _34.bot, 'optionalAccess', _35 => _35.name]) || "Ourin-AI",
-                    serverMessageId: 127,
-                  },
-                },
-                nativeFlowMessage: {
-                  messageParamsJson: JSON.stringify({
-                    limited_time_offer: { text: `${greeting}`, url: "Hai", expiration_time: Date.now() + 10000 },
-                    bottom_sheet: { in_thread_buttons_limit: 2, divider_indices: [1, 2, 3, 4, 5, 999], list_title: "Please select the menu", button_title: "🍙 See Category" },
-                    tap_target_configuration: { title: " X ", description: "bomboclard", canonical_url: "https://ourin.site", domain: "shop.example.com", button_index: 0 },
-                  }),
-                  buttons: [
-                    { name: "", buttonParamsJson: "" },
-                    {
-                      name: "quick_reply",
-                      buttonParamsJson: JSON.stringify({ display_text: "📂 Kembali Ke Daftar Kategori", id: m.prefix + "menucat" })
-                    },
-                    {
-                      name: "quick_reply",
-                      buttonParamsJson: JSON.stringify({ display_text: "🍅 Kembali Ke Menu Utama", id: m.prefix + "menu" })
-                    },
-                  ]
-                }
-              }
-            }
-          }
-        }, { quoted: qOrder, userJid: sock.user.jid });
-
-        await sock.relayMessage(m.chat, msg4.message, { messageId: msg4.key.id });
-        break;
-      }
-      case 6: {
-        const weatherCode = {
-          0: "☀️ Cerah", 1: "🌤️ Cerah Berawan", 2: "⛅ Berawan", 3: "☁️ Mendung", 45: "🌫️ Berkabut", 48: "🌫️ Kabut Tebal", 51: "🌦️ Gerimis", 61: "🌧️ Hujan Ringan", 63: "🌧️ Hujan", 65: "⛈️ Hujan Lebat", 80: "🌦️ Hujan Lokal", 95: "⛈️ Badai Petir"
-        }
-
-        async function weatherMenu(city = "Jakarta") {
-          try {
-            const geo = await _axios2.default.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`)
-            const loc = _optionalChain([geo, 'access', _36 => _36.data, 'access', _37 => _37.results, 'optionalAccess', _38 => _38[0]])
-            if (!loc) return "Cuaca tidak tersedia"
-            const res = await _axios2.default.get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
-            const current = res.data.current
-            const kondisi = weatherCode[current.weather_code] || "🌍 Tidak diketahui"
-            return `${kondisi} | 🌡️ ${Math.round(current.temperature_2m)}°C\n📍 ${loc.name}`
-          } catch (e3) {
-            return "Cuaca tidak tersedia"
-          }
-        }
-
-        const thumbnail = await _sharp3.default.call(void 0, _fs2.default.readFileSync(_configjs2.default.assets["ourin"])).resize(300, 300).toBuffer()
-
-        const msg6 = _ourin.generateWAMessageFromContent.call(void 0, m.chat, {
-          viewOnceMessage: {
-            message: {
-              messageContextInfo: {},
-              interactiveMessage: {
-                header: {
-                  hasMediaAttachment: true,
-                  locationMessage: {
-                    degreesLatitude: 0,
-                    degreesLongitude: 0,
-                    name: _optionalChain([_configjs2.default, 'access', _39 => _39.bot, 'optionalAccess', _40 => _40.name]) || "Ourin-AI",
-                    address: await weatherMenu(),
-                    jpegThumbnail: thumbnail
-                  }
-                },
-                body: {
-                  text: txt,
-                },
-                contextInfo: {
-                  mentionedJid: [m.sender],
-                  isForwarded: true,
-                  forwardingScore: 9,
-                  forwardedNewsletterMessageInfo: {
-                    newsletterJid: _optionalChain([_configjs2.default, 'access', _41 => _41.saluran, 'optionalAccess', _42 => _42.id]) || "120363400911374213@newsletter",
-                    newsletterName: _optionalChain([_configjs2.default, 'access', _43 => _43.saluran, 'optionalAccess', _44 => _44.name]) || _optionalChain([_configjs2.default, 'access', _45 => _45.bot, 'optionalAccess', _46 => _46.name]) || "Ourin-AI",
-                    serverMessageId: 127,
-                  },
-                },
-                nativeFlowMessage: {
-                  buttons: []
-                }
-              }
-            }
-          }
-        }, { quoted: m, userJid: sock.user.jid });
-
-        await sock.relayMessage(m.chat, msg6.message, { messageId: msg6.key.id });
-        break;
-      }
-      default:
-        break
-    }
-    const audioEnabled = db.setting("audioMenu") !== false;
-    if (audioEnabled) {
-      const audioUrl = botConfig.assets["ourin-mp3"];
-      const audioVariant = db.setting("allmenuAudioStyle") || 1;
-      try {
-        const fs = (await Promise.resolve().then(() => _interopRequireWildcard(require("fs")))).default;
-        const path = (await Promise.resolve().then(() => _interopRequireWildcard(require("path")))).default;
-        const axios = (await Promise.resolve().then(() => _interopRequireWildcard(require("axios")))).default;
-
-        switch (audioVariant) {
-          case 1:
-            try {
-              const oggPath = await (async () => {
-                const tempDir = path.join(process.cwd(), "temp");
-                if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
-                const destPath = path.join(tempDir, "allmenu_audio_opus.ogg");
-                if (fs.existsSync(destPath)) return destPath;
-                const mp3Path = path.join(tempDir, "allmenu_audio.mp3");
-                const res = await axios.get(audioUrl, { responseType: "arraybuffer" });
-                fs.writeFileSync(mp3Path, Buffer.from(res.data));
-                const { spawn } = await Promise.resolve().then(() => _interopRequireWildcard(require("child_process")));
-                return new Promise((resolve, reject) => {
-                  const ffmpeg = spawn("ffmpeg", ["-y", "-i", mp3Path, "-c:a", "libopus", "-b:a", "48k", "-vbr", "on", destPath]);
-                  ffmpeg.on("close", (code) => {
-                    if (fs.existsSync(mp3Path)) fs.unlinkSync(mp3Path);
-                    if (code === 0) resolve(destPath);
-                    else reject(new Error("FFmpeg error"));
-                  });
-                  ffmpeg.on("error", (err) => {
-                    if (fs.existsSync(mp3Path)) fs.unlinkSync(mp3Path);
-                    reject(err);
-                  });
-                });
-              })();
-              await sock.sendMessage(m.chat, {
-                audio: { url: oggPath },
-                mimetype: "audio/ogg; codecs=opus",
-                ptt: true,
-              }, { quoted: m });
-            } catch (err) {
-              await sock.sendMessage(m.chat, {
-                audio: { url: audioUrl },
-                mimetype: "audio/mpeg",
-                ptt: false,
-              }, { quoted: m });
-            }
-            break;
-          case 2: {
-            const qpoll = {
-              key: { participant: "0@s.whatsapp.net" },
-              message: {
-                pollCreationMessage: {
-                  name: _configjs2.default.bot.name
-                }
-              }
-            };
-            try {
-              const oggPath = await (async () => {
-                const tempDir = path.join(process.cwd(), "temp");
-                if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
-                const destPath = path.join(tempDir, "allmenu_audio_opus.ogg");
-                if (fs.existsSync(destPath)) return destPath;
-                const mp3Path = path.join(tempDir, "allmenu_audio.mp3");
-                const res = await axios.get(audioUrl, { responseType: "arraybuffer" });
-                fs.writeFileSync(mp3Path, Buffer.from(res.data));
-                const { spawn } = await Promise.resolve().then(() => _interopRequireWildcard(require("child_process")));
-                return new Promise((resolve, reject) => {
-                  const ffmpeg = spawn("ffmpeg", ["-y", "-i", mp3Path, "-c:a", "libopus", "-b:a", "48k", "-vbr", "on", destPath]);
-                  ffmpeg.on("close", (code) => {
-                    if (fs.existsSync(mp3Path)) fs.unlinkSync(mp3Path);
-                    if (code === 0) resolve(destPath);
-                    else reject(new Error("FFmpeg error"));
-                  });
-                  ffmpeg.on("error", (err) => {
-                    if (fs.existsSync(mp3Path)) fs.unlinkSync(mp3Path);
-                    reject(err);
-                  });
-                });
-              })();
-              await sock.sendMessage(m.chat, {
-                audio: { url: oggPath },
-                mimetype: "audio/ogg; codecs=opus",
-                ptt: true,
-              }, { quoted: qpoll });
-            } catch (err) {
-              await sock.sendMessage(m.chat, {
-                audio: { url: audioUrl },
-                mimetype: "audio/mpeg",
-                ptt: false,
-              }, { quoted: qpoll });
-            }
-            break;
-          }
-          case 3: {
-            const qtext = {
-              key: {
-                fromMe: false,
-                participant: m.sender,
-              },
-              message: {
-                conversation: "setelin musiknya nya bang"
-              }
-            };
-            await sock.sendMessage(m.chat, {
-              audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
-              mimetype: "audio/mpeg",
-              ptt: false,
-            }, { quoted: qtext });
-            break;
-          }
-          default: {
-            const ftroliQuoted = {
-              key: {
-                fromMe: false,
-                participant: "0@s.whatsapp.net",
-                remoteJid: "status@broadcast",
-              },
-              message: {
-                orderMessage: {
-                  orderId: "44444444444444",
-                  thumbnail:
-                    (thumbBuffer || imageBuffer ? await (await getSharp())(thumbBuffer || imageBuffer)
-                      .resize({ width: 300, height: 300 })
-                      .toBuffer() : null),
-                  itemCount: totalCmds,
-                  status: "INQUIRY",
-                  surface: "CATALOG",
-                  message: `★ ${_configjs2.default.bot.name}`,
-                  orderTitle: `📋 ${totalCmds} Commands`,
-                  sellerJid: botConfig.botNumber
-                    ? `${botConfig.botNumber}@s.whatsapp.net`
-                    : m.sender,
-                  token: "ourin-menu-v8",
-                  totalAmount1000: 3333333,
-                  totalCurrencyCode: "IDR",
-                  contextInfo: {
-                    isForwarded: true,
-                    forwardingScore: 9,
-                    forwardedNewsletterMessageInfo: {
-                      newsletterJid: "120363351980387532@newsletter",
-                      newsletterName: "Ourin Bot",
-                      serverMessageId: 127,
-                    },
-                  },
-                },
-              },
-            };
-            try {
-              await sock.sendMessage(
-                m.chat,
-                {
-                  audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
-                  mimetype: "audio/mpeg",
-                },
-                { quoted: ftroliQuoted },
-              );
-            } catch (ffmpegErr) {
-              await sock.sendMessage(
-                m.chat,
-                {
-                  audio: fs.readFileSync(_configjs2.default.assets["ourin-mp3"]),
-                  mimetype: "audio/mpeg",
-                },
-                { quoted: m },
-              );
-            }
-            break;
-          }
-        }
-      } catch (e) {
-        console.error("[AllMenu] Error sending dynamic audio:", e.message);
-      }
-    }
-  } catch (error) {
-    console.error("[AllMenu] Error:", error.message);
-    if (imageBuffer) {
-      await sock.sendMessage(
-        m.chat,
-        {
-          image: imageBuffer,
-          caption: txt,
-          contextInfo: getContextInfo(botConfig, m),
+          contentText: `ɪ ᴀᴍ ᴇʟʏꜱɪᴀ ʏᴏᴜʀ ᴘᴇʀꜱᴏɴᴀʟ ᴀᴜᴛᴏᴍᴀᴛᴇᴅ ᴀꜱꜱɪꜱᴛᴀɴᴛ ᴏɴ ᴡʜᴀᴛꜱᴀᴘᴘ, ʜᴇʀᴇ ᴛᴏ ʜᴇʟᴘ ʏᴏᴜ ᴡɪᴛʜ ᴄᴏᴍᴍᴀɴᴅꜱ, ᴛᴏᴏʟꜱ, ᴀɴᴅ ᴀʟʟ ᴛʜᴇ ꜰᴇᴀᴛᴜʀᴇꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴛʜɪꜱ ʙᴏᴛ.`,
+          footerText: longList8,
+          contextInfo: {
+            mentionedJid: [m.sender],
+            forwardingScore: 777,
+            isForwarded: true,
+            forwardedNewsletterMessageInfo: {
+              newsletterJid: saluranId8,
+              newsletterName: saluranName8,
+              serverMessageId: 127,
+            },
+          },
+          headerType: 6,
+          messageContextInfo: {
+            deviceListMetadata: {},
+            deviceListMetadataVersion: 2,
+          },
         },
-        { quoted: m },
-      );
-    } else {
-      await m.reply(txt);
-    }
+      },
+      {},
+    );
+
+  } catch (error) {
+    console.error("[AllMenu] Error:", error);
+    await m.reply(text);
   }
 }
-exports.config = pluginConfig; exports.handler = handler;
 
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

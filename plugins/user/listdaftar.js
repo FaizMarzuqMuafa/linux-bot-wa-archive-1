@@ -1,25 +1,28 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import config from "../../config.js";
 
 const PAGE_SIZE = 20;
 
 function getRegistrationContextInfo() {
-  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "120363400911374213@newsletter";
-  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI";
+  const saluranId = config.saluran?.id || "120363393471527483@newsletter";
+  const saluranName = config.saluran?.name || config.bot?.name || "Elysia Assistant";
 
   return {
     forwardingScore: 9999,
-    isForwarded: true,
-    forwardedNewsletterMessageInfo: {
-      newsletterJid: saluranId,
-      newsletterName: saluranName,
-      serverMessageId: 127,
-    },
+    isForwarded: true
   };
 }
 
 function getRegistrationTime(user) {
-  const value = _optionalChain([user, 'optionalAccess', _7 => _7.lastRegisteredAt]) || _optionalChain([user, 'optionalAccess', _8 => _8.registeredAt]) || null;
+  const value = user?.lastRegisteredAt || user?.registeredAt || null;
   if (!value) return 0;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? 0 : date.getTime();
@@ -87,7 +90,7 @@ function parseListOptions(input) {
     }
 
     if (token === "sort" || token === "urut") {
-      const nextToken = _optionalChain([tokens, 'access', _9 => _9[i + 1], 'optionalAccess', _10 => _10.toLowerCase, 'call', _11 => _11()]);
+      const nextToken = tokens[i + 1]?.toLowerCase();
       if (nextToken === "terbaru" || nextToken === "newest") {
         sort = "terbaru";
         i += 1;
@@ -126,7 +129,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const allUsers = db.getAllUsers();
   const options = parseListOptions(m.text);
   let registeredUsers = Object.values(allUsers).filter((u) => u.isRegistered);
@@ -208,9 +211,4 @@ async function handler(m, { sock }) {
   );
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

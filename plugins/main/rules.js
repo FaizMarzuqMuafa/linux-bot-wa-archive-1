@@ -1,6 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js"
+import { getDatabase } from "../../src/lib/data/database.js"
 
 const pluginConfig = {
     name: "rules",
@@ -47,9 +54,9 @@ Hai! Sebelum kamu menggunakan semua fitur yang tersedia, pastikan kamu memahami 
 _Dengan menggunakan bot ini, kamu dianggap sudah membaca dan menyetujui seluruh peraturan di atas._`
 }
 
-async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const botName = _optionalChain([_configjs2.default, 'access', _ => _.bot, 'optionalAccess', _2 => _2.name]) || "Ourin-AI"
+async function handler(m) {
+    const db = getDatabase()
+    const botName = config.bot?.name || "Elysia Assistant"
     const customRules = db.setting("botRules")
 
     let rulesText
@@ -64,20 +71,7 @@ async function handler(m, { sock }) {
         rulesText = buildDefaultRules(botName, m.prefix)
     }
 
-    const imageBuffer = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin-rules")
-
-    if (imageBuffer) {
-        await sock.sendMessage(m.chat, {
-            image: imageBuffer,
-            caption: rulesText,
-        }, { quoted: m })
-    } else {
-        await m.reply(rulesText)
-    }
+    await m.reply(rulesText)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

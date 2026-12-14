@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'resetwarn',
     alias: ['clearwarn', 'hapuswarn', 'delwarn'],
@@ -17,15 +25,15 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    
+    const db = getDatabase()
+
     let targetUser = null
     if (m.quoted) {
         targetUser = m.quoted.sender
     } else if (m.mentionedJid && m.mentionedJid.length > 0) {
         targetUser = m.mentionedJid[0]
     }
-    
+
     if (!targetUser) {
         await m.reply(
             `⚠️ *ᴄᴀʀᴀ ᴘᴀᴋᴀɪ*\n\n` +
@@ -34,22 +42,22 @@ async function handler(m, { sock }) {
         )
         return
     }
-    
+
     let groupData = db.getGroup(m.chat) || {}
     let warnings = groupData.warnings || {}
     const maxWarns = groupData.maxWarnings || 3
-    
+
     const targetName = targetUser.split('@')[0]
-    
+
     if (!warnings[targetUser] || warnings[targetUser].length === 0) {
         await m.reply(`✅ @${targetName} tidak memiliki warning.`, { mentions: [targetUser] })
         return
     }
-    
+
     const prevCount = warnings[targetUser].length
     delete warnings[targetUser]
     db.setGroup(m.chat, { ...groupData, warnings: warnings })
-    
+
     await m.reply(
         `✅ *ᴡᴀʀɴɪɴɢ ᴅɪʀᴇsᴇᴛ*\n` +
         `Warning @${targetName} berhasil direset!\n` +
@@ -59,8 +67,4 @@ async function handler(m, { sock }) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

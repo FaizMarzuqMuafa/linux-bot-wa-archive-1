@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinjadibotmanagerjs = require('../../src/lib/ourin-jadibot-manager.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getAllJadibotSessions, getActiveJadibots } from '../../src/lib/features/jadibot-manager.js'
 const pluginConfig = {
     name: 'listjadibot',
     alias: ['jadibotlist', 'alljadibot'],
@@ -16,8 +24,8 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const sessions = _ourinjadibotmanagerjs.getAllJadibotSessions.call(void 0, )
-    const active = _ourinjadibotmanagerjs.getActiveJadibots.call(void 0, )
+    const sessions = getAllJadibotSessions()
+    const active = getActiveJadibots()
 
     if (sessions.length === 0) {
         return m.reply(`❌ Tidak ada session jadibot tersimpan`)
@@ -62,8 +70,4 @@ async function handler(m, { sock }) {
     }, { quoted: m })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,6 +1,14 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourincontextjs = require('../../src/lib/ourin-context.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js";
+import { saluranCtx } from "../../src/lib/core/context.js";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "join",
@@ -47,10 +55,10 @@ async function joinGroup(sock, inviteCode) {
     const groupInfo = await sock.groupGetInviteInfo(inviteCode);
     if (!groupInfo) return { success: false, error: "Tidak dapat mengambil info grup" };
 
-    const botJid = _optionalChain([sock, 'access', _ => _.user, 'optionalAccess', _2 => _2.id, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/:.*@/, "@")]) || "";
-    const isMember = _optionalChain([groupInfo, 'access', _5 => _5.participants, 'optionalAccess', _6 => _6.some, 'call', _7 => _7(
-      (p) => p.id === botJid || _optionalChain([p, 'access', _8 => _8.id, 'optionalAccess', _9 => _9.includes, 'call', _10 => _10(_optionalChain([sock, 'access', _11 => _11.user, 'optionalAccess', _12 => _12.id, 'optionalAccess', _13 => _13.split, 'call', _14 => _14(":"), 'access', _15 => _15[0]]))]),
-    )]);
+    const botJid = sock.user?.id?.replace(/:.*@/, "@") || "";
+    const isMember = groupInfo.participants?.some(
+      (p) => p.id === botJid || p.id?.includes(sock.user?.id?.split(":")[0]),
+    );
 
     if (isMember) {
       return {
@@ -64,8 +72,8 @@ async function joinGroup(sock, inviteCode) {
     return {
       success: true,
       subject: groupInfo.subject || "Unknown",
-      members: groupInfo.size || _optionalChain([groupInfo, 'access', _16 => _16.participants, 'optionalAccess', _17 => _17.length]) || 0,
-      owner: _optionalChain([groupInfo, 'access', _18 => _18.owner, 'optionalAccess', _19 => _19.split, 'call', _20 => _20("@"), 'access', _21 => _21[0]]) || "Unknown",
+      members: groupInfo.size || groupInfo.participants?.length || 0,
+      owner: groupInfo.owner?.split("@")[0] || "Unknown",
     };
   } catch (error) {
     let errorMsg = error.message || "Link tidak valid";
@@ -129,7 +137,7 @@ async function handler(m, { sock }) {
     }
 
     m.react("✅");
-    const ctx = _ourincontextjs.saluranCtx.call(void 0, );
+    const ctx = saluranCtx();
     return m.reply(
       `✅ *Berhasil Join!*\n\n` +
         `> 🏠 Nama: *${result.subject}*\n` +
@@ -177,9 +185,4 @@ async function handler(m, { sock }) {
   return m.reply(resultText);
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

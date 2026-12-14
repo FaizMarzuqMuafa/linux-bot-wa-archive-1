@@ -1,49 +1,67 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
-    name: 'cekbaik',
-    alias: ['baik', 'kind'],
-    category: 'cek',
-    description: 'Cek seberapa baik kamu',
-    usage: '.cekbaik <nama>',
-    example: '.cekbaik Budi',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
+
+const pluginConfig = {
+  name: 'cekbaik',
+  alias: ["baik"],
+  category: 'cek',
+  description: 'Cek tingkat kebaikan (radar hiburan interaktif)',
+  usage: '.cekbaik [@user / reply / nama]',
+  example: '.cekbaik @user',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  isAdmin: false,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true,
 }
 
-async function handler(m) {
-    const percent = Math.floor(Math.random() * 101)
-    const mentioned = m.mentionedJid[0] || m.sender
-    
-    let desc = ''
-    if (percent >= 90) {
-        desc = 'Mantappp! kamu adalah orang paling Baik di dunia ini! 😇✨'
-    } else if (percent >= 70) {
-        desc = 'Baik hati dan tidak sombong! 💝'
-    } else if (percent >= 50) {
-        desc = 'Lumayan baik 😊'
-    } else if (percent >= 30) {
-        desc = 'Sedikit baik 🙂'
-    } else {
-        desc = 'Hmm, perlu introspeksi ?? 🤔'
-    }
-    
-    let txt = mentioned === m.sender ? `Hai @${mentioned.split('@')[0]}
-    
-Tingkat kebaikan kamu *${percent}%*
-\`\`\`${desc}\`\`\`` : `Kamu ingin ngecek tingkat kebaikan @${mentioned.split('@')[0]} yak? 
-    
-Tingkat kebaikan dia sebesar *${percent}%*
-\`\`\`${desc}\`\`\``
-    
-    await m.reply(txt, { mentions: [mentioned] })
+const EMOJI = '😇'
+const NOUN = 'kebaikan'
+const KIND = 'good'
+const SYMPTOM = 'Suka minjemin uang walau tau bakal ditagih sambil nangis'
+const TIP = 'Tetap jadi orang baik, tapi jangan mau dikadalin terus'
+
+function resolveTarget(m, text) {
+  if (m.mentionedJid?.length) {
+    const jid = m.mentionedJid[0]
+    return { label: `@${jid.split('@')[0]}`, mentions: [jid] }
+  }
+  if (m.quoted?.sender) {
+    const jid = m.quoted.sender
+    return { label: `@${jid.split('@')[0]}`, mentions: [jid] }
+  }
+  const clean = String(text || '').trim()
+  if (clean) return { label: clean, mentions: [] }
+  return { label: `@${m.sender.split('@')[0]}`, mentions: [m.sender] }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+async function handler(m, { sock, text }) {
+  const { label, mentions } = resolveTarget(m, text)
+  const percent = Math.floor(Math.random() * 101)
+  const title = pluginConfig.name.replace(/^cek/i, 'CEK ').trim()
+
+  await runCekAnimation(m, sock, {
+    title,
+    emoji: EMOJI,
+    noun: NOUN,
+    kind: KIND,
+    symptom: SYMPTOM,
+    tip: TIP,
+    targetLabel: label,
+    mentions,
+    percent,
+  })
 }
+
+export { pluginConfig as config, handler }

@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "anticustom",
@@ -41,7 +49,7 @@ function getSessionKey(m) {
 
 function clearSession(sessionKey) {
   const session = global.anticustomSessions.get(sessionKey);
-  if (_optionalChain([session, 'optionalAccess', _ => _.timeout])) clearTimeout(session.timeout);
+  if (session?.timeout) clearTimeout(session.timeout);
   global.anticustomSessions.delete(sessionKey);
 }
 
@@ -51,7 +59,7 @@ function refreshSessionTimeout(sessionKey) {
   if (session.timeout) clearTimeout(session.timeout);
   session.timeout = setTimeout(() => {
     const current = global.anticustomSessions.get(sessionKey);
-    if (_optionalChain([current, 'optionalAccess', _2 => _2.startedAt]) === session.startedAt) {
+    if (current?.startedAt === session.startedAt) {
       global.anticustomSessions.delete(sessionKey);
     }
   }, SESSION_TIMEOUT);
@@ -78,7 +86,7 @@ function parsePatternAnswer(text) {
     if (!pattern) return { error: "Regex kosong. Isi setelah `regex:` ya." };
     try {
       new RegExp(pattern, "i");
-    } catch (e) {
+    } catch {
       return { error: "Regex tidak valid. Coba cek lagi polanya." };
     }
     return {
@@ -118,7 +126,7 @@ function buildSummary(session) {
 
 async function sendPrompt(sock, m, text) {
   const sent = await sock.sendMessage(m.chat, { text }, { quoted: m });
-  return _optionalChain([sent, 'optionalAccess', _3 => _3.key, 'optionalAccess', _4 => _4.id]) || null;
+  return sent?.key?.id || null;
 }
 
 async function startWizard(m, sock, mode, isFirstSetup = false) {
@@ -192,9 +200,9 @@ function buildGuideMessage(m, status, mode, rules) {
 }
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const args = m.args || [];
-  const sub = _optionalChain([args, 'access', _5 => _5[0], 'optionalAccess', _6 => _6.toLowerCase, 'call', _7 => _7()]);
+  const sub = args[0]?.toLowerCase();
   const groupData = db.getGroup(m.chat) || {};
   const rules = normalizeRules(groupData.anticustomRules);
   const mode = groupData.anticustomMode || "remove";
@@ -305,7 +313,7 @@ async function replyHandler(m, { sock }) {
   if (!session) return false;
   if (session.chat !== m.chat || session.sender !== m.sender) return false;
 
-  const quotedId = _optionalChain([m, 'access', _8 => _8.quoted, 'optionalAccess', _9 => _9.id]) || _optionalChain([m, 'access', _10 => _10.quoted, 'optionalAccess', _11 => _11.key, 'optionalAccess', _12 => _12.id]);
+  const quotedId = m.quoted?.id || m.quoted?.key?.id;
   if (!quotedId || quotedId !== session.promptId) return false;
 
   const text = String(m.body || "").trim();
@@ -399,7 +407,7 @@ async function replyHandler(m, { sock }) {
       return true;
     }
 
-    const db = _ourindatabasejs.getDatabase.call(void 0, );
+    const db = getDatabase();
     const groupData = db.getGroup(m.chat) || {};
     const currentRules = normalizeRules(groupData.anticustomRules);
     const titleKey = session.title.toLowerCase();
@@ -453,9 +461,4 @@ async function replyHandler(m, { sock }) {
   return false;
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.replyHandler = replyHandler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, replyHandler };

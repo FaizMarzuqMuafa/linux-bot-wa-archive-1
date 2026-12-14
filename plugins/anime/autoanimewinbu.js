@@ -1,243 +1,231 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinautoanimejs = require('../../src/lib/ourin-auto-anime.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
-const pluginConfig = {
-    name: 'autoanimewinbu',
-    alias: ['aaw', 'autoanime'],
-    category: 'anime',
-    description: 'Auto upload ongoing anime & donghua dari winbu.net (720p Pixeldrain)',
-    usage: '.autoanimewinbu <start|stop|status|cek|list|reset|addgrup|delgrup>',
-    example: '.autoanimewinbu start',
-    isOwner: true,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 10,
-    energi: 0,
-    isEnabled: true
-}
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+const elysiaWrapPlugin = ElysiaRuntime.elysiaWrapPlugin;
 
-async function handler(m, { sock, args }) {
-    const sub = m.text
-    const state = _ourinautoanimejs.loadState.call(void 0, )
+const te = ElysiaRuntime.te;
+const loadSent = ElysiaRuntime.loadSent;
+const saveSent = ElysiaRuntime.saveSent;
+const loadState = ElysiaRuntime.loadState;
+const saveState = ElysiaRuntime.saveState;
+const getOngoingAnimeList = ElysiaRuntime.getOngoingAnimeList;
+const startAutoCheck = ElysiaRuntime.startAutoCheck;
+const stopAutoCheck = ElysiaRuntime.stopAutoCheck;
+const runCheck = ElysiaRuntime.runCheck;
+const isRunning = ElysiaRuntime.isRunning;
 
+  const pluginConfig = {
+      name: 'autoanimewinbu',
+      alias: [],
+      category: "anime",
+      description: 'Auto upload ongoing anime & donghua dari winbu.net (720p Pixeldrain)',
+      usage: '.autoanimewinbu <start|stop|status|cek|list|reset|addgrup|delgrup>',
+      example: '.autoanimewinbu start',
+      isOwner: true,
+      isPremium: false,
+      isGroup: false,
+      isPrivate: false,
+      cooldown: 10,
+      energi: 0,
+      isEnabled: true
+  }
 
-    switch (sub) {
-        case 'start': {
-            if (_ourinautoanimejs.isRunning.call(void 0, )) {
-                return m.reply(`⚠️ AutoAnime sudah berjalan!`)
-            }
+  async function run(m, { sock, args }) {
+      const sub = m.text
+      const state = loadState()
 
-            const groups = state.groups || []
-            if (groups.length === 0) {
-                return m.reply(
-                    `❌ Belum ada grup target!\n\n` +
-                    `> Tambahkan grup dulu:\n` +
-                    `> \`${m.prefix}autoanimewinbu addgrup\` (di grup target)\n` +
-                    `> \`${m.prefix}autoanimewinbu addgrup 120363xxx@g.us\``
-                )
-            }
+      switch (sub) {
+          case 'start': {
+              if (isRunning()) {
+                  return m.reply(`⚠️ AutoAnime sudah berjalan!`)
+              }
 
-            const interval = state.interval || 5
-            _ourinautoanimejs.startAutoCheck.call(void 0, sock, interval)
-            _ourinautoanimejs.saveState.call(void 0, { ...state, enabled: true })
+              const groups = state.groups || []
+              if (groups.length === 0) {
+                  return m.reply(
+                      `❌ Belum ada grup target!\n\n` +
+                      `> Tambahkan grup dulu:\n` +
+                      `> \`${m.prefix}autoanimewinbu addgrup\` (di grup target)\n` +
+                      `> \`${m.prefix}autoanimewinbu addgrup 120363xxx@g.us\``
+                  )
+              }
 
-            return sock.sendMessage(m.chat, {
-                text: `✅ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀʀᴛᴇᴅ*\n\n` +
-                    `> 📲 Grup target: *${groups.length}*\n` +
-                    `> ⏱️ Interval: *${interval} menit*\n` +
-                    `> 🎞️ Filter: *Pixeldrain 720p+*\n` +
-                    `> ⏰ Max age: *24 jam*\n\n` +
-                    `Pengecekan pertama dimulai...`,
-                interactiveButtons: [
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '📊 Status',
-                            id: `${m.prefix}autoanimewinbu status`
-                        })
-                    },
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '🛑 Stop',
-                            id: `${m.prefix}autoanimewinbu stop`
-                        })
-                    }
-                ]
-            }, { quoted: m })
-        }
+              const interval = state.interval || 5
+              startAutoCheck(sock, interval)
+              saveState({ ...state, enabled: true })
 
-        case 'stop': {
-            _ourinautoanimejs.stopAutoCheck.call(void 0, )
-            _ourinautoanimejs.saveState.call(void 0, { ...state, enabled: false })
-            return m.reply(`🛑 *AutoAnime dihentikan*`)
-        }
+              return sock.sendMessage(m.chat, {
+                  text: `✅ *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀʀᴛᴇᴅ*\n\n` +
+                      `> 📲 Grup target: *${groups.length}*\n` +
+                      `> ⏱️ Interval: *${interval} menit*\n` +
+                      `> 🎞️ Filter: *Pixeldrain 720p+*\n` +
+                      `> ⏰ Max age: *24 jam*\n\n` +
+                      `Pengecekan pertama dimulai...\n\n` +
+                      `▢ ${m.prefix}autoanimewinbu status — 📊 Status\n` +
+                      `▢ ${m.prefix}autoanimewinbu stop — 🛑 Stop`
+              }, { quoted: m })
+          }
 
-        case 'status': {
-            const sent = _ourinautoanimejs.loadSent.call(void 0, )
-            const running = _ourinautoanimejs.isRunning.call(void 0, )
-            const groups = state.groups || []
+          case 'stop': {
+              stopAutoCheck()
+              saveState({ ...state, enabled: false })
+              return m.reply(`🛑 *AutoAnime dihentikan*`)
+          }
 
-            let txt = `📊 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀᴛᴜs*\n\n`
-            txt += `> 🔄 Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n`
-            txt += `> 💾 Auto-start: *${state.enabled ? 'Ya' : 'Tidak'}*\n`
-            txt += `> 📋 Sudah terkirim: *${sent.size}* episode\n`
-            txt += `> ⏱️ Interval: *${state.interval || 5} menit*\n`
-            txt += `> 📲 Grup target: *${groups.length}*\n`
+          case 'status': {
+              const sent = loadSent()
+              const running = isRunning()
+              const groups = state.groups || []
 
-            if (groups.length > 0) {
-                txt += `\n*Grup:*\n`
-                groups.forEach((g, i) => {
-                    txt += `> ${i + 1}. \`${g}\`\n`
-                })
-            }
+              let txt = `📊 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ sᴛᴀᴛᴜs*\n\n`
+              txt += `> 🔄 Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n`
+              txt += `> 💾 Auto-start: *${state.enabled ? 'Ya' : 'Tidak'}*\n`
+              txt += `> 📋 Sudah terkirim: *${sent.size}* episode\n`
+              txt += `> ⏱️ Interval: *${state.interval || 5} menit*\n`
+              txt += `> 📲 Grup target: *${groups.length}*\n`
 
-            return sock.sendMessage(m.chat, { text: txt }, { quoted: m })
-        }
+              if (groups.length > 0) {
+                  txt += `\n*Grup:*\n`
+                  groups.forEach((g, i) => {
+                      txt += `> ${i + 1}. \`${g}\`\n`
+                  })
+              }
 
-        case 'cek':
-        case 'check': {
-            if (!_ourinautoanimejs.isRunning.call(void 0, )) {
-                _ourinautoanimejs.startAutoCheck.call(void 0, sock, state.interval || 5)
-            }
-            await m.reply('🔍 Mengecek anime terbaru...')
-            try {
-                await _ourinautoanimejs.runCheck.call(void 0, )
-                return m.reply('✅ Pengecekan selesai')
-            } catch (e) {
-                m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
-            }
-        }
+              return sock.sendMessage(m.chat, { text: txt }, { quoted: m })
+          }
 
-        case 'list': {
-            await m.reply('📺 Mengambil daftar anime...')
-            try {
-                const list = await _ourinautoanimejs.getOngoingAnimeList.call(void 0, )
-                if (list.length === 0) return m.reply('❌ Tidak ada anime ditemukan')
+          case 'cek':
+          case 'check': {
+              if (!isRunning()) {
+                  startAutoCheck(sock, state.interval || 5)
+              }
+              await m.reply('🔍 Mengecek anime terbaru...')
+              try {
+                  await runCheck()
+                  return m.reply('✅ Pengecekan selesai')
+              } catch (e) {
+                  m.reply(te(m.prefix, m.command, m.pushName))
+              }
+          }
 
-                let txt = `📺 *ᴅᴀꜰᴛᴀʀ ᴀɴɪᴍᴇ ᴛᴇʀʙᴀʀᴜ*\n\n`
-                txt += `> Total: *${list.length}* anime\n\n`
-                list.slice(0, 15).forEach((a, i) => {
-                    txt += `*${i + 1}.* ${a.title}\n`
-                })
-                if (list.length > 15) txt += `\n> ...dan ${list.length - 15} lainnya`
+          case 'list': {
+              await m.reply('📺 Mengambil daftar anime...')
+              try {
+                  const list = await getOngoingAnimeList()
+                  if (list.length === 0) return m.reply('❌ Tidak ada anime ditemukan')
 
-                return sock.sendMessage(m.chat, { text: txt }, { quoted: m })
-            } catch (e) {
-                m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
-            }
-        }
+                  let txt = `📺 *ᴅᴀꜰᴛᴀʀ ᴀɴɪᴍᴇ ᴛᴇʀʙᴀʀᴜ*\n\n`
+                  txt += `> Total: *${list.length}* anime\n\n`
+                  list.slice(0, 15).forEach((a, i) => {
+                      txt += `*${i + 1}.* ${a.title}\n`
+                  })
+                  if (list.length > 15) txt += `\n> ...dan ${list.length - 15} lainnya`
 
-        case 'reset': {
-            const sent = _ourinautoanimejs.loadSent.call(void 0, )
-            const count = sent.size
-            _ourinautoanimejs.saveSent.call(void 0, new Set())
-            return m.reply(`✅ Reset! *${count}* episode dihapus dari riwayat.\n> Semua episode bisa terkirim ulang.`)
-        }
+                  return sock.sendMessage(m.chat, { text: txt }, { quoted: m })
+              } catch (e) {
+                  m.reply(te(m.prefix, m.command, m.pushName))
+              }
+          }
 
-        case 'addgrup':
-        case 'addgroup': {
-            const rest = (typeof args === 'string' ? args : '').replace(/^(addgrup|addgroup)\s*/i, '').trim()
-            let grupId = rest
+          case 'reset': {
+              const sent = loadSent()
+              const count = sent.size
+              saveSent(new Set())
+              return m.reply(`✅ Reset! *${count}* episode dihapus dari riwayat.\n> Semua episode bisa terkirim ulang.`)
+          }
 
-            if (!grupId && m.isGroup) {
-                grupId = m.chat
-            }
+          case 'addgrup':
+          case 'addgroup': {
+              const rest = (typeof args === 'string' ? args : '').replace(/^(addgrup|addgroup)\s*/i, '').trim()
+              let grupId = rest
 
-            if (!grupId || !grupId.includes('@g.us')) {
-                return m.reply(
-                    `❌ ID grup tidak valid\n\n` +
-                    `> Gunakan di dalam grup, atau:\n` +
-                    `> \`${m.prefix}autoanimewinbu addgrup 120363xxx@g.us\``
-                )
-            }
+              if (!grupId && m.isGroup) {
+                  grupId = m.chat
+              }
 
-            const groups = state.groups || []
-            if (groups.includes(grupId)) {
-                return m.reply(`⚠️ Grup sudah ada di daftar target`)
-            }
+              if (!grupId || !grupId.includes('@g.us')) {
+                  return m.reply(
+                      `❌ ID grup tidak valid\n\n` +
+                      `> Gunakan di dalam grup, atau:\n` +
+                      `> \`${m.prefix}autoanimewinbu addgrup 120363xxx@g.us\``
+                  )
+              }
 
-            groups.push(grupId)
-            _ourinautoanimejs.saveState.call(void 0, { ...state, groups })
-            return m.reply(`✅ Grup \`${grupId}\` ditambahkan ke target\n> Total: *${groups.length}* grup`)
-        }
+              const groups = state.groups || []
+              if (groups.includes(grupId)) {
+                  return m.reply(`⚠️ Grup sudah ada di daftar target`)
+              }
 
-        case 'delgrup':
-        case 'delgroup': {
-            const rest = (typeof args === 'string' ? args : '').replace(/^(delgrup|delgroup)\s*/i, '').trim()
-            let grupId = rest
+              groups.push(grupId)
+              saveState({ ...state, groups })
+              return m.reply(`✅ Grup \`${grupId}\` ditambahkan ke target\n> Total: *${groups.length}* grup`)
+          }
 
-            if (!grupId && m.isGroup) {
-                grupId = m.chat
-            }
+          case 'delgrup':
+          case 'delgroup': {
+              const rest = (typeof args === 'string' ? args : '').replace(/^(delgrup|delgroup)\s*/i, '').trim()
+              let grupId = rest
 
-            const groups = state.groups || []
-            const idx = groups.indexOf(grupId)
-            if (idx === -1) {
-                return m.reply(`❌ Grup tidak ditemukan di daftar target`)
-            }
+              if (!grupId && m.isGroup) {
+                  grupId = m.chat
+              }
 
-            groups.splice(idx, 1)
-            _ourinautoanimejs.saveState.call(void 0, { ...state, groups })
-            return m.reply(`✅ Grup \`${grupId}\` dihapus dari target\n> Sisa: *${groups.length}* grup`)
-        }
+              const groups = state.groups || []
+              const idx = groups.indexOf(grupId)
+              if (idx === -1) {
+                  return m.reply(`❌ Grup tidak ditemukan di daftar target`)
+              }
 
-        case 'interval': {
-            const rest = (typeof args === 'string' ? args : '').replace(/^interval\s*/i, '').trim()
-            const mins = parseInt(rest)
-            if (!mins || mins < 1 || mins > 60) {
-                return m.reply(`❌ Interval harus 1-60 menit\n\n> Contoh: \`${m.prefix}autoanimewinbu interval 10\``)
-            }
+              groups.splice(idx, 1)
+              saveState({ ...state, groups })
+              return m.reply(`✅ Grup \`${grupId}\` dihapus dari target\n> Sisa: *${groups.length}* grup`)
+          }
 
-            _ourinautoanimejs.saveState.call(void 0, { ...state, interval: mins })
+          case 'interval': {
+              const rest = (typeof args === 'string' ? args : '').replace(/^interval\s*/i, '').trim()
+              const mins = parseInt(rest)
+              if (!mins || mins < 1 || mins > 60) {
+                  return m.reply(`❌ Interval harus 1-60 menit\n\n> Contoh: \`${m.prefix}autoanimewinbu interval 10\``)
+              }
 
-            if (_ourinautoanimejs.isRunning.call(void 0, )) {
-                _ourinautoanimejs.stopAutoCheck.call(void 0, )
-                _ourinautoanimejs.startAutoCheck.call(void 0, sock, mins)
-            }
+              saveState({ ...state, interval: mins })
 
-            return m.reply(`✅ Interval diubah ke *${mins} menit*`)
-        }
+              if (isRunning()) {
+                  stopAutoCheck()
+                  startAutoCheck(sock, mins)
+              }
 
-        default: {
-            const running = _ourinautoanimejs.isRunning.call(void 0, )
-            return sock.sendMessage(m.chat, {
-                text: `🎬 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
-                    `> Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n\n` +
-                    `*ᴄᴏᴍᴍᴀɴᴅs:*\n` +
-                    `> \`${m.prefix}aaw start\` — Mulai auto-check\n` +
-                    `> \`${m.prefix}aaw stop\` — Hentikan\n` +
-                    `> \`${m.prefix}aaw status\` — Lihat status\n` +
-                    `> \`${m.prefix}aaw cek\` — Manual check sekarang\n` +
-                    `> \`${m.prefix}aaw list\` — Daftar anime terbaru\n` +
-                    `> \`${m.prefix}aaw addgrup\` — Tambah grup target\n` +
-                    `> \`${m.prefix}aaw delgrup\` — Hapus grup target\n` +
-                    `> \`${m.prefix}aaw interval 10\` — Ubah interval\n` +
-                    `> \`${m.prefix}aaw reset\` — Reset riwayat terkirim`,
-                interactiveButtons: [
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: running ? '🛑 Stop' : '▶️ Start',
-                            id: `${m.prefix}autoanimewinbu ${running ? 'stop' : 'start'}`
-                        })
-                    },
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '📊 Status',
-                            id: `${m.prefix}autoanimewinbu status`
-                        })
-                    }
-                ]
-            }, { quoted: m })
-        }
-    }
-}
+              return m.reply(`✅ Interval diubah ke *${mins} menit*`)
+          }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+          default: {
+              const running = isRunning()
+              return sock.sendMessage(m.chat, {
+                  text: `🎬 *ᴀᴜᴛᴏ ᴀɴɪᴍᴇ ᴡɪɴʙᴜ*\n\n` +
+                      `> Status: *${running ? '🟢 ON' : '🔴 OFF'}*\n\n` +
+                      `*ᴄᴏᴍᴍᴀɴᴅs:*\n` +
+                      `> \`${m.prefix}aaw start\` — Mulai auto-check\n` +
+                      `> \`${m.prefix}aaw stop\` — Hentikan\n` +
+                      `> \`${m.prefix}aaw status\` — Lihat status\n` +
+                      `> \`${m.prefix}aaw cek\` — Manual check sekarang\n` +
+                      `> \`${m.prefix}aaw list\` — Daftar anime terbaru\n` +
+                      `> \`${m.prefix}aaw addgrup\` — Tambah grup target\n` +
+                      `> \`${m.prefix}aaw delgrup\` — Hapus grup target\n` +
+                      `> \`${m.prefix}aaw interval 10\` — Ubah interval\n` +
+                      `> \`${m.prefix}aaw reset\` — Reset riwayat terkirim\n\n` +
+                      `▢ ${m.prefix}autoanimewinbu ${running ? 'stop' : 'start'} — ${running ? '🛑 Stop' : '▶️ Start'}\n` +
+                      `▢ ${m.prefix}autoanimewinbu status — 📊 Status`
+              }, { quoted: m })
+          }
+      }
+  }
+
+  const handler = elysiaWrapPlugin(pluginConfig, (m, ctx) => run(m, { ...ctx, conn: ctx.sock, usedPrefix: ctx.prefix, args: m.args || [] }))
+
+export { pluginConfig as config, handler }

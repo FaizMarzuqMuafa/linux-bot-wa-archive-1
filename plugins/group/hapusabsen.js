@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
     name: 'hapusabsen',
     alias: ['deleteabsen', 'tutupabsen', 'closeabsen', 'resetabsen'],
     category: 'group',
@@ -19,19 +27,19 @@ if (!global.absensi) global.absensi = {}
 
 async function handler(m) {
     const chatId = m.chat
-    
+
     if (!global.absensi[chatId]) {
         return m.reply(
             `❌ *ᴛɪᴅᴀᴋ ᴀᴅᴀ ᴀʙsᴇɴ*\n\n` +
             `> Tidak ada sesi absen di grup ini!`
         )
     }
-    
+
     const absen = global.absensi[chatId]
     const totalPeserta = absen.peserta.length
-    
+
     delete global.absensi[chatId]
-    
+
     await m.reply(
         `✅ *ABSEN DITUTUP!*\n\n` +
         `Penyebab?\n` +
@@ -41,8 +49,4 @@ async function handler(m) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,72 +1,124 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinexifjs = require('../../src/lib/ourin-exif.js');
-var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinhttpjs = require('../../src/lib/ourin-http.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
-const NEOXR_APIKEY = _optionalChain([_configjs2.default, 'access', _ => _.APIkey, 'optionalAccess', _2 => _2.neoxr]) || 'Milik-Bot-OurinMD'
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { fileURLToPath } from 'node:url'
+
 const pluginConfig = {
-    name: 'attp',
-    alias: ['attp2', 'attp3'],
-    category: 'sticker',
-    description: 'Membuat sticker animated text',
-    usage: '.attp <teks>',
-    example: '.attp Hello World',
+    name: "attp",
+    alias: ["textstiker", "stikeranim"],
+    category: "sticker",
+    description: "attp <teks>",
+    usage: ".attp <teks>",
+    example: ".attp <teks>",
     isOwner: false,
     isPremium: false,
     isGroup: false,
     isPrivate: false,
-    cooldown: 10,
+    cooldown: 5,
     energi: 1,
     isEnabled: true
 }
-function getRandomColor() {
-    const colors = ['FF5733', 'C70039', '900C3F', '581845', '2E86AB', 'A23B72', 'F18F01', 'C73E1D', '3A0CA3', '7209B7', '4361EE', '4CC9F0']
-    return colors[Math.floor(Math.random() * colors.length)]
+
+const config = ElysiaRuntime.config;
+
+const execFileAsync = promisify(execFile)
+const FONT_FILE = fileURLToPath(new URL('../../assets/fonts/Inter-Bold.ttf', import.meta.url))
+const COLORS = ['#ff3b30', '#ff9500', '#ffd60a', '#34c759', '#00c7ff', '#3d5afe', '#aa44ff', '#ff2d95']
+const SIZE = 512
+
+let ffmpegBin = 'ffmpeg'
+try { ffmpegBin = createRequire(import.meta.url)('@ffmpeg-installer/ffmpeg').path || 'ffmpeg' } catch {}
+
+let busy = 0
+
+async function handler(m, { sock, text, reply, prefix, usedPrefix }) {
+  const p = usedPrefix ?? prefix ?? '.'
+  const raw = String(text || '').trim()
+  if (!raw) return reply(`✨ *ATTP*\n\nStiker teks animasi.\nContoh: ${p}attp Halo semua`)
+  if (raw.length > 100) return reply('❌ Teks terlalu panjang (maksimal 100 huruf).')
+  if (busy >= 2) return reply('⏳ Lagi ramai, coba lagi sebentar ya.')
+
+  let canvasLib
+  try { canvasLib = await import('@napi-rs/canvas') } catch {
+    return reply('❌ Fitur ini butuh @napi-rs/canvas, belum terpasang di server.')
+  }
+  const { createCanvas, GlobalFonts } = canvasLib.default ?? canvasLib
+  try { GlobalFonts.registerFromPath(FONT_FILE, 'AttpFont') } catch {}
+
+  busy++
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'attp-'))
+  try {
+    const canvas = createCanvas(SIZE, SIZE)
+    const ctx = canvas.getContext('2d')
+    const family = '"AttpFont", Impact, "Arial Black", sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.lineJoin = 'round'
+
+    const words = raw.split(/\s+/).filter(Boolean)
+    let size = 170, lines = []
+    for (; size >= 24; size -= 4) {
+      ctx.font = `bold ${size}px ${family}`
+      lines = []
+      let line = ''
+      for (const w of words) {
+        const t = line ? `${line} ${w}` : w
+        if (ctx.measureText(t).width <= SIZE * 0.92 || !line) line = t
+        else { lines.push(line); line = w }
+      }
+      if (line) lines.push(line)
+      const ok = lines.every(l => ctx.measureText(l).width <= SIZE * 0.94) && lines.length * size * 1.15 <= SIZE * 0.92
+      if (ok) break
+    }
+
+    const lh = size * 1.15
+    const startY = SIZE / 2 - ((lines.length - 1) * lh) / 2
+    ctx.font = `bold ${size}px ${family}`
+    ctx.lineWidth = Math.max(4, size / 9)
+
+    for (let f = 0; f < COLORS.length; f++) {
+      ctx.clearRect(0, 0, SIZE, SIZE)
+      ctx.strokeStyle = '#000000'
+      ctx.fillStyle = COLORS[f]
+      lines.forEach((l, i) => {
+        ctx.strokeText(l, SIZE / 2, startY + i * lh)
+        ctx.fillText(l, SIZE / 2, startY + i * lh)
+      })
+      fs.writeFileSync(path.join(dir, `f${f}.png`), canvas.toBuffer('image/png'))
+    }
+
+    const out = path.join(dir, 'out.webp')
+    await execFileAsync(ffmpegBin, [
+      '-y', '-hide_banner', '-nostdin', '-loglevel', 'error',
+      '-framerate', '6', '-i', path.join(dir, 'f%d.png'),
+      '-vcodec', 'libwebp', '-lossless', '1', '-loop', '0',
+      '-preset', 'default', '-an', '-vsync', '0',
+      '-s', `${SIZE}:${SIZE}`, out
+    ], { timeout: 60000 })
+
+    await sock.sendImageAsSticker(m.chat, fs.readFileSync(out), m, {
+      packname: config.sticker.packname,
+      author: config.sticker.author
+    })
+  } catch (e) {
+    console.error('[attp]', e?.message || e)
+    return reply('❌ Gagal membuat stiker animasi. Pastikan ffmpeg dengan dukungan webp terpasang.')
+  } finally {
+    busy--
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 }
-async function handler(m, { sock }) {
-    let text = _optionalChain([m, 'access', _3 => _3.text, 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()])
-    if (!text && _optionalChain([m, 'access', _6 => _6.quoted, 'optionalAccess', _7 => _7.text])) {
-        text = m.quoted.text.trim()
-    }
-    if (!text) {
-        return m.reply(
-            `🎨 *ᴀɴɪᴍᴀᴛᴇᴅ ᴛᴇxᴛ sᴛɪᴄᴋᴇʀ*\n\n` +
-            `> Masukkan teks untuk sticker\n\n` +
-            `> Contoh: \`${m.prefix}attp Hello World\``
-        )
-    }
-    if (text.length > 100) {
-        return m.reply(`❌ Teks terlalu panjang! Maksimal 100 karakter.`)
-    }
-    m.react('🕕')
-    try {
-        const color = getRandomColor()
-        const url = `https://api.neoxr.eu/api/attp3?text=${encodeURIComponent(text)}&color=${color}&apikey=${NEOXR_APIKEY}`
-        const data = await _ourinhttpjs.f.call(void 0, url)
-        if (!_optionalChain([data, 'optionalAccess', _8 => _8.status]) || !_optionalChain([data, 'optionalAccess', _9 => _9.data, 'optionalAccess', _10 => _10.url])) {
-            throw new Error('API tidak mengembalikan data yang valid')
-        }
-        const stickerUrl = data.data.url
-        const stickerRes = await _ourinhttpjs.f.call(void 0, stickerUrl, 'buffer')
-        if (!stickerRes) throw new Error('Gagal mengunduh sticker dari server')
-        let finalSticker = stickerRes
-        try {
-            finalSticker = await _ourinexifjs.addExifToWebp.call(void 0, stickerRes, {
-                packname: _configjs2.default.sticker.packname,
-                author: _configjs2.default.sticker.author
-            })
-        } catch (e) {
-            console.log('Exif error:', e)
-        }
-        await sock.sendMessage(m.chat, { sticker: finalSticker }, { quoted: m })
-        m.react('✅')
-    } catch (err) {
-        m.react('☢')
-        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
-    }
-}
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+
+export { pluginConfig as config, handler }

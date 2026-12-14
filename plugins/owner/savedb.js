@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _momenttimezone = require('moment-timezone'); var _momenttimezone2 = _interopRequireDefault(_momenttimezone);
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import moment from 'moment-timezone'
+import fs from 'fs'
+import path from 'path'
+import config from '../../config.js'
+import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'savedb',
     alias: ['backupdb', 'downloaddb', 'getdb'],
@@ -19,17 +27,17 @@ const pluginConfig = {
     isEnabled: true
 }
 async function handler(m, { sock }) {
-    if (!_configjs2.default.isOwner(m.sender)) {
+    if (!config.isOwner(m.sender)) {
         return m.reply('❌ *Owner Only!*')
     }
-    const dbPath = _path2.default.join(process.cwd(), 'database', 'db.json')
-    if (!_fs2.default.existsSync(dbPath)) {
+    const dbPath = path.join(process.cwd(), 'database', 'db.json')
+    if (!fs.existsSync(dbPath)) {
         return m.reply(`❌ File database tidak ditemukan!`)
     }
     try {
-        const stats = _fs2.default.statSync(dbPath)
-        const data = _fs2.default.readFileSync(dbPath)
-        const now = _momenttimezone2.default.call(void 0, ).tz('Asia/Jakarta')
+        const stats = fs.statSync(dbPath)
+        const data = fs.readFileSync(dbPath)
+        const now = moment().tz('Asia/Jakarta')
         const timestamp = now.format('YYYY-MM-DD_HH-mm-ss')
         const fileName = `db_backup_${timestamp}.json`
         await sock.sendMessage(m.chat, {
@@ -45,11 +53,7 @@ async function handler(m, { sock }) {
                 `╰┈┈┈┈┈┈┈┈⬡`
         }, { quoted: m })
     } catch (error) {
-        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+        await m.reply(te(m.prefix, m.command, m.pushName))
     }
 }
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

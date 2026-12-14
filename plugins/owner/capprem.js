@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getPlugin } from "../../src/lib/core/plugins.js";
+import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "capprem",
@@ -32,16 +40,16 @@ async function handler(m, { sock }) {
   }
 
   await m.react("🕕");
-  
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+
+  const db = getDatabase();
   const overrides = db.setting("capprem") || {};
-  
+
   let successList = [];
   let failedList = [];
-  
+
   for (const cmd of m.args) {
     const targetCommand = cmd.toLowerCase();
-    const plugin = _ourinpluginsjs.getPlugin.call(void 0, targetCommand);
+    const plugin = getPlugin(targetCommand);
     if (!plugin) {
       failedList.push(targetCommand);
     } else {
@@ -49,12 +57,12 @@ async function handler(m, { sock }) {
       successList.push(plugin.config.name);
     }
   }
-  
+
   db.setting("capprem", overrides);
   await db.save();
 
   await m.react("✅");
-  
+
   let msg = `✅ *STATUS BERHASIL DIUBAH*\n\n`;
   if (successList.length > 0) {
     msg += `*Berhasil (PREMIUM 💎):*\n${successList.map(f => `- ${f}`).join("\n")}\n\n`;
@@ -62,15 +70,10 @@ async function handler(m, { sock }) {
   if (failedList.length > 0) {
     msg += `*Gagal (Tidak ditemukan):*\n${failedList.map(f => `- ${f}`).join("\n")}\n\n`;
   }
-  
+
   msg += `_Fitur di atas (yang berhasil) sekarang hanya bisa diakses oleh member Premium._`;
-  
+
   return m.reply(msg.trim());
 }
 
-exports.config = config; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { config, handler };

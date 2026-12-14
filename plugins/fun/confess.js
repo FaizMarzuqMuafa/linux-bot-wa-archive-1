@@ -1,9 +1,17 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "confess",
-  alias: ["confession", "menfess", "anonim"],
+  alias: ["confession", "anonim"],
   category: "fun",
   description: "Kirim pesan anonim ke seseorang",
   usage: ".confess nomor|pesan",
@@ -12,6 +20,7 @@ const pluginConfig = {
   isPremium: true,
   isGroup: false,
   isPrivate: false,
+    isRegistered: true,
   cooldown: 60,
   energi: 1,
   isEnabled: true,
@@ -20,7 +29,7 @@ const pluginConfig = {
 if (!global.confessData) global.confessData = new Map();
 
 async function handler(m, { sock }) {
-  const input = _optionalChain([m, 'access', _ => _.fullArgs, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || _optionalChain([m, 'access', _4 => _4.text, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()]);
+  const input = m.fullArgs?.trim() || m.text?.trim();
 
   if (!input || !input.includes("|")) {
     let txt = `💌 *LAYANAN MENFESS ANONIM* 💌\n\n`;
@@ -59,7 +68,7 @@ async function handler(m, { sock }) {
 
   try {
     const [onWa] = await sock.onWhatsApp(targetNumber);
-    if (!_optionalChain([onWa, 'optionalAccess', _7 => _7.exists])) {
+    if (!onWa?.exists) {
       return m.reply(`Yah kak, nomor \`${targetNumber}\` ternyata nggak terdaftar di WhatsApp! 😔`);
     }
   } catch (e) {}
@@ -105,14 +114,14 @@ async function handler(m, { sock }) {
     successTxt += `> _Nanti kalau dia balas pesannya, aku bakal langsung terusin ke sini kak! Santai aja_ 😉`;
     await m.reply(successTxt);
   } catch (error) {
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
 async function replyHandler(m, { sock }) {
   if (!m.quoted) return false;
 
-  const quotedId = _optionalChain([m, 'access', _8 => _8.quoted, 'optionalAccess', _9 => _9.id]) || _optionalChain([m, 'access', _10 => _10.quoted, 'optionalAccess', _11 => _11.key, 'optionalAccess', _12 => _12.id]);
+  const quotedId = m.quoted?.id || m.quoted?.key?.id;
   if (!quotedId) return false;
 
   const confessInfo = global.confessData.get(quotedId);
@@ -120,11 +129,11 @@ async function replyHandler(m, { sock }) {
 
   if (m.sender !== confessInfo.targetJid) return false;
 
-  const replyMessage = _optionalChain([m, 'access', _13 => _13.body, 'optionalAccess', _14 => _14.trim, 'call', _15 => _15()]);
+  const replyMessage = m.body?.trim();
   if (!replyMessage) return false;
 
-  const saluranId = _optionalChain([_configjs2.default, 'access', _16 => _16.saluran, 'optionalAccess', _17 => _17.id]) || "120363400911374213@newsletter";
-  const saluranName = _optionalChain([_configjs2.default, 'access', _18 => _18.saluran, 'optionalAccess', _19 => _19.name]) || _optionalChain([_configjs2.default, 'access', _20 => _20.bot, 'optionalAccess', _21 => _21.name]) || "Ourin-AI";
+  const saluranId = config.saluran?.id || "120363408770415209@newsletter";
+  const saluranName = config.saluran?.name || config.bot?.name || "vemzo-AI";
 
   const replyText = `💌 *ADA BALASAN MENFESS NIH KAK!* 💌\n\n` +
     `Orang yang kamu kirimin menfess tadi barusan balas pesanmu:\n\n` +
@@ -137,12 +146,7 @@ async function replyHandler(m, { sock }) {
       text: replyText,
       contextInfo: {
         forwardingScore: 9999,
-        isForwarded: true,
-        forwardedNewsletterMessageInfo: {
-          newsletterJid: saluranId,
-          newsletterName: saluranName,
-          serverMessageId: 127,
-        },
+        isForwarded: true
       },
     });
 
@@ -157,9 +161,4 @@ async function replyHandler(m, { sock }) {
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.replyHandler = replyHandler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, replyHandler };

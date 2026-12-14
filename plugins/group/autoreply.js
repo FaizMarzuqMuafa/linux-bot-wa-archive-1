@@ -1,7 +1,15 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import config from '../../config.js'
+import fs from 'fs'
+import path from 'path'
 const pluginConfig = {
     name: 'autoreply',
     alias: ['smarttrigger', 'smarttriggers', 'ar'],
@@ -20,39 +28,39 @@ const pluginConfig = {
     isBotAdmin: false
 }
 
-const AUTOREPLY_MEDIA_DIR = _path2.default.join(process.cwd(), 'database', 'autoreply_media')
+const AUTOREPLY_MEDIA_DIR = path.join(process.cwd(), 'database', 'autoreply_media')
 
-if (!_fs2.default.existsSync(AUTOREPLY_MEDIA_DIR)) {
-    _fs2.default.mkdirSync(AUTOREPLY_MEDIA_DIR, { recursive: true })
+if (!fs.existsSync(AUTOREPLY_MEDIA_DIR)) {
+    fs.mkdirSync(AUTOREPLY_MEDIA_DIR, { recursive: true })
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const args = m.args || []
-    const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
-    
-    const privateAutoreply = _nullishCoalesce(db.setting('autoreplyPrivate'), () => ( false))
-    
+    const action = args[0]?.toLowerCase()
+
+    const privateAutoreply = db.setting('autoreplyPrivate') ?? false
+
     if (action === 'private') {
         if (!m.isOwner) {
             return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Hanya owner yang bisa mengatur autoreply private!`)
         }
-        
-        const subAction = _optionalChain([args, 'access', _4 => _4[1], 'optionalAccess', _5 => _5.toLowerCase, 'call', _6 => _6()])
-        
+
+        const subAction = args[1]?.toLowerCase()
+
         if (subAction === 'on') {
             db.setting('autoreplyPrivate', true)
             m.react('✅')
             return m.reply(`✅ *ᴀᴜᴛᴏʀᴇᴘʟʏ ᴘʀɪᴠᴀᴛᴇ ᴅɪᴀᴋᴛɪꜰᴋᴀɴ*\n\n> Bot akan merespon otomatis di private chat`)
         }
-        
+
         if (subAction === 'off') {
             db.setting('autoreplyPrivate', false)
             m.react('❌')
             return m.reply(`❌ *ᴀᴜᴛᴏʀᴇᴘʟʏ ᴘʀɪᴠᴀᴛᴇ ᴅɪɴᴏɴᴀᴋᴛɪꜰᴋᴀɴ*\n\n> Bot tidak akan merespon otomatis di private chat`)
         }
-        
-        const currentStatus = _nullishCoalesce(db.setting('autoreplyPrivate'), () => ( false))
+
+        const currentStatus = db.setting('autoreplyPrivate') ?? false
         return m.reply(
             `📱 *AUTOREPLY PRIVATE*\n\n` +
             `Status: *${currentStatus ? '✅ AKTIF' : '❌ NONAKTIF'}*\n\n` +
@@ -61,15 +69,15 @@ async function handler(m, { sock }) {
             `• *${m.prefix}autoreply private off* — Nonaktifkan private`
         )
     }
-    
+
     if (action === 'global') {
         if (!m.isOwner) {
             return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Hanya owner yang bisa mengatur global autoreply!`)
         }
-        
-        const subAction = _optionalChain([args, 'access', _7 => _7[1], 'optionalAccess', _8 => _8.toLowerCase, 'call', _9 => _9()])
+
+        const subAction = args[1]?.toLowerCase()
         const globalCustomReplies = db.setting('globalCustomReplies') || []
-        
+
         if (subAction === 'add') {
             const fullBody = m.body || ''
             const pipeIdx = fullBody.indexOf('|')
@@ -81,26 +89,26 @@ async function handler(m, { sock }) {
                     `> \`${m.prefix}autoreply global add halo|Hai {name}!\``
                 )
             }
-            
+
             const triggerStart = fullBody.toLowerCase().indexOf('global add ') + 'global add '.length
             const triggerEnd = pipeIdx
             const trigger = fullBody.substring(triggerStart, triggerEnd).trim()
             const reply = fullBody.substring(pipeIdx + 1)
-            
+
             if (!trigger.trim() || !reply) {
                 return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Trigger dan reply tidak boleh kosong!`)
             }
-            
+
             const existingIndex = globalCustomReplies.findIndex(r => r.trigger.toLowerCase() === trigger.trim().toLowerCase())
             if (existingIndex !== -1) {
                 globalCustomReplies[existingIndex].reply = reply
             } else {
                 globalCustomReplies.push({ trigger: trigger.trim().toLowerCase(), reply: reply })
             }
-            
+
             db.setting('globalCustomReplies', globalCustomReplies)
             await db.save()
-            
+
             m.react('✅')
             return m.reply(
                 `✅ *GLOBAL AUTOREPLY DITAMBAHKAN*\n\n` +
@@ -109,26 +117,26 @@ async function handler(m, { sock }) {
                 `_Aktif di semua grup dan private chat_`
             )
         }
-        
+
         if (subAction === 'del' || subAction === 'rm') {
             const trigger = args.slice(2).join(' ').toLowerCase().trim()
             if (!trigger) {
                 return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Masukkan trigger yang mau dihapus!`)
             }
-            
+
             const index = globalCustomReplies.findIndex(r => r.trigger === trigger)
             if (index === -1) {
                 return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Trigger \`${trigger}\` tidak ditemukan!`)
             }
-            
+
             globalCustomReplies.splice(index, 1)
             db.setting('globalCustomReplies', globalCustomReplies)
             await db.save()
-            
+
             m.react('🗑️')
             return m.reply(`🗑️ *GLOBAL AUTOREPLY DIHAPUS*\n\nTrigger *${trigger}* berhasil dihapus!`)
         }
-        
+
         if (subAction === 'list' || !subAction) {
             if (globalCustomReplies.length === 0) {
                 return m.reply(
@@ -138,7 +146,7 @@ async function handler(m, { sock }) {
                     `• *${m.prefix}autoreply global add <trigger>|<reply>*`
                 )
             }
-            
+
             let text = `📋 *GLOBAL AUTOREPLY*\n\n`
             text += `Total: *${globalCustomReplies.length}* replies\n`
             text += `Berlaku di: *Semua Grup & Private Chat*\n\n`
@@ -149,7 +157,7 @@ async function handler(m, { sock }) {
             })
             return m.reply(text.trim())
         }
-        
+
         return m.reply(
             `📱 *ɢʟᴏʙᴀʟ ᴀᴜᴛᴏʀᴇᴘʟʏ*\n\n` +
             `> \`${m.prefix}autoreply global add trigger|reply\`\n` +
@@ -157,7 +165,7 @@ async function handler(m, { sock }) {
             `> \`${m.prefix}autoreply global list\``
         )
     }
-    
+
     if (!m.isGroup) {
         return m.reply(
             `📱 *SISTEM AUTOREPLY*\n\n` +
@@ -168,19 +176,19 @@ async function handler(m, { sock }) {
             `_Catatan: Untuk setting autoreply grup, gunakan perintah ini di dalam grup._`
         )
     }
-    
+
     if (!m.isAdmin && !m.isOwner) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Hanya admin yang bisa mengatur autoreply di grup!`)
     }
-    
+
     const groupData = db.getGroup(m.chat) || {}
-    const globalSmartTriggers = _nullishCoalesce(_nullishCoalesce(db.setting('smartTriggers'), () => ( _optionalChain([_configjs2.default, 'access', _10 => _10.features, 'optionalAccess', _11 => _11.smartTriggers]))), () => ( false))
-    
+    const globalSmartTriggers = db.setting('smartTriggers') ?? config.features?.smartTriggers ?? false
+
     if (!action || action === 'status') {
         const groupStatus = groupData.autoreply
-        const effectiveStatus = _nullishCoalesce(groupStatus, () => ( globalSmartTriggers))
+        const effectiveStatus = groupStatus ?? globalSmartTriggers
         const customReplies = groupData.customReplies || []
-        
+
         let text = `🤖 *SISTEM AUTOREPLY GRUP*\n\n`
         text += `Status Global: *${globalSmartTriggers ? '✅ AKTIF' : '❌ NONAKTIF'}*\n`
         text += `Status Grup Ini: *${groupStatus === undefined ? 'DEFAULT' : (groupStatus ? '✅ AKTIF' : '❌ NONAKTIF')}*\n`
@@ -194,7 +202,7 @@ async function handler(m, { sock }) {
         text += `• *${m.prefix}autoreply del <trigger>* — Hapus custom reply\n`
         text += `• *${m.prefix}autoreply list* — Lihat semua trigger di grup ini\n`
         text += `• *${m.prefix}autoreply reset* — Hapus SEMUA custom di grup ini\n\n`
-        
+
         if (m.isOwner) {
             text += `*MANAJEMEN GLOBAL (OWNER):*\n`
             text += `• *${m.prefix}autoreply global add <trigger>|<reply>*\n`
@@ -202,32 +210,32 @@ async function handler(m, { sock }) {
             text += `• *${m.prefix}autoreply global list* — Trigger yang berlaku aktif\n`
             text += `• *${m.prefix}autoreply private on/off* — Toggle bot reply di DM\n\n`
         }
-        
+
         text += `*CARA PENAMBAHAN GAMBAR:*\n`
         text += `1. Kirim gambar beserta caption: *${m.prefix}autoreply add trigger|reply*\n`
         text += `2. Atau reply gambar dengan: *${m.prefix}autoreply add trigger|reply*\n\n`
         text += `*DAPAT MENGGUNAKAN PLACEHOLDER:*\n`
         text += `{name} • {tag} • {sender} • {botname} • {time} • {date}`
-        
+
         return m.reply(text)
     }
-    
+
     if (action === 'on') {
         db.setGroup(m.chat, { ...groupData, autoreply: true })
         m.react('✅')
         return m.reply(`✅ *ᴀᴜᴛᴏʀᴇᴘʟʏ ᴅɪᴀᴋᴛɪꜰᴋᴀɴ*\n\n> Bot akan merespon otomatis di grup ini`)
     }
-    
+
     if (action === 'off') {
         db.setGroup(m.chat, { ...groupData, autoreply: false })
         m.react('❌')
         return m.reply(`❌ *ᴀᴜᴛᴏʀᴇᴘʟʏ ᴅɪɴᴏɴᴀᴋᴛɪꜰᴋᴀɴ*\n\n> Bot tidak akan merespon otomatis di grup ini`)
     }
-    
+
     if (action === 'add') {
         const fullBody = m.body || ''
         const pipeIdx = fullBody.indexOf('|')
-        
+
         if (pipeIdx === -1) {
             return m.reply(
                 `❌ *FORMAT SALAH*\n\n` +
@@ -246,22 +254,22 @@ async function handler(m, { sock }) {
                 `• {date} - Tanggal sekarang`
             )
         }
-        
+
         const addIdx = fullBody.toLowerCase().indexOf('add ')
         const triggerStart = addIdx + 'add '.length
         const trigger = fullBody.substring(triggerStart, pipeIdx).trim()
         const reply = fullBody.substring(pipeIdx + 1)
-        
+
         if (!trigger) {
             return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Trigger tidak boleh kosong!`)
         }
-        
+
         let imageBuffer = null
         let imagePath = null
-        
+
         const hasQuotedImage = m.quoted && (m.quoted.mtype === 'imageMessage' || m.quoted.type === 'image')
         const hasDirectImage = m.mtype === 'imageMessage' || m.type === 'image'
-        
+
         if (hasQuotedImage) {
             try {
                 imageBuffer = await m.quoted.download()
@@ -275,40 +283,40 @@ async function handler(m, { sock }) {
                 console.error('[Autoreply] Failed to download direct image:', e.message)
             }
         }
-        
+
         if (imageBuffer) {
             const filename = `${m.chat.replace('@g.us', '')}_${trigger.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.jpg`
-            imagePath = _path2.default.join(AUTOREPLY_MEDIA_DIR, filename)
-            _fs2.default.writeFileSync(imagePath, imageBuffer)
+            imagePath = path.join(AUTOREPLY_MEDIA_DIR, filename)
+            fs.writeFileSync(imagePath, imageBuffer)
         }
-        
+
         const customReplies = groupData.customReplies || []
         const existingIndex = customReplies.findIndex(r => r.trigger.toLowerCase() === trigger.toLowerCase())
-        
+
         const replyData = {
             trigger: trigger.toLowerCase(),
             reply: reply || '',
             image: imagePath || null,
             createdAt: Date.now()
         }
-        
+
         if (existingIndex !== -1) {
             if (customReplies[existingIndex].image && customReplies[existingIndex].image !== imagePath) {
                 try {
-                    if (_fs2.default.existsSync(customReplies[existingIndex].image)) {
-                        _fs2.default.unlinkSync(customReplies[existingIndex].image)
+                    if (fs.existsSync(customReplies[existingIndex].image)) {
+                        fs.unlinkSync(customReplies[existingIndex].image)
                     }
-                } catch (e2) {}
+                } catch {}
             }
             customReplies[existingIndex] = replyData
         } else {
             customReplies.push(replyData)
         }
-        
+
         db.setGroup(m.chat, { ...groupData, customReplies })
-        
+
         m.react('✅')
-        
+
         let successMsg = `✅ *AUTOREPLY DITAMBAHKAN*\n\n`
         successMsg += `*DETAIL:*\n`
         successMsg += `• Trigger: *${trigger.trim()}*\n`
@@ -319,35 +327,35 @@ async function handler(m, { sock }) {
             successMsg += `• Image: ✅ Tersimpan\n`
         }
         successMsg += `\nTotal: *${customReplies.length}* replies di grup ini`
-        
+
         return m.reply(successMsg)
     }
-    
+
     if (action === 'del' || action === 'rm' || action === 'remove') {
         const trigger = args.slice(1).join(' ').toLowerCase().trim()
-        
+
         if (!trigger) {
             return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Masukkan trigger yang mau dihapus!\n\n\`${m.prefix}autoreply del halo\``)
         }
-        
+
         const customReplies = groupData.customReplies || []
         const index = customReplies.findIndex(r => r.trigger === trigger)
-        
+
         if (index === -1) {
             return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Trigger \`${trigger}\` tidak ditemukan!`)
         }
-        
+
         if (customReplies[index].image) {
             try {
-                if (_fs2.default.existsSync(customReplies[index].image)) {
-                    _fs2.default.unlinkSync(customReplies[index].image)
+                if (fs.existsSync(customReplies[index].image)) {
+                    fs.unlinkSync(customReplies[index].image)
                 }
-            } catch (e3) {}
+            } catch {}
         }
-        
+
         customReplies.splice(index, 1)
         db.setGroup(m.chat, { ...groupData, customReplies })
-        
+
         m.react('🗑️')
         return m.reply(
             `🗑️ *AUTOREPLY DIHAPUS*\n\n` +
@@ -355,26 +363,26 @@ async function handler(m, { sock }) {
             `Sisa: *${customReplies.length}* replies`
         )
     }
-    
+
     if (action === 'list') {
         const customReplies = groupData.customReplies || []
-        
+
         const defaultTriggers = [
             { trigger: '@mention', reply: '👋 Hai! Ada yang manggil bot?' },
             { trigger: 'p', reply: '💬 Budayakan salam sebelum percakapan!' },
-            { trigger: 'bot / ourin', reply: '🤖 Bot aktif dan siap!' },
+            { trigger: 'bot / elysia', reply: '🤖 Bot aktif dan siap!' },
             { trigger: 'assalamualaikum', reply: 'Waalaikumsalam saudaraku' }
         ]
-        
+
         let text = `📋 *DAFTAR AUTOREPLY GRUP*\n\n`
-        
+
         text += `*DEFAULT TRIGGERS:*\n`
         defaultTriggers.forEach((r, i) => {
             text += `• *${r.trigger}*\n`
             text += `  ↳ ${r.reply}\n`
         })
         text += `\n`
-        
+
         if (customReplies.length > 0) {
             text += `*CUSTOM TRIGGERS:*\n`
             customReplies.forEach((r, i) => {
@@ -389,32 +397,28 @@ async function handler(m, { sock }) {
             text += `*CUSTOM TRIGGERS:*\n`
             text += `_Belum ada custom trigger di grup ini_\n\n`
         }
-        
+
         text += `_Catatan: Default triggers bawaan bot tidak bisa di-edit._`
-        
+
         return m.reply(text)
     }
-    
+
     if (action === 'reset' || action === 'clear') {
         const customReplies = groupData.customReplies || []
         for (const r of customReplies) {
             if (r.image) {
                 try {
-                    if (_fs2.default.existsSync(r.image)) _fs2.default.unlinkSync(r.image)
-                } catch (e4) {}
+                    if (fs.existsSync(r.image)) fs.unlinkSync(r.image)
+                } catch {}
             }
         }
-        
+
         db.setGroup(m.chat, { ...groupData, customReplies: [] })
         m.react('🗑️')
         return m.reply(`🗑️ *ᴀᴜᴛᴏʀᴇᴘʟʏ ᴅɪʀᴇsᴇᴛ*\n\n> Semua autoreply custom dihapus!`)
     }
-    
+
     return m.reply(`❌ *ᴀᴄᴛɪᴏɴ ᴛɪᴅᴀᴋ ᴠᴀʟɪᴅ*\n\n> Gunakan: \`on\`, \`off\`, \`private on/off\`, \`add\`, \`del\`, \`list\`, \`reset\``)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinlidjs = require('../../src/lib/ourin-lid.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import { isLid, lidToJid } from '../../src/lib/core/lid.js'
 
 const pluginConfig = {
     name: 'unmutemember',
@@ -24,7 +32,7 @@ function resolveTarget(m) {
 
     if (m.quoted) {
         raw = m.quoted.sender || ''
-    } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) {
+    } else if (m.mentionedJid?.length) {
         raw = m.mentionedJid[0] || ''
     } else if (m.args[0]) {
         raw = m.args[0]
@@ -32,14 +40,14 @@ function resolveTarget(m) {
 
     if (!raw) return ''
 
-    if (_ourinlidjs.isLid.call(void 0, raw)) raw = _ourinlidjs.lidToJid.call(void 0, raw)
+    if (isLid(raw)) raw = lidToJid(raw)
     if (!raw.includes('@')) raw = raw.replace(/[^0-9]/g, '') + '@s.whatsapp.net'
 
     return raw
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const groupData = db.getGroup(m.chat) || {}
     const mutedMembers = groupData.mutedMembers || []
 
@@ -97,9 +105,4 @@ async function handler(m, { sock }) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

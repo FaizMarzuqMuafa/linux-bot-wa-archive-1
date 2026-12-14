@@ -1,10 +1,19 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js";
+import { getDatabase } from "../../src/lib/data/database.js";
+import {
+  addJadibotPremium,
+  removeJadibotPremium,
+  getJadibotPremiums,
+} from "../../src/lib/data/jadibot-database.js";
 
-
-
-
-var _ourinjadibotdatabasejs = require('../../src/lib/ourin-jadibot-database.js');
 const pluginConfig = {
   name: "addprem",
   alias: [
@@ -16,10 +25,10 @@ const pluginConfig = {
     "premlist",
   ],
   category: "owner",
-  description: "Kelola premium users",
+  description: "Kelola premium users dengan durasi fleksibel (day / m / jam)",
   usage:
-    ".addprem <nomor/@tag> [hari]\n.delprem <nomor/@tag>\n.listprem\n.cekprem <nomor/@tag>",
-  example: ".addprem 6281234567890 30",
+    ".addprem <nomor/@tag> [waktu: 30day / 15m / 2day 30m]\n.delprem <nomor/@tag>\n.listprem",
+  example: ".addprem 6281234567890 30day",
   isOwner: true,
   isPremium: false,
   isGroup: false,
@@ -29,20 +38,117 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-function formatDate(ts) {
-  return new Date(ts).toLocaleDateString("id-ID", {
+function formatDateTime(ts) {
+  return new Date(ts).toLocaleString("id-ID", {
     day: "numeric",
     month: "long",
     year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
 }
 
-function extractTarget(m) {
-  if (m.quoted) return _optionalChain([m, 'access', _ => _.quoted, 'access', _2 => _2.sender, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/[^0-9]/g, "")]) || "";
-  if (_optionalChain([m, 'access', _5 => _5.mentionedJid, 'optionalAccess', _6 => _6.length]))
-    return _optionalChain([m, 'access', _7 => _7.mentionedJid, 'access', _8 => _8[0], 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/[^0-9]/g, "")]) || "";
-  if (_optionalChain([m, 'access', _11 => _11.args, 'optionalAccess', _12 => _12.length])) return m.args[0].replace(/[^0-9]/g, "");
-  return "";
+function formatRemaining(ms) {
+  if (ms <= 0) return "Expired";
+  const totalMin = Math.ceil(ms / 60000);
+  const days = Math.floor(totalMin / 1440);
+  const hours = Math.floor((totalMin % 1440) / 60);
+  const mins = totalMin % 60;
+  const parts = [];
+  if (days > 0) parts.push(`${days}d`);
+  if (hours > 0) parts.push(`${hours}h`);
+  if (mins > 0 && days === 0) parts.push(`${mins}m`);
+  return parts.join(" ") || "<1m";
+}
+
+function extractTargetAndRemainingArgs(m, sock) {
+  const args = Array.isArray(m.args) ? [...m.args] : [];
+  let targetNumber = "";
+
+  if (m.quoted?.sender) {
+    let raw = m.quoted.sender;
+    if (raw.endsWith("@lid") && sock?.getJid) raw = sock.getJid(raw) || raw;
+    targetNumber = raw.split("@")[0].split(":")[0].replace(/[^0-9]/g, "");
+    return { targetNumber, durationArgs: args };
+  }
+
+  if (m.mentionedJid?.length) {
+    let raw = m.mentionedJid[0];
+    if (raw.endsWith("@lid") && sock?.getJid) raw = sock.getJid(raw) || raw;
+    targetNumber = raw.split("@")[0].split(":")[0].replace(/[^0-9]/g, "");
+    const durationArgs = args.filter((a) => !a.startsWith("@"));
+    return { targetNumber, durationArgs };
+  }
+
+  if (args.length > 0) {
+    const firstDigits = String(args[0]).replace(/[^0-9]/g, "");
+    if (firstDigits.length >= 10 && firstDigits.length <= 15) {
+      targetNumber = firstDigits;
+      return { targetNumber, durationArgs: args.slice(1) };
+    }
+  }
+
+  return { targetNumber: "", durationArgs: args };
+}
+
+/**
+ * Parse durasi fleksibel: bisa day saja (30day / 30d), m saja (15m / 15menit),
+ * jam saja (2jam / 2h), atau gabungan (2day 30m).
+ */
+function parseDurationArgs(durationArgs) {
+  const joined = (durationArgs || []).join(" ").trim();
+  if (!joined) {
+    return {
+      ms: 30 * 24 * 60 * 60 * 1000,
+      label: "30 hari",
+    };
+  }
+
+  const tokenRe = /(\d+)\s*(days?|hari|d|jam|hr|hours?|j|h|menit|mins?|m)\b/gi;
+  let totalMs = 0;
+  let totalDays = 0;
+  let totalHours = 0;
+  let totalMins = 0;
+  let matched = false;
+
+  for (const match of joined.matchAll(tokenRe)) {
+    matched = true;
+    const val = parseInt(match[1], 10);
+    const unit = match[2].toLowerCase();
+    if (!Number.isFinite(val) || val <= 0) continue;
+
+    if (["day", "days", "d", "hari"].includes(unit)) {
+      totalDays += val;
+      totalMs += val * 24 * 60 * 60 * 1000;
+    } else if (["m", "min", "mins", "menit"].includes(unit)) {
+      totalMins += val;
+      totalMs += val * 60 * 1000;
+    } else if (["j", "jam", "h", "hr", "hour", "hours"].includes(unit)) {
+      totalHours += val;
+      totalMs += val * 60 * 60 * 1000;
+    }
+  }
+
+  // Fallback jika user hanya mengetik angka polos (misal: .addprem 628xxx 30 -> 30 hari)
+  if (!matched && /^\d{1,4}$/.test(joined)) {
+    const val = parseInt(joined, 10);
+    if (val > 0) {
+      totalDays = val;
+      totalMs = val * 24 * 60 * 60 * 1000;
+      matched = true;
+    }
+  }
+
+  if (!matched || totalMs <= 0) {
+    return null;
+  }
+
+  const parts = [];
+  if (totalDays > 0) parts.push(`${totalDays} hari`);
+  if (totalHours > 0) parts.push(`${totalHours} jam`);
+  if (totalMins > 0) parts.push(`${totalMins} menit`);
+
+  return { ms: totalMs, label: parts.join(" ") };
 }
 
 function toMentionJid(value) {
@@ -51,8 +157,9 @@ function toMentionJid(value) {
 }
 
 async function handler(m, { sock, jadibotId, isJadibot }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const cmd = m.command.toLowerCase();
+  const p = m.prefix || ".";
 
   const isAdd = ["addprem", "addpremium", "setprem"].includes(cmd);
   const isDel = ["delprem", "delpremium"].includes(cmd);
@@ -62,19 +169,19 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isList) {
     if (isJadibot && jadibotId) {
-      const jbPremiums = _ourinjadibotdatabasejs.getJadibotPremiums.call(void 0, jadibotId);
+      const jbPremiums = getJadibotPremiums(jadibotId);
       if (jbPremiums.length === 0) {
         return m.reply(
-          `💎 Belum ada premium di jadibot ini\nGunakan \`${m.prefix}addprem\` untuk menambah`,
+          `💎 Belum ada premium di jadibot ini\nGunakan \`${p}addprem\` untuk menambah`,
         );
       }
       let txt = `💎 *DAFTAR PREMIUM JADIBOT* — ${jadibotId}\n\n`;
       const mentions = jbPremiums
-        .map((p) => (typeof p === "string" ? p : p.jid))
+        .map((item) => (typeof item === "string" ? item : item.jid))
         .map(toMentionJid)
         .filter(Boolean);
-      jbPremiums.forEach((p, i) => {
-        const num = typeof p === "string" ? p : p.jid;
+      jbPremiums.forEach((item, i) => {
+        const num = typeof item === "string" ? item : item.jid;
         const number = String(num || "").replace(/[^0-9]/g, "");
         txt += `${i + 1}. @${number}\n`;
       });
@@ -88,21 +195,15 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     let txt = `💎 *DAFTAR PREMIUM*\n\n`;
     const now = Date.now();
     const mentions = db.data.premium
-      .map((p) => (typeof p === "string" ? p : p.id))
+      .map((item) => (typeof item === "string" ? item : item.id))
       .map(toMentionJid)
       .filter(Boolean);
-    db.data.premium.forEach((p, i) => {
-      const num = typeof p === "string" ? p : p.id;
-      const remaining =
-        typeof p === "object" && p.expired
-          ? Math.ceil((p.expired - now) / (1000 * 60 * 60 * 24))
-          : null;
+    db.data.premium.forEach((item, i) => {
+      const num = typeof item === "string" ? item : item.id;
       const status =
-        remaining === null
-          ? "Permanent"
-          : remaining > 0
-            ? remaining + "d"
-            : "Expired";
+        typeof item === "object" && item.expired
+          ? formatRemaining(item.expired - now)
+          : "Permanent";
       const number = String(num || "").replace(/[^0-9]/g, "");
       txt += `${i + 1}. @${number} — ${status}\n`;
     });
@@ -110,11 +211,18 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     return m.reply(txt, { mentions });
   }
 
-  let targetNumber = await extractTarget(m);
+  let { targetNumber, durationArgs } = extractTargetAndRemainingArgs(m, sock);
 
   if (!targetNumber) {
     return m.reply(
-      `💎 *${isAdd ? "ADD" : "DEL"} PREMIUM*\n\nMasukkan nomor atau tag user\n\`Contoh: ${m.prefix}${cmd} 6281234567890\``,
+      `💎 *${isAdd ? "ADD" : "DEL"} PREMIUM*\n\n` +
+        `Masukkan nomor, @tag, atau reply pesan user.\n\n` +
+        `📌 *Contoh (bisa salah satu atau digabung):*\n` +
+        `• \`${p}${cmd} 6281234567890 30day\` (hari)\n` +
+        `• \`${p}${cmd} 6281234567890 5h\` (jam)\n` +
+        `• \`${p}${cmd} 6281234567890 30m\` (menit)\n` +
+        `• \`${p}${cmd} 6281234567890 2day 5h 30m\` (gabungan)\n` +
+        `• \`${p}${cmd} 6281234567890\` (default 30 hari)`,
     );
   }
 
@@ -128,60 +236,44 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
 
   if (isJadibot && jadibotId) {
     if (isAdd) {
-      if (_ourinjadibotdatabasejs.addJadibotPremium.call(void 0, jadibotId, targetNumber)) {
+      if (addJadibotPremium(jadibotId, targetNumber)) {
         await m.react("💎");
         return m.reply(
           `✅ Berhasil menambahkan *${targetNumber}* sebagai premium jadibot`,
         );
-      } else {
-        return m.reply(`❌ \`${targetNumber}\` sudah premium di Jadibot ini`);
       }
+      return m.reply(`❌ \`${targetNumber}\` sudah premium di Jadibot ini`);
     } else if (isDel) {
-      if (_ourinjadibotdatabasejs.removeJadibotPremium.call(void 0, jadibotId, targetNumber)) {
+      if (removeJadibotPremium(jadibotId, targetNumber)) {
         await m.react("✅");
         return m.reply(
           `✅ Berhasil menghapus *${targetNumber}* dari premium jadibot`,
         );
-      } else {
-        return m.reply(`❌ \`${targetNumber}\` bukan premium di Jadibot ini`);
       }
+      return m.reply(`❌ \`${targetNumber}\` bukan premium di Jadibot ini`);
     }
     return;
   }
 
   if (isAdd) {
-    const existingIndex = db.data.premium.findIndex((p) =>
-      typeof p === "string" ? p === targetNumber : p.id === targetNumber,
-    );
-
-    let durationMs = 30 * 24 * 60 * 60 * 1000;
-    let durationLabel = "30 hari";
-    
-    const timeArg = _optionalChain([m, 'access', _13 => _13.args, 'optionalAccess', _14 => _14.find, 'call', _15 => _15((a) => /^\d+(h|hari|j|jam|m|menit|d|detik)?$/i.test(a))]);
-    if (timeArg) {
-      const match = timeArg.toLowerCase().match(/^(\d+)(h|hari|j|jam|m|menit|d|detik)?$/);
-      if (match) {
-        const val = parseInt(match[1]);
-        const unit = match[2] || "h";
-        if (unit === "d" || unit === "detik") {
-          durationMs = val * 1000;
-          durationLabel = `${val} detik`;
-        } else if (unit === "m" || unit === "menit") {
-          durationMs = val * 60 * 1000;
-          durationLabel = `${val} menit`;
-        } else if (unit === "j" || unit === "jam") {
-          durationMs = val * 60 * 60 * 1000;
-          durationLabel = `${val} jam`;
-        } else {
-          durationMs = val * 24 * 60 * 60 * 1000;
-          durationLabel = `${val} hari`;
-        }
-      }
+    const parsed = parseDurationArgs(durationArgs);
+    if (!parsed) {
+      return m.reply(
+        `❌ Format waktu tidak valid!\n\n` +
+          `Gunakan satuan *day* (hari), *m* (menit), atau *jam*:\n` +
+          `• \`${p}${cmd} ${targetNumber} 7day\`\n` +
+          `• \`${p}${cmd} ${targetNumber} 30m\`\n` +
+          `• \`${p}${cmd} ${targetNumber} 1day 30m\``,
+      );
     }
 
-    const pushName = _optionalChain([m, 'access', _16 => _16.quoted, 'optionalAccess', _17 => _17.pushName]) || m.pushName || "Unknown";
-    const now = Date.now();
+    const { ms: durationMs, label: durationLabel } = parsed;
+    const existingIndex = db.data.premium.findIndex((item) =>
+      typeof item === "string" ? item === targetNumber : item.id === targetNumber,
+    );
 
+    const pushName = m.quoted?.pushName || m.pushName || "Unknown";
+    const now = Date.now();
     let newExpired;
 
     if (existingIndex !== -1) {
@@ -216,23 +308,21 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
     const user = db.getUser(jid) || db.setUser(jid);
 
     if (user.energi !== -1) {
-      user.energi = _optionalChain([_configjs2.default, 'access', _18 => _18.energi, 'optionalAccess', _19 => _19.premium]) || 999999;
+      user.energi = config.energi?.premium ?? -1;
     }
     user.isPremium = true;
 
     db.setUser(jid, user);
     db.updateExp(jid, 200000);
-    db.updateKoin(jid, 20000);
-
     db.save();
 
     await m.react("💎");
     return m.reply(
-      `✅ Berhasil ${existingIndex !== -1 ? "memperpanjang" : "menambahkan"} premium *${targetNumber}* selama *${durationLabel}*\nExpired: *${formatDate(newExpired)}*`,
+      `✅ Berhasil ${existingIndex !== -1 ? "memperpanjang" : "menambahkan"} premium *${targetNumber}* selama *${durationLabel}*\nExpired: *${formatDateTime(newExpired)}*`,
     );
   } else if (isDel) {
-    const index = db.data.premium.findIndex((p) =>
-      typeof p === "string" ? p === targetNumber : p.id === targetNumber,
+    const index = db.data.premium.findIndex((item) =>
+      typeof item === "string" ? item === targetNumber : item.id === targetNumber,
     );
 
     if (index === -1) {
@@ -254,9 +344,4 @@ async function handler(m, { sock, jadibotId, isJadibot }) {
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

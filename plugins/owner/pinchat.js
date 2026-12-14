@@ -1,4 +1,17 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const pluginConfig = {
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { fetchThumb } from "../../src/lib/core/media.js";
+import fs from "fs";
+import config from "../../config.js";
+import { Button, Carousel } from "../../src/lib/core/builder.js";
+
+const pluginConfig = {
     name: ['pinchat', 'pin'],
     alias: [],
     category: 'owner',
@@ -9,10 +22,63 @@
     cooldown: 3,
     energi: 0,
     isEnabled: true
+};
+
+async function sendPinCarousel(m, sock, { pinned, target, error } = {}) {
+    const image = await fetchThumb("pinchat", false);
+
+    if (!image) {
+        await m.reply(error || (pinned
+            ? `📌 *ᴄʜᴀᴛ ᴅɪᴘɪɴ*\n\n> Target: ${target}`
+            : `📍 *ᴘɪɴ ᴅɪʜᴀᴘᴜs*\n\n> Target: ${target}`));
+        return;
+    }
+
+    try {
+        const makeCard = async (title, body, buttonText, buttonId) => {
+            const card = new Button(sock)
+                .setImage(image)
+                .setTitle(title)
+                .setBody(body)
+                .setFooter(`${config.bot?.name || 'Elysia Assistant'} • .pin`);
+            card.addButton('quick_reply', {
+                display_text: buttonText,
+                id: buttonId,
+            });
+            return card.toCard();
+        };
+
+        const prefix = config.command?.prefix || '.';
+        const cards = [
+            await makeCard(
+                pinned ? '📌 Chat Berhasil Dipin' : '📍 Pin Chat Dihapus',
+                `Target chat: ${target}\n\n${pinned ? 'Chat sudah dipindahkan ke bagian pin.' : 'Chat sudah dikeluarkan dari bagian pin.'}`,
+                pinned ? '📍 Buka Panduan' : '📌 Pin Lagi',
+                pinned ? `${prefix}pin` : `${prefix}pin`,
+            ),
+            await makeCard(
+                '📖 Panduan .pin',
+                `• ${prefix}pin 628xxx — Pin chat\n• ${prefix}pin — Pin chat saat private chat\n• ${prefix}pin buka 628xxx — Unpin chat\n\nGeser ke kanan untuk melihat panduan.`,
+                '📌 Gunakan .pin',
+                `${prefix}pin`,
+            ),
+        ];
+
+        const carousel = new Carousel(sock)
+            .setBody(pinned ? '📌 *PIN CHAT*' : '📍 *UNPIN CHAT*')
+            .setFooter('Geser kartu ke kanan untuk melihat panduan.');
+        carousel.addCard(cards);
+        await carousel.send(m.chat, { quoted: m.raw });
+    } catch (carouselError) {
+        console.error('[PIN CAROUSEL ERROR]:', carouselError);
+        await m.reply(error || (pinned
+            ? `📌 *ᴄʜᴀᴛ ᴅɪᴘɪɴ*\n\n> Target: ${target}`
+            : `📍 *ᴘɪɴ ᴅɪʜᴀᴘᴜs*\n\n> Target: ${target}`));
+    }
 }
 
 async function handler(m, { sock }) {
-    const action = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2[0], 'optionalAccess', _3 => _3.toLowerCase, 'call', _4 => _4()])
+    const action = m.args[0]?.toLowerCase()
     let targetJid = null
     let pin = true
 
@@ -23,7 +89,7 @@ async function handler(m, { sock }) {
         else if (m.quoted) targetJid = m.quoted.sender || m.quoted.participant
         else if (!m.isGroup) targetJid = m.chat
     } else {
-        if (_optionalChain([m, 'access', _5 => _5.mentionedJid, 'optionalAccess', _6 => _6.length]) > 0) {
+        if (m.mentionedJid?.length > 0) {
             targetJid = m.mentionedJid[0]
         } else if (m.quoted) {
             targetJid = m.quoted.sender || m.quoted.participant
@@ -48,19 +114,14 @@ async function handler(m, { sock }) {
         await sock.chatModify({ pin }, targetJid)
         await m.react('✅')
         const target = targetJid.split('@')[0]
-        return m.reply(
-            pin
-                ? `📌 *ᴄʜᴀᴛ ᴅɪᴘɪɴ*\n\n> Target: ${target}`
-                : `📍 *ᴘɪɴ ᴅɪʜᴀᴘᴜs*\n\n> Target: ${target}`
-        )
+        return sendPinCarousel(m, sock, { pinned: pin, target });
     } catch (err) {
-        return m.reply(`❌ Gagal: ${err.message}`)
+        return sendPinCarousel(m, sock, {
+            pinned: pin,
+            target: targetJid.split('@')[0],
+            error: `❌ Gagal: ${err.message}`,
+        });
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

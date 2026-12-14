@@ -1,74 +1,81 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-const pluginConfig = {
-  name: "meditation",
-  alias: ["rest", "istirahat", "tidur", "sleep"],
-  category: "rpg",
-  description: "Istirahat untuk pulihkan HP dan stamina",
-  usage: ".meditation",
-  example: ".meditation",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 600,
-  energi: 0,
-  isEnabled: true,
-};
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
 
-async function handler(m) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const user = db.getUser(m.sender);
+const getDatabase = ElysiaRuntime.getDatabase;
 
-  if (!user.rpg) user.rpg = {};
+  const pluginConfig = {
+    name: 'meditation',
+    alias: [],
+    category: "rpg",
+    description: "Istirahat untuk pulihkan HP dan stamina",
+    usage: ".meditation",
+    example: ".meditation",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    isRegistered: true,
+    cooldown: 600,
+    energi: 0,
+    isEnabled: true,
+  };
 
-  const currentStamina = _nullishCoalesce(user.rpg.stamina, () => ( 100));
-  const currentHealth = user.rpg.health || 100;
-  const currentMana = user.rpg.mana || 50;
+  async function handler(m) {
+    const db = getDatabase();
+    const user = db.getUser(m.sender);
 
-  const maxStamina = 100;
-  const maxHealth = 100 + (user.level || 1) * 5;
-  const maxMana = 50 + (user.level || 1) * 3;
+    if (!user.rpg) user.rpg = {};
 
-  if (currentStamina >= maxStamina && currentHealth >= maxHealth && currentMana >= maxMana) {
+    const currentStamina = user.rpg.stamina ?? 100;
+    const currentHealth = user.rpg.health || 100;
+    const currentMana = user.rpg.mana || 50;
+
+    const maxStamina = 100;
+    const maxHealth = 100 + (user.level || 1) * 5;
+    const maxMana = 50 + (user.level || 1) * 3;
+
+    if (currentStamina >= maxStamina && currentHealth >= maxHealth && currentMana >= maxMana) {
+      return m.reply(
+        `💤 *sᴜᴅᴀʜ ꜰᴜʟʟ*\n\n` +
+          `> ⚡ Stamina: ${currentStamina}/${maxStamina}\n` +
+          `> ❤️ Health: ${currentHealth}/${maxHealth}\n` +
+          `> 💙 Mana: ${currentMana}/${maxMana}\n\n` +
+          `💡 Kamu sudah dalam kondisi prima!`,
+      );
+    }
+
+    await m.react("💤");
+    await m.reply(`💤 *ʙᴇʀɪsᴛɪʀᴀʜᴀᴛ...*\n\n> Memulihkan energi...`);
+    await new Promise((r) => setTimeout(r, 3000));
+
+    const staminaRecovered = Math.min(maxStamina - currentStamina, 40 + Math.floor(Math.random() * 20));
+    const healthRecovered = Math.min(maxHealth - currentHealth, 30 + Math.floor(Math.random() * 20));
+    const manaRecovered = Math.min(maxMana - currentMana, 25 + Math.floor(Math.random() * 15));
+
+    user.rpg.stamina = Math.min(maxStamina, currentStamina + staminaRecovered);
+    user.rpg.health = Math.min(maxHealth, currentHealth + healthRecovered);
+    user.rpg.mana = Math.min(maxMana, currentMana + manaRecovered);
+
+    db.save();
+
+    await m.react("✨");
     return m.reply(
-      `💤 *sᴜᴅᴀʜ ꜰᴜʟʟ*\n\n` +
-        `> ⚡ Stamina: ${currentStamina}/${maxStamina}\n` +
-        `> ❤️ Health: ${currentHealth}/${maxHealth}\n` +
-        `> 💙 Mana: ${currentMana}/${maxMana}\n\n` +
-        `💡 Kamu sudah dalam kondisi prima!`,
+      `*ɪsᴛɪʀᴀʜᴀᴛ sᴇʟᴇsᴀɪ!*\n\n` +
+        `* *ᴘᴜʟɪʜ:*
+\n` +
+        `> ⚡ Stamina: *+${staminaRecovered}* (${user.rpg.stamina}/${maxStamina})\n` +
+        `> ❤️ Health: *+${healthRecovered}* (${user.rpg.health}/${maxHealth})\n` +
+        `> 💙 Mana: *+${manaRecovered}* (${user.rpg.mana}/${maxMana})\n` +
+        `\n\n` +
+        `> Kamu merasa lebih segar!`,
     );
   }
 
-  await m.react("💤");
-  await m.reply(`💤 *ʙᴇʀɪsᴛɪʀᴀʜᴀᴛ...*\n\n> Memulihkan energi...`);
-  await new Promise((r) => setTimeout(r, 3000));
-
-  const staminaRecovered = Math.min(maxStamina - currentStamina, 40 + Math.floor(Math.random() * 20));
-  const healthRecovered = Math.min(maxHealth - currentHealth, 30 + Math.floor(Math.random() * 20));
-  const manaRecovered = Math.min(maxMana - currentMana, 25 + Math.floor(Math.random() * 15));
-
-  user.rpg.stamina = Math.min(maxStamina, currentStamina + staminaRecovered);
-  user.rpg.health = Math.min(maxHealth, currentHealth + healthRecovered);
-  user.rpg.mana = Math.min(maxMana, currentMana + manaRecovered);
-
-  db.save();
-
-  await m.react("✨");
-  return m.reply(
-    `✨ *ɪsᴛɪʀᴀʜᴀᴛ sᴇʟᴇsᴀɪ!*\n\n` +
-      `*💖 *ᴘᴜʟɪʜ:*
-\n` +
-      `> ⚡ Stamina: *+${staminaRecovered}* (${user.rpg.stamina}/${maxStamina})\n` +
-      `> ❤️ Health: *+${healthRecovered}* (${user.rpg.health}/${maxHealth})\n` +
-      `> 💙 Mana: *+${manaRecovered}* (${user.rpg.mana}/${maxMana})\n` +
-      `\n\n` +
-      `> Kamu merasa lebih segar! 🌟`,
-  );
-}
-
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

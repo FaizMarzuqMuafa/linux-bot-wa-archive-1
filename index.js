@@ -1,55 +1,52 @@
-"use strict";
-// Suppress fake static startup banner from cantarella package to prevent false "Connected" status
-const _origConsoleLog = console.log;
-console.log = function (...args) {
-  const text = args.map(a => typeof a === "string" ? a : "").join(" ");
-  if (
-    (text.includes("CANTARELLA") || text.includes("Cantarella")) &&
-    (text.includes("SYSTEM ONLINE") || text.includes("Connected"))
-  ) {
-    return;
-  }
-  return _origConsoleLog.apply(console, args);
-};
-function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _configjs = require('./config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _connectionjs = require('./src/connection.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import path from "path";
+import fs from "fs";
+import config from "./config.js";
+import { startConnection } from "./src/connection.js";
+import {
+  messageHandler,
+  groupHandler,
+  messageUpdateHandler,
+  groupSettingsHandler,
+  handleAntiRemoveFromUpsert,
+} from "./src/handler.js";
+import { loadPlugins, pluginStore } from "./src/lib/core/plugins.js";
+import { initDatabase, getDatabase } from "./src/lib/data/database.js";
+import {
+  initScheduler,
+  loadScheduledMessages,
+  startGroupScheduleChecker,
+  startSewaChecker,
+} from "./src/lib/system/scheduler.js";
+import { handleAntiTagSW } from "./src/lib/features/group-protection.js";
+import { initNotifScheduler } from "./src/lib/system/notif-scheduler.js";
+import { initAutoJpmScheduler } from "./src/lib/system/auto-jpm.js";
+import { startMemoryMonitor } from "./src/lib/system/memory-monitor.js";
+import { startTempCleaner } from "./src/lib/system/temp-cleaner.js";
+import { startSessionCleaner } from "./src/lib/system/session-cleaner.js";
+import { startDatabaseCacheCleaner } from "./src/lib/system/cache-cleaner.js";
+import { startDailyPruner } from "./src/lib/system/data-pruner.js";
+import { preloadThumbs } from "./src/lib/core/media.js";
+import {
+  logger,
+  c,
+  playBootSequence,
+  spinText,
+  logConnection,
+  logErrorBox,
+  divider,
+} from "./src/lib/core/logger.js";
 
-
-
-
-
-
-var _handlerjs = require('./src/handler.js');
-var _ourinpluginsjs = require('./src/lib/ourin-plugins.js');
-var _ourindatabasejs = require('./src/lib/ourin-database.js');
-
-
-
-
-
-var _ourinschedulerjs = require('./src/lib/ourin-scheduler.js');
-var _ouringroupprotectionjs = require('./src/lib/ourin-group-protection.js');
-var _ourinsholatschedulerjs = require('./src/lib/ourin-sholat-scheduler.js');
-var _ourinnotifschedulerjs = require('./src/lib/ourin-notif-scheduler.js');
-var _ourinautojpmjs = require('./src/lib/ourin-auto-jpm.js');
-var _ourinmemorymonitorjs = require('./src/lib/ourin-memory-monitor.js');
-var _ourintempcleanerjs = require('./src/lib/ourin-temp-cleaner.js');
-var _ourindataprunerjs = require('./src/lib/ourin-data-pruner.js');
-var _ourinantibanjs = require('./src/lib/ourin-antiban.js');
-var _ourinassetmanagerjs = require('./src/lib/ourin-asset-manager.js');
-
-
-
-
-
-
-
-
-var _ourinloggerjs = require('./src/lib/ourin-logger.js');
-
-// agent initialized in main
+await import("./src/lib/core/agent.js")
+  .then((m) => m.initializeAgent())
+  .catch(() => { });
 
 const LOG_NOISE = new Set([
   "Closing",
@@ -67,12 +64,15 @@ const LOG_NOISE = new Set([
   "privKey",
   "Session already",
   "SessionEntry",
+  "EmojiDB loaded",
+  "Emoji versions",
 ]);
 
 function _isNoise(args) {
-  const first = typeof args[0] === "string" ? args[0] : "";
+  // Join string arguments so tagged/multi-argument dependency logs are filtered too.
+  const message = args.filter((arg) => typeof arg === "string").join(" ");
   for (const noise of LOG_NOISE) {
-    if (first.includes(noise)) return true;
+    if (message.includes(noise)) return true;
   }
   return false;
 }
@@ -105,9 +105,9 @@ const fileStatCache = new Map();
 function startDevWatcher(pluginsPath) {
   if (pluginWatcher) pluginWatcher.close();
 
-  _ourinloggerjs.logger.system("dev", "Hot-Reload watcher active for plugins");
+  logger.system("dev", "Hot-Reload watcher active for plugins");
 
-  pluginWatcher = _fs2.default.watch(
+  pluginWatcher = fs.watch(
     pluginsPath,
     { recursive: true },
     (eventType, filename) => {
@@ -118,19 +118,19 @@ function startDevWatcher(pluginsPath) {
 
       const timeout = setTimeout(async () => {
         reloadDebounce.delete(filename);
-        const fullPath = _path2.default.join(pluginsPath, filename);
+        const fullPath = path.join(pluginsPath, filename);
 
-        if (!_fs2.default.existsSync(fullPath)) {
+        if (!fs.existsSync(fullPath)) {
           fileStatCache.delete(fullPath);
-          const pluginName = _path2.default.basename(filename, ".js");
-          const { unloadPlugin } = await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-plugins.js")));
+          const pluginName = path.basename(filename, ".js");
+          const { unloadPlugin } = await import("./src/lib/core/plugins.js");
           const result = unloadPlugin(pluginName);
-          if (result.success) _ourinloggerjs.logger.warn("plugin", `removed ${filename}`);
+          if (result.success) logger.warn("plugin", `removed ${filename}`);
           return;
         }
 
         try {
-          const stats = _fs2.default.statSync(fullPath);
+          const stats = fs.statSync(fullPath);
           const cached = fileStatCache.get(fullPath);
           const changed =
             !cached ||
@@ -144,16 +144,16 @@ function startDevWatcher(pluginsPath) {
           });
 
           const { hotReloadPlugin } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-plugins.js")));
+            await import("./src/lib/core/plugins.js");
           const result = await hotReloadPlugin(fullPath);
           if (!result.success) {
-            _ourinloggerjs.logger.error(
+            logger.error(
               "plugin",
               `reload failed: ${filename}: ${result.error}`,
             );
           }
         } catch (error) {
-          _ourinloggerjs.logger.error(
+          logger.error(
             "plugin",
             `reload failed: ${filename}: ${error.message}`,
           );
@@ -164,7 +164,7 @@ function startDevWatcher(pluginsPath) {
     },
   );
 
-  _ourinloggerjs.logger.debug("dev", `Monitoring directory: ${pluginsPath}`);
+  logger.debug("dev", `Monitoring directory: ${pluginsPath}`);
 }
 
 let srcWatcher = null;
@@ -172,9 +172,9 @@ let srcWatcher = null;
 function startSrcWatcher(srcPath) {
   if (srcWatcher) srcWatcher.close();
 
-  _ourinloggerjs.logger.system("dev", "Pantauan hot-reload buat src udah jalan bosku");
+  logger.system("dev", "Hot-Reload watcher active for src");
 
-  srcWatcher = _fs2.default.watch(srcPath, { recursive: true }, (eventType, filename) => {
+  srcWatcher = fs.watch(srcPath, { recursive: true }, (eventType, filename) => {
     if (!filename || !filename.endsWith(".js")) return;
 
     const existingTimeout = reloadDebounce.get("src_" + filename);
@@ -182,18 +182,18 @@ function startSrcWatcher(srcPath) {
 
     const timeout = setTimeout(() => {
       reloadDebounce.delete("src_" + filename);
-      const fullPath = _path2.default.join(srcPath, filename);
-      if (!_fs2.default.existsSync(fullPath)) {
-        _ourinloggerjs.logger.warn("dev", `src file removed: ${filename}`);
+      const fullPath = path.join(srcPath, filename);
+      if (!fs.existsSync(fullPath)) {
+        logger.warn("dev", `src file removed: ${filename}`);
         return;
       }
-      _ourinloggerjs.logger.success("dev", `src changed: ${filename}`);
+      logger.success("dev", `src changed: ${filename}`);
     }, 500);
 
     reloadDebounce.set("src_" + filename, timeout);
   });
 
-  _ourinloggerjs.logger.debug("dev", `Monitoring directory: ${srcPath}`);
+  logger.debug("dev", `Monitoring directory: ${srcPath}`);
 }
 
 function setupAntiCrash() {
@@ -208,201 +208,225 @@ function setupAntiCrash() {
       "read ECONNRESET",
     ];
     const isIgnored = ignoredErrors.some(
-      (msg) => _optionalChain([error, 'access', _2 => _2.message, 'optionalAccess', _3 => _3.includes, 'call', _4 => _4(msg)]) || error.code === msg,
+      (msg) => error.message?.includes(msg) || error.code === msg,
     );
     if (isIgnored) return;
 
-    _ourinloggerjs.logErrorBox.call(void 0, "uncaught exception", error.message);
-    console.error(_ourinloggerjs.c.gray(error.stack));
-    _ourinloggerjs.logger.system("system", "Engine is still running");
+    logErrorBox("uncaught exception", error.message);
+    console.error(c.gray(error.stack));
+    logger.system("system", "Engine is still running");
   });
 
   process.on("unhandledRejection", (reason, promise) => {
-    _ourinloggerjs.logErrorBox.call(void 0, "unhandled rejection", String(reason));
-    console.error(_ourinloggerjs.c.gray("Promise:"), promise);
-    _ourinloggerjs.logger.system("system", "Engine is still running");
+    logErrorBox("unhandled rejection", String(reason));
+    console.error(c.gray("Promise:"), promise);
+    logger.system("system", "Engine is still running");
   });
 
   process.on("warning", (warning) => {
-    _ourinloggerjs.logger.warn("system", `${warning.name}: ${warning.message}`);
+    logger.warn("system", `${warning.name}: ${warning.message}`);
   });
 
   process.on("SIGINT", async () => {
     console.log("");
-    _ourinloggerjs.logger.system("system", "Received STOP signal (SIGINT)");
-    _ourinloggerjs.logger.info("database", "Saving data to local storage...");
+    logger.system("system", "Received STOP signal (SIGINT)");
+    logger.info("database", "Saving data to local storage...");
     try {
-      const db = _ourindatabasejs.getDatabase.call(void 0, );
+      const db = getDatabase();
       db.save();
-      _ourinloggerjs.logger.success("database", "All data successfully saved");
+      logger.success("database", "All data successfully saved");
     } catch (error) {
-      _ourinloggerjs.logger.warn("database", `save failed: ${error.message}`);
+      logger.warn("database", `save failed: ${error.message}`);
     }
-    _ourinloggerjs.logger.info("system", "Engine stopped safely");
+    logger.info("system", "Engine stopped safely");
     process.exit(0);
   });
 
   process.on("SIGTERM", () => {
     console.log("");
-    _ourinloggerjs.logger.system("system", "Received TERMINATE signal (SIGTERM)");
+    logger.system("system", "Received TERMINATE signal (SIGTERM)");
     process.exit(0);
   });
 
-  _ourinloggerjs.logger.success("system", "Sistem anti-crash nyala, aman terkendali 😎");
+  logger.success("system", "Anti-Crash Protection is Active");
+}
+
+function printElysiaWelcome() {
+  const banner = [
+    "███████╗██╗     ██╗   ██╗███████╗██╗ █████╗ ",
+    "██╔════╝██║     ╚██╗ ██╔╝██╔════╝██║██╔══██╗",
+    "█████╗  ██║      ╚████╔╝ ███████╗██║███████║",
+    "██╔══╝  ██║       ╚██╔╝  ╚════██║██║██╔══██║",
+    "███████╗███████╗   ██║   ███████║██║██║  ██║",
+    "╚══════╝╚══════╝   ╚═╝   ╚══════╝╚═╝╚═╝  ╚═╝",
+  ].join("\n");
+  const rainbow = (text) => {
+    const colors = [31, 33, 32, 36, 34, 35];
+    return [...text].map((ch, i) => `\x1b[1;${colors[i % colors.length]}m${ch}\x1b[0m`).join("");
+  };
+  console.log("\n" + rainbow(banner) + "\n");
+  console.log("\x1b[1;36mHALLO SELAMAT DATANG DI Elysia Assistant\x1b[0m");
+  console.log("\x1b[1;33mNAMA BOT: \x1b[1;37mElysia Assistant\x1b[0m");
+  console.log("\x1b[1;35mUSER: \x1b[1;37mFREE\x1b[0m");
+  const pairingDigits = String(config.session?.pairingNumber || "").replace(/\D/g, "");
+  const maskedNumber =
+    pairingDigits.length > 7
+      ? `+${pairingDigits.slice(0, 5)}${"•".repeat(pairingDigits.length - 8)}${pairingDigits.slice(-3)}`
+      : pairingDigits
+        ? `+${pairingDigits}`
+        : "";
+  const nomorText =
+    config.session?.usePairingCode === false
+      ? "SCAN QR CODE"
+      : maskedNumber
+        ? `${maskedNumber} (dari config.js)`
+        : "KETIK NOMOR DI TERMINAL";
+  console.log(`\x1b[1;32mNOMOR: \x1b[1;37m${nomorText}\x1b[0m`);
 }
 
 async function main() {
-  try { const { initializeAgent } = require("./src/lib/ourin-agent.js"); await initializeAgent(); } catch (e) {}
-  await _ourinloggerjs.playBootSequence.call(void 0, {
-    name: _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI",
-    version: _optionalChain([_configjs2.default, 'access', _7 => _7.bot, 'optionalAccess', _8 => _8.version]) || "1.0.0",
-    developer: _optionalChain([_configjs2.default, 'access', _9 => _9.bot, 'optionalAccess', _10 => _10.developer]) || "Developer",
-    mode: _configjs2.default.mode || "public",
+  printElysiaWelcome();
+  // Keep the welcome screen clean: hide routine startup/status logs below it.
+  // console.error remains available for actual errors.
+  // console.log = () => {};
+  // console.info = () => {};
+  // console.warn = () => {};
+  await playBootSequence({
+    name: config.bot?.name || "Elysia Assistant",
+    version: config.bot?.version || "1.0.0",
+    developer: config.bot?.developer || "Developer",
+    mode: config.mode || "public",
   });
   setupAntiCrash();
 
-  const dbPath = _path2.default.join(
+  const dbPath = path.join(
     process.cwd(),
-    _optionalChain([_configjs2.default, 'access', _11 => _11.database, 'optionalAccess', _12 => _12.path]) || "./database/main",
+    config.database?.path || "./database/main",
   );
-  await _ourindatabasejs.initDatabase.call(void 0, dbPath);
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  await initDatabase(dbPath);
+  const db = getDatabase();
 
-  await _ourinloggerjs.spinText.call(void 0, "system", "Lagi muat aset lokal bentar...", { tone: "accent" });
-  await _ourinassetmanagerjs.preloadAssets.call(void 0, _configjs2.default.assets);
+  await spinText("system", "Starting local asset cache server...", { tone: "accent" });
+  await preloadThumbs();
 
   const savedMode = db.setting("botMode");
   if (savedMode && (savedMode === "self" || savedMode === "public"))
-    _configjs2.default.mode = savedMode;
+    config.mode = savedMode;
   const savedPremium = db.setting("premiumUsers");
-  if (Array.isArray(savedPremium)) _configjs2.default.premiumUsers = savedPremium;
+  if (Array.isArray(savedPremium)) config.premiumUsers = savedPremium;
   const savedBanned = db.setting("bannedUsers");
-  if (Array.isArray(savedBanned)) _configjs2.default.bannedUsers = savedBanned;
+  if (Array.isArray(savedBanned)) config.bannedUsers = savedBanned;
 
   const pCount = Array.isArray(savedPremium) ? savedPremium.length : 0;
   const bCount = Array.isArray(savedBanned) ? savedBanned.length : 0;
-  _ourinloggerjs.logger.success(
+  logger.success(
     "database",
-    `Database sukses ke-load | Mode: ${_configjs2.default.mode} | Premium: ${pCount} | Banned: ${bCount}`,
+    `Database initialized | Mode: ${config.mode} | Premium: ${pCount} | Banned: ${bCount}`,
   );
 
-  const pluginsPath = _path2.default.join(process.cwd(), "plugins");
-  const pluginCount = await _ourinpluginsjs.loadPlugins.call(void 0, pluginsPath);
-  _ourinloggerjs.logger.success("plugin", `Sukses muat ${pluginCount} plugin!`);
+  const pluginsPath = path.join(process.cwd(), "plugins");
+  const pluginCount = await loadPlugins(pluginsPath);
+  logger.success("plugin", `${pluginCount} modules loaded successfully`);
 
-  if (_optionalChain([_configjs2.default, 'access', _13 => _13.dev, 'optionalAccess', _14 => _14.enabled]) && _optionalChain([_configjs2.default, 'access', _15 => _15.dev, 'optionalAccess', _16 => _16.watchPlugins]))
+  if (config.dev?.enabled && config.dev?.watchPlugins)
     startDevWatcher(pluginsPath);
-  if (_optionalChain([_configjs2.default, 'access', _17 => _17.dev, 'optionalAccess', _18 => _18.enabled]) && _optionalChain([_configjs2.default, 'access', _19 => _19.dev, 'optionalAccess', _20 => _20.watchSrc])) {
-    const srcPath = _path2.default.join(process.cwd(), "src");
+  if (config.dev?.enabled && config.dev?.watchSrc) {
+    const srcPath = path.join(process.cwd(), "src");
     startSrcWatcher(srcPath);
   }
 
-  _ourinschedulerjs.initScheduler.call(void 0, _configjs2.default);
+  initScheduler(config);
 
   const bootTime = Date.now() - startTime;
-  _ourinloggerjs.logger.success("boot", `Bot nyala mantap dalam ${bootTime}ms 🚀`);
-  _ourinloggerjs.divider.call(void 0, );
-  await _ourinloggerjs.spinText.call(void 0, "network", "Opening WhatsApp connection tunnel...", {
+  logger.success("boot", `System initialized in ${bootTime}ms`);
+  divider();
+  await spinText("network", "Opening WhatsApp connection tunnel...", {
     duration: 900,
     tone: "accent",
   });
-  _ourinloggerjs.logConnection.call(void 0, "connecting", "Lagi nyambungin ke WhatsApp nih...");
+  logConnection("connecting", "Establishing session and handshake protocol");
   console.log("");
 
-  await _connectionjs.startConnection.call(void 0, {
+  await startConnection({
     onRawMessage: async (msg, sock) => {
       try {
-        const db = _ourindatabasejs.getDatabase.call(void 0, );
-        await _ouringroupprotectionjs.handleAntiTagSW.call(void 0, msg, sock, db);
+        const db = getDatabase();
+        await handleAntiTagSW(msg, sock, db);
       } catch (error) { }
     },
 
     onMessage: async (msg, sock) => {
       try {
-        const handlerPromise = _handlerjs.messageHandler.call(void 0, msg, sock);
+        const handlerPromise = messageHandler(msg, sock);
         const timeoutPromise = new Promise((_, reject) =>
           setTimeout(() => reject(new Error("Handler timeout")), 60000),
         );
         await Promise.race([handlerPromise, timeoutPromise]);
       } catch (error) {
         if (error.message !== "Handler timeout") {
-          _ourinloggerjs.logger.error("HANDLER", error.message);
-          if (_optionalChain([_configjs2.default, 'access', _21 => _21.dev, 'optionalAccess', _22 => _22.debugLog])) console.error(_ourinloggerjs.c.gray(error.stack));
+          logger.error("HANDLER", error.message);
+          if (config.dev?.debugLog) console.error(c.gray(error.stack));
         }
       }
     },
 
     onGroupUpdate: async (update, sock) => {
       try {
-        await _handlerjs.groupHandler.call(void 0, update, sock);
+        await groupHandler(update, sock);
       } catch (error) {
-        _ourinloggerjs.logger.error("GROUP", error.message);
+        logger.error("GROUP", error.message);
       }
     },
 
     onMessageUpdate: async (updates, sock) => {
       try {
-        await _handlerjs.messageUpdateHandler.call(void 0, updates, sock);
+        await messageUpdateHandler(updates, sock);
       } catch (error) {
-        _ourinloggerjs.logger.error("MSG", error.message);
+        logger.error("MSG", error.message);
       }
     },
 
     onGroupSettingsUpdate: async (update, sock) => {
       try {
-        await _handlerjs.groupSettingsHandler.call(void 0, update, sock);
+        await groupSettingsHandler(update, sock);
       } catch (error) {
-        _ourinloggerjs.logger.error("GROUP", error.message);
+        logger.error("GROUP", error.message);
       }
     },
 
     onStubMessage: async (msg, sock) => {
       try {
-        const db = _ourindatabasejs.getDatabase.call(void 0, );
-        await _handlerjs.handleAntiRemoveFromUpsert.call(void 0, msg, sock, db);
+        const db = getDatabase();
+        await handleAntiRemoveFromUpsert(msg, sock, db);
       } catch (error) {
-        _ourinloggerjs.logger.error("ANTIDELETE", error.message);
+        logger.error("ANTIDELETE", error.message);
       }
     },
 
     onConnectionUpdate: async (update, sock) => {
       if (update.connection === "open") {
-        try {
-          await _ourinantibanjs.initializeOurinAntiban.call(void 0, sock);
-        } catch (error) {
-          _ourinloggerjs.logger.error("ANTIBAN", `Gagal inisialisasi: ${error.message}`);
-        }
-        _ourinloggerjs.logConnection.call(void 0, "connected", _optionalChain([sock, 'access', _23 => _23.user, 'optionalAccess', _24 => _24.name]) || "Bot");
-        _ourinschedulerjs.loadScheduledMessages.call(void 0, sock);
-        _ourinschedulerjs.startGroupScheduleChecker.call(void 0, sock);
-        _ourinschedulerjs.startSewaChecker.call(void 0, sock);
-        _ourinschedulerjs.initScheduler.call(void 0, _configjs2.default, sock);
-        _ourinautojpmjs.initAutoJpmScheduler.call(void 0, sock);
-        _ourinsholatschedulerjs.initSholatScheduler.call(void 0, sock);
-        _ourinnotifschedulerjs.initNotifScheduler.call(void 0, sock);
-        try {
-          const { initSahurCron } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./plugins/religi/autosahur.js")));
-          initSahurCron(sock);
-        } catch (e2) { }
-        try {
-          const { startOtpPoller: _startOtp } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-otp-poller.js")));
-          _startOtp(sock);
-        } catch (e4) { }
+        if (global.__elysiaFirstOpenDone) return;
+        global.__elysiaFirstOpenDone = true;
+        logConnection("connected", sock.user?.name || "Bot");
+        loadScheduledMessages(sock);
+        startGroupScheduleChecker(sock);
+        startSewaChecker(sock);
+        initScheduler(config, sock);
+        initAutoJpmScheduler(sock);
+        initNotifScheduler(sock);
 
         try {
           const { getAllJadibotSessions, restartJadibotSession } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-jadibot-manager.js")));
+            await import("./src/lib/features/jadibot-manager.js");
           const sessions = getAllJadibotSessions();
           if (sessions.length > 0) {
-            _ourinloggerjs.logger.info("JADIBOT", `Restoring ${sessions.length} session(s)`);
+            logger.info("JADIBOT", `Restoring ${sessions.length} session(s)`);
             for (const session of sessions) {
               try {
                 await restartJadibotSession(sock, session.id);
                 await new Promise((r) => setTimeout(r, 3000));
               } catch (e) {
-                _ourinloggerjs.logger.error(
+                logger.error(
                   "JADIBOT",
                   `Failed restore ${session.id}: ${e.message}`,
                 );
@@ -410,32 +434,38 @@ async function main() {
             }
           }
         } catch (e) {
-          _ourinloggerjs.logger.error("JADIBOT", `Gagal memulihkan: ${e.message}`);
+          logger.error("JADIBOT", `Gagal memulihkan: ${e.message}`);
         }
 
-        const devLabel = _optionalChain([_configjs2.default, 'access', _25 => _25.dev, 'optionalAccess', _26 => _26.enabled]) ? ` ${_ourinloggerjs.c.yellow("• dev")}` : "";
-        _ourinmemorymonitorjs.startMemoryMonitor.call(void 0, );
-        _ourintempcleanerjs.startTempCleaner.call(void 0, );
-        _ourindataprunerjs.startDailyPruner.call(void 0, );
-        _ourinloggerjs.logger.success("YEYYYY", `Semua sistem udah jalan mantap, langsug saja🚀`);
-        _ourinloggerjs.logger.success("NOTE", `Kalau ada error. mohon dimaklumi, soalnnya bukan bot bagus :)`);
-        _ourinloggerjs.divider.call(void 0, );
+        // Auto follow newsletter resmi Elysia Assistant
+        try {
+          await sock.newsletterFollow("120363378452966556@newsletter");
+          logger.success(
+            "newsletter",
+            "Auto-follow newsletter: 120363378452966556@newsletter",
+          );
+        } catch (e) {
+          logger.warn(
+            "newsletter",
+            `Auto-follow skipped: ${e.message}`,
+          );
+        }
+
+        const devLabel = config.dev?.enabled ? ` ${c.yellow("• dev")}` : "";
+        startMemoryMonitor();
+        startTempCleaner();
+        startSessionCleaner();
+        startDatabaseCacheCleaner();
+        startDailyPruner();
+        logger.success("ready", `All subsystems are fully operational${devLabel}`);
+        divider();
       }
     },
   });
 }
 
 main().catch((error) => {
-  _ourinloggerjs.logErrorBox.call(void 0, "Fatal Error", error.message);
-  console.error(_ourinloggerjs.c.gray(error.stack));
+  logErrorBox("Fatal Error", error.message);
+  console.error(c.gray(error.stack));
   process.exit(1);
 });
-
-if (exports.default !== undefined) {
-  if (typeof exports.default === 'object' && exports.default !== null) {
-    module.exports = Object.assign(exports.default, exports);
-  } else {
-    module.exports = exports.default;
-  }
-  module.exports.default = exports.default;
-}

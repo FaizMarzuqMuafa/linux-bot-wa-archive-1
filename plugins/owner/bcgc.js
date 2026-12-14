@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinjpmhelperjs = require('../../src/lib/ourin-jpm-helper.js');
-var _ourincontextjs = require('../../src/lib/ourin-context.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { fetchGroupsSafe } from "../../src/lib/features/jpm-helper.js";
+import { saluranCtx } from "../../src/lib/core/context.js";
+import config from "../../config.js";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "bcgc",
@@ -56,9 +64,9 @@ function formatDelay(ms) {
 }
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const command = _optionalChain([m, 'access', _ => _.command, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]) || "";
-  const input = _optionalChain([m, 'access', _4 => _4.fullArgs, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()]) || _optionalChain([m, 'access', _7 => _7.text, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]) || "";
+  const db = getDatabase();
+  const command = m.command?.toLowerCase() || "";
+  const input = m.fullArgs?.trim() || m.text?.trim() || "";
 
   if (command === "stopbcgc" || command === "stopbroadcastgc") {
     if (!global.statusBcgc) {
@@ -145,22 +153,22 @@ async function handler(m, { sock }) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "image";
-      } catch (e2) {}
+      } catch {}
     } else if (qmsg.isVideo) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "video";
-      } catch (e3) {}
-    } else if (qmsg.isAudio || _optionalChain([qmsg, 'access', _10 => _10.mimetype, 'optionalAccess', _11 => _11.startsWith, 'call', _12 => _12("audio")])) {
+      } catch {}
+    } else if (qmsg.isAudio || qmsg.mimetype?.startsWith("audio")) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "audio";
-      } catch (e4) {}
+      } catch {}
     } else if (qmsg.isSticker) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "sticker";
-      } catch (e5) {}
+      } catch {}
     } else if (
       qmsg.isDocument ||
       (qmsg.mimetype && !qmsg.mimetype.startsWith("text/plain"))
@@ -168,7 +176,7 @@ async function handler(m, { sock }) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "document";
-      } catch (e6) {}
+      } catch {}
     }
 
     if (!text && !mediaBuffer) {
@@ -183,7 +191,7 @@ async function handler(m, { sock }) {
       );
     }
 
-    const allGroups = await _ourinjpmhelperjs.fetchGroupsSafe.call(void 0, sock);
+    const allGroups = await fetchGroupsSafe(sock);
     let groupIds = Object.keys(allGroups);
 
     const blacklist = db.setting("jpmBlacklist") || [];
@@ -198,7 +206,7 @@ async function handler(m, { sock }) {
     }
 
     const jeda = db.setting("jedaBcgc") || 5000;
-    const ctx = _ourincontextjs.saluranCtx.call(void 0, );
+    const ctx = saluranCtx();
 
     await m.reply(
       `📢 *Broadcast Grup Dimulai*\n\n` +
@@ -275,7 +283,7 @@ async function handler(m, { sock }) {
           );
         }
         success++;
-      } catch (e7) {
+      } catch {
         failed++;
       }
 
@@ -293,7 +301,7 @@ async function handler(m, { sock }) {
   } catch (e) {
     delete global.statusBcgc;
     m.react("☢");
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
@@ -331,9 +339,4 @@ async function handleSetDelay(m, db, input) {
   );
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

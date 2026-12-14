@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'delantilink',
     alias: ['delalink', 'delblocklink', 'remantilink'],
@@ -17,39 +25,39 @@ const pluginConfig = {
 }
 
 function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const link = _optionalChain([m, 'access', _ => _.args, 'access', _2 => _2.join, 'call', _3 => _3(' '), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5(), 'optionalAccess', _6 => _6.toLowerCase, 'call', _7 => _7()])
-    
+    const db = getDatabase()
+    const link = m.args.join(' ')?.trim()?.toLowerCase()
+
     if (!link) {
         const groupData = db.getGroup(m.chat) || {}
         const antilinkList = groupData.antilinkList || []
-        
+
         if (antilinkList.length === 0) {
             return m.reply(`📋 Daftar antilink kosong!`)
         }
-        
+
         let txt = `🔗 *ᴅᴀꜰᴛᴀʀ ᴀɴᴛɪʟɪɴᴋ*\n\n`
         antilinkList.forEach((l, i) => {
             txt += `> ${i + 1}. \`${l}\`\n`
         })
         txt += `\n> Total: *${antilinkList.length}* link`
         txt += `\n\n\`${m.prefix}delantilink <domain>\` untuk hapus`
-        
+
         return m.reply(txt)
     }
-    
+
     const groupData = db.getGroup(m.chat) || {}
     const antilinkList = groupData.antilinkList || []
-    
+
     const index = antilinkList.findIndex(l => l === link)
-    
+
     if (index === -1) {
         return m.reply(`⚠️ Link \`${link}\` tidak ditemukan di daftar antilink!`)
     }
-    
+
     antilinkList.splice(index, 1)
     db.setGroup(m.chat, { antilinkList })
-    
+
     m.reply(
         `✅ *ᴀɴᴛɪʟɪɴᴋ ᴅɪʜᴀᴘᴜs*\n\n` +
         `> Link: \`${link}\`\n` +
@@ -57,8 +65,4 @@ function handler(m) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

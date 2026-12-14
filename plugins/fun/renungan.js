@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ouringamedatajs = require('../../src/lib/ourin-game-data.js');
-var _ourinutilsjs = require('../../src/lib/ourin-utils.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getRandomItem } from '../../src/lib/features/game-data.js'
+import { fetchBuffer } from '../../src/lib/core/utils.js'
 const pluginConfig = {
     name: 'renungan',
     alias: ['motivasi', 'mutiara'],
@@ -11,6 +19,7 @@ const pluginConfig = {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 5,
     energi: 0,
     isEnabled: true
@@ -19,7 +28,7 @@ const pluginConfig = {
 async function handler(m, { sock }) {
     m.react('🕕')
     try {
-        await sock.sendMedia(m.chat, _ouringamedatajs.getRandomItem.call(void 0, 'renungan.json'), null, m, {
+        await sock.sendMedia(m.chat, getRandomItem('renungan.json'), null, m, {
             type: 'image'
         })
         m.react('✅')
@@ -29,8 +38,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

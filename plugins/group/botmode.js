@@ -1,10 +1,18 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'botmode',
     alias: ['setmode', 'mode'],
     category: 'group',
     description: 'Atur mode bot untuk grup ini',
-    usage: '.botmode <md/cpanel/pushkontak/store/otp/all>',
+    usage: '.botmode <md/pushkontak/store/otp/all>',
     example: '.botmode store',
     isOwner: false,
     isPremium: false,
@@ -21,18 +29,12 @@ const MODES = {
         name: 'Multi-Device',
         desc: 'Mode default dengan semua fitur standar',
         allowedCategories: null,
-        excludeCategories: ['cpanel', 'pushkontak', 'store']
+        excludeCategories: ['pushkontak', 'store']
     },
     all: {
         name: 'All Features',
         desc: 'Semua fitur dari semua mode bisa diakses',
         allowedCategories: null,
-        excludeCategories: null
-    },
-    cpanel: {
-        name: 'CPanel Pterodactyl',
-        desc: 'Mode khusus untuk panel server',
-        allowedCategories: ['main', 'group', 'sticker', 'owner', 'tools', 'panel'],
         excludeCategories: null
     },
     pushkontak: {
@@ -56,7 +58,7 @@ const MODES = {
 }
 
 function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const args = m.args || []
     let mode = (args[0] || '').toLowerCase()
     const flags = args.slice(1).map(f => f.toLowerCase())
@@ -74,7 +76,7 @@ function handler(m, { sock }) {
 
         return m.reply(
             `🔧 *ʙᴏᴛ ᴍᴏᴅᴇ*\n\n` +
-            `> Mode saat ini: *${currentMode.toUpperCase()}* (${_optionalChain([MODES, 'access', _ => _[currentMode], 'optionalAccess', _2 => _2.name]) || 'Unknown'})\n` +
+            `> Mode saat ini: *${currentMode.toUpperCase()}* (${MODES[currentMode]?.name || 'Unknown'})\n` +
             `\n╭─「 📋 *ᴘɪʟɪʜᴀɴ* 」\n` +
             `${modeList}` +
             `╰───────────────\n\n` +
@@ -88,8 +90,6 @@ function handler(m, { sock }) {
         return m.reply(`❌ Mode tidak valid. Pilihan: \`${Object.keys(MODES).join(', ')}\``)
     }
 
-
-
     const newGroupData = {
         ...groupData,
         botMode: mode
@@ -98,7 +98,7 @@ function handler(m, { sock }) {
     if (mode === 'store') {
         newGroupData.storeConfig = {
             ...(groupData.storeConfig || {}),
-            products: _optionalChain([groupData, 'access', _3 => _3.storeConfig, 'optionalAccess', _4 => _4.products]) || []
+            products: groupData.storeConfig?.products || []
         }
     }
 
@@ -109,7 +109,7 @@ function handler(m, { sock }) {
 
     let extraInfo = ''
     if (mode === 'store') {
-        const products = _optionalChain([newGroupData, 'access', _5 => _5.storeConfig, 'optionalAccess', _6 => _6.products]) || []
+        const products = newGroupData.storeConfig?.products || []
         extraInfo = `\n\n📋 *Manual mode*\n` +
             `> Admin perlu confirm order manual\n` +
             `> Product: \`${products.length}\` item\n\n` +
@@ -129,7 +129,7 @@ function handler(m, { sock }) {
 
 function getGroupMode(chatJid, db) {
     const globalMode = db.setting('botMode') || 'all'
-    if (!_optionalChain([chatJid, 'optionalAccess', _7 => _7.endsWith, 'call', _8 => _8('@g.us')])) return globalMode
+    if (!chatJid?.endsWith('@g.us')) return globalMode
     const groupData = db.getGroup(chatJid) || {}
     return groupData.botMode || globalMode
 }
@@ -156,8 +156,4 @@ function filterCategoriesByMode(categories, mode) {
     return categories
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.getGroupMode = getGroupMode; exports.getModeCategories = getModeCategories; exports.filterCategoriesByMode = filterCategoriesByMode; exports.MODES = MODES;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, getGroupMode, getModeCategories, filterCategoriesByMode, MODES }

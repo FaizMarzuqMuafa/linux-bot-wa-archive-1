@@ -1,63 +1,92 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinjadibotmanagerjs = require('../../src/lib/ourin-jadibot-manager.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { startJadibot, isJadibotActive } from "../../src/lib/features/jadibot-manager.js";
 
 const pluginConfig = {
-    name: 'jadibot',
-    alias: ['jadibotqr', 'becomebot', 'bot'],
-    category: 'main',
-    description: 'Jadikan nomor kamu menjadi bot (Pairing Code / QR)',
-    usage: '.jadibot atau .jadibot qr',
-    example: '.jadibot',
-    isOwner: false,
-    isPremium: true,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 30,
-    energi: 0,
-    isEnabled: true
-}
+  name: "jadibot",
+  alias: ["jadibotqr", "becomebot"],
+  category: "main",
+  description: "Jadikan nomor kamu menjadi bot (Pairing Code / QR)",
+  usage: ".jadibot [nomor] atau .jadibot qr",
+  example: ".jadibot",
+  isOwner: false,
+  isPremium: true,
+  isGroup: false,
+  isPrivate: false,
+  cooldown: 15,
+  energi: 0,
+  isEnabled: true,
+};
 
 async function handler(m, { sock }) {
-    const sender = m.sender
-    if (!sender) return m.reply('❌ Gagal mengidentifikasi nomor kamu')
+  const arg0 = String(m.args?.[0] || "").trim().toLowerCase();
+  const useQR = arg0 === "qr" || m.command === "jadibotqr";
 
-    if (_ourinjadibotmanagerjs.isJadibotActive.call(void 0, sender)) {
-        return m.reply(
-            `⚠️ *ᴊᴀᴅɪʙᴏᴛ ꜱᴜᴅᴀʜ ᴀᴋᴛɪꜰ*\n\n` +
-            `> Nomor kamu sudah menjadi bot\n` +
-            `> Ketik \`${m.prefix}stopjadibot\` untuk menghentikan`
-        )
+  let targetJid = m.sender;
+  if (targetJid?.endsWith("@lid") && sock?.getJid) {
+    targetJid = sock.getJid(targetJid) || targetJid;
+  }
+
+  // Izinkan user memasukkan nomor manual jika m.sender masih @lid atau ingin nomor lain
+  if (!useQR && arg0 && /^\+?[0-9]{10,15}$/.test(arg0.replace(/[\s-]/g, ""))) {
+    let num = arg0.replace(/[^0-9]/g, "");
+    if (num.startsWith("0")) num = "62" + num.slice(1);
+    targetJid = `${num}@s.whatsapp.net`;
+  }
+
+  if (!targetJid || !targetJid.includes("@s.whatsapp.net")) {
+    return m.reply(
+      `❌ Gagal mengidentifikasi nomor WhatsApp kamu.\n` +
+        `> Coba ketik: \`${m.prefix || "."}jadibot 628xxxxxxxxxx\``
+    );
+  }
+
+  const cleanNum = targetJid.replace(/@.+/g, "").split(":")[0].replace(/[^0-9]/g, "");
+  targetJid = `${cleanNum}@s.whatsapp.net`;
+
+  if (isJadibotActive(targetJid)) {
+    return m.reply(
+      `⚠️ *ᴊᴀᴅɪʙᴏᴛ ꜱᴜᴅᴀʜ ᴀᴋᴛɪꜰ*\n\n` +
+        `> Nomor *@${cleanNum}* sudah menjadi bot.\n` +
+        `> Ketik \`${m.prefix || "."}stopjadibot\` untuk menghentikan.`,
+      { mentions: [targetJid] }
+    );
+  }
+
+  if (useQR) {
+    await m.reply(
+      `🤖 *ᴊᴀᴅɪʙᴏᴛ — Qʀ ᴍᴏᴅᴇ*\n\n` +
+        `> 📱 Target: *@${cleanNum}*\n` +
+        `> ⏳ Menyiapkan koneksi...\n` +
+        `> Scan QR Code yang akan dikirim.`,
+      { mentions: [targetJid] }
+    );
+  } else {
+    await m.reply(
+      `🤖 *ᴊᴀᴅɪʙᴏᴛ — ᴘᴀɪʀɪɴɢ ᴄᴏᴅᴇ*\n\n` +
+        `> 📱 Target: *@${cleanNum}*\n` +
+        `> ⏳ Menyiapkan koneksi & meminta pairing code...`,
+      { mentions: [targetJid] }
+    );
+  }
+
+  try {
+    await startJadibot(sock, m, targetJid, !useQR);
+  } catch (e) {
+    // Hindari pesan ganda jika startJadibot sudah mengirim notifikasi error ke chat
+    if (!e?.alreadyNotified) {
+      await m.reply(
+        `❌ *ᴊᴀᴅɪʙᴏᴛ ɢᴀɢᴀʟ*\n\n` +
+          `> ${e.message || "Terjadi kesalahan saat memulai jadibot."}`
+      );
     }
-
-    const arg = (_optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0]]) || '').toLowerCase()
-    const useQR = arg === 'qr'
-
-    if (useQR) {
-        await m.reply(
-            `🤖 *ᴊᴀᴅɪʙᴏᴛ — Qʀ ᴍᴏᴅᴇ*\n\n` +
-            `> Menyiapkan koneksi...\n` +
-            `> Scan QR Code yang akan dikirim`
-        )
-    } else {
-        await m.reply(
-            `🤖 *ᴊᴀᴅɪʙᴏᴛ — ᴘᴀɪʀɪɴɢ ᴄᴏᴅᴇ*\n\n` +
-            `> Menyiapkan koneksi...`
-        )
-    }
-
-    try {
-        await _ourinjadibotmanagerjs.startJadibot.call(void 0, sock, m, sender, !useQR)
-    } catch (e) {
-        await m.reply(
-            `❌ *ᴊᴀᴅɪʙᴏᴛ ɢᴀɢᴀʟ*\n\n` +
-            `> ${e.message || 'Terjadi kesalahan'}\n\n` +
-            `Coba lagi dalam beberapa menit.`
-        )
-    }
+  }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

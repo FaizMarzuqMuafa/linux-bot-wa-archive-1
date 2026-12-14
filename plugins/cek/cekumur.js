@@ -1,42 +1,64 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
-    name: 'cekumur',
-    alias: ['umur', 'age'],
-    category: 'cek',
-    description: 'Cek umur mental kamu',
-    usage: '.cekumur <nama>',
-    example: '.cekumur Budi',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
+  name: 'cekumur',
+  alias: ['umur', 'age'],
+  category: 'cek',
+  description: 'Cek umur mental & vibes jiwa kamu',
+  usage: '.cekumur [@tag/nama]',
+  example: '.cekumur @user',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true
 }
 
-async function handler(m) {
-        const percent = Math.floor(Math.random() * 80) + 5
-    const mentioned = m.mentionedJid[0] || m.sender
-                    
-    let desc = ''
-    if (percent >= 60) desc = 'Bijaksana seperti orang tua! 🧓'
-    else if (percent >= 40) desc = 'Dewasa dan matang~ 🧑'
-    else if (percent >= 20) desc = 'Jiwa muda! 🧒'
-    else desc = 'Masih seperti anak kecil~ 👶'
-    
-    let txt = mentioned === m.sender ? `Hai @${mentioned.split('@')[0]}
-    
-Tingkat keumuran kamu *${percent}%*
-\`\`\`${desc}\`\`\`` : `Kamu ingin ngecek tingkat keumuran @${mentioned.split('@')[0]} yak? 
-    
-Tingkat keumuran dia sebesar *${percent}%*
-\`\`\`${desc}\`\`\``
-    
-    await m.reply(txt, { mentions: [mentioned] })
+async function handler(m, { text }) {
+  const jid = m.mentionedJid?.[0] || m.quoted?.sender || m.sender
+  const label = (text && !m.mentionedJid?.length && !m.quoted?.sender) ? text.trim() : `@${jid.split('@')[0]}`
+  const mentions = label.startsWith('@') ? [jid] : []
+
+  const umur = Math.floor(Math.random() * 78) + 5
+  let gelar = ''
+  let komen = ''
+
+  if (umur >= 65) {
+    gelar = '🧓 Sesepuh Bijaksana (Bau Minyak Angin)'
+    komen = 'Bawaannya pengen ngomel kalau liat anak muda begadang, kemana-mana wajib kantongin FreshCare.'
+  } else if (umur >= 40) {
+    gelar = '☕ Bapak/Ibu Kos Penuh Pengalaman'
+    komen = 'Topik obrolannya udah seputar harga sembako, properti, dan pegel linu.'
+  } else if (umur >= 22) {
+    gelar = '💼 Dewasa Produktif (Kadang Pusing Cicilan)'
+    komen = 'Jiwa matang, pikiran realistis, tapi tetep butuh healing tiap akhir pekan.'
+  } else if (umur >= 14) {
+    gelar = '🔥 Remaja Penuh Semangat & Drama'
+    komen = 'Energi masih melimpah, emosi kadang naik turun kayak roller coaster.'
+  } else {
+    gelar = '🍼 Bocil Kematian / Jiwa TK'
+    komen = 'Polos, gampang ketawa gara-gara hal receh, dan masih suka ngambek kalau gak dibeliin jajan!'
+  }
+
+  const msg =
+    `╭───〔 🎂 *DETEKTOR UMUR MENTAL* 🎂 〕───╮\n` +
+    `│ 👤 *Target*      : ${label}\n` +
+    `│ 🧠 *Umur Mental* : *${umur} Tahun*\n` +
+    `│ 🏷️ *Vibes Jiwa*  : *${gelar}*\n` +
+    `╰──────────────────────────────────╯\n\n` +
+    `💬 *Diagnosis Psikolog Bot:*\n` +
+    `> _"${komen}"_`
+
+  await m.reply(msg, { mentions })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

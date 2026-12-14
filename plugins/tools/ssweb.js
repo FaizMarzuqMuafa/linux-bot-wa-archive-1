@@ -1,78 +1,80 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+
+const webScreenshot = ElysiaRuntime.webScreenshot;
+const webRecord = ElysiaRuntime.webRecord;
 
 const pluginConfig = {
-  name: "ssweb",
-  alias: ["screenshot", "ss", "webss"],
-  category: "tools",
-  description: "Screenshot website",
-  usage: ".ssweb <url>",
-  example: ".ssweb https://google.com",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 15,
-  energi: 1,
-  isEnabled: true,
-};
-
-async function ssweb(url, mode = "desktop") {
-  const width = mode === "mobile" ? 720 : 1920;
-  const apiUrl = `https://image.thum.io/get/width/${width}/crop/1080/noanimate/${url}`;
-  const res = await _axios2.default.get(apiUrl, {
-    responseType: "arraybuffer",
-    timeout: 30000,
-  });
-  return Buffer.from(res.data);
+    name: "ssweb",
+    alias: ["ss", "screenshotweb"],
+    category: "tools",
+    description: "ssweb",
+    usage: ".ssweb",
+    example: ".ssweb",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 5,
+    energi: 1,
+    isEnabled: true
 }
 
-async function handler(m, { sock }) {
-  let text = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
+  async function handler(m, { sock, text, reply, prefix, command }) {
+      if (!text) {
+          return reply(`乂 *SSWEB / RECORD WEB*
 
-  if (!text) {
-    return m.reply(
-      `📸 *sᴄʀᴇᴇɴsʜᴏᴛ ᴡᴇʙ*\n\n` +
-        `> Screenshot halaman website\n\n` +
-        `> *Contoh:*\n` +
-        `> ${m.prefix}ssweb https://google.com\n` +
-        `> ${m.prefix}ss https://github.com --mobile`,
-    );
+📌 Screenshot:
+${prefix}${command} https://github.com
+
+🎥 Record video:
+${prefix}${command} video https://github.com
+
+⚙️ Opsi:
+desktop_fhd / desktop / tablet / mobile
+
+Contoh:
+${prefix}${command} video https://github.com desktop_fhd 8000`)
+      }
+
+      try {
+          const args = text.trim().split(/\s+/)
+          const mode = args[0]?.toLowerCase() === 'video' ? 'video' : 'image'
+          if (mode === 'video') args.shift()
+
+          let url = args[0]
+          const device = args[1] || 'desktop_fhd'
+          const duration = Number(args[2]) || 8000
+
+          if (!url) return reply('Masukkan URL website-nya.')
+          if (!/^https?:\/\//i.test(url)) url = 'https://' + url
+
+          await reply(mode === 'video' ? '⏳ Lagi record website jadi video...' : '⏳ Lagi screenshot website...')
+
+          if (mode === 'video') {
+              const videoUrl = await webRecord(url, device, duration)
+              return sock.sendMessage(m.chat, {
+                  video: { url: videoUrl },
+                  mimetype: 'video/mp4',
+                  caption: `乂 *WEB RECORD*\n\n🌐 URL: ${url}\n📱 Device: ${device}\n⏱️ Duration: ${duration}ms`
+              }, { quoted: m })
+          }
+
+          const imageUrl = await webScreenshot(url, device)
+          return sock.sendMessage(m.chat, {
+              image: { url: imageUrl },
+              caption: `乂 *SS WEB*\n\n🌐 URL: ${url}\n📱 Device: ${device}`
+          }, { quoted: m })
+      } catch (e) {
+          reply(e.friendly ? e.message : `Error: ${e.message}`)
+      }
   }
 
-  let mode = "desktop";
-  if (text.includes("--mobile") || text.includes("--hp")) {
-    mode = "mobile";
-    text = text.replace(/--mobile|--hp/g, "").trim();
-  }
-
-  if (!text.startsWith("http")) {
-    text = "https://" + text;
-  }
-
-  await m.react("🕕");
-
-  try {
-    const imageBuffer = await ssweb(text, mode);
-
-    const saluranId = _optionalChain([_configjs2.default, 'access', _4 => _4.saluran, 'optionalAccess', _5 => _5.id]) || "120363400911374213@newsletter";
-    const saluranName = _optionalChain([_configjs2.default, 'access', _6 => _6.saluran, 'optionalAccess', _7 => _7.name]) || _optionalChain([_configjs2.default, 'access', _8 => _8.bot, 'optionalAccess', _9 => _9.name]) || "Ourin-AI";
-
-    await sock.sendMedia(m.chat, imageBuffer, null, m, {
-      type: "image",
-    });
-
-    await m.react("✅");
-  } catch (error) {
-    await m.react("☢");
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
-  }
-}
-
-exports.config = pluginConfig; exports.handler = handler; exports.ssweb = ssweb;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

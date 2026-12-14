@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _canvas = require('@napi-rs/canvas');
-var _perf_hooks = require('perf_hooks');
-var _os = require('os'); var _os2 = _interopRequireDefault(_os);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { createCanvas } from "@napi-rs/canvas"
+import { performance } from "perf_hooks"
+import os from "os"
+import config from "../../config.js"
+import te from "../../src/lib/core/error.js"
 
 const pluginConfig = {
   name: "ping",
@@ -42,10 +50,10 @@ function drawCyberBox(ctx, x, y, w, h, title, glowColor) {
     const boxGradient = ctx.createLinearGradient(x, y, x, y + h);
     boxGradient.addColorStop(0, 'rgba(30, 41, 59, 0.8)');
     boxGradient.addColorStop(1, 'rgba(15, 23, 42, 0.6)');
-    
+
     ctx.fillStyle = boxGradient;
     ctx.fillRect(x, y, w, h);
-    
+
     ctx.lineWidth = 1;
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
     ctx.strokeRect(x, y, w, h);
@@ -98,7 +106,7 @@ function drawGauge(ctx, x, y, radius, percentage, color, label) {
     ctx.beginPath();
     ctx.arc(x, y, radius, 0.75 * Math.PI, 0.75 * Math.PI + (1.5 * Math.PI * (percentage / 100)));
     ctx.lineWidth = 30;
-    
+
     const grad = ctx.createLinearGradient(x - radius, y - radius, x + radius, y + radius);
     grad.addColorStop(0, color);
     grad.addColorStop(1, '#ffffff');
@@ -109,16 +117,16 @@ function drawGauge(ctx, x, y, radius, percentage, color, label) {
     ctx.lineCap = 'round';
     ctx.stroke();
     ctx.shadowBlur = 0;
-    
+
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 70px sans-serif';
     ctx.textAlign = 'center';
-    
+
     ctx.shadowBlur = 15;
     ctx.shadowColor = color;
     ctx.fillText(`${percentage}%`, x, y + 15);
     ctx.shadowBlur = 0;
-    
+
     ctx.fillStyle = color;
     ctx.font = 'bold 24px sans-serif';
     ctx.fillText(label, x, y + 60);
@@ -147,13 +155,13 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 async function createEpicPingCanvas(data) {
     const width = 1200;
     const height = 800;
-    const canvas = _canvas.createCanvas.call(void 0, width, height);
+    const canvas = createCanvas(width, height);
     const ctx = canvas.getContext('2d');
 
     const bgGrad = ctx.createRadialGradient(width/2, height/2, 100, width/2, height/2, width);
     bgGrad.addColorStop(0, '#0f172a');
     bgGrad.addColorStop(1, '#020617');
-    
+
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
@@ -171,7 +179,7 @@ async function createEpicPingCanvas(data) {
     ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
     ctx.filter = 'blur(80px)';
     ctx.fill();
-    
+
     ctx.beginPath();
     ctx.arc(1100, 700, 300, 0, 2 * Math.PI);
     ctx.fillStyle = 'rgba(192, 132, 252, 0.05)';
@@ -184,11 +192,11 @@ async function createEpicPingCanvas(data) {
     ctx.shadowColor = '#38bdf8';
     ctx.fillText('SYSTEM DIAGNOSTICS', 50, 70);
     ctx.shadowBlur = 0;
-    
+
     ctx.fillStyle = '#cbd5e1';
     ctx.font = 'bold 24px Courier New';
-    ctx.fillText(`STATUS: ONLINE | TERMINAL: OURIN MD`, 50, 110);
-    
+    ctx.fillText(`STATUS: ONLINE | TERMINAL: elysia MD`, 50, 110);
+
     ctx.beginPath();
     ctx.moveTo(50, 130);
     ctx.lineTo(width - 50, 130);
@@ -243,7 +251,7 @@ async function createEpicPingCanvas(data) {
     const col2X = 410, col2Width = 380;
     const gaugeX = col2X + col2Width/2;
     const gaugeY = 380;
-    
+
     ctx.fillStyle = '#c084fc';
     ctx.font = 'bold 30px sans-serif';
     ctx.textAlign = 'center';
@@ -296,34 +304,34 @@ async function createEpicPingCanvas(data) {
 
 async function handler(m, { sock }) {
   try {
-    const tStart = _perf_hooks.performance.now();
+    const tStart = performance.now();
 
-    const cpus = _os2.default.cpus();
-    const loadAvg = _os2.default.loadavg();
-    const totalMem = _os2.default.totalmem();
-    const freeMem = _os2.default.freemem();
+    const cpus = os.cpus();
+    const loadAvg = os.loadavg();
+    const totalMem = os.totalmem();
+    const freeMem = os.freemem();
     const usedMem = totalMem - freeMem;
     const memPct = ((usedMem / totalMem) * 100).toFixed(1);
 
-    const tEnd = _perf_hooks.performance.now();
+    const tEnd = performance.now();
     const execTime = (tEnd - tStart).toFixed(0);
 
     const data = {
         ping: execTime,
-        cpuModel: _optionalChain([cpus, 'access', _ => _[0], 'optionalAccess', _2 => _2.model]) || "Unknown CPU",
-        cpuSpeed: _optionalChain([cpus, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.speed]) || 0,
+        cpuModel: cpus[0]?.model || "Unknown CPU",
+        cpuSpeed: cpus[0]?.speed || 0,
         cpuCores: cpus.length,
         load: [loadAvg[0].toFixed(2), loadAvg[1].toFixed(2), loadAvg[2].toFixed(2)],
         totalMem, freeMem, usedMem, memPct,
         memNode: process.memoryUsage(),
-        osType: _os2.default.type(),
-        osRel: _os2.default.release(),
-        osPlatform: _os2.default.platform(),
-        osArch: _os2.default.arch(),
-        osHost: _os2.default.hostname(),
+        osType: os.type(),
+        osRel: os.release(),
+        osPlatform: os.platform(),
+        osArch: os.arch(),
+        osHost: os.hostname(),
         nodeVer: process.version,
         v8: process.versions.v8,
-        upOS: fmtUp(_os2.default.uptime()),
+        upOS: fmtUp(os.uptime()),
         upBot: fmtUp(process.uptime())
     };
 
@@ -331,7 +339,7 @@ async function handler(m, { sock }) {
 
     const imageBuffer = await createEpicPingCanvas(data);
 
-    const caption = 
+    const caption =
       `🏓 *PONG!* (${data.ping}ms)\n\n` +
       `Berikut adalah detail spesifikasi dan performa server secara lengkap:\n\n` +
       `🖥️ *INFORMASI SISTEM*\n` +
@@ -364,13 +372,8 @@ async function handler(m, { sock }) {
 
   } catch (error) {
     await m.react("❌");
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

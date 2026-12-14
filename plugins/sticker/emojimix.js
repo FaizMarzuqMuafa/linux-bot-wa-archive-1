@@ -1,13 +1,23 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinhttpjs = require('./../../src/lib/ourin-http.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+import axios from 'axios'
+
+const config = ElysiaRuntime.config;
+
 const pluginConfig = {
-    name: 'emojimix',
-    alias: ['mixemoji', 'emix'],
-    category: 'sticker',
-    description: 'Gabungkan 2 emoji menjadi 1',
-    usage: '.emojimix <emoji1><emoji2>',
-    example: '.emojimix 😂🔥',
+    name: "emojimix",
+    alias: ["emix"],
+    category: "sticker",
+    description: "emojimix 😀+😍",
+    usage: ".emojimix 😀+😍",
+    example: ".emojimix 😀+😍",
     isOwner: false,
     isPremium: false,
     isGroup: false,
@@ -17,56 +27,53 @@ const pluginConfig = {
     isEnabled: true
 }
 
-async function handler(m, { sock }) {
-    const text = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()])
+  const TENOR_KEY = process.env.TENOR_KEY || 'AIzaSyACvEq5cnT7AGKTWIIMyIB1HjcBLwnlH8k'
 
-    if (!text) {
-        return m.reply(
-            `🎭 *ᴇᴍᴏᴊɪ ᴍɪx*\n\n` +
-            `> Gabungkan 2 emoji menjadi 1\n\n` +
-            `> Contoh: \`${m.prefix}emojimix 😂🔥\``
-        )
+  const findEmoji = (str) => {
+    const seg = new Intl.Segmenter('en', { granularity: 'grapheme' })
+    return [...seg.segment(String(str || ''))]
+      .map(s => s.segment)
+      .filter(g => /\p{Extended_Pictographic}/u.test(g))
+  }
+
+  const mix = async (a, b) => {
+    const { data } = await axios.get('https://tenor.googleapis.com/v2/featured', {
+      params: {
+        key: TENOR_KEY,
+        contentfilter: 'high',
+        media_filter: 'png_transparent',
+        component: 'proactive',
+        collection: 'emoji_kitchen_v5',
+        q: `${a}_${b}`
+      },
+      timeout: 15000
+    })
+    return data?.results?.[0]?.media_formats?.png_transparent?.url || null
+  }
+
+  async function handler(m, { sock, text, reply, prefix, usedPrefix }) {
+    const p = usedPrefix ?? prefix ?? '.'
+    const em = findEmoji(text)
+
+    if (em.length < 2) {
+      return reply(`😀 *EMOJI MIX*\n\nGabungkan dua emoji jadi stiker.\nContoh: ${p}emojimix 😀+😍`)
     }
 
-    const emojiRegex = /\p{Extended_Pictographic}/gu
-    const emojis = text.match(emojiRegex)
-
-    if (!emojis || emojis.length < 2) {
-        return m.reply(`❌ Masukkan minimal 2 emoji!\n\nContoh: ${m.prefix}emojimix 😂🔥`)
-    }
-
-    const emoji1 = emojis[0]
-    const emoji2 = emojis[1]
-
-    m.react('🕕')
-
+    const [a, b] = em
     try {
-        const apiUrl = `https://api.neoxr.eu/api/emoji?q=${encodeURIComponent(emoji1 + '_' + emoji2)}&apikey=${_configjs2.default.APIkey.neoxr}`
+      let url = await mix(a, b)
+      if (!url) url = await mix(b, a)
+      if (!url) return reply(`❌ Kombinasi ${a} + ${b} belum tersedia. Coba emoji lain.`)
 
-        const data = await _ourinhttpjs.f.call(void 0, apiUrl)
-
-        if (!data.status || !_optionalChain([data, 'access', _4 => _4.data, 'optionalAccess', _5 => _5.url])) {
-            return m.reply(`❌ Kombinasi emoji tidak ditemukan!\n\nCoba emoji lain.`)
-        }
-
-        const imageUrl = data.data.url
-
-        await sock.sendImageAsSticker(m.chat, imageUrl, m, {
-            packname: _configjs2.default.sticker.packname,
-            author: _configjs2.default.sticker.author
-        })
-
-        m.react('✅')
-
-    } catch (err) {
-        console.log(err)
-        m.react('☢')
-        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+      const res = await axios.get(url, { responseType: 'arraybuffer', timeout: 20000 })
+      await sock.sendImageAsSticker(m.chat, Buffer.from(res.data), m, {
+        packname: config.sticker.packname,
+        author: config.sticker.author
+      })
+    } catch (e) {
+      console.error('[emojimix]', e?.message || e)
+      return reply('❌ Gagal mengambil emoji mix. Server Google/Tenor mungkin sedang bermasalah, coba lagi nanti.')
     }
-}
+  }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

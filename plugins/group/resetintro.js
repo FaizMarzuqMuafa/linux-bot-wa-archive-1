@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _introjs = require('./intro.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import { DEFAULT_INTRO } from './intro.js'
 const pluginConfig = {
     name: 'resetintro',
     alias: ['introdel', 'delintro', 'deleteintro'],
@@ -18,17 +26,17 @@ const pluginConfig = {
 }
 
 async function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const groupData = db.getGroup(m.chat) || db.setGroup(m.chat)
-    
+
     if (!groupData.intro) {
         return m.reply(`❌ Grup ini sudah menggunakan intro default!`)
     }
-    
+
     delete groupData.intro
     db.setGroup(m.chat, groupData)
     db.save()
-    
+
     await m.reply(
         `✅ *ɪɴᴛʀᴏ ᴅɪʀᴇsᴇᴛ!*\n` +
         `Intro grup dikembalikan ke default.\n\n` +
@@ -36,8 +44,4 @@ async function handler(m) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

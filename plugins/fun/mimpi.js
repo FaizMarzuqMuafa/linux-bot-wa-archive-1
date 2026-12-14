@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});/**
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+/**
  * Mimpi / Dream World - Fun dream interpretation generator
  * Ported from RTXZY-MD-pro
  */
@@ -14,6 +22,7 @@ const pluginConfig = {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 15,
     energi: 1,
     isEnabled: true
@@ -80,13 +89,13 @@ const MESSAGES = [
 
 function generateDream(seed) {
     const seedNum = Array.from(seed).reduce((acc, char) => acc + char.charCodeAt(0), 0)
-    
+
     const pick = (arr) => arr[seedNum % arr.length]
     const pickMulti = (arr, count) => {
         const shuffled = [...arr].sort(() => Math.random() - 0.5)
         return shuffled.slice(0, count)
     }
-    
+
     return {
         level: pick(DREAM_LEVELS),
         quality: pick(DREAM_QUALITIES),
@@ -101,13 +110,13 @@ function generateDream(seed) {
 async function handler(m, { sock }) {
     const args = m.args || []
     let name = args.join(' ') || m.pushName || m.sender.split('@')[0]
-    
+
     await m.react('🌙')
     await m.reply('🌙 *Memasuki alam mimpi...*')
     await new Promise(r => setTimeout(r, 1500))
-    
+
     const dream = generateDream(name)
-    
+
     let txt = `╭═══❯ *🌙 DREAM WORLD* ❮═══\n`
     txt += `│ 👤 *Explorer:* ${name}\n`
     txt += `│ ⭐ *Level:* ${dream.level}\n`
@@ -131,12 +140,8 @@ async function handler(m, { sock }) {
     txt += `│ 🔮 *Message:*\n`
     txt += `│ ${dream.message}\n`
     txt += `╰════════════════════`
-    
+
     await m.reply(txt)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

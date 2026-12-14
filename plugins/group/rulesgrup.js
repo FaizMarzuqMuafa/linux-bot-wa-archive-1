@@ -1,6 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinassetmanagerjs = require('../../src/lib/ourin-asset-manager.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js"
 
 const pluginConfig = {
     name: "rulesgrup",
@@ -50,27 +56,13 @@ Selamat datang di grup ini! Supaya suasana tetap nyaman dan kondusif untuk semua
 
 _Dengan bergabung di grup ini, kamu dianggap sudah menyetujui semua aturan di atas._`
 
-async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+async function handler(m) {
+    const db = getDatabase()
     const groupData = db.getGroup(m.chat) || {}
     const customRules = groupData.groupRules
     const rulesText = customRules || DEFAULT_GROUP_RULES
 
-    const imageBuffer = _ourinassetmanagerjs.getAssetBuffer.call(void 0, "ourin-rules")
-
-    if (imageBuffer) {
-        await sock.sendMessage(m.chat, {
-            image: imageBuffer,
-            caption: rulesText,
-        }, { quoted: m })
-    } else {
-        await m.reply(rulesText)
-    }
+    await m.reply(rulesText)
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.DEFAULT_GROUP_RULES = DEFAULT_GROUP_RULES;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, DEFAULT_GROUP_RULES }

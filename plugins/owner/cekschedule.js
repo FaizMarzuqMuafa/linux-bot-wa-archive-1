@@ -1,8 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourinschedulerjs = require('../../src/lib/ourin-scheduler.js');
-var _ourinsholatschedulerjs = require('../../src/lib/ourin-sholat-scheduler.js');
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinsholatapijs = require('../../src/lib/ourin-sholat-api.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getFullSchedulerStatus, formatTimeRemaining, getMsUntilTime } from '../../src/lib/system/scheduler.js'
+import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'cekschedule',
     alias: ['cekscheduler', 'schedulerstatus', 'schedstatus'],
@@ -21,9 +26,7 @@ const pluginConfig = {
 
 async function handler(m, { sock }) {
     try {
-        const status = _ourinschedulerjs.getFullSchedulerStatus.call(void 0, );
-        const db = _ourindatabasejs.getDatabase.call(void 0, );
-        const sholatEnabled = db.setting('autoSholat') || false;
+        const status = getFullSchedulerStatus();
 
         let text = `📊 *sᴄʜᴇᴅᴜʟᴇʀ sᴛᴀᴛᴜs*\n\n`;
 
@@ -48,47 +51,9 @@ async function handler(m, { sock }) {
             text += `\n`;
         }
 
-        const sholatIcon = sholatEnabled ? '✅' : '❌';
-        text += `${sholatIcon} *Sholat Scheduler*\n`;
-        text += `   └ Key: \`sholat\`\n`;
-        text += `   └ Notifikasi waktu sholat (real-time)\n`;
-
-        if (sholatEnabled) {
-            const kotaSetting = db.setting('autoSholatKota') || { id: '1301', nama: 'KOTA JAKARTA' };
-            text += `   └ Lokasi: ${kotaSetting.nama}\n`;
-
-            try {
-                const { schedule } = await _ourinsholatapijs.getTodaySchedule.call(void 0, kotaSetting.id);
-                const times = _ourinsholatapijs.extractPrayerTimes.call(void 0, schedule);
-                const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
-                const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-
-                let nextSholat = null;
-                let nextTime = null;
-
-                for (const [name, time] of Object.entries(times)) {
-                    if (time > currentTime && time !== '-') {
-                        nextSholat = name.charAt(0).toUpperCase() + name.slice(1);
-                        nextTime = time;
-                        break;
-                    }
-                }
-
-                if (!nextSholat) {
-                    nextSholat = 'Imsak';
-                    nextTime = times.imsak;
-                }
-
-                text += `   └ Next: ${nextSholat} (${nextTime} WIB)\n`;
-            } catch (e) {
-                text += `   └ _Gagal memuat jadwal_\n`;
-            }
-        }
-
-        text += `\n`;
         text += `━━━━━━━━━━━━━━━━━━━\n`;
-        text += `✅ Aktif: ${status.summary.totalActive + (sholatEnabled ? 1 : 0)}\n`;
-        text += `❌ Nonaktif: ${status.summary.totalInactive + (!sholatEnabled ? 1 : 0)}\n\n`;
+        text += `✅ Aktif: ${status.summary.totalActive}\n`;
+        text += `❌ Nonaktif: ${status.summary.totalInactive}\n\n`;
 
         text += `> Gunakan \`.stopschedule <key>\` untuk stop\n`;
         text += `> Gunakan \`.startschedule <key>\` untuk start`;
@@ -96,12 +61,8 @@ async function handler(m, { sock }) {
         await m.reply(text);
     } catch (error) {
         console.error('[CekSchedule Error]', error);
-        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+        await m.reply(te(m.prefix, m.command, m.pushName));
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

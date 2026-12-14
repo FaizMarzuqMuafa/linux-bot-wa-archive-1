@@ -1,36 +1,37 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
-    name: 'readmore',
-    alias: ['selengkapnya', 'spoiler'],
-    category: 'tools',
-    description: 'Membuat teks baca selengkapnya (spoiler)',
-    usage: '.readmore <text_awal>|<text_akhir>',
-    example: '.readmore Hai|Ini adalah pesan rahasia',
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+
+const pluginConfig = {
+    name: "readmore",
+    alias: [],
+    category: "tools",
+    description: "readmore <teks|teks>",
+    usage: ".readmore <teks|teks>",
+    example: ".readmore <teks|teks>",
+    isOwner: false,
+    isPremium: false,
     isGroup: false,
-    isBotAdmin: false,
-    isAdmin: false,
+    isPrivate: false,
     cooldown: 5,
     energi: 1,
     isEnabled: true
-};
-
-function handler(m, { sock }) {
-    const text = m.text;
-    
-    if (!text) {
-        return m.reply(`⚠️ Masukan text!\nContoh: \`${m.prefix}${m.command} Halo|Ini teks tersembunyi\``);
-    }
-    
-    let [l, r] = text.split('|');
-    if (!l) l = '';
-    if (!r) r = '';
-    
-    const readmore = String.fromCharCode(8206).repeat(4001);
-    
-    m.reply(l + readmore + r);
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+  async function handler(m, { text, usedPrefix, command, reply }) {
+    if (!text) return reply(`*ᴄᴏɴᴛᴏʜ:* ${usedPrefix}${command} teks awal|teks selengkapnya`)
+
+    let [left, ...right] = text.split('|')
+    if (!right.length) return reply(`❌ Gunakan pemisah tanda *|*\n*ᴄᴏɴᴛᴏʜ:* ${usedPrefix}${command} Halo|Ini teks sembunyi`)
+
+    const readmore = '\u200e'.repeat(4001)
+    reply(`${left.trim()}${readmore}\n${right.join('|').trim()}`)
+  }
+
+export { pluginConfig as config, handler }

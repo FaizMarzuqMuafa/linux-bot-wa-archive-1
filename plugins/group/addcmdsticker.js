@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinstickercommandjs = require('../../src/lib/ourin-sticker-command.js');
-var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getQuotedStickerHash, addStickerCommand, listStickerCommands } from '../../src/lib/features/sticker-command.js'
+import { getPlugin } from '../../src/lib/core/plugins.js'
 const pluginConfig = {
     name: 'addcmdsticker',
     alias: ['addstickercmd', 'setsticker', 'stickeradd'],
@@ -20,17 +28,17 @@ const pluginConfig = {
 async function handler(m, { sock }) {
     const args = m.args || []
     const commandName = args[0]
-    
+
     // Validasi command name
     if (!commandName) {
-        const existingCmds = _ourinstickercommandjs.listStickerCommands.call(void 0, )
-        
+        const existingCmds = listStickerCommands()
+
         let txt = `🖼️ *sᴛɪᴄᴋᴇʀ ᴛᴏ ᴄᴏᴍᴍᴀɴᴅ*\n\n`
         txt += `> Reply sticker + ketik command yang ingin dijadikan shortcut.\n\n`
         txt += `*Contoh:*\n`
         txt += `> Reply sticker, lalu ketik:\n`
         txt += `> \`.addcmdsticker menu\`\n\n`
-        
+
         if (existingCmds.length > 0) {
             txt += `╭┈┈⬡「 📋 *ᴀᴋᴛɪꜰ* 」\n`
             for (const cmd of existingCmds.slice(0, 10)) {
@@ -41,34 +49,34 @@ async function handler(m, { sock }) {
             }
             txt += `╰┈┈┈┈┈┈┈┈⬡`
         }
-        
+
         return m.reply(txt)
     }
-    
+
     // Validasi reply sticker
     if (!m.quoted) {
         return m.reply('⚠️ *Reply sticker* yang ingin dijadikan command!')
     }
-    
-    const stickerHash = _ourinstickercommandjs.getQuotedStickerHash.call(void 0, m)
+
+    const stickerHash = getQuotedStickerHash(m)
     if (!stickerHash) {
         return m.reply('⚠️ Pesan yang di-reply bukan *sticker*!')
     }
-    
+
     // Validasi command exists
     const cleanCmd = commandName.toLowerCase().replace(/^\./, '')
-    const plugin = _ourinpluginsjs.getPlugin.call(void 0, cleanCmd)
-    
+    const plugin = getPlugin(cleanCmd)
+
     if (!plugin) {
         return m.reply(
             `❌ Command \`${cleanCmd}\` tidak ditemukan!\n\n` +
             `> Pastikan command yang ingin dijadikan shortcut valid.`
         )
     }
-    
+
     // Add sticker command
-    const success = _ourinstickercommandjs.addStickerCommand.call(void 0, stickerHash, cleanCmd, m.sender)
-    
+    const success = addStickerCommand(stickerHash, cleanCmd, m.sender)
+
     if (success) {
         await m.react('✅')
         await m.reply(
@@ -81,8 +89,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

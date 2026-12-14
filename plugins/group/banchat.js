@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'banchat',
     alias: ['bangroup', 'bangrup', 'unbanchat', 'unbangroup'],
@@ -17,15 +25,15 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const cmd = m.command.toLowerCase()
     const isUnban = ['unbanchat', 'unbangroup'].includes(cmd)
-    
+
     try {
         const groupMeta = m.groupMetadata
         const groupName = groupMeta.subject || 'Unknown'
         const groupData = db.getGroup(m.chat) || {}
-        
+
         if (isUnban) {
             if (!groupData.isBanned) {
                 return m.reply(
@@ -34,9 +42,9 @@ async function handler(m, { sock }) {
                     `> Semua user bisa menggunakan bot.`
                 )
             }
-            
+
             db.setGroup(m.chat, { ...groupData, isBanned: false })
-            
+
             return sock.sendMessage(m.chat, {
                 text: `✅ *ɢʀᴜᴘ ᴅɪ-ᴜɴʙᴀɴ*\n\n` +
                     `╭┈┈⬡「 📋 *ᴅᴇᴛᴀɪʟ* 」\n` +
@@ -48,7 +56,7 @@ async function handler(m, { sock }) {
                 mentions: [m.sender]
             }, { quoted: m })
         }
-        
+
         if (groupData.isBanned) {
             return m.reply(
                 `⚠️ *ɢʀᴜᴘ sᴜᴅᴀʜ ᴅɪʙᴀɴ*\n\n` +
@@ -56,9 +64,9 @@ async function handler(m, { sock }) {
                 `> Gunakan \`.unbanchat\` untuk membuka akses.`
             )
         }
-        
+
         db.setGroup(m.chat, { ...groupData, isBanned: true })
-        
+
         await m.reply(`🚫 *ɢʀᴜᴘ ᴅɪʙᴀɴ*\n\n` +
                 `╭┈┈⬡「 📋 *ᴅᴇᴛᴀɪʟ* 」\n` +
                 `┃ 📛 ɢʀᴜᴘ: *${groupName}*\n` +
@@ -67,14 +75,10 @@ async function handler(m, { sock }) {
                 `╰┈┈⬡\n\n` +
                 `> Member biasa tidak bisa menggunakan bot di grup ini.\n` +
                 `> Hanya owner yang bisa menggunakan bot.`, {  mentions: [m.sender] })
-        
+
     } catch (error) {
-        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+        m.reply(te(m.prefix, m.command, m.pushName))
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

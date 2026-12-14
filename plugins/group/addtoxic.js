@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addtoxic',
     alias: ['tambahtoxic', 'addkata'],
@@ -17,9 +25,9 @@ const pluginConfig = {
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const word = m.args.join(' ').trim().toLowerCase()
-    
+
     if (!word) {
         return m.reply(
             `📝 *ᴀᴅᴅ ᴛᴏxɪᴄ*\n\n` +
@@ -27,27 +35,27 @@ async function handler(m, { sock }) {
             `\`Contoh: ${m.prefix}addtoxic katakasar\``
         )
     }
-    
+
     if (word.length < 2) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Kata terlalu pendek (min 2 huruf)`)
     }
-    
+
     if (word.length > 30) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Kata terlalu panjang (max 30 huruf)`)
     }
-    
+
     const groupData = db.getGroup(m.chat) || {}
     const toxicWords = groupData.toxicWords || []
-    
+
     if (toxicWords.includes(word)) {
         return m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Kata \`${word}\` sudah ada di daftar`)
     }
-    
+
     toxicWords.push(word)
     db.setGroup(m.chat, { toxicWords })
-    
+
     m.react('✅')
-    
+
     await m.reply(
         `✅ *ᴋᴀᴛᴀ ᴛᴏxɪᴄ ᴅɪᴛᴀᴍʙᴀʜ*\n\n` +
         `╭┈┈⬡「 📋 *ᴅᴇᴛᴀɪʟ* 」\n` +
@@ -57,8 +65,4 @@ async function handler(m, { sock }) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

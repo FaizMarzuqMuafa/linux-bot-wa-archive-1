@@ -1,10 +1,18 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _os = require('os'); var _os2 = _interopRequireDefault(_os);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _util = require('util'); var _util2 = _interopRequireDefault(_util);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import fs from 'fs'
+import path from 'path'
+import axios from 'axios'
+import os from 'os'
+import { getDatabase } from '../../src/lib/data/database.js'
+import config from '../../config.js'
+import util from 'util'
 const pluginConfig = {
     name: 'exec',
     alias: ['>', 'run', 'execute'],
@@ -18,11 +26,11 @@ const pluginConfig = {
     isPrivate: false,
     cooldown: 0,
     energi: 0,
-    isEnabled: true
+    isEnabled: false
 }
 
 async function handler(m, { sock, store }) {
-    if (!_configjs2.default.isOwner(m.sender)) {
+    if (!config.isOwner(m.sender)) {
         return m.reply('❌ *Owner Only!*')
     }
 
@@ -33,7 +41,7 @@ async function handler(m, { sock, store }) {
     }
 
     if (!code) {
-        code = _optionalChain([m, 'access', _ => _.fullArgs, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || _optionalChain([m, 'access', _4 => _4.text, 'optionalAccess', _5 => _5.trim, 'call', _6 => _6()])
+        code = m.fullArgs?.trim() || m.text?.trim()
     }
 
     if (!code) {
@@ -57,7 +65,7 @@ async function handler(m, { sock, store }) {
         }
     }
 
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
 
     let result
     let isError = false
@@ -76,8 +84,8 @@ async function handler(m, { sock, store }) {
         output = 'null'
     } else if (typeof result === 'object') {
         try {
-            output = _util2.default.inspect(result, { depth: 2, maxArrayLength: 50 })
-        } catch (e2) {
+            output = util.inspect(result, { depth: 2, maxArrayLength: 50 })
+        } catch {
             output = String(result)
         }
     } else {
@@ -89,7 +97,7 @@ async function handler(m, { sock, store }) {
     }
 
     const status = isError ? '❌ Error' : '✅ Success'
-    const type = isError ? _optionalChain([result, 'optionalAccess', _7 => _7.name]) || 'Error' : typeof result
+    const type = isError ? result?.name || 'Error' : typeof result
 
     const codePreview = code.length > 100 ? code.slice(0, 100) + '...' : code
 
@@ -105,8 +113,4 @@ async function handler(m, { sock, store }) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _ourin = require('ourin');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import sharp from "sharp";
+import config from "../../config.js";
+import axios from "axios";
+import { generateWAMessageFromContent, prepareWAMessageMedia, proto } from "@rexxhayanasi/elaina-baileys";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "cekidgc",
@@ -36,14 +44,14 @@ async function handler(m, { sock }) {
   await m.react("⏳");
 
   try {
-    const input = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
+    const input = m.text?.trim();
     let groupJid = null;
     let groupMeta = null;
 
     if (input && input.includes("chat.whatsapp.com/")) {
-      const inviteCode = _optionalChain([input
-, 'access', _4 => _4.split, 'call', _5 => _5("chat.whatsapp.com/"), 'access', _6 => _6[1]
-, 'optionalAccess', _7 => _7.split, 'call', _8 => _8(/[\s?]/), 'access', _9 => _9[0]]);
+      const inviteCode = input
+        .split("chat.whatsapp.com/")[1]
+        ?.split(/[\s?]/)[0];
 
       if (!inviteCode) {
         m.react("✘");
@@ -52,8 +60,8 @@ async function handler(m, { sock }) {
 
       try {
         groupMeta = await sock.groupGetInviteInfo(inviteCode);
-        groupJid = _optionalChain([groupMeta, 'optionalAccess', _10 => _10.id]);
-      } catch (e) {
+        groupJid = groupMeta?.id;
+      } catch {
         m.react("✘");
         return m.reply(
           `── .✦ ──\n\n> Link grup tidak valid atau sudah expired .☘︎ ݁˖`,
@@ -63,7 +71,7 @@ async function handler(m, { sock }) {
       groupJid = input;
       try {
         groupMeta = await sock.groupMetadata(groupJid);
-      } catch (e2) {
+      } catch {
         m.react("✘");
         return m.reply(
           `── .✦ ──\n\n> Tidak bisa mengakses grup tersebut .☘︎ ݁˖`,
@@ -109,17 +117,17 @@ async function handler(m, { sock }) {
       if (ppUrl) {
         ppBuffer = Buffer.from(
           (
-            await _axios2.default.get(ppUrl, {
+            await axios.get(ppUrl, {
               responseType: "arraybuffer",
               timeout: 10000,
             })
           ).data,
         );
       }
-    } catch (e3) {}
+    } catch {}
 
-    const saluranId = _optionalChain([_configjs2.default, 'access', _11 => _11.saluran, 'optionalAccess', _12 => _12.id]) || "120363400911374213@newsletter";
-    const saluranName = _optionalChain([_configjs2.default, 'access', _13 => _13.saluran, 'optionalAccess', _14 => _14.name]) || _optionalChain([_configjs2.default, 'access', _15 => _15.bot, 'optionalAccess', _16 => _16.name]) || "Ourin-AI";
+    const saluranId = config.saluran?.id || "120363393471527483@newsletter";
+    const saluranName = config.saluran?.name || config.bot?.name || "Elysia Assistant";
 
     const infoText =
       `── .✦ 𝗚𝗥𝗢𝗨𝗣 𝗜𝗡𝗙𝗢 ✦. ── 𝜗ৎ\n\n` +
@@ -136,7 +144,7 @@ async function handler(m, { sock }) {
       `│  ✦ ᴊᴏɪɴ ᴍᴏᴅᴇ  : *${joinMode}*\n` +
       `│  ✦ ᴅᴇsᴋʀɪᴘsɪ  : ${descPreview}\n` +
       `╰──────────────⬣\n\n` +
-      `.☘︎ ݁˖ © ${_optionalChain([_configjs2.default, 'access', _17 => _17.bot, 'optionalAccess', _18 => _18.name]) || "Ourin-AI"}`;
+      `.☘︎ ݁˖ © ${config.bot?.name || "Elysia Assistant"}`;
 
     const buttons = [
       {
@@ -151,7 +159,7 @@ async function handler(m, { sock }) {
     if (ppBuffer) {
       let headerMedia = null;
       try {
-        const resized = await _sharp2.default.call(void 0, ppBuffer)
+        const resized = await sharp(ppBuffer)
           .resize(300, 300, { fit: "cover" })
           .jpeg({ quality: 80 })
           .toBuffer();
@@ -159,9 +167,9 @@ async function handler(m, { sock }) {
           { image: resized },
           { upload: sock.waUploadToServer },
         );
-      } catch (e4) {}
+      } catch {}
 
-      const msg = _ourin.generateWAMessageFromContent.call(void 0, 
+      const msg = generateWAMessageFromContent(
         m.chat,
         {
           viewOnceMessage: {
@@ -170,30 +178,25 @@ async function handler(m, { sock }) {
                 deviceListMetadata: {},
                 deviceListMetadataVersion: 2,
               },
-              interactiveMessage: _ourin.proto.Message.InteractiveMessage.fromObject({
-                body: _ourin.proto.Message.InteractiveMessage.Body.fromObject({
+              interactiveMessage: proto.Message.InteractiveMessage.fromObject({
+                body: proto.Message.InteractiveMessage.Body.fromObject({
                   text: infoText,
                 }),
-                footer: _ourin.proto.Message.InteractiveMessage.Footer.fromObject({
-                  text: `© ${_optionalChain([_configjs2.default, 'access', _19 => _19.bot, 'optionalAccess', _20 => _20.name]) || "Ourin-AI"}`,
+                footer: proto.Message.InteractiveMessage.Footer.fromObject({
+                  text: `© ${config.bot?.name || "Elysia Assistant"}`,
                 }),
-                header: _ourin.proto.Message.InteractiveMessage.Header.fromObject({
+                header: proto.Message.InteractiveMessage.Header.fromObject({
                   hasMediaAttachment: !!headerMedia,
                   ...(headerMedia || {}),
                 }),
                 nativeFlowMessage:
-                  _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
+                  proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
                     { buttons },
                   ),
                 contextInfo: {
                   mentionedJid: [m.sender, groupOwner],
                   forwardingScore: 9999,
-                  isForwarded: true,
-                  forwardedNewsletterMessageInfo: {
-                    newsletterJid: saluranId,
-                    newsletterName: saluranName,
-                    serverMessageId: 127,
-                  },
+                  isForwarded: true
                 },
               }),
             },
@@ -204,7 +207,7 @@ async function handler(m, { sock }) {
 
       await sock.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
     } else {
-      const msg = _ourin.generateWAMessageFromContent.call(void 0, 
+      const msg = generateWAMessageFromContent(
         m.chat,
         {
           viewOnceMessage: {
@@ -213,26 +216,21 @@ async function handler(m, { sock }) {
                 deviceListMetadata: {},
                 deviceListMetadataVersion: 2,
               },
-              interactiveMessage: _ourin.proto.Message.InteractiveMessage.fromObject({
-                body: _ourin.proto.Message.InteractiveMessage.Body.fromObject({
+              interactiveMessage: proto.Message.InteractiveMessage.fromObject({
+                body: proto.Message.InteractiveMessage.Body.fromObject({
                   text: infoText,
                 }),
-                footer: _ourin.proto.Message.InteractiveMessage.Footer.fromObject({
-                  text: `© ${_optionalChain([_configjs2.default, 'access', _21 => _21.bot, 'optionalAccess', _22 => _22.name]) || "Ourin-AI"}`,
+                footer: proto.Message.InteractiveMessage.Footer.fromObject({
+                  text: `© ${config.bot?.name || "Elysia Assistant"}`,
                 }),
                 nativeFlowMessage:
-                  _ourin.proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
+                  proto.Message.InteractiveMessage.NativeFlowMessage.fromObject(
                     { buttons },
                   ),
                 contextInfo: {
                   mentionedJid: [m.sender, groupOwner],
                   forwardingScore: 9999,
-                  isForwarded: true,
-                  forwardedNewsletterMessageInfo: {
-                    newsletterJid: saluranId,
-                    newsletterName: saluranName,
-                    serverMessageId: 127,
-                  },
+                  isForwarded: true
                 },
               }),
             },
@@ -248,13 +246,8 @@ async function handler(m, { sock }) {
   } catch (error) {
     console.error("[CekIdGc] Error:", error.message);
     await m.react("✘");
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

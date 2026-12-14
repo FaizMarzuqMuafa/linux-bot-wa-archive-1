@@ -1,19 +1,23 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _crypto = require('crypto'); var _crypto2 = _interopRequireDefault(_crypto);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const OWNER_THUMB_URL = "https://cdn.zass.in/yL2y8XUPhD.jpeg";
+import fs from "fs";
+import config, { getOwnerName } from "../../config.js";
+import { getDatabase } from "../../src/lib/data/database.js";
+import axios from "axios";
+import { Button, Carousel } from "../../src/lib/core/builder.js";
 
-
-
-
-var _ourin = require('ourin');
-var _ourinbuilderjs = require('../../src/lib/ourin-builder.js');
-var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _sharp = require('sharp'); var _sharp2 = _interopRequireDefault(_sharp);
 const pluginConfig = {
   name: "owner",
-  alias: ["creator", "dev", "developer"],
+  alias: [],
   category: "main",
-  description: "Menampilkan kontak owner bot",
+  description: "Menampilkan informasi owner dalam modern card carousel bergaya WhatsApp",
   usage: ".owner",
   example: ".owner",
   isOwner: false,
@@ -25,65 +29,162 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-async function handler(m, { sock, config: botConfig }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const ownerType = db.setting("ownerType") || 1;
-  const configOwners = _optionalChain([botConfig, 'access', _ => _.owner, 'optionalAccess', _2 => _2.number]) || [];
-  const dbOwners = db.data.owner || [];
-  const ownerNumbers = [...new Set([...configOwners, ...dbOwners])];
-  const botName = _optionalChain([botConfig, 'access', _3 => _3.bot, 'optionalAccess', _4 => _4.name]) || "Ourin-AI";
-  if (ownerType === 2) {
-    const contacts = [];
-
-    for (const number of ownerNumbers) {
-      const cleanNumber = number.replace(/[^0-9]/g, "");
-
-      const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${_configjs.getOwnerName.call(void 0, number)}\nTEL;type=CELL;type=VOICE;waid=${cleanNumber}:+${cleanNumber}\nEND:VCARD`;
-
-      contacts.push({ vcard });
-    }
-
-    const zanne = await sock.sendMessage(
-      m.chat,
-      {
-        contacts: {
-          displayName: `Ini adalah owner kami`,
-          contacts,
-        },
-      },
-      { quoted: m.raw },
-
-    );
-    await sock.sendMessage(m.chat, {
-      text: "💬 Jika kamu memiliki pertanyaan, jangan ragu untuk bertanya, owner ramah kok"
-    }, { quoted: zanne })
-  } else {
-    const ownerText = `👑 *ᴏᴡɴᴇʀ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ*\n\n╭┈┈⬡「 📋 *ᴅᴇᴛᴀɪʟ* 」\n┃ ㊗ ɴᴀᴍᴀ: *${ownerNumbers.map((n) => _configjs.getOwnerName.call(void 0, n)).join(", ")}*\n┃ ㊗ ʙᴏᴛ: *${botName}*\n┃ ㊗ sᴛᴀᴛᴜs: *🟢 Online*\n╰┈┈⬡\n\n> _Jika ada pertanyaan atau kendala,_\n> _silakan hubungi owner di atas!_\n> _📞 Contact card di bawah._`;
-
-    await m.reply(ownerText);
-
-    for (const number of ownerNumbers) {
-      const cleanNumber = number.replace(/[^0-9]/g, "");
-
-      const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${_configjs.getOwnerName.call(void 0, number)} (Owner ${botName})\nTEL;type=CELL;type=VOICE;waid=${cleanNumber}:+${cleanNumber}\nEND:VCARD`;
-
-      await sock.sendMessage(
-        m.chat,
-        {
-          contacts: {
-            displayName: _configjs.getOwnerName.call(void 0, number),
-            contacts: [{ vcard }],
-          },
-        },
-        { quoted: m.raw },
-      );
-    }
+async function getImageBuffer(sock, jid, fallback) {
+  try {
+    const url = await sock.profilePictureUrl(jid, "image");
+    const response = await axios.get(url, {
+      responseType: "arraybuffer",
+      timeout: 15000,
+    });
+    return Buffer.from(response.data);
+  } catch {
+    return fallback;
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+function normalizeJid(value) {
+  if (!value) return "";
+  const raw = String(value).split(":")[0];
+  return raw.includes("@") ? raw : `${raw}@s.whatsapp.net`;
 }
+
+function cleanNumber(value) {
+  return String(value || "").replace(/[^0-9]/g, "");
+}
+
+async function makeCard(sock, { image, title, body, footer, buttons = [] }) {
+  const card = new Button(sock)
+    .setImage(image)
+    .setTitle(title)
+    .setBody(body)
+    .setFooter(footer);
+
+  for (const button of buttons) {
+    if (!button?.name) continue;
+    card.addButton(button.name, button.params || {});
+  }
+
+  return card.toCard();
+}
+
+async function handler(m, { sock, config: botConfig }) {
+  const db = getDatabase();
+  const configOwners = botConfig.owner?.number || [];
+  const dbOwners = db.data.owner || [];
+
+  const ownerNumbers = [...new Set([...configOwners, ...dbOwners])]
+    .map(cleanNumber)
+    .filter(Boolean)
+    .slice(0, 9);
+
+  const botName = botConfig.bot?.name || "Elysia Assistant";
+
+  if (!ownerNumbers.length) {
+    await m.reply("❌ Data owner belum tersedia di konfigurasi bot.");
+    return;
+  }
+
+  const fallbackImage = await axios.get(OWNER_THUMB_URL, { responseType: "arraybuffer", timeout: 10000 }).then((r) => Buffer.from(r.data)).catch(() => null);
+
+  const cards = [];
+
+  // Modern Card: setiap owner menjadi satu kartu yang bisa digeser.
+  for (let index = 0; index < ownerNumbers.length; index++) {
+    const number = ownerNumbers[index];
+    const ownerName = getOwnerName(number) || `Owner ${index + 1}`;
+    const ownerJid = normalizeJid(number);
+    const ownerImage = await getImageBuffer(sock, ownerJid, fallbackImage);
+
+    cards.push(await makeCard(sock, {
+      image: ownerImage,
+      title: `👑 ${ownerName}`,
+      body:
+        `OWNER INFORMATION  •  ${index + 1}/${ownerNumbers.length}\n\n` +
+        `✦ Lead Developer\n` +
+        `✦ ${ownerName}\n` +
+        `✦ Status : 🟢 Online\n` +
+        `✦ Contact : +${number}\n\n` +
+        `Owner resmi ${botName}.` ,
+      footer: `${botName}  •  Owner Contact`,
+      buttons: [
+        {
+          name: "cta_url",
+          params: {
+            display_text: "Chat Owner",
+            url: `https://wa.me/${number}?text=${encodeURIComponent(`Halo ${ownerName}, saya ingin bertanya tentang ${botName}.`)}`,
+          },
+        },
+        {
+          name: "cta_url",
+          params: {
+            display_text: "Info Update",
+            url: botConfig.saluran?.link || "https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O",
+            merchant_url: botConfig.saluran?.link || "https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O",
+          },
+        },
+      ],
+    }));
+  }
+
+  // Kartu terakhir untuk identitas bot.
+  const botJid = normalizeJid(sock.user?.id || sock.user?.jid);
+  const botImage = botJid
+    ? await getImageBuffer(sock, botJid, fallbackImage)
+    : fallbackImage;
+
+  cards.push(await makeCard(sock, {
+    image: botImage,
+    title: `🤖 ${botName}`,
+    body:
+      `OFFICIAL BOT  •  ${ownerNumbers.length + 1}/${ownerNumbers.length + 1}\n\n` +
+      `✦ Official Bot\n` +
+      `✦ ${botName}\n` +
+      `✦ Status : 🟢 Online\n` +
+      `✦ Platform : WhatsApp Multi-Device\n\n` +
+      `Bot aktif dan siap digunakan.`,
+    footer: `${botName}  •  Active System`,
+    buttons: [
+      {
+        name: "quick_reply",
+        params: {
+          display_text: "Info Bot",
+          id: `${botConfig.command?.prefix || "."}infobot`,
+        },
+      },
+      {
+        name: "cta_url",
+        params: {
+          display_text: "Website",
+          url: "https://arthazyspace.my.id",
+          merchant_url: "https://arthazyspace.my.id",
+        },
+      },
+    ],
+  }));
+
+  const ownerNames = ownerNumbers
+    .map((number) => getOwnerName(number))
+    .filter(Boolean);
+
+  try {
+    const carousel = new Carousel(sock)
+      .setBody(
+        `♛  OWNER INFORMATION\n\n` +
+        `Kenali owner dan official bot dalam tampilan card yang bisa digeser.\n\n` +
+        `Owner: ${ownerNames.join(", ") || "Owner"}\n` +
+        `Bot: ${botName}\n` +
+        `Status: 🟢 Online`,
+      )
+      .setFooter("Swipe kartu ← → untuk melihat profil owner.");
+
+    carousel.addCard(cards);
+    await carousel.send(m.chat, { quoted: m.raw });
+  } catch (error) {
+    console.error("OWNER CAROUSEL ERROR:", error);
+    await m.reply(
+      "❌ Carousel gagal dikirim. Cek log server untuk detail error dari builder WhatsApp.",
+    );
+  }
+}
+
+export { pluginConfig as config, handler };

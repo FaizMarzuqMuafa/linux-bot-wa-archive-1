@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getPlugin } from "../../src/lib/core/plugins.js";
+import { getDatabase } from "../../src/lib/data/database.js";
 
 const config = {
   name: "capenergi",
@@ -35,7 +43,7 @@ async function handler(m, { sock }) {
 
   const rawCost = m.args[m.args.length - 1];
   const cost = parseInt(rawCost);
-  
+
   if (isNaN(cost) || cost < 0) {
     return m.reply(`❌ *GAGAL*\n\nJumlah energi (di argumen paling akhir) harus berupa angka 0 atau lebih.`);
   }
@@ -43,16 +51,16 @@ async function handler(m, { sock }) {
   const commands = m.args.slice(0, -1);
 
   await m.react("🕕");
-  
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+
+  const db = getDatabase();
   const overrides = db.setting("capenergi") || {};
-  
+
   let successList = [];
   let failedList = [];
-  
+
   for (const cmd of commands) {
     const targetCommand = cmd.toLowerCase();
-    const plugin = _ourinpluginsjs.getPlugin.call(void 0, targetCommand);
+    const plugin = getPlugin(targetCommand);
     if (!plugin) {
       failedList.push(targetCommand);
     } else {
@@ -60,12 +68,12 @@ async function handler(m, { sock }) {
       successList.push(plugin.config.name);
     }
   }
-  
+
   db.setting("capenergi", overrides);
   await db.save();
 
   await m.react("✅");
-  
+
   let msg = `✅ *POTONGAN ENERGI BERHASIL DIUBAH*\n\n`;
   if (successList.length > 0) {
     msg += `*Berhasil diubah jadi ${cost} Energi:*\n${successList.map(f => `- ${f}`).join("\n")}\n\n`;
@@ -73,14 +81,9 @@ async function handler(m, { sock }) {
   if (failedList.length > 0) {
     msg += `*Gagal (Tidak ditemukan):*\n${failedList.map(f => `- ${f}`).join("\n")}\n\n`;
   }
-  
+
   msg += `_Pengaturan tersimpan ke dalam database dan langsung berlaku._`;
   return m.reply(msg.trim());
 }
 
-exports.config = config; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { config, handler };

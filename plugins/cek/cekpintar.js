@@ -1,50 +1,67 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
-    name: 'cekpintar',
-    alias: ['pintar', 'iq', 'smart'],
-    category: 'cek',
-    description: 'Cek seberapa pintar kamu',
-    usage: '.cekpintar <nama>',
-    example: '.cekpintar Budi',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { runCekAnimation } from '../../src/lib/system/cek-engine.js'
+
+const pluginConfig = {
+  name: 'cekpintar',
+  alias: ['pintar'],
+  category: 'cek',
+  description: 'Cek tingkat kepintaran (radar hiburan interaktif)',
+  usage: '.cekpintar [@user / reply / nama]',
+  example: '.cekpintar @user',
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  isAdmin: false,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true,
 }
 
-async function handler(m) {
-        const mentioned = m.mentionedJid[0] || m.sender
+const EMOJI = '📚'
+const NOUN = 'kepintaran'
+const KIND = 'good'
+const SYMPTOM = 'Jago menjawab pertanyaan sulit maupun bikin alasan logis'
+const TIP = 'Tetap rendah hati dan jangan pelit berbagi ilmu'
 
-        const iq = Math.floor(Math.random() * 100) + 70
-    
-    let desc = ''
-    if (iq >= 150) {
-        desc = 'JENIUS! Einstein level! 🧠✨'
-    } else if (iq >= 130) {
-        desc = 'Sangat cerdas! 🎓'
-    } else if (iq >= 110) {
-        desc = 'Di atas rata-rata! 👍'
-    } else if (iq >= 90) {
-        desc = 'Normal, rata-rata 😊'
-    } else {
-        desc = 'Tetap semangat belajar! 📚'
-    }
-    
-    let txt = mentioned === m.sender ? `Hai @${mentioned.split('@')[0]}
-    
-Kepintaran (IQ) kamu *${iq}*
-\`\`\`${desc}\`\`\`` : `Kamu ingin ngecek kepintaran @${mentioned.split('@')[0]} yak? 
-    
-Kepintaran (IQ) dia sebesar *${iq}*
-\`\`\`${desc}\`\`\``
-    
-    await m.reply(txt, { mentions: [mentioned] })
+function resolveTarget(m, text) {
+  if (m.mentionedJid?.length) {
+    const jid = m.mentionedJid[0]
+    return { label: `@${jid.split('@')[0]}`, mentions: [jid] }
+  }
+  if (m.quoted?.sender) {
+    const jid = m.quoted.sender
+    return { label: `@${jid.split('@')[0]}`, mentions: [jid] }
+  }
+  const clean = String(text || '').trim()
+  if (clean) return { label: clean, mentions: [] }
+  return { label: `@${m.sender.split('@')[0]}`, mentions: [m.sender] }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+async function handler(m, { sock, text }) {
+  const { label, mentions } = resolveTarget(m, text)
+  const percent = Math.floor(Math.random() * 101)
+  const title = pluginConfig.name.replace(/^cek/i, 'CEK ').trim()
+
+  await runCekAnimation(m, sock, {
+    title,
+    emoji: EMOJI,
+    noun: NOUN,
+    kind: KIND,
+    symptom: SYMPTOM,
+    tip: TIP,
+    targetLabel: label,
+    mentions,
+    percent,
+  })
 }
+
+export { pluginConfig as config, handler }

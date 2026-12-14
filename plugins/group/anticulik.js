@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourincontextjs = require('../../src/lib/ourin-context.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { saluranCtx } from "../../src/lib/core/context.js";
 
 const pluginConfig = {
   name: "anticulik",
@@ -18,8 +26,8 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const option = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3(), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]);
+  const db = getDatabase();
+  const option = m.text?.toLowerCase()?.trim();
 
   if (!option) {
     const status = db.setting("anticulik") || "off";
@@ -38,7 +46,7 @@ async function handler(m, { sock }) {
 
   if (option === "on") {
     db.setting("anticulik", "on");
-    const ctx = _ourincontextjs.saluranCtx.call(void 0, );
+    const ctx = saluranCtx();
     return m.reply(
       `🛡️ *Anti Culik Aktif*\n\n` +
         `> Bot akan keluar otomatis jika ditambah tanpa izin\n` +
@@ -66,8 +74,8 @@ async function handleAntiCulik(event, sock, db) {
   if (event.action !== "add") return false;
 
   const botNumber =
-    _optionalChain([sock, 'access', _6 => _6.user, 'optionalAccess', _7 => _7.id, 'optionalAccess', _8 => _8.split, 'call', _9 => _9(":"), 'access', _10 => _10[0]]) || _optionalChain([sock, 'access', _11 => _11.user, 'optionalAccess', _12 => _12.id, 'optionalAccess', _13 => _13.split, 'call', _14 => _14("@"), 'access', _15 => _15[0]]);
-  const botLid = _optionalChain([sock, 'access', _16 => _16.user, 'optionalAccess', _17 => _17.id]);
+    sock.user?.id?.split(":")[0] || sock.user?.id?.split("@")[0];
+  const botLid = sock.user?.id;
 
   const isBotAdded = (event.participants || []).some((p) => {
     const rJid = typeof p === "object" && p !== null ? p.phoneNumber || p.id : p;
@@ -109,7 +117,7 @@ async function handleAntiCulik(event, sock, db) {
       `> Bot ditambah oleh ${inviterMention} tanpa izin\n` +
       `> Bot akan keluar dari grup ini\n\n` +
       `_Hubungi owner untuk menambahkan bot dengan cara yang benar_`,
-    contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
+    contextInfo: saluranCtx(),
     mentionedJid: inviter ? [inviter] : [],
   });
 
@@ -118,9 +126,4 @@ async function handleAntiCulik(event, sock, db) {
   return true;
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.handleAntiCulik = handleAntiCulik;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, handleAntiCulik };

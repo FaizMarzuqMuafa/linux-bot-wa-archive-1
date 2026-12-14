@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import config from '../../config.js'
 const pluginConfig = {
     name: 'antilinkgc',
     alias: ['algc', 'antilinkgrup'],
@@ -18,17 +26,15 @@ const pluginConfig = {
     isBotAdmin: true
 }
 
-
-
 function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const option = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3(), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()])
-    
+    const db = getDatabase()
+    const option = m.text?.toLowerCase()?.trim()
+
     if (!option) {
         const groupData = db.getGroup(m.chat) || {}
         const status = groupData.antilinkgc || 'off'
         const mode = groupData.antilinkgcMode || 'remove'
-        
+
         return m.reply(
             `🔗 *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ*\n\n` +
             `╭┈┈⬡「 📋 *sᴛᴀᴛᴜs* 」\n` +
@@ -46,19 +52,19 @@ function handler(m, { sock }) {
             `> \`${m.prefix}antilinkgc metode remove\` - Mode hapus pesan`
         )
     }
-    
+
     if (option === 'on') {
         db.setGroup(m.chat, { antilinkgc: 'on' })
         return m.reply(`✅ *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ* diaktifkan!\n\n> Link WA akan dihapus otomatis.`)
     }
-    
+
     if (option === 'off') {
         db.setGroup(m.chat, { antilinkgc: 'off' })
         return m.reply(`❌ *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ* dinonaktifkan!`)
     }
-    
+
     if (option.startsWith('metode')) {
-        const method = _optionalChain([m, 'access', _6 => _6.args, 'optionalAccess', _7 => _7[1], 'optionalAccess', _8 => _8.toLowerCase, 'call', _9 => _9()])
+        const method = m.args?.[1]?.toLowerCase()
         if (method === 'kick') {
             db.setGroup(m.chat, { antilinkgc: 'on', antilinkgcMode: 'kick' })
             return m.reply(`✅ *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ* mode KICK diaktifkan!\n\n> User yang kirim link WA akan di-kick.`)
@@ -69,22 +75,18 @@ function handler(m, { sock }) {
             return m.reply(`❌ Metode tidak valid! Gunakan: \`kick\` atau \`remove\`\n\n> Contoh: \`${m.prefix}antilinkgc metode kick\``)
         }
     }
-    
+
     if (option === 'kick') {
         db.setGroup(m.chat, { antilinkgc: 'on', antilinkgcMode: 'kick' })
         return m.reply(`✅ *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ* mode KICK diaktifkan!\n\n> User yang kirim link WA akan di-kick.`)
     }
-    
+
     if (option === 'remove' || option === 'delete') {
         db.setGroup(m.chat, { antilinkgc: 'on', antilinkgcMode: 'remove' })
         return m.reply(`✅ *ᴀɴᴛɪʟɪɴᴋ ᴡᴀ* mode DELETE diaktifkan!\n\n> Pesan dengan link WA akan dihapus.`)
     }
-    
+
     return m.reply(`❌ Opsi tidak valid! Gunakan: \`on\`, \`off\`, \`metode kick\`, \`metode remove\``)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

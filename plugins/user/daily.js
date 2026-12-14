@@ -1,16 +1,25 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinformatterjs = require('../../src/lib/ourin-formatter.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { getTimeGreeting } from "../../src/lib/core/formatter.js";
 const pluginConfig = {
   name: "daily",
   alias: ["claim", "harian", "bonus"],
   category: "user",
-  description: "Claim hadiah harian (Exp, Money, Potion)",
+  description: "Claim hadiah harian (Exp dan Potion)",
   usage: ".daily",
   example: ".daily",
   isOwner: false,
   isPremium: false,
   isGroup: false,
   isPrivate: false,
+    isRegistered: true,
   cooldown: 0,
   energi: 0,
   isEnabled: true,
@@ -19,7 +28,7 @@ const pluginConfig = {
 const DAILY_COOLDOWN = 24 * 60 * 60 * 1000;
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const user = db.getUser(m.sender);
 
   if (!user.cooldowns) user.cooldowns = {};
@@ -36,12 +45,10 @@ async function handler(m, { sock }) {
   }
 
   const expReward = Math.floor(Math.random() * 5000) + 1000;
-  const moneyReward = Math.floor(Math.random() * 10000) + 5000;
   const potionReward = Math.floor(Math.random() * 3) + 1;
 
   if (!user.rpg) user.rpg = {};
   db.updateExp(m.sender, expReward);
-  user.koin = (user.koin || 0) + moneyReward;
 
   if (!user.inventory) user.inventory = {};
   user.inventory.potion = (user.inventory.potion || 0) + potionReward;
@@ -49,13 +56,12 @@ async function handler(m, { sock }) {
   user.cooldowns.daily = now;
   db.save();
 
-  const greeting = _ourinformatterjs.getTimeGreeting.call(void 0, );
+  const greeting = getTimeGreeting();
 
   let txt = `🎉 *ᴅᴀɪʟʏ ᴄʟᴀɪᴍ sᴜᴋsᴇs*\n`;
   txt += `> ${greeting}, @${m.sender.split("@")[0]}\n\n`;
   txt += `╭┈┈⬡「 🎁 *ʀᴇᴡᴀʀᴅs* 」\n`;
   txt += `┃ 🚄 Exp: *+${expReward}*\n`;
-  txt += `┃ 💰 Koin: *+${moneyReward.toLocaleString("id-ID")}*\n`;
   txt += `┃ 🥤 Potion: *+${potionReward}*\n`;
   txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`;
   txt += `> Jangan lupa claim lagi besok!`;
@@ -63,9 +69,4 @@ async function handler(m, { sock }) {
   await m.reply(txt, { mentions: [m.sender] });
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

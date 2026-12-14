@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }const pluginConfig = {
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
     name: ['buatgrup', 'creategroup', 'newgroup'],
     alias: [],
     category: 'owner',
@@ -12,7 +20,7 @@
 }
 
 async function handler(m, { sock }) {
-    const text = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]) || ''
+    const text = m.text?.trim() || ''
     const args = text.split('|')
 
     if (args.length < 2) {
@@ -62,12 +70,12 @@ async function handler(m, { sock }) {
     try {
         await m.react('🕕')
         const group = await sock.groupCreate(name, participants)
-        
+
         let successTxt = `👥 *GRUP BERHASIL DIBUAT* 👥\n\n`
         successTxt += `✨ *Nama:* ${name}\n`
         successTxt += `🆔 *ID:* ${group.id}\n`
         successTxt += `👤 *Peserta:* ${participants.length} orang\n`
-        
+
         if (durationMs > 0) {
             successTxt += `⏳ *Masa Aktif:* ${durationMins} Menit\n`
             successTxt += `\n⚠️ _Grup ini akan otomatis dihapus dan semua member akan dikeluarkan saat masa aktif habis!_\n`
@@ -81,7 +89,7 @@ async function handler(m, { sock }) {
                 try {
                     const groupMeta = await sock.groupMetadata(group.id)
                     const botJid = sock.user.id.split(':')[0] + '@s.whatsapp.net'
-                    
+
                     const membersToKick = groupMeta.participants
                         .map(p => p.id)
                         .filter(id => id !== botJid)
@@ -90,7 +98,7 @@ async function handler(m, { sock }) {
                         await sock.sendMessage(group.id, { text: `⏳ *MASA AKTIF GRUP HABIS* ⏳\n\nSesuai perintah Owner, waktu grup ini telah habis. Sayonara semuanya! 👋` })
                         await sock.groupParticipantsUpdate(group.id, membersToKick, 'remove')
                     }
-                    
+
                     await sock.groupLeave(group.id)
                 } catch (e) {
                     console.log(`Gagal menghapus grup otomatis (${group.id}):`, e)
@@ -105,9 +113,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

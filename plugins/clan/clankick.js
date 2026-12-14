@@ -1,59 +1,67 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-const pluginConfig = {
-    name: 'clankick',
-    alias: ['kickclan'],
-    category: 'clan',
-    description: 'Kick member dari clan (leader only)',
-    usage: '.clankick @user',
-    example: '.clankick @user',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 10,
-    energi: 0,
-    isEnabled: true
-}
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
 
-async function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const user = db.getUser(m.sender)
+const getDatabase = ElysiaRuntime.getDatabase;
 
-    if (!_optionalChain([user, 'optionalAccess', _ => _.clanId])) return m.reply(`❌ Kamu belum punya clan`)
-    if (!db.db.data.clans) db.db.data.clans = {}
+  const pluginConfig = {
+      name: 'clankick',
+      alias: ["ckick"],
+      category: "clan",
+      description: 'Kick member dari clan (leader only)',
+      usage: '.clankick @user',
+      example: '.clankick @user',
+      isOwner: false,
+      isPremium: false,
+      isGroup: false,
+      isPrivate: false,
+    isRegistered: true,
+      cooldown: 10,
+      energi: 0,
+      isEnabled: true
+  }
 
-    const clan = db.db.data.clans[user.clanId]
-    if (!clan) return m.reply(`❌ Clan tidak ditemukan`)
-    if (clan.leader !== m.sender) return m.reply(`❌ Hanya leader yang bisa kick`)
+  async function handler(m) {
+      const db = getDatabase()
+      const user = db.getUser(m.sender)
 
-    const target = _optionalChain([m, 'access', _2 => _2.mentionedJid, 'optionalAccess', _3 => _3[0]]) || _optionalChain([m, 'access', _4 => _4.quoted, 'optionalAccess', _5 => _5.sender])
-    if (!target) {
-        return m.reply(
-            `👢 *CLAN KICK*\n\n` +
-            `Tag atau reply member yang mau dikeluarkan\n\n` +
-            `Contoh: *.clankick @user*`
-        )
-    }
+      if (!user?.clanId) return m.reply(`❌ Kamu belum punya clan`)
+      if (!db.db.data.clans) db.db.data.clans = {}
 
-    if (target === m.sender) return m.reply(`❌ Tidak bisa kick diri sendiri`)
-    if (!clan.members.includes(target)) return m.reply(`❌ User bukan member clan ini`)
+      const clan = db.db.data.clans[user.clanId]
+      if (!clan) return m.reply(`❌ Clan tidak ditemukan`)
+      if (clan.leader !== m.sender) return m.reply(`❌ Hanya leader yang bisa kick`)
 
-    clan.members = clan.members.filter(jid => jid !== target)
-    db.setUser(target, { clanId: null })
-    db.save()
+      const target = m.mentionedJid?.[0] || m.quoted?.sender
+      if (!target) {
+          return m.reply(
+              `👢 *CLAN KICK*\n\n` +
+              `Tag atau reply member yang mau dikeluarkan\n\n` +
+              `Contoh: *.clankick @user*`
+          )
+      }
 
-    const emblem = clan.emblem || '🏰'
+      if (target === m.sender) return m.reply(`❌ Tidak bisa kick diri sendiri`)
+      if (!clan.members.includes(target)) return m.reply(`❌ User bukan member clan ini`)
 
-    await m.reply(
-        `${emblem} *KICKED*\n\n` +
-        `@${target.split('@')[0]} dikeluarkan dari *${clan.name}*\n` +
-        `Sisa members: ${clan.members.length}/50`,
-        { mentions: [target] }
-    )
-}
+      clan.members = clan.members.filter(jid => jid !== target)
+      db.setUser(target, { clanId: null })
+      db.save()
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+      const emblem = clan.emblem || '🏰'
+
+      await m.reply(
+          `${emblem} *KICKED*\n\n` +
+          `@${target.split('@')[0]} dikeluarkan dari *${clan.name}*\n` +
+          `Sisa members: ${clan.members.length}/50`,
+          { mentions: [target] }
+      )
+  }
+
+export { pluginConfig as config, handler }

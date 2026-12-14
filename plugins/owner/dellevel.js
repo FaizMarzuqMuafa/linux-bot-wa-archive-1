@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _leveljs = require('../user/level.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { calculateLevel, getRole } from "../user/level.js";
 
 const EXP_PER_LEVEL = 10000;
 
@@ -21,12 +29,12 @@ const pluginConfig = {
 
 function extractTarget(m) {
   if (m.quoted) return m.quoted.sender;
-  if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) return m.mentionedJid[0];
+  if (m.mentionedJid?.length) return m.mentionedJid[0];
   return null;
 }
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const args = m.args;
 
   const numArg = args.find((a) => !isNaN(a) && !a.startsWith("@"));
@@ -51,10 +59,10 @@ async function handler(m, { sock }) {
 
   const user = db.getUser(targetJid) || db.setUser(targetJid);
 
-  const oldLevel = _leveljs.calculateLevel.call(void 0, user.exp || 0);
+  const oldLevel = calculateLevel(user.exp || 0);
   const expToRemove = levels * EXP_PER_LEVEL;
   user.exp = Math.max(0, (user.exp || 0) - expToRemove);
-  const newLevel = _leveljs.calculateLevel.call(void 0, user.exp);
+  const newLevel = calculateLevel(user.exp);
 
   db.save();
   await m.react("✅");
@@ -66,15 +74,10 @@ async function handler(m, { sock }) {
       `┃ ➖ Kurang: *-${levels} Level*\n` +
       `┃ 🚄 Exp Removed: *-${expToRemove.toLocaleString("id-ID")}*\n` +
       `┃ 📊 Level: *${oldLevel} → ${newLevel}*\n` +
-      `┃ ${_leveljs.getRole.call(void 0, newLevel)}\n` +
+      `┃ ${getRole(newLevel)}\n` +
       `╰┈┈┈┈┈┈┈┈⬡`,
     { mentions: [targetJid] },
   );
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from '../../config.js'
 const pluginConfig = {
     name: 'templateplugin',
     alias: ['tplplugin', 'plugin-template'],
@@ -15,6 +23,9 @@ const pluginConfig = {
     isEnabled: true
 }
 function handler(m, { sock }) {
+    if (!config.isOwner(m.sender)) {
+        return m.reply('❌ *Owner Only!*')
+    }
     const template = `
 const pluginConfig = {
     name: 'example',
@@ -43,8 +54,4 @@ export { pluginConfig as config, handler }
 `
     m.reply(`\`\`\`${template}\`\`\``)
 }
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

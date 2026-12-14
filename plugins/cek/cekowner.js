@@ -1,71 +1,61 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { isOwner, isPremium } from "../../src/helper.js"
+
 const pluginConfig = {
-    name: 'cekowner',
-    alias: ['ownerinfo'],
-    category: 'cek',
-    description: 'Cek apakah user adalah owner bot',
-    usage: '.cekowner @user',
-    example: '.cekowner',
-    isOwner: false,
-    isPremium: true,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 5,
-    energi: 0,
-    isEnabled: true
+  name: "cekowner",
+  alias: ["ownerinfo", "cekrole"],
+  category: "cek",
+  description: "Cek kasta & status role user (Owner / Premium / Warga Sipil)",
+  usage: ".cekowner [@user / reply / nomor]",
+  example: ".cekowner @user",
+  isOwner: false,
+  isPremium: false,
+  isGroup: false,
+  isPrivate: false,
+    isRegistered: true,
+  isAdmin: false,
+  cooldown: 5,
+  energi: 0,
+  isEnabled: true,
 }
 
-async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    let targetNumber = ''
-    let targetJid = ''
+async function handler(m, { text }) {
+  let jid = m.quoted?.sender || m.mentionedJid?.[0]
+  if (!jid) {
+    const num = String(text || "").replace(/[^0-9]/g, "")
+    jid = num
+      ? `${num.startsWith("0") ? "62" + num.slice(1) : num}@s.whatsapp.net`
+      : m.sender
+  }
+  const number = jid.split("@")[0]
+  const owner = Boolean(isOwner(number))
+  const premium = owner || Boolean(isPremium(number))
 
-    if (m.quoted) {
-        targetNumber = _optionalChain([m, 'access', _ => _.quoted, 'access', _2 => _2.sender, 'optionalAccess', _3 => _3.replace, 'call', _4 => _4(/[^0-9]/g, '')]) || ''
-        targetJid = m.quoted.sender
-    } else if (_optionalChain([m, 'access', _5 => _5.mentionedJid, 'optionalAccess', _6 => _6.length])) {
-        targetNumber = _optionalChain([m, 'access', _7 => _7.mentionedJid, 'access', _8 => _8[0], 'optionalAccess', _9 => _9.replace, 'call', _10 => _10(/[^0-9]/g, '')]) || ''
-        targetJid = m.mentionedJid[0]
-    } else if (_optionalChain([m, 'access', _11 => _11.args, 'optionalAccess', _12 => _12.length])) {
-        targetNumber = m.args[0].replace(/[^0-9]/g, '')
-        targetJid = targetNumber + '@s.whatsapp.net'
-    } else {
-        targetNumber = _optionalChain([m, 'access', _13 => _13.sender, 'optionalAccess', _14 => _14.replace, 'call', _15 => _15(/[^0-9]/g, '')]) || ''
-        targetJid = m.sender
-    }
+  let badge = "🌱 Warga Sipil (Free User)"
+  let aura = "Aura Pejuang Kuota Harian"
+  if (owner) {
+    badge = "👑 Supreme Developer / Owner"
+    aura = "Aura Penguasa Server Tak Terbatas"
+  } else if (premium) {
+    badge = "💎 Sultan VIP (Premium Member)"
+    aura = "Aura Ningrat Bebas Limit"
+  }
 
-    if (targetNumber.startsWith('0')) targetNumber = '62' + targetNumber.slice(1)
+  const msg =
+    `╭───〔 🪪 *KARTU KASTA MEMBER* 🪪 〕───╮\n` +
+    `│ 👤 *User*   : @${number}\n` +
+    `│ 🏷️ *Status* : *${badge}*\n` +
+    `│ ✨ *Aura*   : ${aura}\n` +
+    `╰──────────────────────────────────╯`
 
-    const isOwnerUser = _configjs2.default.isOwner(targetNumber)
-    const isPartnerUser = _configjs2.default.isPartner(targetNumber)
-    const isPremiumUser = _configjs2.default.isPremium(targetNumber)
-    const user = db.getUser(targetJid)
-
-    const roles = []
-    if (isOwnerUser) roles.push('👑 Owner')
-    if (isPartnerUser) roles.push('🤝 Partner')
-    if (isPremiumUser) roles.push('💎 Premium')
-    if (roles.length === 0) roles.push('👤 Free User')
-
-    const ownerList = db.data.owner || []
-    const isInOwnerDb = ownerList.includes(targetNumber)
-
-    let txt = `📋 *CEK USER INFO*\n\n`
-    txt += `👤 User: @${targetNumber}\n`
-    txt += `🏷️ Role: *${roles.join(' • ')}*\n`
-    txt += `📊 Owner DB: *${isInOwnerDb ? 'Ya' : 'Tidak'}*\n`
-    if (user) {
-        txt += `⚡ Energi: *${user.energi === -1 ? '∞' : (_nullishCoalesce(user.energi, () => ( 0)))}*\n`
-        txt += `💰 Koin: *${user.koin === -1 ? '∞' : (_nullishCoalesce(user.koin, () => ( 0))).toLocaleString('id-ID')}*\n`
-        txt += `⭐ Level: *${_nullishCoalesce(user.level, () => ( 1))}*\n`
-    }
-
-    await m.reply(txt, { mentions: [targetJid] })
+  await m.reply(msg, { mentions: [jid] })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

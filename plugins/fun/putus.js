@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }/**
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+/**
  * Putus - End relationship
  */
 
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'putus',
     alias: ['breakup', 'cerai'],
@@ -14,13 +22,14 @@ const pluginConfig = {
     isPremium: false,
     isGroup: true,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 60,
     energi: 0,
     isEnabled: true
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     let senderData = db.getUser(m.sender) || {}
     if (!senderData.fun) senderData.fun = {}
     if (!senderData.fun.pasangan) {
@@ -33,7 +42,7 @@ async function handler(m, { sock }) {
     const exPartner = senderData.fun.pasangan
     let exData = db.getUser(exPartner) || {}
     delete senderData.fun.pasangan
-    if (_optionalChain([exData, 'access', _ => _.fun, 'optionalAccess', _2 => _2.pasangan]) === m.sender) {
+    if (exData.fun?.pasangan === m.sender) {
         delete exData.fun.pasangan
         db.setUser(exPartner, exData)
     }
@@ -47,8 +56,4 @@ async function handler(m, { sock }) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

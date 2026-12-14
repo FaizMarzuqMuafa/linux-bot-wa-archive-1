@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourinjadibotmanagerjs = require('../../src/lib/ourin-jadibot-manager.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { stopJadibot, isJadibotActive, getJadibotStatus } from '../../src/lib/features/jadibot-manager.js'
 
 const pluginConfig = {
     name: 'stopjadibot',
@@ -29,20 +37,20 @@ async function handler(m, { sock }) {
     const sender = m.sender
     if (!sender) return m.reply('❌ Gagal mengidentifikasi nomor kamu')
 
-    if (!_ourinjadibotmanagerjs.isJadibotActive.call(void 0, sender)) {
+    if (!isJadibotActive(sender)) {
         return m.reply(
             `❌ *ᴋᴀᴍᴜ ᴛɪᴅᴀᴋ ᴀᴅᴀʟᴀʜ ᴊᴀᴅɪʙᴏᴛ*\n\n` +
             `> Ketik \`${m.prefix}jadibot\` untuk menjadi bot`
         )
     }
 
-    const status = _ourinjadibotmanagerjs.getJadibotStatus.call(void 0, sender)
+    const status = getJadibotStatus(sender)
     const uptime = status ? formatUptime(Date.now() - status.startedAt) : '-'
 
     await m.react('🕕')
 
     try {
-        await _ourinjadibotmanagerjs.stopJadibot.call(void 0, sender, false)
+        await stopJadibot(sender, false)
         await m.react('✅')
 
         await m.reply(
@@ -59,9 +67,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

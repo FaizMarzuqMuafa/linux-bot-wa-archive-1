@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addantilink',
     alias: ['addalink', 'addblocklink'],
@@ -17,9 +25,9 @@ const pluginConfig = {
 }
 
 function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const link = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
-    
+    const db = getDatabase()
+    const link = m.text?.toLowerCase()
+
     if (!link) {
         return m.reply(
             `🔗 *ᴀᴅᴅ ᴀɴᴛɪʟɪɴᴋ*\n\n` +
@@ -30,17 +38,17 @@ function handler(m) {
             `\`${m.prefix}addantilink instagram.com\``
         )
     }
-    
+
     const groupData = db.getGroup(m.chat) || {}
     const antilinkList = groupData.antilinkList || []
-    
+
     if (antilinkList.includes(link)) {
         return m.reply(`⚠️ Link \`${link}\` sudah ada di daftar antilink!`)
     }
-    
+
     antilinkList.push(link)
     db.setGroup(m.chat, { antilinkList })
-    
+
     m.reply(
         `✅ *ᴀɴᴛɪʟɪɴᴋ ᴅɪᴛᴀᴍʙᴀʜ*\n\n` +
         `> Link: \`${link}\`\n` +
@@ -49,8 +57,4 @@ function handler(m) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

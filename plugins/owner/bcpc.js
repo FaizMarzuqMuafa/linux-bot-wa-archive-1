@@ -1,6 +1,14 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinlidjs = require('../../src/lib/ourin-lid.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import { decodeAndNormalize } from "../../src/lib/core/lid.js";
+import config from "../../config.js";
 
 const pluginConfig = {
   name: "bcpc",
@@ -18,8 +26,8 @@ const pluginConfig = {
 };
 
 function getBcContextInfo() {
-  const saluranId = _optionalChain([_configjs2.default, 'access', _ => _.saluran, 'optionalAccess', _2 => _2.id]) || "";
-  const saluranName = _optionalChain([_configjs2.default, 'access', _3 => _3.saluran, 'optionalAccess', _4 => _4.name]) || _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "";
+  const saluranId = config.saluran?.id || "";
+  const saluranName = config.saluran?.name || config.bot?.name || "";
   const ctx = {
     forwardingScore: 1,
     isForwarded: true,
@@ -35,8 +43,8 @@ function getBcContextInfo() {
 }
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const input = _optionalChain([m, 'access', _7 => _7.fullArgs, 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]) || _optionalChain([m, 'access', _10 => _10.text, 'optionalAccess', _11 => _11.trim, 'call', _12 => _12()]) || "";
+  const db = getDatabase();
+  const input = m.fullArgs?.trim() || m.text?.trim() || "";
 
   if (!input) {
     const jeda = db.setting("jedaBcpc") || 5000;
@@ -68,21 +76,21 @@ async function handler(m, { sock }) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "image";
-      } catch (e2) {}
+      } catch {}
     } else if (qmsg.isVideo) {
       try {
         mediaBuffer = await qmsg.download();
         mediaType = "video";
-      } catch (e3) {}
+      } catch {}
     }
 
     const privateJids = new Set();
-    const botNum = _optionalChain([sock, 'access', _13 => _13.user, 'optionalAccess', _14 => _14.id, 'optionalAccess', _15 => _15.split, 'call', _16 => _16(":"), 'access', _17 => _17[0]]) || "";
+    const botNum = sock.user?.id?.split(":")[0] || "";
 
-    const chatsMap = _optionalChain([sock, 'access', _18 => _18.store, 'optionalAccess', _19 => _19.chats]);
+    const chatsMap = sock.store?.chats;
     if (chatsMap) {
       for (const [jid] of chatsMap.entries()) {
-        const decoded = _ourinlidjs.decodeAndNormalize.call(void 0, jid);
+        const decoded = decodeAndNormalize(jid);
         if (decoded && decoded.endsWith("@s.whatsapp.net")) {
           const num = decoded.split("@")[0];
           if (num !== botNum) privateJids.add(decoded);
@@ -90,10 +98,10 @@ async function handler(m, { sock }) {
       }
     }
 
-    const messagesMap = _optionalChain([sock, 'access', _20 => _20.store, 'optionalAccess', _21 => _21.messages]);
+    const messagesMap = sock.store?.messages;
     if (messagesMap) {
       for (const [jid] of messagesMap.entries()) {
-        const decoded = _ourinlidjs.decodeAndNormalize.call(void 0, jid);
+        const decoded = decodeAndNormalize(jid);
         if (decoded && decoded.endsWith("@s.whatsapp.net")) {
           const num = decoded.split("@")[0];
           if (num !== botNum) privateJids.add(decoded);
@@ -101,10 +109,10 @@ async function handler(m, { sock }) {
       }
     }
 
-    const contactsObj = _optionalChain([sock, 'access', _22 => _22.store, 'optionalAccess', _23 => _23.contacts]);
+    const contactsObj = sock.store?.contacts;
     if (contactsObj) {
       for (const jid of Object.keys(contactsObj)) {
-        const decoded = _ourinlidjs.decodeAndNormalize.call(void 0, jid);
+        const decoded = decodeAndNormalize(jid);
         if (decoded && decoded.endsWith("@s.whatsapp.net")) {
           const num = decoded.split("@")[0];
           if (num !== botNum) privateJids.add(decoded);
@@ -161,7 +169,7 @@ async function handler(m, { sock }) {
           await sock.sendText(jid, input, null, { contextInfo: ctx });
         }
         success++;
-      } catch (e4) {
+      } catch {
         failed++;
       }
       await new Promise((r) => setTimeout(r, jeda));
@@ -191,9 +199,4 @@ async function handler(m, { sock }) {
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

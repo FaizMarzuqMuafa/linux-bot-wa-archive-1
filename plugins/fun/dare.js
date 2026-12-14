@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ouringamedatajs = require('../../src/lib/ourin-game-data.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getRandomItem } from '../../src/lib/features/game-data.js'
 const pluginConfig = {
     name: 'dare',
     alias: ['dareq', 'tantang'],
@@ -10,24 +18,21 @@ const pluginConfig = {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 3,
     energi: 0,
     isEnabled: true
 };
 
 async function handler(m) {
-    const challenge = _ouringamedatajs.getRandomItem.call(void 0, 'dare.json');
-    
+    const challenge = getRandomItem('dare.json');
+
     if (!challenge) {
         await m.reply('❌ Data tidak tersedia!');
         return;
     }
-    
+
     await m.reply(`\`\`\`${challenge}\`\`\``);
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

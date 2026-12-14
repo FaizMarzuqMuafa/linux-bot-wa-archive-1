@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import te from "../../src/lib/core/error.js"
 
 const pluginConfig = {
     name: "antispam",
@@ -20,9 +28,9 @@ const spamTracker = new Map()
 
 async function handler(m, { sock, db }) {
     const args = m.args
-    const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()])
-    const delayMatch = _optionalChain([action, 'optionalAccess', _4 => _4.match, 'call', _5 => _5(/^(\d+)(s|ms)?$/)])
-    
+    const action = args[0]?.toLowerCase()
+    const delayMatch = action?.match(/^(\d+)(s|ms)?$/)
+
     if (!action || (!["on", "off", "warning", "kick", "delete"].includes(action) && !delayMatch)) {
         return m.reply(
             `🛡️ *ANTI SPAM GROUP*\n\n` +
@@ -41,19 +49,19 @@ async function handler(m, { sock, db }) {
     }
 
     const groupData = db.getGroup(m.chat) || {}
-    
+
     if (delayMatch) {
         let delayMs = parseInt(delayMatch[1])
         if (delayMatch[2] === "s" || (delayMs >= 1 && delayMs <= 10)) {
             delayMs = delayMs * 1000
         }
-        
+
         if (delayMs < 500) delayMs = 500
         if (delayMs > 10000) delayMs = 10000
-        
+
         groupData.antispamDelay = delayMs
         db.setGroup(m.chat, groupData)
-        
+
         return m.reply(
             `🛡️ *SENSITIVITAS ANTI SPAM DIPERBARUI*\n\n` +
             `> Jeda Maksimal: *${delayMs} ms* (${(delayMs/1000).toFixed(1)} detik)\n\n` +
@@ -66,10 +74,10 @@ async function handler(m, { sock, db }) {
         if (groupData.antispam === isEnable) {
             return m.reply(`✅ Fitur antispam sudah ${isEnable ? "aktif" : "nonaktif"} di grup ini, tidak ada perubahan yang dibuat`)
         }
-        
+
         groupData.antispam = isEnable
         db.setGroup(m.chat, groupData)
-        
+
         await m.reply(
             `🛡️ *ANTI SPAM DIPERBARUI*\n\n` +
             `> Status: *${isEnable ? "AKTIF ✅" : "NONAKTIF ❌"}*\n\n` +
@@ -78,12 +86,12 @@ async function handler(m, { sock, db }) {
     } else {
         groupData.antispamAction = action
         db.setGroup(m.chat, groupData)
-        
+
         let textAction = ""
         if (action === "warning") textAction = "Memberikan peringatan keras secara bertahap"
         if (action === "kick") textAction = "Menendang member yang membandel secara otomatis"
         if (action === "delete") textAction = "Menghapus pesan spam yang mengganggu"
-        
+
         await m.reply(
             `🛡️ *AKSI ANTI SPAM DIPERBARUI*\n\n` +
             `> Metode Hukuman: *${action.toUpperCase()}*\n\n` +
@@ -94,7 +102,7 @@ async function handler(m, { sock, db }) {
 
 async function checkSpam(m, sock, db) {
     if (!m.isGroup || m.isAdmin || m.isOwner || m.fromMe) return false
-    
+
     const groupData = db.getGroup(m.chat)
     if (!groupData || !groupData.antispam) return false
 
@@ -104,7 +112,7 @@ async function checkSpam(m, sock, db) {
     const delayThreshold = groupData.antispamDelay || 2000
 
     const userData = spamTracker.get(chatKey) || { count: 0, lastMessage: 0, warnings: 0 }
-    
+
     if (now - userData.lastMessage < delayThreshold) {
         userData.count += 1
     } else {
@@ -114,14 +122,14 @@ async function checkSpam(m, sock, db) {
             userData.count = Math.max(1, userData.count - 1)
         }
     }
-    
+
     userData.lastMessage = now
     spamTracker.set(chatKey, userData)
 
     if (userData.count >= 5) {
         return true
     }
-    
+
     return false
 }
 
@@ -135,7 +143,7 @@ async function handleSpamAction(m, sock, db) {
     if (action === "warning") {
         userData.warnings += 1
         spamTracker.set(chatKey, userData)
-        
+
         if (userData.warnings >= 3) {
             await m.reply(
                 `⚠️ *PERINGATAN SPAM MAKSIMAL*\n\n` +
@@ -143,7 +151,7 @@ async function handleSpamAction(m, sock, db) {
                 `Kamu telah mendapatkan 3 kali teguran peringatan karena mengirim pesan spam secara berkelanjutan. Harap segera berhenti melakukan spam atau jajaran admin grup dapat mengambil tindakan tegas terhadap pelanggaran ini!`,
                 { mentions: [senderId] }
             )
-            userData.warnings = 0 
+            userData.warnings = 0
             userData.count = 0
             spamTracker.set(chatKey, userData)
         } else {
@@ -153,14 +161,14 @@ async function handleSpamAction(m, sock, db) {
                 `Halo @${senderId.split("@")[0]}, tolong jangan melakukan pengiriman pesan berulang-ulang di grup ini secara cepat! Sistem kami mendeteksi aktivitasmu sebagai spam. Mohon hargai kenyamanan member lainnya`,
                 { mentions: [senderId] }
             )
-            userData.count = 0 
+            userData.count = 0
             spamTracker.set(chatKey, userData)
         }
     } else if (action === "kick") {
         if (m.isBotAdmin) {
             await m.reply(
                 `🛑 *SPAMMER DIKELUARKAN*\n\n` +
-                `Maaf sekali @${senderId.split("@")[0]}, kamu akan dikeluarkan secara paksa oleh sistem karena kamu terdeteksi melakukan aksi spam brutal di grup ini!`, 
+                `Maaf sekali @${senderId.split("@")[0]}, kamu akan dikeluarkan secara paksa oleh sistem karena kamu terdeteksi melakukan aksi spam brutal di grup ini!`,
                 { mentions: [senderId] }
             )
             await sock.groupParticipantsUpdate(m.chat, [senderId], "remove")
@@ -168,7 +176,7 @@ async function handleSpamAction(m, sock, db) {
         } else {
             await m.reply(
                 `⚠️ *SPAM TERDETEKSI*\n\n` +
-                `Telah terdeteksi aktivitas spam brutal dari @${senderId.split("@")[0]}, namun sistem bot sayangnya tidak dapat menendang member tersebut karena bot saat ini tidak memiliki akses sebagai admin grup. Tolong jadikan bot admin agar fitur ini bekerja maksimal`, 
+                `Telah terdeteksi aktivitas spam brutal dari @${senderId.split("@")[0]}, namun sistem bot sayangnya tidak dapat menendang member tersebut karena bot saat ini tidak memiliki akses sebagai admin grup. Tolong jadikan bot admin agar fitur ini bekerja maksimal`,
                 { mentions: [senderId] }
             )
             userData.count = 0
@@ -184,9 +192,4 @@ async function handleSpamAction(m, sock, db) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.checkSpam = checkSpam; exports.handleSpamAction = handleSpamAction;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, checkSpam, handleSpamAction }

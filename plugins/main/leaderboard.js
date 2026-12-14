@@ -1,19 +1,30 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import config from '../../config.js'
+import { getRankInfo } from '../../src/lib/data/level.js'
+import { collectRankingUsers, jidDigits } from '../../src/lib/data/ranking.js'
+import { renderTop10, getUserAvatar, fmtInt, fmtMoney, fmtCompact } from '../../src/lib/core/rank-canvas.js'
+
+// Catatan: alias 'toplevel' & 'topxp' dilepas ke plugin user/toplevel (canvas level),
+// dan 'rank' dilepas ke plugin user/level.
 const pluginConfig = {
     name: 'leaderboard',
     alias: [
-        'lb', 'top', 'leaderboard', 'ranking', 'rank', 'topglobal',
-        'topbalance', 'topbal', 'topkoin', 'topcoin', 'topmoney',
-        'toplimit', 'topexp', 'topxp', 'toplevel',
-        'topenergi', 'topenergy'
+        'lb', 'top', 'ranking', 'topglobal',
+        'topmoney', 'topkoin', 'topuang', 'topduit', 'richest', 'sultan',
+        'topexp', 'toplimit', 'topenergi', 'topenergy'
     ],
     category: 'main',
-    description: 'Lihat leaderboard global (koin, exp, energi)',
-    usage: '.leaderboard',
-    example: '.topkoin',
+    description: 'Leaderboard global 10 besar (uang, exp, energi) dalam bentuk gambar',
+    usage: '.leaderboard [uang|exp|energi]',
+    example: '.topmoney',
     isOwner: false,
     isPremium: false,
     isGroup: false,
@@ -23,161 +34,109 @@ const pluginConfig = {
     isEnabled: true
 }
 
-function formatNumber(num) {
-    if (num >= 1000000000000) return (num / 1000000000000).toFixed(2) + 'T'
-    if (num >= 1000000000) return (num / 1000000000).toFixed(2) + 'B'
-    if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M'
-    if (num >= 1000) return (num / 1000).toFixed(2) + 'K'
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-}
-
-const MEDALS = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟']
-
-async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const cmd = m.command.toLowerCase()
-    const args = m.args || []
-    
-    let type = 'overview'
-    
-    if (cmd.includes('koin') || cmd.includes('coin') || cmd.includes('bal') || cmd.includes('money')) {
-        type = 'koin'
-    } else if (cmd.includes('exp') || cmd.includes('xp') || cmd.includes('level')) {
-        type = 'exp'
-    } else if (cmd.includes('energi') || cmd.includes('energy')) {
-        type = 'energi'
-    } else if (args[0]) {
-        const argType = args[0].toLowerCase()
-        if (['koin', 'coin', 'bal', 'balance', 'money'].includes(argType)) type = 'koin'
-        else if (['exp', 'xp', 'level'].includes(argType)) type = 'exp'
-        else if (['energi', 'energy'].includes(argType)) type = 'energi'
-    }
-    
-    const dbData = _optionalChain([db, 'access', _ => _.data, 'optionalAccess', _2 => _2.users]) || _optionalChain([db, 'access', _3 => _3.getAllUsers, 'optionalCall', _4 => _4()]) || {}
-    const users = []
-    
-    for (const [jid, userData] of Object.entries(dbData)) {
-        if (!jid || jid === 'undefined') continue
-        if (jid.length > 15 || jid.startsWith('120')) continue
-        
-        users.push({
-            jid,
-            koin: userData.koin || 0,
-            exp: _optionalChain([userData, 'access', _5 => _5.rpg, 'optionalAccess', _6 => _6.exp]) || userData.exp || 0,
-            energi: userData.energi || 0,
-            level: _optionalChain([userData, 'access', _7 => _7.rpg, 'optionalAccess', _8 => _8.level]) || userData.level || 1,
-            name: userData.name || jid.split('@')[0]
+const TYPES = {
+    money: {
+        title: 'TOP 10 TERKAYA',
+        subtitle: 'Peringkat global berdasarkan total uang (dompet + bank)',
+        accent: '#f5c451',
+        value: (u) => u.total,
+        row: (u) => ({
+            main: fmtMoney(u.total),
+            mainLabel: 'TOTAL UANG',
+            sub: `Lv.${u.level} • Dompet ${fmtCompact(u.koin)} • Bank ${fmtCompact(u.bank)}`
+        })
+    },
+    exp: {
+        title: 'TOP 10 EXP',
+        subtitle: 'Peringkat global berdasarkan total EXP',
+        accent: '#a78bfa',
+        value: (u) => u.exp,
+        row: (u) => ({
+            main: `Lv.${u.level}`,
+            mainLabel: `${fmtInt(u.exp)} XP`,
+            sub: getRankInfo(u.level).title
+        })
+    },
+    energi: {
+        title: 'TOP 10 ENERGI',
+        subtitle: 'Peringkat global berdasarkan energi',
+        accent: '#5eead4',
+        value: (u) => u.energi,
+        row: (u) => ({
+            main: fmtInt(u.energi),
+            mainLabel: 'ENERGI',
+            sub: `Lv.${u.level} • Uang ${fmtCompact(u.total)}`
         })
     }
-    
-    if (users.length === 0) {
-        return m.reply(`📊 *ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ*\n\n> Belum ada data user terdaftar di database.`)
-    }
-    
-    const senderJid = m.sender.replace('@s.whatsapp.net', '')
-    
-    if (type === 'overview') {
-        const totalUsers = users.length
-        const maxBalUser = users.reduce((a, b) => a.koin > b.koin ? a : b, users[0])
-        const maxExpUser = users.reduce((a, b) => a.exp > b.exp ? a : b, users[0])
-        const maxEnergiUser = users.reduce((a, b) => a.energi > b.energi ? a : b, users[0])
-        
-        const mentions = [
-            maxBalUser.jid.includes('@') ? maxBalUser.jid : maxBalUser.jid + "@s.whatsapp.net",
-            maxExpUser.jid.includes('@') ? maxExpUser.jid : maxExpUser.jid + "@s.whatsapp.net",
-            maxEnergiUser.jid.includes('@') ? maxEnergiUser.jid : maxEnergiUser.jid + "@s.whatsapp.net"
-        ]
-        
-        const overviewText = `🏆 *LEADERBOARD OVERVIEW* 🏆\n\n` +
-            `_Pilih tombol di bawah untuk melihat ranking!_`
-            try {
-                await sock.sendButton(m.chat, _fs2.default.readFileSync(_path2.default.join(process.cwd(), 'assets', 'images', 'ourin.jpg')), overviewText, m, {
-                    buttons: [
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '💰 Top Koin',
-                            id: `${m.prefix}topkoin`
-                        })
-                    },
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '✨ Top EXP',
-                            id: `${m.prefix}topexp`
-                        })
-                    },
-                    {
-                        name: 'quick_reply',
-                        buttonParamsJson: JSON.stringify({
-                            display_text: '⚡ Top Energi',
-                            id: `${m.prefix}topenergi`
-                        })
-                    }
-                ],
-            })
-            return
-        } catch (e) {
-            return m.reply(overviewText, { mentions })
-        }
-    }
-    
-    let title, emoji, field, formatValue
-    
-    if (type === 'koin') {
-        title = 'TOP GLOBAL KOIN'
-        emoji = '💰'
-        field = 'koin'
-        formatValue = (u) => `Rp ${formatNumber(u.koin)}`
-    } else if (type === 'exp') {
-        title = 'TOP GLOBAL LEVEL'
-        emoji = '✨'
-        field = 'exp'
-        formatValue = (u) => `Lv. ${u.level} (${formatNumber(u.exp)} XP)`
-    } else if (type === 'energi') {
-        title = 'TOP GLOBAL ENERGI'
-        emoji = '⚡'
-        field = 'energi'
-        formatValue = (u) => `${formatNumber(u.energi)} Energi`
-    }
-    
-    users.sort((a, b) => b[field] - a[field])
-    
-    const top10 = users.slice(0, 10)
-    const totalField = users.reduce((sum, u) => sum + (u[field] || 0), 0)
-    
-    let text = `🏆 *${title}* 🏆\n\n`
-    text += `Peringkat para penguasa tertinggi saat ini!\n\n`
-    text += `╭┈┈⬡「 ${emoji} *RANKING* 」\n`
-    
-    const mentions = []
-    
-    top10.forEach((u, i) => {
-        const medal = MEDALS[i] || `${i + 1}.`
-        const pct = totalField > 0 ? ((u[field] / totalField) * 100).toFixed(1) : 0
-        const isMe = u.jid === senderJid ? " *(You)*" : ""
-        
-        text += `┃ ${medal} @${u.jid.split('@')[0]}${isMe}\n`
-        text += `┃    └ ${formatValue(u)} (${pct}%)\n`
-        
-        if (i < top10.length - 1) text += `┃\n`
-        mentions.push(u.jid.includes('@') ? u.jid : u.jid + "@s.whatsapp.net")
-    })
-    
-    text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
-    
-    const myRankIndex = users.findIndex(u => u.jid === senderJid)
-    if (myRankIndex !== -1) {
-        text += `> Posisi kamu: *#${myRankIndex + 1}* dari *${formatNumber(users.length)}* user.`
-    } else {
-        text += `> Kamu belum terdaftar di database.`
-    }
-    
-    await m.reply(text, { mentions })
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+function detectType(cmd, args) {
+    if (/exp|xp/.test(cmd)) return 'exp'
+    if (/energi|energy|limit/.test(cmd)) return 'energi'
+    if (/money|koin|uang|duit|richest|sultan/.test(cmd)) return 'money'
+    const a = (args[0] || '').toLowerCase()
+    if (['exp', 'xp', 'level'].includes(a)) return 'exp'
+    if (['energi', 'energy', 'limit'].includes(a)) return 'energi'
+    return 'money'
 }
+
+async function handler(m, { sock }) {
+    const db = getDatabase()
+    const type = detectType((m.command || '').toLowerCase(), m.args || [])
+    const cfg = TYPES[type]
+
+    const all = collectRankingUsers(db)
+        .filter((u) => cfg.value(u) > 0)
+        .sort((a, b) => cfg.value(b) - cfg.value(a))
+
+    if (all.length === 0) {
+        return m.reply(`📊 *ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ*\n\n> Belum ada data user di database.`)
+    }
+
+    const myId = jidDigits(m.sender)
+    const myIndex = all.findIndex((u) => u.id === myId)
+    const top = all.slice(0, 10)
+    const avatars = await Promise.all(top.map((u) => getUserAvatar(sock, u.jid)))
+
+    const rows = top.map((u, i) => ({
+        name: u.name,
+        avatar: avatars[i],
+        isMe: u.id === myId,
+        ...cfg.row(u)
+    }))
+
+    const image = await renderTop10({
+        key: 'leaderboard',
+        title: cfg.title,
+        subtitle: cfg.subtitle,
+        accent: cfg.accent,
+        rows,
+        me: { rank: myIndex >= 0 ? myIndex + 1 : 0, total: all.length },
+        botName: config.bot?.name || 'Elysia Assistant'
+    })
+
+    const caption =
+        `🏆 *${cfg.title}* 🏆\n\n` +
+        (myIndex >= 0
+            ? `> Posisi kamu: *#${myIndex + 1}* dari *${fmtInt(all.length)}* user.`
+            : `> Kamu belum masuk peringkat.`)
+
+    const pick = [
+        ['money', '💰 Top Uang', 'topmoney'],
+        ['exp', '✨ Top EXP', 'topexp'],
+        ['energi', '⚡ Top Energi', 'topenergi']
+    ].filter(([k]) => k !== type)
+
+    try {
+        await sock.sendButton(m.chat, image, caption, m, {
+            buttons: pick.map(([, label, cmd]) => ({
+                name: 'quick_reply',
+                buttonParamsJson: JSON.stringify({ display_text: label, id: `${m.prefix}${cmd}` })
+            }))
+        })
+    } catch {
+        await sock.sendMessage(m.chat, { image, caption }, { quoted: m })
+    }
+}
+
+export { pluginConfig as config, handler }

@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourinjadibotmanagerjs = require('../../src/lib/ourin-jadibot-manager.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { stopJadibot, getAllJadibotSessions } from '../../src/lib/features/jadibot-manager.js'
+import te from '../../src/lib/core/error.js'
 const pluginConfig = {
     name: 'stopdandeletejadibot',
     alias: ['deletejadibot', 'removejadibot', 'hapusjadibot'],
@@ -21,15 +29,15 @@ async function handler(m, { sock }) {
 
     if (m.quoted) {
         target = m.quoted.sender
-    } else if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2[0]])) {
+    } else if (m.mentionedJid?.[0]) {
         target = m.mentionedJid[0]
-    } else if (_optionalChain([m, 'access', _3 => _3.text, 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()])) {
+    } else if (m.text?.trim()) {
         const num = m.text.trim().replace(/[^0-9]/g, '')
         if (num) target = num + '@s.whatsapp.net'
     }
 
     if (!target) {
-        const sessions = _ourinjadibotmanagerjs.getAllJadibotSessions.call(void 0, )
+        const sessions = getAllJadibotSessions()
 
         if (sessions.length === 0) {
             return m.reply(`❌ Tidak ada session jadibot tersimpan`)
@@ -52,7 +60,7 @@ async function handler(m, { sock }) {
     }
 
     const id = target.replace(/@.+/g, '')
-    const sessions = _ourinjadibotmanagerjs.getAllJadibotSessions.call(void 0, )
+    const sessions = getAllJadibotSessions()
     const session = sessions.find(s => s.id === id)
 
     if (!session) {
@@ -62,7 +70,7 @@ async function handler(m, { sock }) {
     await m.react('🕕')
 
     try {
-        await _ourinjadibotmanagerjs.stopJadibot.call(void 0, target, true)
+        await stopJadibot(target, true)
 
         await m.react('✅')
 
@@ -76,12 +84,8 @@ async function handler(m, { sock }) {
         }, { quoted: m })
     } catch (error) {
         await m.react('☢')
-        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+        await m.reply(te(m.prefix, m.command, m.pushName))
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

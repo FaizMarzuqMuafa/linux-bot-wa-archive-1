@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'hapusdata',
     alias: ['resetdata', 'cleardata', 'wipedata'],
@@ -30,7 +38,7 @@ async function handler(m, { sock }) {
         pendingReset.delete(m.sender)
         await m.react('🕕')
 
-        const db = _ourindatabasejs.getDatabase.call(void 0, )
+        const db = getDatabase()
         const result = db.resetToDefaults()
 
         await m.react('✅')
@@ -46,7 +54,7 @@ async function handler(m, { sock }) {
         return
     }
 
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const dbPath = db.dbPath
     const fileMap = [
         { key: 'users', label: '👥 Users' },
@@ -111,9 +119,4 @@ async function handler(m, { sock }) {
     setTimeout(() => { pendingReset.delete(m.sender) }, 60000)
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

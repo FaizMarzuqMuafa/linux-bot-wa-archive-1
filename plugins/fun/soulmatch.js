@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});/**
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+/**
  * Soul Match / Belahan Jiwa - Fun compatibility checker
  * Ported from RTXZY-MD-pro
  */
@@ -14,16 +22,17 @@ const pluginConfig = {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 15,
     energi: 1,
     isEnabled: true
 }
 
 const ELEMENTS = ['Api 🔥', 'Air 💧', 'Tanah 🌍', 'Angin 🌪️', 'Petir ⚡', 'Es ❄️', 'Cahaya ✨', 'Bayangan 🌑']
-const ZODIAC = ['♈ Aries', '♉ Taurus', '♊ Gemini', '♋ Cancer', '♌ Leo', '♍ Virgo', 
+const ZODIAC = ['♈ Aries', '♉ Taurus', '♊ Gemini', '♋ Cancer', '♌ Leo', '♍ Virgo',
                '♎ Libra', '♏ Scorpio', '♐ Sagittarius', '♑ Capricorn', '♒ Aquarius', '♓ Pisces']
 const SOUL_TYPES = [
-    "Pemimpin Yang Berani", "Penyeimbang Bijaksana", "Kreator Ekspresif", "Pembangun Solid", 
+    "Pemimpin Yang Berani", "Penyeimbang Bijaksana", "Kreator Ekspresif", "Pembangun Solid",
     "Petualang Bebas", "Pelindung Setia", "Pemikir Mistis", "Penakluk Kuat", "Humanitarian Murni"
 ]
 
@@ -59,7 +68,7 @@ function getReading(score) {
 async function handler(m, { sock }) {
     const args = m.args || []
     const text = args.join(' ')
-    
+
     if (!text || !text.includes('|')) {
         return m.reply(
             `💫 *sᴏᴜʟ ᴍᴀᴛᴄʜ*\n\n` +
@@ -70,22 +79,22 @@ async function handler(m, { sock }) {
             `> \`.soulmatch Raiden|Mei\``
         )
     }
-    
+
     const [nama1, nama2] = text.split('|').map(n => n.trim())
-    
+
     if (!nama1 || !nama2) {
         return m.reply(`❌ Masukkan 2 nama dengan format: \`${m.prefix}soulmatch nama1|nama2\``)
     }
-    
+
     await m.react('🕕')
-    
+
     const seed1 = Date.now() % 100
     const seed2 = (Date.now() + 50) % 100
     const soul1 = generateSoulData(nama1, seed1)
     const soul2 = generateSoulData(nama2, seed2)
     const combined = nama1.toLowerCase() + nama2.toLowerCase()
     const baseScore = Array.from(combined).reduce((a, c) => a + c.charCodeAt(0), 0)
-    const compatibility = (baseScore % 51) + 50 
+    const compatibility = (baseScore % 51) + 50
     let txt = `╭═══❯ *💫 SOUL MATCH* ❮═══\n`
     txt += `│\n`
     txt += `│ 👤 *${nama1}*\n`
@@ -110,8 +119,4 @@ async function handler(m, { sock }) {
     m.react('✅')
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import config from "../../config.js";
 
 const pluginConfig = {
   name: "autobio",
@@ -18,13 +26,13 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock, db }) {
-  const arg = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
-  
+  const arg = m.text?.trim();
+
   if (!arg) {
     const status = db.setting("autobio_status") || false;
     const text = db.setting("autobio_text") || "Bot aktif | 🕒 {clock} | ⏳ {runtime}";
     const intervalMs = db.setting("autobio_interval") || 60000;
-    
+
     return m.reply(
       `📝 *AUTO BIO SETTINGS*\n\n` +
       `> Status: *${status ? "Aktif ✅" : "Nonaktif ❌"}*\n` +
@@ -43,17 +51,17 @@ async function handler(m, { sock, db }) {
   }
 
   const option = arg.toLowerCase();
-  
+
   if (option === "on") {
     db.setting("autobio_status", true);
     await m.react("✅");
     try {
-      const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
+      const { startAutoBioChecker } = await import("../../src/lib/system/scheduler.js");
       startAutoBioChecker(sock);
     } catch (e) {}
     return m.reply(`✅ *AUTO BIO DIAKTIFKAN*\n\nBio WhatsApp bot sekarang akan diperbarui secara otomatis setiap menit.`);
   }
-  
+
   if (option === "off") {
     db.setting("autobio_status", false);
     await m.react("❌");
@@ -83,10 +91,10 @@ async function handler(m, { sock, db }) {
 
     db.setting("autobio_interval", ms);
     await m.react("✅");
-    
+
     // Restart scheduler
     try {
-      const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
+      const { startAutoBioChecker } = await import("../../src/lib/system/scheduler.js");
       startAutoBioChecker(sock);
     } catch (e) {}
 
@@ -95,13 +103,13 @@ async function handler(m, { sock, db }) {
 
   db.setting("autobio_text", arg);
   await m.react("✅");
-  
+
   // Restart scheduler to apply new text immediately
   try {
-    const { startAutoBioChecker } = await Promise.resolve().then(() => _interopRequireWildcard(require("../../src/lib/ourin-scheduler.js")));
+    const { startAutoBioChecker } = await import("../../src/lib/system/scheduler.js");
     startAutoBioChecker(sock);
   } catch (e) {}
-  
+
   return m.reply(
     `✅ *TEKS BIO DIUBAH*\n\n` +
     `Format autobio yang baru telah disimpan:\n` +
@@ -109,9 +117,4 @@ async function handler(m, { sock, db }) {
   );
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

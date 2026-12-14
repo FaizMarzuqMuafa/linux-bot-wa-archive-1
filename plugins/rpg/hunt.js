@@ -1,82 +1,47 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _ourinleveljs = require('../../src/lib/ourin-level.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
-  name: "hunt",
-  alias: ["berburu", "hunting"],
-  category: "rpg",
-  description: "Berburu hewan untuk mendapatkan daging dan kulit",
-  usage: ".hunt",
-  example: ".hunt",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 90,
-  energi: 1,
-  isEnabled: true,
-};
-
-async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const user = db.getUser(m.sender);
-
-  if (!user.rpg) user.rpg = {};
-  if (!user.inventory) user.inventory = {};
-
-  const staminaCost = 25;
-  user.rpg.stamina = user.rpg.stamina || 100;
-
-  if (user.rpg.stamina < staminaCost) {
-    return m.reply(`⚡ Aduh kak, stamina kamu habis!\n\nButuh *${staminaCost} Stamina* buat pergi berburu.\nStamina kamu sisa: *${user.rpg.stamina}*`);
-  }
-
-  user.rpg.stamina -= staminaCost;
-
-  await m.reply("🏹 _Mengendap-endap di balik semak belukar... Menyiapkan anak panah..._ 🌿🤫");
-  await new Promise((r) => setTimeout(r, 2500));
-
-  const animals = [
-    { name: "🐰 Kelinci Hutan", item: "rabbit", chance: 50, exp: 100 },
-    { name: "🦌 Rusa Jantan", item: "deer", chance: 30, exp: 200 },
-    { name: "🐗 Babi Hutan Liar", item: "boar", chance: 20, exp: 300 },
-    { name: "🐻 Beruang Madu", item: "bear", chance: 10, exp: 500 },
-    { name: "🦁 Singa Padang Rumput", item: "lion", chance: 5, exp: 800 },
-    { name: "🐉 Anak Naga Kuno", item: "dragon", chance: 1, exp: 2000 },
-  ];
-
-  const rand = Math.random() * 100;
-  let caught = null;
-
-  for (const animal of animals.sort((a, b) => a.chance - b.chance)) {
-    if (rand <= animal.chance) {
-      caught = animal;
-      break;
-    }
-  }
-
-  if (!caught) {
-    caught = animals.find((a) => a.item === "rabbit");
-  }
-
-  user.inventory[caught.item] = (user.inventory[caught.item] || 0) + 1;
-  const levelResult = await _ourinleveljs.addExpWithLevelCheck.call(void 0, sock, m, db, user, caught.exp);
-
-  db.save();
-
-  let txt = `🏹 *TANGKAPAN BERHASIL!* 🏹\n\n`;
-  txt += `Wah jago banget bidikannya kak! Kamu berhasil menembak:\n`;
-  txt += `🎯 *${caught.name}* (+1)\n\n`;
-  txt += `*Hasil Perburuan:*\n`;
-  txt += `✨ EXP Bertambah: *+${caught.exp}*\n`;
-  txt += `⚡ Stamina Terpakai: *-${staminaCost}*`;
-
-  await m.reply(txt);
+    name: "hunt",
+    alias: [],
+    category: "rpg",
+    description: "Berburu, dapat drop + exp",
+    usage: ".hunt",
+    example: ".hunt",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    isRegistered: true,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+async function handler(m, A) {
 
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+      const { initRpgUser, sender, pushname, rpgDb, reply, saveRpg, msToTime, giveExp } = A
+      initRpgUser(sender, pushname)
+      const u = rpgDb[sender]
+      const now = Date.now()
+      const cooldown = 1000 * 60 * 60
+      const remaining = cooldown - (now - (u.huntCooldown || 0))
+      if (remaining > 0) return reply(`🕒 Kamu butuh istirahat.\nTunggu *${msToTime(remaining)}* lagi.`)
+
+      const drops = ['daging', 'kulit', 'tulang']
+      const drop = drops[Math.floor(Math.random() * drops.length)]
+      u.inv.push(drop)
+      u.huntCooldown = now
+      saveRpg()
+      await giveExp(50)
+      return reply(`🏹 Kamu berburu dan mendapat:\n+🎒 ${drop}\n+⭐ 50 exp`)
 }
+
+export { pluginConfig as config, handler }

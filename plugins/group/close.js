@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
     name: 'close',
     alias: ['tutup', 'closegroup', 'tutupgroup'],
     category: 'group',
@@ -19,7 +27,7 @@
 async function handler(m, { sock }) {
     try {
         const groupMeta = m.groupMetadata;
-        
+
         if (groupMeta.announce) {
             await m.reply(
                 `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -28,15 +36,15 @@ async function handler(m, { sock }) {
             );
             return;
         }
-        
+
         await sock.groupSettingUpdate(m.chat, 'announcement');
-        
+
         const senderNum = m.sender.split('@')[0];
-        
+
         const successMsg = `✅ @${senderNum} telah menutup grup ini`;
-        
+
         await m.reply(successMsg, {mentions: [m.sender]})
-        
+
     } catch (error) {
         await m.reply(
             `❌ *ᴇʀʀᴏʀ*\n\n` +
@@ -46,8 +54,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

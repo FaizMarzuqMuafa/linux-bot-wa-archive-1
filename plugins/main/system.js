@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _os = require('os'); var _os2 = _interopRequireDefault(_os);
-var _child_process = require('child_process');
-var _util = require('util');
-const execAsync = _util.promisify.call(void 0, _child_process.exec);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from '../../config.js'
+import os from 'os'
+import { exec } from 'child_process'
+import { promisify } from 'util'
+const execAsync = promisify(exec);
 const pluginConfig = {
     name: 'system',
     alias: ['ram', 'cpu', 'disk', 'latency', 'ping'],
@@ -57,31 +65,31 @@ async function handler(m, { sock }) {
     try {
         switch (command) {
             case 'ram': {
-                const totalMem = _os2.default.totalmem();
-                const freeMem = _os2.default.freemem();
+                const totalMem = os.totalmem();
+                const freeMem = os.freemem();
                 const usedMem = totalMem - freeMem;
-                
+
                 const text = `💻 *RAM USAGE*\n\n` +
                              `Total: ${formatSize(totalMem)}\n` +
                              `Used: ${formatSize(usedMem)}\n` +
                              `Free: ${formatSize(freeMem)}\n` +
-                             `Platform: ${_os2.default.platform()} (${_os2.default.arch()})`;
+                             `Platform: ${os.platform()} (${os.arch()})`;
                 m.reply(text);
             }
             break;
 
             case 'cpu': {
-                const cpus = _os2.default.cpus();
+                const cpus = os.cpus();
                 const model = cpus[0].model;
                 const speed = cpus[0].speed;
                 const cores = cpus.length;
-                
+
                 const text = `🖥️ *CPU INFO*\n\n` +
                              `Model: ${model}\n` +
                              `Speed: ${speed} MHz\n` +
                              `Cores: ${cores} Core(s)\n` +
-                             `Uptime: ${formatSize(_os2.default.uptime())} (Wrong format, raw seconds)`; 
-                const uptime = _os2.default.uptime();
+                             `Uptime: ${formatSize(os.uptime())} (Wrong format, raw seconds)`;
+                const uptime = os.uptime();
                 const hours = Math.floor(uptime / 3600);
                 const minutes = Math.floor((uptime % 3600) / 60);
                 const seconds = Math.floor(uptime % 60);
@@ -115,8 +123,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

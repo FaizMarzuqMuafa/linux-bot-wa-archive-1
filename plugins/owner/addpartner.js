@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from '../../config.js'
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'addpartner',
     alias: ['delpartner', 'listpartner'],
@@ -17,10 +25,10 @@ const pluginConfig = {
 }
 
 function extractNumber(m) {
-    if (_optionalChain([m, 'access', _ => _.mentionedJid, 'optionalAccess', _2 => _2.length])) return m.mentionedJid[0]
-    if (_optionalChain([m, 'access', _3 => _3.quoted, 'optionalAccess', _4 => _4.sender])) return m.quoted.sender
+    if (m.mentionedJid?.length) return m.mentionedJid[0]
+    if (m.quoted?.sender) return m.quoted.sender
 
-    const text = _optionalChain([m, 'access', _5 => _5.args, 'optionalAccess', _6 => _6.join, 'call', _7 => _7(' '), 'optionalAccess', _8 => _8.trim, 'call', _9 => _9()]) || ''
+    const text = m.args?.join(' ')?.trim() || ''
     const match = text.match(/(\d{10,15})/)
     if (match) return `${match[1]}@s.whatsapp.net`
 
@@ -28,8 +36,8 @@ function extractNumber(m) {
 }
 
 async function handler(m, { sock }) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const cmd = _optionalChain([m, 'access', _10 => _10.command, 'optionalAccess', _11 => _11.toLowerCase, 'call', _12 => _12()])
+    const db = getDatabase()
+    const cmd = m.command?.toLowerCase()
     if (!db.data.partner) db.data.partner = []
     if (cmd === 'addpartner') {
         const target = await extractNumber(m)
@@ -46,12 +54,12 @@ async function handler(m, { sock }) {
         if (targetNumber.startsWith('08')) {
             targetNumber = '62' + targetNumber.slice(1)
         }
-        if (_configjs2.default.isOwner(targetNumber)) {
+        if (config.isOwner(targetNumber)) {
             return m.reply(`⚠️ @${targetNumber} sudah menjadi owner!`, { mentions: [target] })
         }
         const existingIndex = db.data.partner.findIndex(p => p.id === targetNumber)
-        const days = parseInt(_optionalChain([m, 'access', _13 => _13.args, 'optionalAccess', _14 => _14.find, 'call', _15 => _15(a => /^\d+$/.test(a) && a.length <= 4)])) || 30
-        const pushName = _optionalChain([m, 'access', _16 => _16.quoted, 'optionalAccess', _17 => _17.pushName]) || m.pushName || 'Unknown'
+        const days = parseInt(m.args?.find(a => /^\d+$/.test(a) && a.length <= 4)) || 30
+        const pushName = m.quoted?.pushName || m.pushName || 'Unknown'
         const now = Date.now()
         let newExpired
         let message = ''
@@ -59,7 +67,7 @@ async function handler(m, { sock }) {
             const currentExpired = db.data.partner[existingIndex].expired || now
             const baseTime = currentExpired > now ? currentExpired : now
             newExpired = baseTime + (days * 24 * 60 * 60 * 1000)
-            
+
             db.data.partner[existingIndex].expired = newExpired
             db.data.partner[existingIndex].name = pushName
             message = `Partner diperpanjang`
@@ -97,7 +105,7 @@ async function handler(m, { sock }) {
 
         const initialLength = db.data.partner.length
         db.data.partner = db.data.partner.filter(p => p.id !== targetNumber)
-        
+
         if (db.data.partner.length < initialLength) {
             db.save()
             await m.reply(`✅ Berhasil menghapus @${targetNumber} dari partner`, { mentions: [target] })
@@ -128,8 +136,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

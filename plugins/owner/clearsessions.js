@@ -1,13 +1,21 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import te from '../../src/lib/core/error.js'
+import { cleanSessionFiles } from '../../src/lib/system/session-backup.js'
+
 const pluginConfig = {
     name: 'clearsessions',
-    alias: ['clearsession', 'delsession', 'delsessions'],
+    alias: ['clearsession', 'cleansession', 'clean-session', 'delsession', 'delsessions'],
     category: 'owner',
-    description: 'Menghapus semua session di storage/sessions/',
-    usage: '.clearsessions',
-    example: '.clearsessions',
+    description: 'Membersihkan sesi chat & kunci grup (creds.json aman, bot tidak logout)',
+    usage: '.clearsession',
+    example: '.clearsession',
     isOwner: true,
     isPremium: false,
     isGroup: false,
@@ -17,65 +25,32 @@ const pluginConfig = {
     isEnabled: true
 }
 
-async function handler(m)  {
-    const sessionsPath = _path2.default.join(process.cwd(), 'storage', 'sessions')
-    
-    if (!_fs2.default.existsSync(sessionsPath)) {
-        return m.reply(`❌ Folder sessions tidak ditemukan!`)
-    }
-    
+const fmt = (bytes) => (bytes > 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${(bytes / 1024).toFixed(1)} KB`)
+
+async function handler(m) {
     await m.react('🗑️')
-    
     try {
-        const files = _fs2.default.readdirSync(sessionsPath)
-        
-        if (files.length === 0) {
-            return m.reply(`📁 Folder sessions sudah kosong!`)
+        const r = cleanSessionFiles()
+
+        if (!r.found) {
+            await m.react('❌')
+            return m.reply('❌ Folder session tidak ditemukan.')
         }
-        
-        let deleted = 0
-        let skipped = 0
-        
-        for (const file of files) {
-            if (file === 'creds.json') {
-                skipped++
-                continue
-            }
-            
-            const filePath = _path2.default.join(sessionsPath, file)
-            try {
-                const stat = _fs2.default.statSync(filePath)
-                if (stat.isDirectory()) {
-                    _fs2.default.rmSync(filePath, { recursive: true, force: true })
-                } else {
-                    _fs2.default.unlinkSync(filePath)
-                }
-                deleted++
-            } catch (e) {}
-        }
-        
+
         await m.react('✅')
         await m.reply(
-            `╭┈┈⬡「 🗑️ *ᴄʟᴇᴀʀ sᴇssɪᴏɴs* 」
-┃
-┃ ㊗ ᴅᴇʟᴇᴛᴇᴅ: *${deleted}* file
-┃ ㊗ sᴋɪᴘᴘᴇᴅ: *${skipped}* file
-┃ ㊗ ɴᴏᴛᴇ: creds.json tidak dihapus
-┃
-╰┈┈⬡
-
-> _Session files berhasil dibersihkan!_
-> _Restart bot jika diperlukan._`
+            `╭┈┈⬡「 🗑️ *ᴄʟᴇᴀʀ sᴇssɪᴏɴ* 」\n` +
+            `┃ 🧹 Sesi & kunci grup dihapus: *${r.files}*\n` +
+            `┃ 💾 Ruang kosong: *${fmt(r.bytes)}*\n` +
+            (r.failed ? `┃ ⚠️ Gagal hapus: *${r.failed}* file\n` : '') +
+            `╰┈┈┈┈┈┈┈┈⬡\n\n` +
+            `> creds.json tetap aman, bot tidak logout. Sesi chat dibentuk ulang otomatis; ` +
+            `kalau ada pesan sempat gagal terbaca sebentar, itu normal. Mau jaga-jaga? Jalankan *.backupsession* sebelum membersihkan.`
         )
-        
     } catch (error) {
-        await m.react('☢')
-        await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
+        await m.react('❌')
+        await te(m, error)
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

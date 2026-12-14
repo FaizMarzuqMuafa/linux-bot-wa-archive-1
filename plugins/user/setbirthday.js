@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
+import config from '../../config.js'
 const pluginConfig = {
     name: 'setbirthday',
     alias: ['setbday', 'setultah', 'settgl'],
@@ -11,66 +19,67 @@ const pluginConfig = {
     isPremium: false,
     isGroup: false,
     isPrivate: false,
+    isRegistered: true,
     cooldown: 10,
     energi: 0,
     isEnabled: true
 }
 
 async function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
-    const input = _optionalChain([m, 'access', _ => _.args, 'optionalAccess', _2 => _2[0], 'optionalAccess', _3 => _3.trim, 'call', _4 => _4()])
+    const db = getDatabase()
+    const input = m.args?.[0]?.trim()
     const userJid = m.sender
     const cleanJid = userJid.replace(/@.+/g, '')
-    
+
     if (!input) {
         const user = db.getUser(userJid)
-        const currentBday = _optionalChain([user, 'optionalAccess', _5 => _5.birthday])
-        
+        const currentBday = user?.birthday
+
         let text = `🎂 *sᴇᴛ ʙɪʀᴛʜᴅᴀʏ*\n\n`
-        
+
         if (currentBday) {
             text += `> Birthday kamu: *${currentBday}*\n\n`
         }
-        
+
         text += `╭┈┈⬡「 📋 *ғᴏʀᴍᴀᴛ* 」\n`
         text += `┃ ${m.prefix}setbirthday DD-MM\n`
         text += `╰┈┈┈┈┈┈┈┈⬡\n\n`
         text += `*Contoh:*\n`
         text += `> ${m.prefix}setbirthday 25-12\n`
         text += `> ${m.prefix}setbirthday 01-01`
-        
+
         return m.reply(text)
     }
-    
+
     const dateRegex = /^(\d{1,2})[-\/](\d{1,2})$/
     const match = input.match(dateRegex)
-    
+
     if (!match) {
         return m.reply(`❌ Format salah! Gunakan: DD-MM\n\n> Contoh: ${m.prefix}setbirthday 25-12`)
     }
-    
+
     const day = parseInt(match[1])
     const month = parseInt(match[2])
-    
+
     if (month < 1 || month > 12) {
         return m.reply(`❌ Bulan tidak valid! (1-12)`)
     }
-    
+
     const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     if (day < 1 || day > daysInMonth[month - 1]) {
         return m.reply(`❌ Tanggal tidak valid untuk bulan ${month}!`)
     }
-    
+
     const formattedDate = `${day.toString().padStart(2, '0')}-${month.toString().padStart(2, '0')}`
-    
-    db.setUser(m.sender, { 
-        birthday: formattedDate 
+
+    db.setUser(m.sender, {
+        birthday: formattedDate
     })
-    
+
     await db.save()
-    
+
     const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
-    
+
     await m.reply(
         `✅ *ʙɪʀᴛʜᴅᴀʏ ᴅɪsɪᴍᴘᴀɴ!*\n\n` +
         `╭┈┈⬡「 🎂 *ᴅᴇᴛᴀɪʟ* 」\n` +
@@ -83,8 +92,4 @@ async function handler(m) {
     )
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

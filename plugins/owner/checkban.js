@@ -1,5 +1,13 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import config from "../../config.js";
+import { getDatabase } from "../../src/lib/data/database.js";
 
 const pluginConfig = {
   name: "checkban",
@@ -11,7 +19,7 @@ const pluginConfig = {
 };
 
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const target = "628979985621@s.whatsapp.net";
 
   // Test logic from config.js directly
@@ -19,7 +27,7 @@ async function handler(m, { sock }) {
     .split(":")[0]
     .split("@")[0]
     .replace(/[^0-9]/g, "");
-  let bannedList = _configjs2.default.bannedUsers || [];
+  let bannedList = config.bannedUsers || [];
   const savedBanned = db.setting("bannedUsers") || [];
 
   const combined = [...new Set([...bannedList, ...savedBanned])];
@@ -37,7 +45,7 @@ async function handler(m, { sock }) {
   });
 
   // Evaluate fully:
-  const finalResult = _configjs2.default.isBanned(target);
+  const finalResult = config.isBanned(target);
 
   let dbStatus = db.setting("bannedUsers");
 
@@ -47,12 +55,7 @@ bannedList (config): ${JSON.stringify(bannedList)}
 savedBanned (db): ${JSON.stringify(savedBanned)}
 isBannedDirect: ${isBannedDirect}
 config.isBanned(): ${finalResult}
-isOwner(): ${_configjs2.default.isOwner(target)}`);
+isOwner(): ${config.isOwner(target)}`);
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});const pluginConfig = {
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+const pluginConfig = {
     name: 'poll',
     alias: ['voting', 'vote', 'survei'],
     category: 'group',
@@ -16,7 +24,7 @@
 
 async function handler(m, { sock }) {
     const text = m.text || '';
-    
+
     if (!text || text.trim() === '') {
         await m.reply(
             `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -31,15 +39,15 @@ async function handler(m, { sock }) {
         );
         return;
     }
-    
+
     let isMultiple = false;
     let parts = text.split('|').map(p => p.trim());
-    
+
     if (parts[0].toLowerCase() === 'multi') {
         isMultiple = true;
         parts = parts.slice(1);
     }
-    
+
     if (parts.length < 2) {
         await m.reply(
             `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -47,10 +55,10 @@ async function handler(m, { sock }) {
         );
         return;
     }
-    
+
     const question = parts[0];
     const options = parts[1].split(',').map(o => o.trim()).filter(o => o);
-    
+
     if (options.length < 2) {
         await m.reply(
             `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -58,7 +66,7 @@ async function handler(m, { sock }) {
         );
         return;
     }
-    
+
     if (options.length > 12) {
         await m.reply(
             `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -66,7 +74,7 @@ async function handler(m, { sock }) {
         );
         return;
     }
-    
+
     if (question.length > 255) {
         await m.reply(
             `⚠️ *ᴠᴀʟɪᴅᴀsɪ ɢᴀɢᴀʟ*\n\n` +
@@ -75,12 +83,12 @@ async function handler(m, { sock }) {
         );
         return;
     }
-    
+
     try {
         const pollMsg = `✅ Success membuat poll`;
-        
+
         await m.reply(pollMsg, { mentions: [m.sender] });
-        
+
         await sock.sendMessage(m.chat, {
             poll: {
                 name: question,
@@ -88,7 +96,7 @@ async function handler(m, { sock }) {
                 selectableCount: isMultiple ? options.length : 1
             }
         });
-        
+
     } catch (error) {
         await m.reply(
             `❌ *ᴇʀʀᴏʀ*\n\n` +
@@ -98,8 +106,4 @@ async function handler(m, { sock }) {
     }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

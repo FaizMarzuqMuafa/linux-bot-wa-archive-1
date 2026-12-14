@@ -1,98 +1,241 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
 
 const pluginConfig = {
-  name: "bank",
-  alias: ["atm", "nabung", "deposit", "tarik", "withdraw"],
-  category: "rpg",
-  description: "Bank system untuk menyimpan uang aman dari rampok",
-  usage: ".bank <deposit/withdraw> <jumlah>",
-  example: ".bank deposit 10000",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 5,
-  energi: 0,
-  isEnabled: true,
-};
-
-async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const cleanJid = m.sender.replace(/@.+/g, "");
-
-  let user = db.getUser(m.sender);
-  if (!user) {
-    user = db.setUser(m.sender, {});
-  }
-
-  if (!db.db.data.users[cleanJid].rpg) {
-    db.db.data.users[cleanJid].rpg = {};
-  }
-  if (typeof db.db.data.users[cleanJid].rpg.bank !== "number") {
-    db.db.data.users[cleanJid].rpg.bank = 0;
-  }
-
-  const currentBalance = db.db.data.users[cleanJid].koin || 0;
-  const currentBank = db.db.data.users[cleanJid].rpg.bank || 0;
-
-  const args = m.args || [];
-  const action = _optionalChain([args, 'access', _ => _[0], 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3()]);
-  const amountStr = args[1];
-
-  if (action === "deposit" || action === "depo") {
-    let amount = 0;
-    if (amountStr === "all") {
-      amount = currentBalance;
-    } else {
-      amount = parseInt(amountStr);
-    }
-
-    if (!amount || amount <= 0) return m.reply(`Hayo kak, masukin jumlah koin yang bener dong! Masa nabung angka gaib 😂💸`);
-    if (currentBalance < amount) return m.reply(`Eits, uang *cash* kamu nggak cukup kak! 😭\nDi dompet cuma ada *Rp ${currentBalance.toLocaleString("id-ID")}* nih. Nyari duit dulu gih! 🏃💨`);
-
-    db.db.data.users[cleanJid].koin = currentBalance - amount;
-    db.db.data.users[cleanJid].rpg.bank = currentBank + amount;
-
-    await db.save();
-
-    const newBank = db.db.data.users[cleanJid].rpg.bank;
-    return m.reply(`Makasih kak udah nabung di Bank RPG! 🏦💖\n\n✅ Deposit berhasil: *Rp ${amount.toLocaleString("id-ID")}*\n💳 Saldo Tabungan: *Rp ${newBank.toLocaleString("id-ID")}*\n\nUangnya kita simpen dengan aman ya! 🔒✨`);
-  }
-
-  if (action === "withdraw" || action === "tarik") {
-    let amount = 0;
-    if (amountStr === "all") {
-      amount = currentBank;
-    } else {
-      amount = parseInt(amountStr);
-    }
-
-    if (!amount || amount <= 0) return m.reply(`Hayo kak, masukin jumlah koin yang bener dong! Mau narik angin? 😂💸`);
-    if (currentBank < amount) return m.reply(`Yahh kak, saldo tabungan kamu nggak cukup! 😭\nDi rekening cuma ada *Rp ${currentBank.toLocaleString("id-ID")}* nih. Jangan ngadi-ngadi deh! 🫣`);
-
-    db.db.data.users[cleanJid].rpg.bank = currentBank - amount;
-    db.db.data.users[cleanJid].koin = currentBalance + amount;
-
-    await db.save();
-
-    const newBalance = db.db.data.users[cleanJid].koin;
-    return m.reply(`Uangnya berhasil ditarik ya kak! 🏧💸\n\n✅ Penarikan: *Rp ${amount.toLocaleString("id-ID")}*\n💰 Uang Cash: *Rp ${newBalance.toLocaleString("id-ID")}*\n\nJangan boros-boros pakainya ya! 🛍️✨`);
-  }
-
-  let txt = `Halo kak! Selamat datang di Bank RPG! 🏦✨\nMau ngecek saldo atau ada keperluan lain nih?\n\n`;
-  txt += `💰 Uang Dompet: *Rp ${currentBalance.toLocaleString("id-ID")}*\n`;
-  txt += `💳 Saldo Tabungan: *Rp ${currentBank.toLocaleString("id-ID")}*\n\n`;
-  txt += `*Layanan Bank:* 💁‍♀️\n`;
-  txt += `Nabung: \`.bank deposit <jumlah>\`\n`;
-  txt += `Tarik tunai: \`.bank withdraw <jumlah>\`\n\n`;
-  txt += `*(Pake kata 'all' kalau mau nabung/narik semuanya sekaligus!)* 🚀`;
-
-  await m.reply(txt);
+    name: "bank",
+    alias: ["mybank", "rekening"],
+    category: "rpg",
+    description: "Menu bank (cek, simpan, tarik, transfer, pinjam, bayar, bunga, rampok, polis, log)",
+    usage: ".bank",
+    example: ".bank",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    isRegistered: true,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+async function handler(m, A) {
 
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
+      const { initRpgUser, sender, pushname, rpgDb, text, reply, fmt, hms, saveRpg, bankCfg, ensureBankFields, pushLog, todayKey, prefix } = A
+      initRpgUser(sender, pushname)
+      const me = rpgDb[sender]
+      ensureBankFields(me)
+
+      const args = String(text || '').trim().split(/\s+/)
+      const aksi = (args[0] || '').toLowerCase()
+      const jumlah = parseInt(args[1], 10)
+      const tagJid = (m.mentionedJid && m.mentionedJid[0]) || m.quoted?.sender || null
+      const who = (jid) => String(jid).split('@')[0]
+
+      if (!aksi) {
+          return reply(
+  `🏦 *BANK MENU*
+
+${prefix}bank cek                    → saldo dompet/tabungan/hutang, status polis
+${prefix}bank simpan <jumlah>        → setor ke tabungan
+${prefix}bank tarik <jumlah>         → tarik ke dompet (fee ${Math.round(bankCfg.feeRate * 100)}%)
+${prefix}bank transfer <jumlah> @u   → kirim (fee ${Math.round(bankCfg.feeRate * 100)}%, limit ${fmt(bankCfg.dailyTransferCap)}/hari)
+${prefix}bank pinjam <jumlah>        → pinjam (bunga ${Math.round(bankCfg.loanInterest * 100)}% flat)
+${prefix}bank bayar <jumlah>         → bayar hutang
+${prefix}bank bunga                  → klaim bunga harian (${Math.round(bankCfg.interestRate * 100)}%)
+${prefix}bank rampok @user           → heist tabungan (berisiko, cd 1 jam)
+${prefix}bank polis beli|hapus       → asuransi (kurangi ${Math.round(bankCfg.insuranceCoverage * 100)}% kerugian saat kena heist)
+${prefix}bank log                    → riwayat transaksi`
+          )
+      }
+
+      if (aksi === 'cek') {
+          return reply(
+  `💳 *SALDO KAMU*
+👜 Dompet   : ${fmt(me.coin)}
+🏦 Tabungan : ${fmt(me.bank)}
+📉 Hutang   : ${fmt(me.loan)}
+🛡️ Asuransi : ${me.insurance ? 'AKTIF' : 'Tidak ada'}
+
+Transfer hari ini: ${fmt(me.transferDay === todayKey() ? me.transferUsed : 0)} / ${fmt(bankCfg.dailyTransferCap)}`
+          )
+      }
+
+      if (aksi === 'simpan') {
+          if (!Number.isInteger(jumlah) || jumlah < bankCfg.minAmount) return reply(`⚠️ Minimal simpan ${fmt(bankCfg.minAmount)}.`)
+          if (me.coin < jumlah) return reply('❌ Coin di dompet tidak cukup.')
+          me.coin -= jumlah
+          me.bank += jumlah
+          pushLog(me, `SIMPAN +${fmt(jumlah)} → bank`)
+          saveRpg()
+          return reply(`✅ Simpan ${fmt(jumlah)} coin ke bank.\n🏦 ${fmt(me.bank)} | 👜 ${fmt(me.coin)}`)
+      }
+
+      if (aksi === 'tarik') {
+          if (!Number.isInteger(jumlah) || jumlah < bankCfg.minAmount) return reply(`⚠️ Minimal tarik ${fmt(bankCfg.minAmount)}.`)
+          if (me.bank < jumlah) return reply('❌ Tabungan tidak cukup.')
+
+          const fee = Math.ceil(jumlah * bankCfg.feeRate)
+          const bersih = jumlah - fee
+          if (bersih <= 0) return reply('⚠️ Jumlah terlalu kecil setelah dipotong fee.')
+
+          me.bank -= jumlah
+          me.coin += bersih
+          global.bankCentral += fee
+
+          pushLog(me, `TARIK -${fmt(bersih)} (fee ${fmt(fee)})`)
+          saveRpg()
+          return reply(`✅ Tarik ${fmt(bersih)} coin (fee ${fmt(fee)}).\n🏦 ${fmt(me.bank)} | 👜 ${fmt(me.coin)}`)
+      }
+
+      if (aksi === 'transfer') {
+          if (!Number.isInteger(jumlah) || jumlah < bankCfg.minAmount) return reply(`⚠️ Minimal transfer ${fmt(bankCfg.minAmount)}.`)
+          if (!tagJid) return reply(`⚠️ Tag penerima: *${prefix}bank transfer <jumlah> @user*`)
+          if (tagJid === sender) return reply('😆 Tidak bisa transfer ke diri sendiri.')
+          if (me.bank < jumlah) return reply('❌ Tabungan tidak cukup.')
+
+          const key = todayKey()
+          if (me.transferDay !== key) { me.transferDay = key; me.transferUsed = 0 }
+          if (me.transferUsed + jumlah > bankCfg.dailyTransferCap) {
+              return reply(`⛔ Limit transfer harian tercapai. Sisa: ${fmt(bankCfg.dailyTransferCap - me.transferUsed)}.`)
+          }
+
+          const you = initRpgUser(tagJid, 'Player')
+          ensureBankFields(you)
+
+          const fee = Math.ceil(jumlah * bankCfg.feeRate)
+          const kirim = jumlah - fee
+          if (kirim <= 0) return reply('⚠️ Jumlah terlalu kecil setelah dipotong fee.')
+
+          me.bank -= jumlah
+          me.transferUsed += jumlah
+          you.bank += kirim
+          global.bankCentral += fee
+
+          pushLog(me, `TRANSFER -${fmt(kirim)} (fee ${fmt(fee)}) → @${who(tagJid)}`)
+          pushLog(you, `TRANSFER +${fmt(kirim)} dari @${who(sender)}`)
+          saveRpg()
+          return reply(`✅ Transfer ${fmt(kirim)} coin ke @${who(tagJid)} (fee ${fmt(fee)}).`, { mentions: [tagJid] })
+      }
+
+      if (aksi === 'pinjam') {
+          if (!Number.isInteger(jumlah) || jumlah < bankCfg.minAmount) return reply(`⚠️ Minimal pinjam ${fmt(bankCfg.minAmount)}.`)
+          if (me.loan > 0) return reply('❌ Bayar hutang yang ada dulu.')
+          me.coin += jumlah
+          me.loan = jumlah + Math.floor(jumlah * bankCfg.loanInterest)
+          pushLog(me, `PINJAM +${fmt(jumlah)} (hutang total ${fmt(me.loan)})`)
+          saveRpg()
+          return reply(`💳 Pinjam ${fmt(jumlah)} coin.\nTotal harus dibayar: ${fmt(me.loan)}`)
+      }
+
+      if (aksi === 'bayar') {
+          if (!Number.isInteger(jumlah) || jumlah <= 0) return reply('⚠️ Masukkan jumlah yang valid.')
+          if (me.loan <= 0) return reply('✅ Kamu tidak punya hutang.')
+          if (me.coin + me.bank < jumlah) return reply('❌ Coin tidak cukup (gabungan dompet+bank).')
+
+          const bayar = Math.min(jumlah, me.loan)
+          const ambilDompet = Math.min(me.coin, bayar)
+          me.coin -= ambilDompet
+          const sisa = bayar - ambilDompet
+          if (sisa > 0) me.bank -= sisa
+
+          me.loan -= bayar
+          pushLog(me, `BAYAR HUTANG -${fmt(bayar)} (sisa: ${fmt(me.loan)})`)
+          saveRpg()
+          return reply(`✅ Bayar ${fmt(bayar)} coin. Sisa hutang: ${fmt(me.loan)}.`)
+      }
+
+      if (aksi === 'bunga') {
+          const key = todayKey()
+          if (me.lastInterest === key) return reply('⏳ Bunga sudah diklaim hari ini.')
+          const bunga = Math.floor((me.bank || 0) * bankCfg.interestRate)
+          if (bunga <= 0) return reply('😅 Tabungan terlalu kecil untuk bunga.')
+          me.bank += bunga
+          me.lastInterest = key
+          pushLog(me, `BUNGA +${fmt(bunga)} (tabungan: ${fmt(me.bank)})`)
+          saveRpg()
+          return reply(`🏦 Bunga harian +${fmt(bunga)} coin ditambahkan. Tabungan: ${fmt(me.bank)}.`)
+      }
+
+      if (aksi === 'rampok') {
+          if (!tagJid) return reply(`⚠️ Tag korban: *${prefix}bank rampok @user*`)
+          if (tagJid === sender) return reply('😆 Merampok diri sendiri?')
+
+          const korban = initRpgUser(tagJid, 'Player')
+          ensureBankFields(korban)
+
+          const now = Date.now()
+          if (me.lastHeist && now - me.lastHeist < bankCfg.heistCooldownMs)
+              return reply(`⏳ Cooldown heist. Tunggu ${hms(bankCfg.heistCooldownMs - (now - me.lastHeist))}.`)
+
+          me.lastHeist = now
+
+          if ((korban.bank || 0) <= 0) return reply('😅 Tabungan korban kosong.')
+
+          const sukses = Math.random() < bankCfg.heistSuccess
+          if (sukses) {
+              let hasil = Math.max(1, Math.floor(korban.bank * bankCfg.heistCut))
+              if (korban.insurance) {
+                  const lindung = Math.floor(hasil * bankCfg.insuranceCoverage)
+                  hasil -= lindung
+              }
+              hasil = Math.min(hasil, korban.bank)
+              korban.bank -= hasil
+              me.bank += hasil
+
+              pushLog(me, `HEIST BERHASIL +${fmt(hasil)} dari @${who(tagJid)}`)
+              pushLog(korban, `KENA HEIST -${fmt(hasil)} oleh @${who(sender)}${korban.insurance ? ' (asuransi aktif)' : ''}`)
+              saveRpg()
+              return reply(`💥 Heist berhasil! Dapat ${fmt(hasil)} coin dari @${who(tagJid)}.`, { mentions: [tagJid] })
+          } else {
+              const denda = Math.max(10, Math.floor((me.coin || 0) * 0.10))
+              me.coin = Math.max(0, me.coin - denda)
+              global.bankCentral += denda
+              pushLog(me, `HEIST GAGAL denda -${fmt(denda)} (dompet: ${fmt(me.coin)})`)
+              saveRpg()
+              return reply(`🚨 Heist gagal! Denda ${fmt(denda)} coin.`)
+          }
+      }
+
+      if (aksi === 'polis') {
+          const sub = (args[1] || '').toLowerCase()
+          if (!sub) {
+              return reply(`🛡️ *ASURANSI BANK*
+• ${prefix}bank polis beli  → biaya ${fmt(bankCfg.insurancePremium)}
+• ${prefix}bank polis hapus → nonaktifkan polis
+Status: ${me.insurance ? 'AKTIF' : 'Tidak ada'}`)
+          }
+          if (sub === 'beli') {
+              if (me.insurance) return reply('✅ Polis sudah aktif.')
+              if (me.coin < bankCfg.insurancePremium) return reply('❌ Coin tidak cukup untuk premi.')
+              me.coin -= bankCfg.insurancePremium
+              me.insurance = true
+              pushLog(me, `BELI POLIS -${fmt(bankCfg.insurancePremium)} (aktif)`)
+              saveRpg()
+              return reply(`🛡️ Polis aktif. Kerugian heist dikurangi ${Math.round(bankCfg.insuranceCoverage * 100)}%.`)
+          }
+          if (sub === 'hapus') {
+              if (!me.insurance) return reply('⚠️ Tidak punya polis.')
+              me.insurance = false
+              pushLog(me, `POLIS DINONAKTIFKAN`)
+              saveRpg()
+              return reply('🛡️ Polis dimatikan.')
+          }
+          return reply(`Pilih: *${prefix}bank polis beli* atau *${prefix}bank polis hapus*`)
+      }
+
+      if (aksi === 'log') {
+          const list = (me.bankLog || []).slice(0, 10)
+          return reply(`🧾 *RIWAYAT TRANSAKSI*\n${list.length ? list.map((x, i) => `${i + 1}. ${x}`).join('\n') : 'Belum ada transaksi.'}`)
+      }
+
+      return reply('❓ Perintah bank tidak dikenali.')
 }
+
+export { pluginConfig as config, handler }

@@ -1,8 +1,16 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _url = require('url');
-var _ourinpluginsjs = require('../../src/lib/ourin-plugins.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import fs from "fs";
+import path from "path";
+import { pathToFileURL } from "url";
+import { hotReloadPlugin } from "../../src/lib/core/plugins.js";
+import te from "../../src/lib/core/error.js";
 
 const pluginConfig = {
   name: "gantiscraper",
@@ -20,36 +28,36 @@ const pluginConfig = {
   isEnabled: true,
 };
 
-const SCRAPER_DIR = _path2.default.join(process.cwd(), "src", "scraper");
-const PLUGINS_DIR = _path2.default.join(process.cwd(), "plugins");
+const SCRAPER_DIR = path.join(process.cwd(), "src", "scraper");
+const PLUGINS_DIR = path.join(process.cwd(), "plugins");
 
 function listScrapers() {
-  if (!_fs2.default.existsSync(SCRAPER_DIR)) return [];
-  return _fs2.default
+  if (!fs.existsSync(SCRAPER_DIR)) return [];
+  return fs
     .readdirSync(SCRAPER_DIR)
     .filter((f) => f.endsWith(".js"))
     .map((f) => f.replace(".js", ""));
 }
 
 function findScraperFile(name) {
-  const files = _fs2.default.readdirSync(SCRAPER_DIR).filter((f) => f.endsWith(".js"));
+  const files = fs.readdirSync(SCRAPER_DIR).filter((f) => f.endsWith(".js"));
 
   for (const file of files) {
     if (file.replace(".js", "").toLowerCase() === name.toLowerCase()) {
-      return { file, path: _path2.default.join(SCRAPER_DIR, file) };
+      return { file, path: path.join(SCRAPER_DIR, file) };
     }
   }
   return null;
 }
 
 function walkJsFiles(dir) {
-  if (!_fs2.default.existsSync(dir)) return [];
+  if (!fs.existsSync(dir)) return [];
 
-  const entries = _fs2.default.readdirSync(dir, { withFileTypes: true });
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
   const files = [];
 
   for (const entry of entries) {
-    const entryPath = _path2.default.join(dir, entry.name);
+    const entryPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...walkJsFiles(entryPath));
       continue;
@@ -74,14 +82,14 @@ function findDependentPluginFiles(scraperName) {
   ];
 
   return walkJsFiles(PLUGINS_DIR).filter((filePath) => {
-    const content = _fs2.default.readFileSync(filePath, "utf8");
+    const content = fs.readFileSync(filePath, "utf8");
     return patterns.some((pattern) => pattern.test(content));
   });
 }
 
 async function hotReloadScraperModule(filePath) {
-  const fileUrl = _url.pathToFileURL.call(void 0, _path2.default.resolve(filePath)).href;
-  await Promise.resolve().then(() => _interopRequireWildcard(require(`${fileUrl}?t=${Date.now()}`)));
+  const fileUrl = pathToFileURL(path.resolve(filePath)).href;
+  await import(`${fileUrl}?t=${Date.now()}`);
   return { success: true };
 }
 
@@ -90,11 +98,11 @@ async function hotReloadDependentPlugins(scraperName) {
   const results = [];
 
   for (const dependentFile of dependentFiles) {
-    const reloadResult = await _ourinpluginsjs.hotReloadPlugin.call(void 0, dependentFile);
+    const reloadResult = await hotReloadPlugin(dependentFile);
     results.push({
-      file: _path2.default.relative(process.cwd(), dependentFile),
-      success: !!_optionalChain([reloadResult, 'optionalAccess', _ => _.success]),
-      error: _optionalChain([reloadResult, 'optionalAccess', _2 => _2.error]) || null,
+      file: path.relative(process.cwd(), dependentFile),
+      success: !!reloadResult?.success,
+      error: reloadResult?.error || null,
     });
   }
 
@@ -105,7 +113,7 @@ async function handler(m, { sock }) {
   const quoted = m.quoted;
   const args = m.args;
 
-  if (_optionalChain([args, 'access', _3 => _3[0], 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]) === "list") {
+  if (args[0]?.toLowerCase() === "list") {
     const scrapers = listScrapers();
     if (!scrapers.length) {
       return m.reply(`📂 Folder src/scraper kosong`);
@@ -114,7 +122,7 @@ async function handler(m, { sock }) {
     let text = `📂 *DAFTAR SCRAPER*\n\n` + `╭─〔 *src/scraper* 〕───⬣\n`;
 
     scrapers.forEach((s, i) => {
-      const stat = _fs2.default.statSync(_path2.default.join(SCRAPER_DIR, `${s}.js`));
+      const stat = fs.statSync(path.join(SCRAPER_DIR, `${s}.js`));
       text += `│ ${i + 1}. \`${s}.js\` (${(stat.size / 1024).toFixed(1)} KB)\n`;
     });
 
@@ -142,7 +150,7 @@ async function handler(m, { sock }) {
 
   if (
     quoted.mimetype === "application/javascript" ||
-    _optionalChain([quoted, 'access', _6 => _6.filename, 'optionalAccess', _7 => _7.endsWith, 'call', _8 => _8(".js")])
+    quoted.filename?.endsWith(".js")
   ) {
     try {
       code = (await quoted.download()).toString();
@@ -200,34 +208,34 @@ async function handler(m, { sock }) {
   await m.react("🕕");
 
   try {
-    if (!_fs2.default.existsSync(SCRAPER_DIR)) {
-      _fs2.default.mkdirSync(SCRAPER_DIR, { recursive: true });
+    if (!fs.existsSync(SCRAPER_DIR)) {
+      fs.mkdirSync(SCRAPER_DIR, { recursive: true });
     }
 
     const existing = findScraperFile(fileName);
-    let filePath = _path2.default.join(SCRAPER_DIR, `${fileName}.js`);
+    let filePath = path.join(SCRAPER_DIR, `${fileName}.js`);
     let isNewFile = !existing;
     let backupPath = null;
     let oldSize = 0;
 
     if (existing) {
       filePath = existing.path;
-      oldSize = _fs2.default.statSync(filePath).size;
+      oldSize = fs.statSync(filePath).size;
 
-      const backupDir = _path2.default.join(process.cwd(), "backup", "scraper");
-      if (!_fs2.default.existsSync(backupDir)) {
-        _fs2.default.mkdirSync(backupDir, { recursive: true });
+      const backupDir = path.join(process.cwd(), "backup", "scraper");
+      if (!fs.existsSync(backupDir)) {
+        fs.mkdirSync(backupDir, { recursive: true });
       }
 
       const timestamp = new Date()
         .toISOString()
         .replace(/[:.]/g, "-")
         .slice(0, 19);
-      backupPath = _path2.default.join(backupDir, `${fileName}_${timestamp}.js`);
-      _fs2.default.copyFileSync(filePath, backupPath);
+      backupPath = path.join(backupDir, `${fileName}_${timestamp}.js`);
+      fs.copyFileSync(filePath, backupPath);
     }
 
-    _fs2.default.writeFileSync(filePath, code);
+    fs.writeFileSync(filePath, code);
 
     let scraperReload = { success: false };
     let pluginReloads = [];
@@ -236,10 +244,10 @@ async function handler(m, { sock }) {
       scraperReload = await hotReloadScraperModule(filePath);
       pluginReloads = await hotReloadDependentPlugins(fileName);
     } catch (reloadError) {
-      if (backupPath && _fs2.default.existsSync(backupPath)) {
-        _fs2.default.copyFileSync(backupPath, filePath);
-      } else if (isNewFile && _fs2.default.existsSync(filePath)) {
-        _fs2.default.unlinkSync(filePath);
+      if (backupPath && fs.existsSync(backupPath)) {
+        fs.copyFileSync(backupPath, filePath);
+      } else if (isNewFile && fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
       }
       throw reloadError;
     }
@@ -260,7 +268,7 @@ async function handler(m, { sock }) {
     replyText += `╰───────⬡\n\n`;
 
     if (backupPath) {
-      const relBackup = _path2.default.relative(process.cwd(), backupPath);
+      const relBackup = path.relative(process.cwd(), backupPath);
       replyText += `💾 *Backup:*\n\`${relBackup}\`\n\n`;
     }
 
@@ -307,13 +315,8 @@ async function handler(m, { sock }) {
     return m.reply(replyText);
   } catch (error) {
     await m.react("☢");
-    await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    await m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

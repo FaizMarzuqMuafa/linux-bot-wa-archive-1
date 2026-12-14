@@ -1,8 +1,18 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-
-var _ourinlidjs = require('../../src/lib/ourin-lid.js');
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import {
+  getMentionJid,
+  participantNumbers,
+  resolveFromSock,
+  isLid,
+} from "../../src/lib/core/lid.js";
+import te from "../../src/lib/core/error.js";
 const pluginConfig = {
   name: "tagall",
   alias: ["all", "everyone"],
@@ -33,35 +43,43 @@ async function handler(m, { sock }) {
       return;
     }
 
-    const targetParticipants = participants.filter((participant) => {
-      return _ourinlidjs.getParticipantJid.call(void 0, participant) !== m.sender;
-    });
+    const senderNum = String(m.sender || "").split("@")[0].split(":")[0];
+
+    const targetParticipants = participants.filter(
+      (participant) => !participantNumbers(participant).has(senderNum),
+    );
 
     if (targetParticipants.length === 0) {
       await m.reply(`❌ *ɢᴀɢᴀʟ*\n\n> Tidak ada member lain yang bisa di-tag.`);
       return;
     }
 
-    const mentions = _ourinlidjs.getParticipantJids.call(void 0, targetParticipants);
-    const memberList = targetParticipants
-      .map((participant) => `@${_ourinlidjs.getParticipantJid.call(void 0, participant).split("@")[0]}`)
+    // Resolve tiap member; kalau masih LID coba cari nomor asli lewat socket.
+    const mentions = [];
+    for (const participant of targetParticipants) {
+      let jid = getMentionJid(participant);
+      if (isLid(jid)) {
+        const pn = await resolveFromSock(jid, sock);
+        if (pn && !isLid(pn)) jid = pn;
+      }
+      if (jid && !mentions.includes(jid)) mentions.push(jid);
+    }
+
+    // Teks @nomor HARUS sama persis dengan user-part di mentions
+    const memberList = mentions
+      .map((jid) => `@${jid.split("@")[0]}`)
       .join("\n")
       .trim();
 
     await m.reply(
       `*Pesan:* ${text}\n\n` +
-        `\`\`\`━━━ ${targetParticipants.length} MEMBER TOTAL ━━━\`\`\`\n` +
+        `\`\`\`━━━ ${mentions.length} MEMBER TOTAL ━━━\`\`\`\n` +
         memberList,
       { mentions: mentions },
     );
   } catch (error) {
-    m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+    m.reply(te(m.prefix, m.command, m.pushName));
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler };

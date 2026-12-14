@@ -1,55 +1,60 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _axios = require('axios'); var _axios2 = _interopRequireDefault(_axios);
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
-var _video = require('brat-canvas/video');
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _os = require('os'); var _os2 = _interopRequireDefault(_os);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+import fs from 'fs'
+import path from 'path'
+import os from 'os'
+import { bratVid } from 'brat-canvas/video'
 
-const pluginConfig = {
-    name: 'bratvid',
-    alias: ['bratgif', 'bratvideo'],
-    category: 'sticker',
-    description: 'Membuat sticker brat animated',
-    usage: '.bratvid <text>',
-    example: '.bratvid Hai semua',
-    isOwner: false,
-    isPremium: false,
-    isGroup: false,
-    isPrivate: false,
-    cooldown: 15,
-    energi: 1,
-    isEnabled: true
-}
+const config = ElysiaRuntime.config;
+const te = ElysiaRuntime.te;
 
-async function handler(m, { sock }) {
-    const text = m.args.join(' ')
-    if (!text) {
-        return m.reply(`🎬 *ʙʀᴀᴛ ᴀɴɪᴍᴀᴛᴇᴅ*\n\n> Masukkan teks\n\n\`Contoh: ${m.prefix}bratvid Hai semua\``)
-    }
-    
-    m.react('🕕')
-    
-    try {
-        const tempFile = _path2.default.join(_os2.default.tmpdir(), `brat-${Date.now()}.webp`)
-        const url = await _video.bratVid.call(void 0, text, {
-            outputFormat: 'mp4',
-        })
-        await _fs2.default.promises.writeFile(tempFile, url)
-        await sock.sendVideoAsSticker(m.chat, tempFile, m, {
-            packname: _configjs2.default.sticker.packname,
-            author: _configjs2.default.sticker.author
-        })
-        await _fs2.default.promises.unlink(tempFile)
-        m.react('✅')
-    } catch (error) {
-        m.react('☢')
-        m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName))
-    }
-}
+  const pluginConfig = {
+      name: 'bratvid',
+      alias: ["bvid"],
+      category: "sticker",
+      description: 'Membuat sticker brat animated',
+      usage: '.bratvid <text>',
+      example: '.bratvid Hai semua',
+      isOwner: false,
+      isPremium: false,
+      isGroup: false,
+      isPrivate: false,
+      cooldown: 15,
+      energi: 1,
+      isEnabled: true
+  }
 
-exports.config = pluginConfig; exports.handler = handler;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+  async function handler(m, { sock }) {
+      const text = m.args.join(' ')
+      if (!text) {
+          return m.reply(`🎬 *ʙʀᴀᴛ ᴀɴɪᴍᴀᴛᴇᴅ*\n\n> Masukkan teks\n\n\`Contoh: ${m.prefix}bratvid Hai semua\``)
+      }
+
+      m.react('🕕')
+
+      try {
+          const tempFile = path.join(os.tmpdir(), `brat-${Date.now()}.webp`)
+          const url = await bratVid(text, {
+              outputFormat: 'mp4',
+          })
+          await fs.promises.writeFile(tempFile, url)
+          await sock.sendVideoAsSticker(m.chat, tempFile, m, {
+              packname: config.sticker.packname,
+              author: config.sticker.author
+          })
+          await fs.promises.unlink(tempFile)
+          m.react('✅')
+      } catch (error) {
+          m.react('☢')
+          m.reply(te(m.prefix, m.command, m.pushName))
+      }
+  }
+
+export { pluginConfig as config, handler }

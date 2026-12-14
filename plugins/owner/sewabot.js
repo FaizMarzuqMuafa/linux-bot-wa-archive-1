@@ -1,10 +1,18 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _ourinerrorjs = require('../../src/lib/ourin-error.js'); var _ourinerrorjs2 = _interopRequireDefault(_ourinerrorjs);
-var _ourincontextjs = require('../../src/lib/ourin-context.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import fs from "fs";
+import te from "../../src/lib/core/error.js";
+import { saluranCtx } from "../../src/lib/core/context.js";
 const pluginConfig = {
   name: "sewabot",
-  alias: ["sewa"],
+  alias: [],
   category: "owner",
   description: "Toggle dan kelola sistem sewa bot",
   usage: ".sewabot <on/off/leave/status>",
@@ -19,8 +27,8 @@ const pluginConfig = {
 };
 const pendingConfirmations = new Map();
 async function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const args = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3(), 'optionalAccess', _4 => _4.toLowerCase, 'call', _5 => _5()]);
+  const db = getDatabase();
+  const args = m.text?.trim()?.toLowerCase();
   if (!db.db.data.sewa) {
     db.db.data.sewa = { enabled: false, groups: {} };
     db.db.write();
@@ -76,7 +84,7 @@ async function handler(m, { sock }) {
       timestamp: Date.now(),
     });
     setTimeout(() => {
-      if (_optionalChain([pendingConfirmations, 'access', _6 => _6.get, 'call', _7 => _7(m.sender), 'optionalAccess', _8 => _8.type]) === "sewabot_on")
+      if (pendingConfirmations.get(m.sender)?.type === "sewabot_on")
         pendingConfirmations.delete(m.sender);
     }, 60000);
     return m.reply(
@@ -112,24 +120,19 @@ async function handler(m, { sock }) {
       let failedCount = 0;
       for (const groupId of unlistedGroups) {
         try {
-          try {
-            await sock.sendText(
-              groupId,
-              `⛔ Grup ini tidak terdaftar dalam sistem sewa.\nBot akan meninggalkan grup ini.\n\nHubungi owner untuk sewa bot.`,
-              null,
-              {
-                contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
-              },
-            );
-            await new Promise((r) => setTimeout(r, 2000));
-          } catch (err) {
-            // Abaikan error jika gagal mengirim pesan (misal grup dikunci admin)
-          }
-
+          await sock.sendText(
+            groupId,
+            `⛔ Grup ini tidak terdaftar dalam sistem sewa.\nBot akan meninggalkan grup ini.\n\nHubungi owner untuk sewa bot.`,
+            null,
+            {
+              contextInfo: saluranCtx(),
+            },
+          );
+          await new Promise((r) => setTimeout(r, 2000));
           await sock.groupLeave(groupId);
           leftCount++;
           await new Promise((r) => setTimeout(r, 3000));
-        } catch (e2) {
+        } catch {
           failedCount++;
         }
       }
@@ -142,7 +145,7 @@ async function handler(m, { sock }) {
       );
     } catch (e) {
       await m.react("✅");
-      return m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+      return m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
   if (args === "leave") {
@@ -171,24 +174,19 @@ async function handler(m, { sock }) {
       let failedCount = 0;
       for (const groupId of unlistedGroups) {
         try {
-          try {
-            await sock.sendText(
-              groupId,
-              `👋 Grup ini tidak terdaftar dalam sistem sewa.\nBot akan meninggalkan grup ini.\n\nHubungi owner untuk sewa bot.`,
-              null,
-              {
-                contextInfo: _ourincontextjs.saluranCtx.call(void 0, ),
-              },
-            );
-            await new Promise((r) => setTimeout(r, 3000));
-          } catch (err) {
-            // Abaikan error pesan agar bot tetap bisa keluar
-          }
-
+          await sock.sendText(
+            groupId,
+            `👋 Grup ini tidak terdaftar dalam sistem sewa.\nBot akan meninggalkan grup ini.\n\nHubungi owner untuk sewa bot.`,
+            null,
+            {
+              contextInfo: saluranCtx(),
+            },
+          );
+          await new Promise((r) => setTimeout(r, 3000));
           await sock.groupLeave(groupId);
           leftCount++;
           await new Promise((r) => setTimeout(r, 5000));
-        } catch (e3) {
+        } catch {
           failedCount++;
         }
       }
@@ -200,7 +198,7 @@ async function handler(m, { sock }) {
     } catch (e) {
       delete global.sewaLeaving;
       await m.react("☢");
-      await m.reply(_ourinerrorjs2.default.call(void 0, m.prefix, m.command, m.pushName));
+      await m.reply(te(m.prefix, m.command, m.pushName));
     }
   }
   if (args === "cancel" || args === "no" || args === "n") {
@@ -217,9 +215,4 @@ async function handler(m, { sock }) {
     `❌ Perintah tidak valid\n\nKetik *${m.prefix}sewabot* untuk melihat panduan lengkap`,
   );
 }
-exports.config = pluginConfig; exports.handler = handler; exports.pendingConfirmations = pendingConfirmations;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, pendingConfirmations };

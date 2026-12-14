@@ -1,88 +1,146 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _igjs = require('../../src/scraper/ig.js'); var _igjs2 = _interopRequireDefault(_igjs);
-const pluginConfig = {
-  name: "instagramdl",
-  alias: ["igdl", "ig", "instagram"],
-  category: "download",
-  description: "Download video/foto Instagram",
-  usage: ".instagramdl <url>",
-  example: ".instagramdl https://www.instagram.com/reel/xxx",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 10,
-  energi: 1,
-  isEnabled: true,
-};
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
 
-const IG_REGEX = /instagram\.com\/(p|reel|reels|stories|tv)\//i;
+const sendAlbum = ElysiaRuntime.sendAlbum;
+const igDownloadAuto = ElysiaRuntime.igDownloadAuto;
+const JHICog = ElysiaRuntime.JHICog;
 
-async function handler(m, { sock }) {
-  const url = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.trim, 'call', _3 => _3()]);
+  const pluginConfig = {
+    name: "instagramdl",
+    alias: [],
+    category: "download",
+    description: "Download video/foto Instagram (URL, story, posts, reels, highlights)",
+    usage: ".instagramdl <url | username [mode]>",
+    example: ".instagramdl https://www.instagram.com/reel/xxx",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 10,
+    energi: 1,
+    isEnabled: true,
+  };
 
-  if (!url) {
-    return m.reply(
-      `📸 *ɪɴsᴛᴀɢʀᴀᴍ ᴅᴏᴡɴʟᴏᴀᴅᴇʀ*\n\n` +
-        `> \`${m.prefix}igdl <url>\`\n\n` +
-        `*ᴄᴏɴᴛᴏʜ:*\n` +
-        `> \`${m.prefix}igdl https://www.instagram.com/reel/xxx\`\n` +
-        `> \`${m.prefix}igdl https://www.instagram.com/p/xxx\``,
-    );
+  const IG_REGEX = /instagram\.com\/(p|reel|reels|stories|tv)\//i;
+  const MODES = ['profile', 'posts', 'reels', 'stories', 'highlights', 'highlightstories'];
+  const MAX_ITEMS = 10;
+
+  async function sendMedia(sock, m, kind, url, caption) {
+    const content = kind === "video" ? { video: { url }, caption } : { image: { url }, caption };
+    await sock.sendMessage(m.chat, content, { quoted: m });
   }
 
-  if (!IG_REGEX.test(url)) {
-    return m.reply(
-      `❌ URL tidak valid. Gunakan link Instagram (reel/post/story).`,
-    );
-  }
+  async function handler(m, { sock }) {
+    const raw = (m.text || '').trim();
 
-  await m.react("🕕");
-
-  try {
-    const result = await _igjs2.default.call(void 0, url);
-
-    if (!_optionalChain([result, 'optionalAccess', _4 => _4.media, 'optionalAccess', _5 => _5.length])) {
-      await m.react("❌");
-      return m.reply(`❌ Gagal mengambil media. Coba link lain.`);
+    if (!raw) {
+      return m.reply(
+        `📸 *ɪɴsᴛᴀɢʀᴀᴍ ᴅᴏᴡɴʟᴏᴀᴅᴇʀ*\n\n` +
+          `> \`${m.prefix}instagramdl <url>\`\n` +
+          `> \`${m.prefix}instagramdl <username> [mode]\`\n\n` +
+          `*ᴄᴏɴᴛᴏʜ:*\n` +
+          `> \`${m.prefix}instagramdl https://www.instagram.com/reel/xxx\`\n` +
+          `> \`${m.prefix}instagramdl jkt48.fiony stories\`\n\n` +
+          `*ᴍᴏᴅᴇ:* ${MODES.join(', ')}`,
+      );
     }
 
-    const isStory = url.includes("/stories/");
-    let caption = `📸 *Instagram ${isStory ? "Story" : "Downloader"}*\n\n`;
-    if (result.username && result.username !== "-") {
-      caption += `👤 *Author*: @${result.username}\n`;
-    }
-    if (result.caption) {
-      caption += `📝 *Caption*:\n${result.caption}\n`;
-    }
-    caption = caption.trim();
+    await m.react("🕕");
 
-    for (const item of result.media) {
-      if (item.type === "video" || item.type === "mp4") {
-        await sock.sendMessage(
-          m.chat,
-          { video: { url: item.url }, caption },
-          { quoted: m },
-        );
-      } else {
-        await sock.sendMessage(
-          m.chat,
-          { image: { url: item.url }, caption },
-          { quoted: m },
-        );
+    try {
+      if (/instagram\.com/i.test(raw)) {
+        if (!IG_REGEX.test(raw)) {
+          await m.react("❌");
+          return m.reply(`❌ URL tidak valid. Gunakan link Instagram (reel/post/story).`);
+        }
+
+        const result = await igDownloadAuto(raw, 'fastdl');
+        const isStory = raw.includes("/stories/");
+        let caption = `📸 *Instagram ${isStory ? "Story" : "Downloader"}*\n\n`;
+        if (result.author && result.author !== "unknown") caption += `👤 *Author*: @${result.author}\n`;
+        if (result.caption) caption += `📝 *Caption*:\n${result.caption}\n`;
+        caption = caption.trim();
+
+        if (result.media.length > 1) {
+          await sendAlbum(sock, m.chat, result.media.map((it, i) => ({
+            type: it.type === "Video" ? "video" : "image",
+            url: it.url,
+            caption: i === 0 ? caption : ''
+          })), { quoted: m });
+          await m.react("✅");
+          return;
+        }
+
+        for (const item of result.media) {
+          await sendMedia(sock, m, item.type === "Video" ? "video" : "image", item.url, caption);
+          caption = "";
+        }
+        await m.react("✅");
+        return;
       }
-      caption = "";
+
+      const [uname, modeRaw, extraId] = raw.split(/\s+/);
+      const mode = (modeRaw || 'stories').toLowerCase();
+      if (!MODES.includes(mode)) {
+        await m.react("❌");
+        return m.reply(`❌ Mode tidak dikenal.\n\n*Mode:* ${MODES.join(', ')}`);
+      }
+
+      const res = await JHICog(mode, uname, extraId);
+      if (!res.status) throw new Error(res.error || 'Gagal mengambil data');
+
+      const items = res.data.items || [];
+      if (!items.length) {
+        await m.react("❌");
+        return m.reply(`❌ Tidak ada ${mode} untuk @${res.data.username}.`);
+      }
+
+      if (mode === 'profile') {
+        const p = items[0];
+        const cap = `👤 *@${p.username}*\n` +
+          `📛 ${p.full_name || '-'}\n` +
+          `📝 ${p.bio || '-'}\n\n` +
+          `📸 Post: ${p.posts}\n👥 Followers: ${p.followers}\n➡️ Following: ${p.following}`;
+        if (p.profile_pic_hd || p.profile_pic) await sendMedia(sock, m, "image", p.profile_pic_hd || p.profile_pic, cap);
+        else await m.reply(cap);
+        await m.react("✅");
+        return;
+      }
+
+      if (mode === 'highlights') {
+        const list = items.map((h, i) => `${i + 1}. *${h.title || '-'}*\n   ID: \`${h.id}\``).join('\n');
+        await m.reply(`✨ *Highlights @${res.data.username}*\n\n${list}\n\n> Ambil isi: \`${m.prefix}instagramdl ${res.data.username} highlightstories <ID>\``);
+        await m.react("✅");
+        return;
+      }
+
+      const flat = [];
+      let count = 0;
+      for (const it of items) {
+        if (count >= MAX_ITEMS) break;
+        for (const g of [it, ...(it.carousel || [])]) {
+          const vid = g.video_hd_url || g.video_url;
+          const img = g.image_hd_url || g.image_url;
+          if (vid) flat.push({ type: 'video', url: vid, caption: g.caption || '' });
+          else if (img) flat.push({ type: 'image', url: img, caption: g.caption || '' });
+        }
+        count++;
+      }
+      if (!flat.length) throw new Error('Tidak ada media yang bisa dikirim');
+      flat[0].caption = `📸 *Instagram ${mode}* @${res.data.username}\n📦 Total: ${items.length}${items.length > MAX_ITEMS ? ` (dikirim ${MAX_ITEMS})` : ''}`;
+      await sendAlbum(sock, m.chat, flat, { quoted: m });
+      await m.react("✅");
+    } catch (err) {
+      await m.react("❌");
+      return m.reply(`❌ *ɢᴀɢᴀʟ ᴍᴇɴɢᴜɴᴅᴜʜ*\n\n> ${err.message}`);
     }
-
-    await m.react("✅");
-  } catch (err) {
-    await m.react("❌");
-    return m.reply(`❌ *ɢᴀɢᴀʟ ᴍᴇɴɢᴜɴᴅᴜʜ*\n\n> ${err.message}`);
   }
-}
 
-exports.config = pluginConfig; exports.handler = handler;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler }

@@ -1,9 +1,17 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-
-
-
-var _ourinlidjs = require('../../src/lib/ourin-lid.js');
-var _configjs = require('../../config.js'); var _configjs2 = _interopRequireDefault(_configjs);
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from "../../src/lib/data/database.js";
+import {
+  findParticipantByNumber,
+  getParticipantJid,
+} from "../../src/lib/core/lid.js";
+import config from "../../config.js";
 const pluginConfig = {
   name: ["antibot", "botdetect"],
   alias: [],
@@ -26,7 +34,7 @@ function gpMsg(key, replacements = {}) {
   const defaults = {
     antibot: "🤖 *AntiBot* — @%user% terdeteksi sebagai bot dan di-kick.",
   };
-  let text = _optionalChain([_configjs2.default, 'access', _ => _.groupProtection, 'optionalAccess', _2 => _2[key]]) || defaults[key] || "";
+  let text = config.groupProtection?.[key] || defaults[key] || "";
   for (const [k, v] of Object.entries(replacements)) {
     text = text.replace(new RegExp(`%${k}%`, "g"), v);
   }
@@ -34,11 +42,11 @@ function gpMsg(key, replacements = {}) {
 }
 
 function extractMessageId(m) {
-  return String(_optionalChain([m, 'optionalAccess', _3 => _3.key, 'optionalAccess', _4 => _4.id]) || _optionalChain([m, 'optionalAccess', _5 => _5.id]) || "").trim();
+  return String(m?.key?.id || m?.id || "").trim();
 }
 
 function extractSenderDevice(m) {
-  const participant = String(_optionalChain([m, 'optionalAccess', _6 => _6.key, 'optionalAccess', _7 => _7.participant]) || "");
+  const participant = String(m?.key?.participant || "");
   const match = participant.match(/:(\d+)@/);
   if (!match) return null;
   const value = Number.parseInt(match[1], 10);
@@ -103,16 +111,16 @@ function analyzeBotMessage(m) {
     reasons.push(`id-length-unusual`);
   }
 
-  if (_optionalChain([m, 'optionalAccess', _8 => _8.isBaileys]) === true) {
+  if (m?.isBaileys === true) {
     score += 5;
     reasons.push("flag-isBaileys");
   }
 
-  const msg = _optionalChain([m, 'optionalAccess', _9 => _9.message]) || {};
-  const actualMsg = _optionalChain([msg, 'access', _10 => _10.ephemeralMessage, 'optionalAccess', _11 => _11.message]) || _optionalChain([msg, 'access', _12 => _12.viewOnceMessage, 'optionalAccess', _13 => _13.message]) || _optionalChain([msg, 'access', _14 => _14.viewOnceMessageV2, 'optionalAccess', _15 => _15.message]) || msg;
+  const msg = m?.message || {};
+  const actualMsg = msg.ephemeralMessage?.message || msg.viewOnceMessage?.message || msg.viewOnceMessageV2?.message || msg;
 
-  const textMsg = _optionalChain([m, 'optionalAccess', _16 => _16.text]) || _optionalChain([actualMsg, 'optionalAccess', _17 => _17.conversation]) || _optionalChain([actualMsg, 'optionalAccess', _18 => _18.extendedTextMessage, 'optionalAccess', _19 => _19.text]) || "";
-  const contextInfo = _optionalChain([actualMsg, 'optionalAccess', _20 => _20.extendedTextMessage, 'optionalAccess', _21 => _21.contextInfo]) || _optionalChain([actualMsg, 'optionalAccess', _22 => _22.imageMessage, 'optionalAccess', _23 => _23.contextInfo]) || _optionalChain([actualMsg, 'optionalAccess', _24 => _24.videoMessage, 'optionalAccess', _25 => _25.contextInfo]) || {};
+  const textMsg = m?.text || actualMsg?.conversation || actualMsg?.extendedTextMessage?.text || "";
+  const contextInfo = actualMsg?.extendedTextMessage?.contextInfo || actualMsg?.imageMessage?.contextInfo || actualMsg?.videoMessage?.contextInfo || {};
 
   if (contextInfo.externalAdReply) {
     score += 6;
@@ -147,7 +155,7 @@ function analyzeBotMessage(m) {
   if (msg.deviceSentMessage) {
     score += 1;
     reasons.push("message-deviceSent");
-    if (_optionalChain([msg, 'access', _26 => _26.deviceSentMessage, 'optionalAccess', _27 => _27.message])) {
+    if (msg.deviceSentMessage?.message) {
       score += 1;
       reasons.push("message-deviceWrapper");
     }
@@ -159,8 +167,8 @@ function analyzeBotMessage(m) {
     reasons.push("participant-highDevice");
   }
 
-  const lowerPushName = String(_optionalChain([m, 'optionalAccess', _28 => _28.pushName]) || "").toLowerCase();
-  if (isUnknownPushName(_optionalChain([m, 'optionalAccess', _29 => _29.pushName]))) {
+  const lowerPushName = String(m?.pushName || "").toLowerCase();
+  if (isUnknownPushName(m?.pushName)) {
     score += 1;
     reasons.push("pushname-unknown");
   } else if (/(bot|system|admin|owner|host|panel)/i.test(lowerPushName)) {
@@ -180,8 +188,8 @@ function analyzeBotMessage(m) {
 }
 
 function handler(m, { sock }) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const args = _optionalChain([m, 'access', _30 => _30.args, 'access', _31 => _31[0], 'optionalAccess', _32 => _32.toLowerCase, 'call', _33 => _33()]);
+  const db = getDatabase();
+  const args = m.args[0]?.toLowerCase();
   const groupData = db.getGroup(m.chat) || {};
   const current = groupData.antibot || false;
 
@@ -225,9 +233,9 @@ function isBotMessage(m) {
 async function detectBot(m, sock) {
   if (!m.isGroup) return false;
 
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
+  const db = getDatabase();
   const groupData = db.getGroup(m.chat);
-  if (!_optionalChain([groupData, 'optionalAccess', _34 => _34.antibot])) return false;
+  if (!groupData?.antibot) return false;
 
   const result = isBotMessage(m);
   if (!result.isBot) return false;
@@ -238,32 +246,32 @@ async function detectBot(m, sock) {
   const groupMeta = m.groupMetadata;
   if (!groupMeta) return false;
 
-  const myNumber = _optionalChain([sock, 'access', _35 => _35.user, 'optionalAccess', _36 => _36.id, 'optionalAccess', _37 => _37.split, 'call', _38 => _38(":"), 'access', _39 => _39[0]]) || _optionalChain([sock, 'access', _40 => _40.user, 'optionalAccess', _41 => _41.id, 'optionalAccess', _42 => _42.split, 'call', _43 => _43("@"), 'access', _44 => _44[0]]);
+  const myNumber = sock.user?.id?.split(":")[0] || sock.user?.id?.split("@")[0];
   const myJid = myNumber + "@s.whatsapp.net";
   if (botJid === myJid) return false;
 
-  const botParticipant = _ourinlidjs.findParticipantByNumber.call(void 0, groupMeta.participants, myJid);
-  if (!_optionalChain([botParticipant, 'optionalAccess', _45 => _45.admin])) return false;
+  const botParticipant = findParticipantByNumber(groupMeta.participants, myJid);
+  if (!botParticipant?.admin) return false;
 
-  const targetParticipant = _ourinlidjs.findParticipantByNumber.call(void 0, 
+  const targetParticipant = findParticipantByNumber(
     groupMeta.participants,
     botJid,
   );
-  if (_optionalChain([targetParticipant, 'optionalAccess', _46 => _46.admin])) return false;
+  if (targetParticipant?.admin) return false;
 
   const targetJidToKick = targetParticipant
-    ? _ourinlidjs.getParticipantJid.call(void 0, targetParticipant)
+    ? getParticipantJid(targetParticipant)
     : botJid;
 
   try {
     try {
       await sock.sendMessage(m.chat, { delete: m.key });
-    } catch (e) {
+    } catch {
       await sock.sendMessage(m.chat, {
         delete: {
           remoteJid: m.chat,
           fromMe: false,
-          id: _optionalChain([m, 'access', _47 => _47.key, 'optionalAccess', _48 => _48.id]) || m.id,
+          id: m.key?.id || m.id,
           participant: m.sender,
         },
       });
@@ -281,9 +289,4 @@ async function detectBot(m, sock) {
   }
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.detectBot = detectBot; exports.isBotMessage = isBotMessage;
-
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, detectBot, isBotMessage };

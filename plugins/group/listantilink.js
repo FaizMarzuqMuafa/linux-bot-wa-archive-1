@@ -1,4 +1,12 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true});var _ourindatabasejs = require('../../src/lib/ourin-database.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { getDatabase } from '../../src/lib/data/database.js'
 const pluginConfig = {
     name: 'listantilink',
     alias: ['antilinklist', 'cekantilink'],
@@ -27,18 +35,18 @@ const DEFAULT_BLOCKED_LINKS = [
 ]
 
 function handler(m) {
-    const db = _ourindatabasejs.getDatabase.call(void 0, )
+    const db = getDatabase()
     const groupData = db.getGroup(m.chat) || {}
     const customList = groupData.antilinkList || []
-    
+
     let txt = `🔗 *ᴅᴀꜰᴛᴀʀ ᴀɴᴛɪʟɪɴᴋ*\n\n`
-    
+
     txt += `╭┈┈⬡「 📌 *ᴅᴇꜰᴀᴜʟᴛ* 」\n`
     DEFAULT_BLOCKED_LINKS.forEach((l, i) => {
         txt += `┃ ${i + 1}. \`${l}\`\n`
     })
     txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`
-    
+
     if (customList.length > 0) {
         txt += `╭┈┈⬡「 ➕ *ᴄᴜsᴛᴏᴍ* 」\n`
         customList.forEach((l, i) => {
@@ -46,17 +54,13 @@ function handler(m) {
         })
         txt += `╰┈┈┈┈┈┈┈┈⬡\n\n`
     }
-    
+
     txt += `> Default: *${DEFAULT_BLOCKED_LINKS.length}* link\n`
     txt += `> Custom: *${customList.length}* link\n\n`
     txt += `\`${m.prefix}addantilink <link>\` untuk tambah\n`
     txt += `\`${m.prefix}delantilink <link>\` untuk hapus`
-    
+
     m.reply(txt)
 }
 
-exports.config = pluginConfig; exports.handler = handler; exports.DEFAULT_BLOCKED_LINKS = DEFAULT_BLOCKED_LINKS;
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+export { pluginConfig as config, handler, DEFAULT_BLOCKED_LINKS }

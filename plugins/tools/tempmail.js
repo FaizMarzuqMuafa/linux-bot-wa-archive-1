@@ -1,115 +1,100 @@
-"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _ourindatabasejs = require('../../src/lib/ourin-database.js');
-var _tempmailjs = require('../../src/scraper/tempmail.js');
+/**
+———–·「 Information 」·–———
+✧ bot name: elysia assistant
+✧ getsc & website: arthazyspace.my.id
+✧ creator/dev: arthazy
+✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
+————–· 「 YT: ARTHAZYY 」·–————
+ */
+import { ElysiaRuntime } from '../../src/lib/system/bridge.js'
+
+const tempMailCreate = ElysiaRuntime.tempMailCreate;
+const tempMailInbox = ElysiaRuntime.tempMailInbox;
+const tempMailRead = ElysiaRuntime.tempMailRead;
 
 const pluginConfig = {
-  name: "tempmail",
-  alias: ["tmpmail", "tmp", "trashmail"],
-  category: "tools",
-  description: "Buat email sementara & cek inbox",
-  usage: ".tempmail create/inbox",
-  example: ".tempmail create",
-  isOwner: false,
-  isPremium: false,
-  isGroup: false,
-  isPrivate: false,
-  cooldown: 5,
-  energi: 0,
-  isEnabled: true,
-};
-
-async function handler(m) {
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-  const option = _optionalChain([m, 'access', _ => _.text, 'optionalAccess', _2 => _2.toLowerCase, 'call', _3 => _3(), 'optionalAccess', _4 => _4.trim, 'call', _5 => _5()]);
-
-  if (!option) {
-    const saved = _optionalChain([db, 'access', _6 => _6.getUser, 'call', _7 => _7(m.sender), 'optionalAccess', _8 => _8.tempmail]);
-    return m.reply(
-      `📧 *Temp Mail*\n\n` +
-        `Buat email sementara yang bisa terima pesan — cocok buat daftar akun tanpa kasih email asli.\n\n` +
-        `*PENGGUNAAN:*\n` +
-        `> *${m.prefix}tempmail create* — Bikin email baru\n` +
-        `> *${m.prefix}tempmail inbox* — Cek pesan masuk\n\n` +
-        (saved
-          ? `> Email aktif: *${saved}*\n`
-          : `> Belum punya email, ketik *${m.prefix}tempmail create* dulu\n`) +
-        `\n_Email ini bersifat sementara, bisa hilang kapan saja_`
-    );
-  }
-
-  if (option === "create") {
-    m.react("🕕");
-    const result = await _tempmailjs.TempMailCreate.call(void 0, );
-
-    if (!result.status) {
-      m.react("☢");
-      return m.reply(`❌ *Gagal Bikin Email*\n\n> ${result.error}`);
-    }
-
-    const userData = db.getUser(m.sender) || {};
-    userData.tempmail = result.email;
-    db.setUser(m.sender, userData);
-
-    m.react("✅");
-    return m.reply(
-      `📧 *Email Sementara Dibuat!*\n\n` +
-        `> 📬 Email: *${result.email}*\n\n` +
-        `Sekarang kamu bisa pakai email ini buat daftar apa aja.\n` +
-        `Cek pesan masuk dengan *${m.prefix}tempmail inbox*\n\n` +
-        `_Email ini sementara, jangan dipakai buat hal penting_`
-    );
-  }
-
-  if (option === "inbox") {
-    const saved = _optionalChain([db, 'access', _9 => _9.getUser, 'call', _10 => _10(m.sender), 'optionalAccess', _11 => _11.tempmail]);
-    if (!saved) {
-      m.react("❌");
-      return m.reply(
-        `❌ *Belum Ada Email*\n\n` +
-          `Kamu belum bikin email sementara.\n` +
-          `Ketik *${m.prefix}tempmail create* dulu.`
-      );
-    }
-
-    m.react("🕕");
-    const result = await _tempmailjs.TempMailInbox.call(void 0, saved);
-
-    if (!result.status) {
-      m.react("☢");
-      return m.reply(`❌ *Gagal Cek Inbox*\n\n> ${result.error}`);
-    }
-
-    if (result.count === 0) {
-      m.react("📭");
-      return m.reply(
-        `📭 *Inbox Kosong*\n\n` +
-          `> Email: *${saved}*\n\n` +
-          `Belum ada pesan masuk. Coba cek lagi nanti.`
-      );
-    }
-
-    let txt = `📬 *Inbox — ${result.count} Pesan*\n\n`;
-    txt += `> Email: *${saved}*\n\n`;
-
-    for (const msg of result.messages) {
-      txt += `*━━━━━━━━━━━━━━━━━━━━*\n`;
-      txt += `> 📧 Dari: *${msg.from}*\n`;
-      txt += `> 📌 Subjek: *${msg.subject}*\n`;
-      txt += `> 🕐 ${msg.created_at}\n`;
-      txt += `> 📝 ${_optionalChain([msg, 'access', _12 => _12.body_text, 'optionalAccess', _13 => _13.substring, 'call', _14 => _14(0, 500)]) || "(tidak ada isi)"}\n\n`;
-    }
-
-    m.react("✅");
-    return m.reply(txt.trim());
-  }
-
-  return m.reply(
-    `❌ *Opsi Tidak Valid*\n\n> Gunakan *${m.prefix}tempmail create* atau *${m.prefix}tempmail inbox*`
-  );
+    name: "tempmail",
+    alias: ["emailsementara", "tmail"],
+    category: "tools",
+    description: "Fitur tools tempmail",
+    usage: ".tempmail",
+    example: ".tempmail",
+    isOwner: false,
+    isPremium: false,
+    isGroup: false,
+    isPrivate: false,
+    cooldown: 5,
+    energi: 0,
+    isEnabled: true
 }
 
-exports.config = pluginConfig; exports.handler = handler;
+  const fail = (reply, e) => reply(e.friendly ? e.message : `❌ ${e.message}`)
 
-if (exports.default && typeof exports.default === 'object') {
-  module.exports = exports.default;
-  module.exports.default = exports.default;
-}
+  async function create(reply, prefix) {
+      const { email, deletedIn } = await tempMailCreate()
+      return reply(`📫 *Email Sementara berhasil dibuat!*
+📧 Email: ${email}
+🕐 Expired: ${deletedIn}
+
+Cek inbox:
+*${prefix}tempmail cek ${email}*`)
+  }
+
+  async function inbox(reply, prefix, email) {
+      if (!email) return reply(`Contoh: ${prefix}tempmail cek <alamat_email>`)
+
+      const { mailbox, messages } = await tempMailInbox(email)
+      if (!messages.length) return reply('📭 Belum ada pesan yang masuk.')
+
+      let out = `📥 *Daftar Pesan Masuk*\n📫 Email: ${mailbox}\n\n`
+      out += messages.map((v, i) => `🔹 *${i + 1}*. ${v.subject || '(Tanpa Subjek)'}\n📩 ID: ${v.id}`).join('\n\n')
+      return reply(out + `\n\nBaca isi pesan: *${prefix}tempmail baca <id>*`)
+  }
+
+  async function read(reply, prefix, id) {
+      if (!id) return reply(`Contoh: ${prefix}tempmail baca <message_id>`)
+
+      const msg = await tempMailRead(id)
+      const rawContent = msg.content || ''
+
+      const links = [...new Set(rawContent.match(/(https?:\/\/[^\s"'<>]+)/g) || [])]
+      const linkSection = links.length
+          ? '\n\n🔗 *Link yang Ditemukan:*\n' + links.map((link, i) => `${i + 1}. ${link}`).join('\n')
+          : ''
+
+      const cleanContent = rawContent.replace(/<[^>]*>/g, '').trim()
+
+      return reply(`📨 *Isi Pesan*
+📌 Subjek: ${msg.subject}
+👤 Dari: ${msg.from} <${msg.fromEmail}>
+🕐 Diterima: ${msg.receivedAt}
+🆔 ID: ${msg.id}
+
+📬 Pesan:
+${cleanContent || '(Tidak ada isi)'}${linkSection}`)
+  }
+
+  async function handler(m, { text, reply, prefix }) {
+      try {
+          const [first = '', ...rest] = String(text || '').trim().split(/\s+/)
+          const arg = rest.join(' ').trim()
+          const sub = first.toLowerCase()
+
+          if (!sub) return await create(reply, prefix)
+          if (['cek', 'inbox'].includes(sub)) return await inbox(reply, prefix, arg)
+          if (['baca', 'read'].includes(sub)) return await read(reply, prefix, arg)
+
+          if (first.includes('@')) return await inbox(reply, prefix, first)
+
+          return reply(
+              `*Tempmail*\n` +
+              `• ${prefix}tempmail  → buat email baru\n` +
+              `• ${prefix}tempmail cek <email>  → lihat inbox\n` +
+              `• ${prefix}tempmail baca <id>  → baca pesan`
+          )
+      } catch (e) {
+          fail(reply, e)
+      }
+  }
+
+export { pluginConfig as config, handler }
