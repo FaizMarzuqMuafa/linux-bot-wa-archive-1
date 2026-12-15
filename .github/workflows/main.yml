@@ -57,7 +57,7 @@ jobs:
 
     env:
       TARGET_BRANCH: ${{ github.ref_name }}
-      NODE_VERSION: "22"        # 22 cocok untuk Kaguya, Xeryuu (20-24), dan Ourin (>=20)
+      NODE_VERSION: "24"        # 22 cocok untuk Kaguya, Xeryuu (20-24), dan Ourin (>=20)
       BOT_DIR_INPUT: ""         # kosong = deteksi otomatis folder yang berisi package.json
       RUN_DURATION: "5h"        # lama bot jalan sebelum restart otomatis (batas Actions 6 jam)
       BACKUP_INTERVAL: "1800"   # detik; 1800 = 30 menit
