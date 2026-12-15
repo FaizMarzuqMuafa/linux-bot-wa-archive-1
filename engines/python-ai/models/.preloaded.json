@@ -1,0 +1,26 @@
+{
+  "preparedAt": "2026-12-15T19:12:46.351538+00:00",
+  "modelsDir": "/home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/python-ai/models",
+  "models": {
+    "rembg": {
+      "model": "isnet-general-use",
+      "status": "failed",
+      "error": "Could not find/load shared object file 'libllvmlite.so' from resource location: 'llvmlite.binding'. This could mean that the library literally cannot be found, but may also mean that the permissions are incorrect or that a dependency of/a symbol in the library could not be resolved."
+    },
+    "whisper": {
+      "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "status": "ready",
+      "path": "/home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/python-ai/models/whisper"
+    },
+    "upscaler": {
+      "model": "RealESRGAN_x2plus.onnx",
+      "status": "ready",
+      "path": "/home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/python-ai/models/upscaler/RealESRGAN_x2plus.onnx",
+      "sizeBytes": 67156218
+    },
+    "ocr": {
+      "model": "rapidocr",
+      "status": "ready"
+    }
+  }
+}
