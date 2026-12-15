@@ -1,31 +1,21 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  PROMISE · WhatsApp bot runner (UNIVERSAL · versi 5 JAM)
+#  PROMISE · Asta-MD runner (versi 5 JAM) — khusus Asta-MD
 #
 #  Fitur
-#   • Universal: Baileys / whatsapp-web.js / dll. Sudah dicoba dibaca dari
-#     Kaguya MD, Xeryuu-MD, Ourin, dan Itsuki MD (Nakano). Folder bot (root atau subfolder) dideteksi otomatis.
 #   • Bot jalan 5 jam, lalu RESTART OTOMATIS (pakai token bawaan GitHub, tanpa PAT).
-#   • Session + storage + semua file dibackup BERSAMA ke repo (satu commit).
-#     Hanya file yang berubah / baru / terhapus yang di-commit; tidak ada perubahan = tidak ada commit.
-#     Semua file ikut (termasuk .gitignore) kecuali node_modules; file > 95 MB dilewati.
-#   • Backup tiap 30 menit + backup akhir + backup langsung setelah pairing.
+#   • Nomor bot diisi lewat input workflow -> env PAIRING_NUMBER (tanpa input terminal).
+#   • Session disimpan sebagai creds.json (AUTH_STORAGE=json) supaya terdeteksi & ikut dibackup.
+#   • Session + storage + semua file dibackup ke repo (hanya yang berubah). Backup tiap 30 menit,
+#     backup akhir, dan backup langsung setelah pairing.
 #   • Pairing hanya di run pertama. Restart berikutnya memakai session dari repo.
-#   • Pasang ffmpeg + ffprobe otomatis (fitur stiker/audio/video).
-#   • Cloudflare WARP opsional; kalau gagal otomatis diulang (WARP_RETRIES kali).
+#   • Pasang ffmpeg + ffprobe otomatis. Cloudflare WARP opsional (diulang otomatis kalau gagal).
 #
 #  Cara pakai
-#   1. Simpan sebagai .github/workflows/promise.yml di repo PRIVATE.
+#   1. Simpan sebagai .github/workflows/promise.yml di repo PRIVATE (isi Asta-MD ada di repo).
 #   2. Settings > Actions > General > Workflow permissions = "Read and write permissions".
-#   3. Jalankan workflow (tab Actions > Run workflow). Run pertama: isi bot_number (628xxx),
-#      lalu ambil kode pairing dari log / notice. Setelah itu tidak perlu input apa pun.
-#
-#  Console web (USE_CONSOLE=true): bot jalan di tmux + ttyd + tunnel Cloudflare. URL & password tampil
-#   di log step "Console web" dan Summary. Bisa lihat log & mengetik di console seperti panel.
-#   Disarankan buat secret CONSOLE_PASSWORD (Settings > Secrets and variables > Actions).
-#
-#  Pengaturan (bagian env di bawah): NODE_VERSION (versi Node.js), RUN_DURATION, BACKUP_INTERVAL,
-#  INSTALL_FFMPEG, USE_WARP, WARP_REQUIRED, WARP_RETRIES, WARP_TRY_TIMEOUT, WARP_ENDPOINT,
-#  START_CMD, SESSION_DIR, BOT_DIR_INPUT.
+#   3. Run workflow, isi bot_number (628xxx). Ambil kode pairing dari log / notice
+#      (kode bawaan Asta: 1234-5678 kalau CUSTOM_PAIRING belum diubah).
+#      Setelah itu tidak perlu input apa pun.
 #
 #  PERINGATAN: session, .env, dan token ikut ter-commit. WAJIB pakai repo PRIVATE.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -63,7 +53,7 @@ jobs:
 
     env:
       TARGET_BRANCH: ${{ github.ref_name }}
-      NODE_VERSION: "22"        # VERSI NODE.JS, edit di sini. Contoh: "20", "22", "24", "lts/*" (ITSUKI butuh >=22)
+      NODE_VERSION: "22"        # versi Node.js untuk Asta-MD
       BOT_DIR_INPUT: ""         # kosong = deteksi otomatis folder yang berisi package.json
       RUN_DURATION: "5h"        # lama bot jalan sebelum restart otomatis (batas Actions 6 jam)
       BACKUP_INTERVAL: "1800"   # detik; 1800 = 30 menit
@@ -73,10 +63,8 @@ jobs:
       WARP_RETRIES: "3"         # WARP otomatis diulang sampai sekian kali kalau gagal
       WARP_TRY_TIMEOUT: "60"    # detik menunggu status "Connected" per percobaan
       WARP_ENDPOINT: ""         # opsional: endpoint WARP kustom "IP:PORT" (kosong = bawaan Cloudflare)
-      START_CMD: ""             # kosong = otomatis (npm start / node <main> / node index.js)
-      SESSION_DIR: ""           # opsional, mis. "session". Kosong = deteksi otomatis
-      USE_CONSOLE: "true"       # console web (tmux + ttyd + tunnel Cloudflare): lihat log & ketik perintah dari browser
-      CONSOLE_USER: "admin"     # username console. Password: secret CONSOLE_PASSWORD (kalau kosong dibuat acak, tampil di log)
+      START_CMD: "npm start"    # perintah start Asta-MD
+      SESSION_DIR: "session"    # folder session Asta-MD (creds.json)
       AUTH_STORAGE: "json"      # Asta-MD di Node 22 default SQLite (session/auth.db) -> tidak terdeteksi has_session. "json" = creds.json
       SKIP_PRESTART_HYBRIDS: "1" # lewati setup engine Go/Rust/Python saat start (lama, bikin kode pairing telat muncul)
 
@@ -224,48 +212,27 @@ jobs:
           echo "BOT_DIR=$DIR" >> "$GITHUB_ENV"
           echo "Folder bot: $DIR"
 
-      - name: ⚙️ Isi config bot (nomor/owner dari input)
-        working-directory: ${{ env.BOT_DIR }}
+      - name: ⚙️ Siapkan nomor bot (dari input)
         env:
           IN_BOT: ${{ inputs.bot_number }}
           IN_OWNER: ${{ inputs.owner_number }}
-          IN_NAME: ${{ inputs.owner_name }}
         run: |
-          # Banyak bot menanyakan nomor lewat terminal, padahal Actions tidak punya terminal.
-          # Nilai dari input diisi langsung ke file config. Pola yang dikenali:
-          #   pairingNumber: "..."                      (Ourin, Xeryuu)
-          #   global.nomorbot / global.botnumber = '..'  (Kaguya, Xeryuu)
-          #   global.owners / global.owner / owner: { number: [..] }
-          #   global.ownername / global.namaOwner / owner: { name: ".." }
-          # Hanya jalan kalau input diisi. Setelah terisi, config ikut dibackup ke repo.
-          export BOT="${IN_BOT//[^0-9]/}" OWN="${IN_OWNER//[^0-9]/}" NAME="${IN_NAME//[^A-Za-z0-9 _.-]/}"
+          # Asta-MD membaca nomor dari env. Tanpa ini bot menunggu input terminal
+          # (tidak ada di Actions) dan kode pairing tidak pernah keluar.
+          BOT="${IN_BOT//[^0-9]/}"
+          OWN="${IN_OWNER//[^0-9]/}"
           # 08xxx -> 628xxx (WhatsApp butuh kode negara; default Indonesia)
-          [[ "$BOT" == 0* ]] && BOT="62${BOT#0}"
-          [[ "$OWN" == 0* ]] && OWN="62${OWN#0}"
-          export BOT OWN
-          # Asta-MD (dan bot sejenis) membaca PAIRING_NUMBER / BOT_NUMBER / OWNER_NUMBER dari env.
-          # Tanpa ini bot menunggu input terminal yang tidak ada di Actions -> kode pairing tidak pernah keluar.
+          if [[ "$BOT" == 0* ]]; then BOT="62${BOT#0}"; fi
+          if [[ "$OWN" == 0* ]]; then OWN="62${OWN#0}"; fi
           if [ -n "$BOT" ]; then
             echo "PAIRING_NUMBER=$BOT" >> "$GITHUB_ENV"
             echo "BOT_NUMBER=$BOT" >> "$GITHUB_ENV"
-            echo "Env PAIRING_NUMBER diisi dari input bot_number"
+            echo "Nomor bot: +$BOT"
           fi
-          [ -n "$OWN" ] && echo "OWNER_NUMBER=$OWN" >> "$GITHUB_ENV"
-          for f in config.js settings.js setting.js config.cjs; do
-            [ -f "$f" ] || continue
-            if [ -n "$BOT" ]; then
-              perl -0pi -e 's/(pairingNumber\s*[:=]\s*)(["\x27])[^"\x27]*\2/${1}"$ENV{BOT}"/g; s/(global\.(?:nomorbot|botnumber|botNumber|nomerbot)\s*=\s*)(["\x27])[^"\x27]*\2/${1}\x27$ENV{BOT}\x27/g' "$f"
-              echo "$f: nomor bot diisi"
-            fi
-            if [ -n "$OWN" ]; then
-              perl -0pi -e 's/(global\.owners\s*=\s*)\[[^\]]*\]/${1}\[\x27$ENV{OWN}\x27\]/; s/(global\.owner\s*=\s*)(["\x27])[^"\x27]*\2/${1}\x27$ENV{OWN}\x27/; s/(owner:\s*\{[^}]*?\bnumber:\s*)\[[^\]]*\]/${1}\["$ENV{OWN}"\]/s' "$f"
-              echo "$f: nomor owner diisi"
-            fi
-            if [ -n "$NAME" ]; then
-              perl -0pi -e 's/(global\.(?:ownername|namaOwner|ownerName)\s*=\s*)(["\x27])[^"\x27]*\2/${1}"$ENV{NAME}"/; s/(owner:\s*\{[^}]*?\bname:\s*)(["\x27])[^"\x27]*\2/${1}"$ENV{NAME}"/s' "$f"
-              echo "$f: nama owner diisi"
-            fi
-          done
+          if [ -n "$OWN" ]; then
+            echo "OWNER_NUMBER=$OWN" >> "$GITHUB_ENV"
+            echo "Nomor owner: +$OWN"
+          fi
           exit 0
 
       - name: 🌐 WARP · tunggu connected
@@ -354,33 +321,15 @@ jobs:
 
       - name: 🧰 Siapkan library & script backup
         run: |
-          command -v sqlite3 >/dev/null 2>&1 || sudo apt-get install -y -qq sqlite3 >/dev/null 2>&1 || true
-          # ── library umum: deteksi perintah start & deteksi session ──
-          cat > /tmp/lib.sh <<'EOS'
-          resolve_start() {
-            if [ -n "$START_CMD" ]; then echo "$START_CMD"; return; fi
-            if jq -e '.scripts.start' package.json >/dev/null 2>&1; then echo "npm start"; return; fi
-            local m; m=$(jq -r '.main // empty' package.json 2>/dev/null)
-            echo "node ${m:-index.js}"
-          }
-
-          # Session dianggap ada kalau:
-          #  - SESSION_DIR diisi & tidak kosong, atau
-          #  - ada creds.json (Baileys) dengan "registered": true, atau
-          #  - folder .wwebjs_auth (whatsapp-web.js) tidak kosong
+          # ── library: deteksi session Asta-MD ──
+          # Session dianggap ada kalau ada creds.json dengan "registered": true di folder session.
+          # (Folder yang ada tapi belum registered = pairing belum selesai.)
           has_session() {
             cd "${BOT_DIR:-$GITHUB_WORKSPACE}" || return 1
-            if [ -n "$SESSION_DIR" ] && [ -n "$(ls -A "$SESSION_DIR" 2>/dev/null)" ]; then return 0; fi
             local f
             while IFS= read -r -d '' f; do
               jq -e '.registered == true' "$f" >/dev/null 2>&1 && return 0
-            done < <(find . \( -path ./.git -o -path '*/node_modules' \) -prune -o -type f -name creds.json -print0)
-            [ -n "$(ls -A .wwebjs_auth 2>/dev/null)" ] && return 0
-            # Asta-MD mode SQLite: session/auth.db berisi creds registered
-            if [ -f session/auth.db ] && command -v sqlite3 >/dev/null 2>&1; then
-              sqlite3 session/auth.db "select * from sqlite_master" >/dev/null 2>&1 \
-                && sqlite3 session/auth.db ".dump" 2>/dev/null | grep -q '"registered":true' && return 0
-            fi
+            done < <(find "${SESSION_DIR:-session}" -maxdepth 2 -name creds.json -print0 2>/dev/null)
             return 1
           }
           EOS
@@ -436,11 +385,9 @@ jobs:
       - name: 🤖 Info bot
         working-directory: ${{ env.BOT_DIR }}
         id: sess
-        env:
-          IN_BOT: ${{ inputs.bot_number }}
         run: |
           source /tmp/lib.sh
-          BOT_CMD=$(resolve_start)
+          BOT_CMD="${START_CMD:-npm start}"
           echo "BOT_CMD=$BOT_CMD" >> "$GITHUB_ENV"
 
           if has_session; then
@@ -449,8 +396,9 @@ jobs:
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
             SESI="BELUM ADA (pairing diperlukan)"
-            if [ -z "${IN_BOT//[^0-9]/}" ]; then
-              echo "::warning::Session belum ada dan input bot_number kosong. Kalau config bot belum berisi nomor, pairing tidak akan berjalan."
+            if [ -z "$PAIRING_NUMBER" ]; then
+              echo "::error::Session belum ada dan bot_number kosong. Jalankan ulang workflow dan isi bot_number (628xxx)."
+              exit 1
             fi
           fi
 
@@ -474,66 +422,6 @@ jobs:
             echo "- WARP: **${WARP_SEC:--} detik** | npm: **${NPM_SEC:--} detik** | total setup: **${ELAPSED} detik**"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # ═══════════ 2b · Console web (opsional) ═══════════
-      - name: 💻 Console web · mulai
-        if: env.USE_CONSOLE == 'true'
-        continue-on-error: true
-        working-directory: ${{ env.BOT_DIR }}
-        env:
-          CONSOLE_PASSWORD_SECRET: ${{ secrets.CONSOLE_PASSWORD }}
-        run: |
-          echo "CONSOLE_OK=false" >> "$GITHUB_ENV"
-          export DEBIAN_FRONTEND=noninteractive
-          command -v tmux >/dev/null 2>&1 || sudo -E apt-get install -y -qq tmux >/dev/null || { echo "::warning::tmux gagal dipasang, console dilewati."; exit 0; }
-
-          curl -fsSL -o /tmp/ttyd https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64 \
-            || { echo "::warning::gagal unduh ttyd, console dilewati."; exit 0; }
-          curl -fsSL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
-            || { echo "::warning::gagal unduh cloudflared, console dilewati."; exit 0; }
-          chmod +x /tmp/ttyd /tmp/cloudflared
-
-          if [ -n "$CONSOLE_PASSWORD_SECRET" ]; then
-            PASS="$CONSOLE_PASSWORD_SECRET"; PASS_INFO="(dari secret CONSOLE_PASSWORD)"
-          else
-            PASS=$(openssl rand -hex 8); PASS_INFO="$PASS (acak, hanya untuk run ini)"
-          fi
-
-          # sesi tmux "bot": bot dijalankan di sini, ttyd menampilkannya di browser
-          tmux kill-session -t bot 2>/dev/null || true
-          tmux new-session -d -s bot -x 200 -y 50 -c "$BOT_DIR"
-
-          setsid nohup /tmp/ttyd -W -i 127.0.0.1 -p 7681 -c "${CONSOLE_USER:-admin}:$PASS" tmux attach -t bot \
-            > /tmp/ttyd.log 2>&1 < /dev/null &
-          sleep 2
-          setsid nohup /tmp/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:7681 \
-            > /tmp/cf.log 2>&1 < /dev/null &
-
-          URL=""
-          for i in $(seq 1 120); do
-            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf.log | head -n1)
-            [ -n "$URL" ] && break
-            sleep 0.5
-          done
-          if [ -z "$URL" ]; then
-            echo "::warning::URL tunnel tidak muncul, console dilewati. Log cloudflared:"
-            tail -n 20 /tmp/cf.log
-            exit 0
-          fi
-
-          echo "CONSOLE_OK=true" >> "$GITHUB_ENV"
-          echo "=============================="
-          echo "CONSOLE WEB : $URL"
-          echo "Username    : ${CONSOLE_USER:-admin}"
-          echo "Password    : $PASS_INFO"
-          echo "=============================="
-          echo "::notice title=CONSOLE WEB::$URL (user: ${CONSOLE_USER:-admin})"
-          {
-            echo "### 💻 Console web"
-            echo "- URL: $URL"
-            echo "- Username: \`${CONSOLE_USER:-admin}\`"
-            echo "- Password: $PASS_INFO"
-          } >> "$GITHUB_STEP_SUMMARY"
-
       # ═══════════ 3 · Pairing (hanya kalau session belum ada) ═══════════
       - name: 🔐 Pairing · ambil kode
         working-directory: ${{ env.BOT_DIR }}
@@ -555,15 +443,8 @@ jobs:
             printf '%s\n' "$c"
           }
           stop_bot() {
-            if [ "$CONSOLE_OK" = "true" ]; then
-              touch /tmp/pair.stop
-              tmux send-keys -t bot C-c 2>/dev/null || true
-              sleep 3
-              tmux pipe-pane -t bot 2>/dev/null || true
-            else
-              local pid; pid=$(cat /tmp/pair.pid 2>/dev/null || true)
-              [ -n "$pid" ] && kill -TERM -- "-$pid" 2>/dev/null || true
-            fi
+            local pid; pid=$(cat /tmp/pair.pid 2>/dev/null || true)
+            [ -n "$pid" ] && kill -TERM -- "-$pid" 2>/dev/null || true
           }
           banner() {
             local t; t=$(TZ=Asia/Jakarta date '+%H:%M:%S')
@@ -583,16 +464,8 @@ jobs:
           fi
           echo "Nomor pairing: +$PAIRING_NUMBER"
 
-          rm -f /tmp/pair.stop
-          if [ "$CONSOLE_OK" = "true" ]; then
-            # bot jalan di sesi tmux (tampil di console web); output disalin ke $LOG untuk pembaca kode
-            : > "$LOG"
-            tmux pipe-pane -o -t bot "cat >> $LOG"
-            tmux send-keys -t bot "clear; while [ ! -f /tmp/pair.stop ]; do $BOT_CMD; sleep 2; done" Enter
-          else
-            setsid bash -c "while true; do $BOT_CMD; sleep 2; done" > "$LOG" 2>&1 < /dev/null &
-            echo $! > /tmp/pair.pid
-          fi
+          setsid bash -c "while true; do $BOT_CMD; sleep 2; done" > "$LOG" 2>&1 < /dev/null &
+          echo $! > /tmp/pair.pid
           echo "Bot pairing jalan. Menunggu kode (maks 150 detik)..."
 
           for i in $(seq 1 300); do
@@ -689,14 +562,7 @@ jobs:
           done
           EOS
 
-          if [ "$CONSOLE_OK" = "true" ] && tmux has-session -t bot 2>/dev/null; then
-            # bot jalan di tmux: bisa dilihat & diketik lewat console web
-            rm -f /tmp/bot.done
-            tmux send-keys -t bot "clear; timeout -k 10 $RUN_DURATION bash /tmp/run-loop.sh; touch /tmp/bot.done" Enter
-            while [ ! -f /tmp/bot.done ] && tmux has-session -t bot 2>/dev/null; do sleep 5; done
-          else
-            timeout -k 10 "$RUN_DURATION" bash /tmp/run-loop.sh || true
-          fi
+          timeout -k 10 "$RUN_DURATION" bash /tmp/run-loop.sh || true
 
       # ═══════════ 5 · Penutup ═══════════
       - name: 🗄️ Backup akhir (session + storage + semua, hanya yang berubah)
