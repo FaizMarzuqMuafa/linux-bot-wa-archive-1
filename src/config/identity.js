@@ -11,7 +11,7 @@
  */
 const DEFAULT_IDENTITY = {
     project: {
-        name: 'ASTA',
+        name: 'asta',
         tagline: '5-Leaf Grimoire • Anti-Magic System',
         source: 'Komunikasi',
         license: 'MIT',
@@ -25,12 +25,12 @@ const DEFAULT_IDENTITY = {
         author: 'Alfredo Philia',
         asciiName: 'ASTA',
         asciiFont: 'ANSI Shadow',
-        number: '6287899151000',
+        number: '6285187343572',
         bio: ''
     },
     owner: {
-        name: 'Alfredo Philia',
-        number: '6287899151000',
+        name: 'pais',
+        number: '6288212949095',
         email: 'admin@asta.tech'
     },
     channel: {
