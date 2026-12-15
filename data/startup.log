@@ -1,8 +1,8 @@
-=== Asta Boot Log (2026-12-15T16:50:20.834Z) ===
-[2026-12-15T16:50:21.018Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
-[2026-12-15T16:50:21.489Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
-[2026-12-15T16:50:21.522Z] [LOG] [Database] Siap [LOKAL data/database.json]
-[2026-12-15T16:50:21.530Z] [LOG] 
+=== Asta Boot Log (2026-12-15T17:01:36.111Z) ===
+[2026-12-15T17:01:36.450Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
+[2026-12-15T17:01:37.330Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
+[2026-12-15T17:01:37.380Z] [LOG] [Database] Siap [LOKAL data/database.json]
+[2026-12-15T17:01:37.396Z] [LOG] 
 ╭────────────────────────────────────────────────╮
 │                                                │
 │        █████╗ ███████╗████████╗ █████╗         │
@@ -21,77 +21,10 @@
 │  Storage  : Local JSON                         │
 ╰────────────────────────────────────────────────╯
 
-[2026-12-15T16:50:23.589Z] [LOG] 
+[2026-12-15T17:01:37.396Z] [LOG] [Headless Pairing] Menggunakan PAIRING_NUMBER dari env: +6285187343572
+[2026-12-15T17:01:39.053Z] [LOG] 
 ╭────────────────────────────────────────────╮
-│  ● ONLINE Asta Ready                       │
-│  Nomor : +6285187343572                    │
-│  LID   : 106855313465588                   │
-│  Waktu : 15/12/2026 23:50:23 WIB           │
+│  PAIRING CODE : 1234-5678                  │
+│  Nomor        : +6285187343572             │
 ╰────────────────────────────────────────────╯
 
-[2026-12-15T16:50:25.534Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:25.536Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:25.536Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:25.536Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:25.656Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:26.218Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:26.948Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:32.135Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .menu
-[2026-12-15T16:50:32.137Z] [LOG] ╭─ 23:50:32 ─  OWNER   SELF-WA  .menu
-│ Kontak  : idk (paired-wa)
-│ JID     : 6285187343572@s.whatsapp.net
-│ LID     : 106855313465588@lid
-│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
-│ Pesan   : .menu
-╰──────────────────────────────────────────────────────
-[2026-12-15T16:50:32.545Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
-[2026-12-15T16:50:33.099Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6285187343572@s.whatsapp.net
-[2026-12-15T16:50:33.440Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [audioMessage]
-[2026-12-15T16:50:33.441Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
-[2026-12-15T16:50:39.648Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:47.558Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:50:54.299Z] [LOG] [MSG][Main][GROUP] kung (160082843140233) -> 120363430661251179@g.us [imageMessage]: *VIDEO BOKEP MURAH TERJAMIN* *LIST HARGA VIDEO* *2K 45 VIDEO* *11K 500 VIDEO* *3K 85 VIDEO* *12K 600 VIDEO* *4K 115 VIDEO* *13K 725 VIDEO* *5K 165 VIDEO* *14K 850 VIDEO* *6K 200 VIDEO* *15K 1050 VIDEO* *7K 235 VIDEO* *8K 285 VIDEO* *9K 350 VIDEO* *10K 425 VIDEO* LIST HARGA GRUB BOKEP: *GRUB BOKEP TELEGRAM 5K* *GRUB BOKEP WHATSAPP 5K* *GRUB BOKEP WHATSAPP DAN TELEGRAM 8K* *SEMUANYA BISA REQUEST SESUAI KEMAUAN MASING* PAYMENT LEWAT: *DANA ON* *GOPAY ON* *QRIS ALLPAYMENT ON*
-[2026-12-15T16:50:55.840Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:03.130Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:12.023Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:20.167Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:28.533Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:35.513Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T16:51:59.554Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .allmenu
-[2026-12-15T16:51:59.555Z] [LOG] ╭─ 23:51:59 ─  OWNER   SELF-WA  .allmenu
-│ Kontak  : idk (paired-wa)
-│ JID     : 6285187343572@s.whatsapp.net
-│ LID     : 106855313465588@lid
-│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
-│ Pesan   : .allmenu
-╰──────────────────────────────────────────────────────
-[2026-12-15T16:51:59.697Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
-[2026-12-15T16:52:00.721Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6285187343572@s.whatsapp.net
-[2026-12-15T16:52:01.050Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [audioMessage]
-[2026-12-15T16:52:01.050Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
-[2026-12-15T16:52:21.011Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [extendedTextMessage]: .allmenu
-[2026-12-15T16:52:21.012Z] [LOG] ╭─ 23:52:21 ─  OWNER  .allmenu
-│ Kontak  : idk (android)
-│ JID     : 6288212949095@s.whatsapp.net
-│ LID     : 46390394781722@lid
-│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
-│ Pesan   : .allmenu
-╰──────────────────────────────────────────────────────
-[2026-12-15T16:52:21.224Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
-[2026-12-15T16:52:21.904Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
-[2026-12-15T16:52:22.355Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
-[2026-12-15T16:52:22.356Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
-[2026-12-15T16:52:24.654Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [protocolMessage]
-[2026-12-15T16:52:24.875Z] [LOG] [MSG][Main][GROUP] vi (130365930885329) -> 120363407000822542@g.us [protocolMessage]
-[2026-12-15T16:52:28.875Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
-[2026-12-15T16:52:28.876Z] [LOG] ╭─ 23:52:28 ─  OWNER  .menu
-│ Kontak  : idk (android)
-│ JID     : 6288212949095@s.whatsapp.net
-│ LID     : 46390394781722@lid
-│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
-│ Pesan   : .menu
-╰──────────────────────────────────────────────────────
-[2026-12-15T16:52:29.028Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
-[2026-12-15T16:52:29.599Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
-[2026-12-15T16:52:29.990Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
-[2026-12-15T16:52:29.991Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
