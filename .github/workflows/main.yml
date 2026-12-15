@@ -1,21 +1,25 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  PROMISE · Asta-MD runner (versi 5 JAM) — khusus Asta-MD
+#  PROMISE · WhatsApp bot runner (UNIVERSAL · versi 5 JAM)
 #
 #  Fitur
+#   • Universal: Baileys / whatsapp-web.js / dll. Sudah dicoba dibaca dari
+#     Kaguya MD, Xeryuu-MD, dan Ourin. Folder bot (root atau subfolder) dideteksi otomatis.
 #   • Bot jalan 5 jam, lalu RESTART OTOMATIS (pakai token bawaan GitHub, tanpa PAT).
-#   • Nomor bot diisi lewat input workflow -> env PAIRING_NUMBER (tanpa input terminal).
-#   • Session disimpan sebagai creds.json (AUTH_STORAGE=json) supaya terdeteksi & ikut dibackup.
-#   • Session + storage + semua file dibackup ke repo (hanya yang berubah). Backup tiap 30 menit,
-#     backup akhir, dan backup langsung setelah pairing.
+#   • Session + storage + semua file dibackup BERSAMA ke repo (satu commit).
+#     Hanya file yang berubah / baru / terhapus yang di-commit; tidak ada perubahan = tidak ada commit.
+#     Semua file ikut (termasuk .gitignore) kecuali node_modules; file > 95 MB dilewati.
+#   • Backup tiap 30 menit + backup akhir + backup langsung setelah pairing.
 #   • Pairing hanya di run pertama. Restart berikutnya memakai session dari repo.
-#   • Pasang ffmpeg + ffprobe otomatis. Cloudflare WARP opsional (diulang otomatis kalau gagal).
+#   • Pasang ffmpeg + ffprobe otomatis (fitur stiker/audio/video). Cloudflare WARP opsional.
 #
 #  Cara pakai
-#   1. Simpan sebagai .github/workflows/promise.yml di repo PRIVATE (isi Asta-MD ada di repo).
+#   1. Simpan sebagai .github/workflows/promise.yml di repo PRIVATE.
 #   2. Settings > Actions > General > Workflow permissions = "Read and write permissions".
-#   3. Run workflow, isi bot_number (628xxx). Ambil kode pairing dari log / notice
-#      (kode bawaan Asta: 1234-5678 kalau CUSTOM_PAIRING belum diubah).
-#      Setelah itu tidak perlu input apa pun.
+#   3. Jalankan workflow (tab Actions > Run workflow). Run pertama: isi bot_number (628xxx),
+#      lalu ambil kode pairing dari log / notice. Setelah itu tidak perlu input apa pun.
+#
+#  Pengaturan (bagian env di bawah): NODE_VERSION, RUN_DURATION, BACKUP_INTERVAL,
+#  INSTALL_FFMPEG, USE_WARP, WARP_REQUIRED, START_CMD, SESSION_DIR, BOT_DIR_INPUT.
 #
 #  PERINGATAN: session, .env, dan token ikut ter-commit. WAJIB pakai repo PRIVATE.
 # ─────────────────────────────────────────────────────────────────────────────
@@ -53,20 +57,15 @@ jobs:
 
     env:
       TARGET_BRANCH: ${{ github.ref_name }}
-      NODE_VERSION: "22"        # versi Node.js untuk Asta-MD
+      NODE_VERSION: "22"        # 22 cocok untuk Kaguya, Xeryuu (20-24), dan Ourin (>=20)
       BOT_DIR_INPUT: ""         # kosong = deteksi otomatis folder yang berisi package.json
       RUN_DURATION: "5h"        # lama bot jalan sebelum restart otomatis (batas Actions 6 jam)
       BACKUP_INTERVAL: "1800"   # detik; 1800 = 30 menit
       INSTALL_FFMPEG: "true"    # pasang ffmpeg + ffprobe sistem (dipakai fitur stiker/audio/video)
       USE_WARP: "true"          # "false" kalau tidak butuh Cloudflare WARP
-      WARP_REQUIRED: "true"     # "false" = kalau WARP tetap gagal setelah semua percobaan, bot jalan tanpa WARP
-      WARP_RETRIES: "3"         # WARP otomatis diulang sampai sekian kali kalau gagal
-      WARP_TRY_TIMEOUT: "60"    # detik menunggu status "Connected" per percobaan
-      WARP_ENDPOINT: ""         # opsional: endpoint WARP kustom "IP:PORT" (kosong = bawaan Cloudflare)
-      START_CMD: "npm start"    # perintah start Asta-MD
-      SESSION_DIR: "session"    # folder session Asta-MD (creds.json)
-      AUTH_STORAGE: "json"      # Asta-MD di Node 22 default SQLite (session/auth.db) -> tidak terdeteksi has_session. "json" = creds.json
-      SKIP_PRESTART_HYBRIDS: "1" # lewati setup engine Go/Rust/Python saat start (lama, bikin kode pairing telat muncul)
+      WARP_REQUIRED: "true"     # "false" = kalau WARP gagal, bot tetap jalan tanpa WARP
+      START_CMD: ""             # kosong = otomatis (npm start / node <main> / node index.js)
+      SESSION_DIR: ""           # opsional, mis. "session". Kosong = deteksi otomatis
 
     steps:
       # ═══════════ 1 · WARP (background, opsional) ═══════════
@@ -87,95 +86,62 @@ jobs:
         if: env.USE_WARP == 'true'
         run: |
           cat > /tmp/warp-setup.sh <<'EOS'
-          #!/usr/bin/env bash
-          # Pasang + sambungkan WARP. Kalau gagal, otomatis diulang (WARP_RETRIES kali).
+          set -e
           S=$(date +%s)
+          trap 'rc=$?; echo $(( $(date +%s) - S )) > /tmp/warp.sec; [ "$rc" -ne 0 ] && echo fail > /tmp/warp.done; true' EXIT
+
           D=/home/runner/warp-deb
           mkdir -p "$D"
+          DEB=$(ls "$D"/cloudflare-warp*.deb 2>/dev/null | head -n1 || true)
+
+          if [ -n "$DEB" ]; then
+            echo "Cache .deb ada: $DEB"
+          else
+            echo "Cache .deb kosong, pakai repo Cloudflare"
+            curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg |
+              sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+            echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo "$VERSION_CODENAME") main" |
+              sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null
+            sudo apt-get update \
+              -o Dir::Etc::sourcelist="sources.list.d/cloudflare-client.list" \
+              -o Dir::Etc::sourceparts="-" \
+              -o APT::Get::List-Cleanup="0"
+            (cd "$D" && apt-get download cloudflare-warp)
+            DEB=$(ls "$D"/cloudflare-warp*.deb | head -n1)
+          fi
+
+          # Ubuntu runner baru menarik ~60 paket dependensi (webkit dll), jadi bagian ini bisa 1-3 menit.
           export DEBIAN_FRONTEND=noninteractive
-          RETRIES=${WARP_RETRIES:-3}
-          TRY_TIMEOUT=${WARP_TRY_TIMEOUT:-60}
+          if ! sudo -E dpkg -i "$DEB"; then
+            sudo -E apt-get update
+            sudo -E apt-get install -f -y --no-install-recommends -o Acquire::Retries=3
+          fi
 
-          install_warp() {
-            command -v warp-cli >/dev/null 2>&1 && return 0
-            local DEB
-            DEB=$(ls "$D"/cloudflare-warp*.deb 2>/dev/null | head -n1 || true)
-            if [ -n "$DEB" ]; then
-              echo "Cache .deb ada: $DEB"
-            else
-              echo "Cache .deb kosong, pakai repo Cloudflare"
-              curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg |
-                sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg || return 1
-              echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo "$VERSION_CODENAME") main" |
-                sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null
-              sudo -E apt-get update \
-                -o Dir::Etc::sourcelist="sources.list.d/cloudflare-client.list" \
-                -o Dir::Etc::sourceparts="-" \
-                -o APT::Get::List-Cleanup="0" || return 1
-              (cd "$D" && apt-get download cloudflare-warp) || return 1
-              DEB=$(ls "$D"/cloudflare-warp*.deb | head -n1)
-            fi
-            # Ubuntu runner baru menarik ~60 paket dependensi, jadi bagian ini bisa 1-3 menit.
-            if ! sudo -E dpkg -i "$DEB"; then
-              sudo -E apt-get update
-              sudo -E apt-get install -f -y --no-install-recommends -o Acquire::Retries=3 || return 1
-            fi
-            command -v warp-cli >/dev/null 2>&1
-          }
-
-          start_service() {
-            sudo systemctl restart warp-svc || return 1
-            for i in $(seq 1 60); do
-              warp-cli --accept-tos status >/dev/null 2>&1 && return 0
-              sleep 0.5
-            done
-            return 1
-          }
-
-          connect_once() {
-            start_service || { echo "warp-svc tidak siap"; return 1; }
-            warp-cli --accept-tos registration show >/dev/null 2>&1 \
-              || warp-cli --accept-tos registration new || return 1
-            if [ -n "$WARP_ENDPOINT" ]; then
-              warp-cli --accept-tos tunnel endpoint set "$WARP_ENDPOINT" \
-                || echo "Peringatan: gagal set endpoint $WARP_ENDPOINT, pakai bawaan"
-            fi
-            warp-cli --accept-tos connect || return 1
-            for i in $(seq 1 $(( TRY_TIMEOUT * 2 ))); do
-              warp-cli --accept-tos status 2>&1 | grep -q "Status update: Connected" && return 0
-              sleep 0.5
-            done
-            echo "Tidak Connected dalam ${TRY_TIMEOUT} detik"
-            warp-cli --accept-tos status || true
-            return 1
-          }
-
-          reset_warp() {
-            warp-cli --accept-tos disconnect >/dev/null 2>&1 || true
-            warp-cli --accept-tos registration delete >/dev/null 2>&1 || true
-            sudo systemctl stop warp-svc >/dev/null 2>&1 || true
-            sleep 5
-          }
-
-          for attempt in $(seq 1 "$RETRIES"); do
-            echo "══ WARP percobaan $attempt/$RETRIES ══"
-            if install_warp && connect_once; then
-              echo $(( $(date +%s) - S )) > /tmp/warp.sec
-              echo "$attempt" > /tmp/warp.attempt
-              echo ok > /tmp/warp.done
-              echo "WARP Connected (percobaan ke-$attempt)"
-              exit 0
-            fi
-            echo "Percobaan $attempt gagal."
-            [ "$attempt" -lt "$RETRIES" ] && { echo "Reset WARP lalu ulangi..."; reset_warp; }
+          sudo systemctl start warp-svc
+          for i in $(seq 1 60); do
+            warp-cli --accept-tos status >/dev/null 2>&1 && break
+            sleep 0.5
           done
 
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos connect
+
+          ok=0
+          for i in $(seq 1 120); do
+            if warp-cli --accept-tos status 2>&1 | grep -q "Status update: Connected"; then ok=1; break; fi
+            sleep 0.5
+          done
+          if [ "$ok" != 1 ]; then
+            echo "WARP tidak Connected dalam 60 detik"
+            warp-cli --accept-tos status || true
+            exit 1
+          fi
+
           echo $(( $(date +%s) - S )) > /tmp/warp.sec
-          echo fail > /tmp/warp.done
-          exit 1
+          echo ok > /tmp/warp.done
           EOS
           setsid nohup bash /tmp/warp-setup.sh > /tmp/warp.log 2>&1 < /dev/null &
-          echo "WARP jalan di background (pid $!), maks ${WARP_RETRIES} percobaan"
+          echo "WARP jalan di background (pid $!)"
 
       # ═══════════ 2 · Setup proyek ═══════════
       # Checkout sudah membawa session + storage yang dibackup run sebelumnya.
@@ -212,43 +178,64 @@ jobs:
           echo "BOT_DIR=$DIR" >> "$GITHUB_ENV"
           echo "Folder bot: $DIR"
 
-      - name: ⚙️ Siapkan nomor bot (dari input)
+      - name: ⚙️ Isi config bot (nomor/owner dari input)
+        working-directory: ${{ env.BOT_DIR }}
         env:
           IN_BOT: ${{ inputs.bot_number }}
           IN_OWNER: ${{ inputs.owner_number }}
+          IN_NAME: ${{ inputs.owner_name }}
+          SEC_BOT: ${{ secrets.WA_NUMBER }}
         run: |
-          # Asta-MD membaca nomor dari env. Tanpa ini bot menunggu input terminal
-          # (tidak ada di Actions) dan kode pairing tidak pernah keluar.
-          BOT="${IN_BOT//[^0-9]/}"
-          OWN="${IN_OWNER//[^0-9]/}"
+          # Banyak bot menanyakan nomor lewat terminal, padahal Actions tidak punya terminal.
+          # Nilai dari input diisi langsung ke file config. Pola yang dikenali:
+          #   pairingNumber: "..."                      (Ourin, Xeryuu)
+          #   global.nomorbot / global.botnumber = '..'  (Kaguya, Xeryuu)
+          #   global.owners / global.owner / owner: { number: [..] }
+          #   global.ownername / global.namaOwner / owner: { name: ".." }
+          # Hanya jalan kalau input diisi. Setelah terisi, config ikut dibackup ke repo.
+          export BOT="${IN_BOT//[^0-9]/}" OWN="${IN_OWNER//[^0-9]/}" NAME="${IN_NAME//[^A-Za-z0-9 _.-]/}"
           # 08xxx -> 628xxx (WhatsApp butuh kode negara; default Indonesia)
-          if [[ "$BOT" == 0* ]]; then BOT="62${BOT#0}"; fi
-          if [[ "$OWN" == 0* ]]; then OWN="62${OWN#0}"; fi
-          if [ -n "$BOT" ]; then
-            echo "PAIRING_NUMBER=$BOT" >> "$GITHUB_ENV"
-            echo "BOT_NUMBER=$BOT" >> "$GITHUB_ENV"
-            echo "Nomor bot: +$BOT"
+          [[ "$BOT" == 0* ]] && BOT="62${BOT#0}"
+          [[ "$OWN" == 0* ]] && OWN="62${OWN#0}"
+          export BOT OWN
+          # Bot yang baca PAIRING_NUMBER / BOT_NUMBER dari env (mis. Asta-MD) tidak butuh patch config.
+          # Tanpa ini bot menunggu input terminal yang tidak ada, jadi kode pairing tidak pernah keluar.
+          PN="$BOT"
+          [ -z "$PN" ] && PN="${SEC_BOT//[^0-9]/}"
+          [[ "$PN" == 0* ]] && PN="62${PN#0}"
+          if [ -n "$PN" ]; then
+            echo "PAIRING_NUMBER=$PN" >> "$GITHUB_ENV"
+            echo "BOT_NUMBER=$PN" >> "$GITHUB_ENV"
+            echo "Nomor pairing dikirim ke bot lewat env (PAIRING_NUMBER)."
           fi
-          if [ -n "$OWN" ]; then
-            echo "OWNER_NUMBER=$OWN" >> "$GITHUB_ENV"
-            echo "Nomor owner: +$OWN"
-          fi
+          for f in config.js settings.js setting.js config.cjs; do
+            [ -f "$f" ] || continue
+            if [ -n "$BOT" ]; then
+              perl -0pi -e 's/(pairingNumber\s*[:=]\s*)(["\x27])[^"\x27]*\2/${1}"$ENV{BOT}"/g; s/(global\.(?:nomorbot|botnumber|botNumber|nomerbot)\s*=\s*)(["\x27])[^"\x27]*\2/${1}\x27$ENV{BOT}\x27/g' "$f"
+              echo "$f: nomor bot diisi"
+            fi
+            if [ -n "$OWN" ]; then
+              perl -0pi -e 's/(global\.owners\s*=\s*)\[[^\]]*\]/${1}\[\x27$ENV{OWN}\x27\]/; s/(global\.owner\s*=\s*)(["\x27])[^"\x27]*\2/${1}\x27$ENV{OWN}\x27/; s/(owner:\s*\{[^}]*?\bnumber:\s*)\[[^\]]*\]/${1}\["$ENV{OWN}"\]/s' "$f"
+              echo "$f: nomor owner diisi"
+            fi
+            if [ -n "$NAME" ]; then
+              perl -0pi -e 's/(global\.(?:ownername|namaOwner|ownerName)\s*=\s*)(["\x27])[^"\x27]*\2/${1}"$ENV{NAME}"/; s/(owner:\s*\{[^}]*?\bname:\s*)"[^"]*"/${1}"$ENV{NAME}"/s' "$f"
+              echo "$f: nama owner diisi"
+            fi
+          done
           exit 0
 
       - name: 🌐 WARP · tunggu connected
         if: env.USE_WARP == 'true'
         run: |
-          # batas tunggu = (percobaan x (timeout + 45 dtk)) + 4 menit untuk instalasi paket
-          MAXW=$(( ${WARP_RETRIES:-3} * (${WARP_TRY_TIMEOUT:-60} + 45) + 240 ))
-          for i in $(seq 1 $(( MAXW * 2 ))); do
+          for i in $(seq 1 720); do
             [ -f /tmp/warp.done ] && break
             sleep 0.5
           done
-          echo "------ LOG WARP ------"
-          cat /tmp/warp.log || true
-          echo "----------------------"
           if [ "$(cat /tmp/warp.done 2>/dev/null)" != "ok" ]; then
-            echo "::error::WARP gagal setelah ${WARP_RETRIES:-3} percobaan (atau timeout ${MAXW} dtk)"
+            echo "::error::WARP gagal atau timeout (6 menit)"
+            echo "------ LOG WARP ------"
+            cat /tmp/warp.log || true
             warp-cli --accept-tos status || true
             if [ "$WARP_REQUIRED" != "true" ]; then
               echo "::warning::WARP gagal, lanjut TANPA WARP (WARP_REQUIRED=false)."
@@ -257,7 +244,6 @@ jobs:
             exit 1
           fi
           echo "WARP_SEC=$(cat /tmp/warp.sec)" >> "$GITHUB_ENV"
-          echo "WARP tersambung pada percobaan ke-$(cat /tmp/warp.attempt 2>/dev/null || echo 1)"
           warp-cli --accept-tos status
 
       - name: 📚 Install dependencies
@@ -321,15 +307,31 @@ jobs:
 
       - name: 🧰 Siapkan library & script backup
         run: |
-          # ── library: deteksi session Asta-MD ──
-          # Session dianggap ada kalau ada creds.json dengan "registered": true di folder session.
-          # (Folder yang ada tapi belum registered = pairing belum selesai.)
+          # ── library umum: deteksi perintah start & deteksi session ──
+          cat > /tmp/lib.sh <<'EOS'
+          resolve_start() {
+            if [ -n "$START_CMD" ]; then echo "$START_CMD"; return; fi
+            if jq -e '.scripts.start' package.json >/dev/null 2>&1; then echo "npm start"; return; fi
+            local m; m=$(jq -r '.main // empty' package.json 2>/dev/null)
+            echo "node ${m:-index.js}"
+          }
+
+          # Session dianggap ada kalau:
+          #  - SESSION_DIR diisi & tidak kosong, atau
+          #  - ada creds.json (Baileys) dengan "registered": true, atau
+          #  - folder .wwebjs_auth (whatsapp-web.js) tidak kosong
           has_session() {
             cd "${BOT_DIR:-$GITHUB_WORKSPACE}" || return 1
+            if [ -n "$SESSION_DIR" ] && [ -n "$(ls -A "$SESSION_DIR" 2>/dev/null)" ]; then return 0; fi
             local f
             while IFS= read -r -d '' f; do
               jq -e '.registered == true' "$f" >/dev/null 2>&1 && return 0
-            done < <(find "${SESSION_DIR:-session}" -maxdepth 2 -name creds.json -print0 2>/dev/null)
+            done < <(find . \( -path ./.git -o -path '*/node_modules' \) -prune -o -type f -name creds.json -print0)
+            [ -n "$(ls -A .wwebjs_auth 2>/dev/null)" ] && return 0
+            # Baileys baru (Node >= 22.13) menyimpan session di SQLite: session/auth.db (+ -wal)
+            while IFS= read -r -d '' f; do
+              grep -aqs '"registered":true' "$f" "$f-wal" 2>/dev/null && return 0
+            done < <(find . \( -path ./.git -o -path '*/node_modules' \) -prune -o -type f -name auth.db -print0)
             return 1
           }
           EOS
@@ -385,9 +387,11 @@ jobs:
       - name: 🤖 Info bot
         working-directory: ${{ env.BOT_DIR }}
         id: sess
+        env:
+          IN_BOT: ${{ inputs.bot_number }}
         run: |
           source /tmp/lib.sh
-          BOT_CMD="${START_CMD:-npm start}"
+          BOT_CMD=$(resolve_start)
           echo "BOT_CMD=$BOT_CMD" >> "$GITHUB_ENV"
 
           if has_session; then
@@ -396,9 +400,8 @@ jobs:
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
             SESI="BELUM ADA (pairing diperlukan)"
-            if [ -z "$PAIRING_NUMBER" ]; then
-              echo "::error::Session belum ada dan bot_number kosong. Jalankan ulang workflow dan isi bot_number (628xxx)."
-              exit 1
+            if [ -z "${IN_BOT//[^0-9]/}" ]; then
+              echo "::warning::Session belum ada dan input bot_number kosong. Kalau config bot belum berisi nomor, pairing tidak akan berjalan."
             fi
           fi
 
@@ -434,18 +437,14 @@ jobs:
           # Format utama XXXX-XXXX; cadangan: 8 karakter huruf/angka yang berdiri sendiri di satu baris.
           latest_code() {
             local blk c
-            [ -f "$LOG" ] || return 0
             blk=$(clean < "$LOG" | grep -iE -A4 'kode pairing|pairing code|your code|login code|kode:|kode tautan|link code')
-            # Baris kotak Asta: "│  PAIRING CODE : ABCD-EFGH  │". Ambil dari baris yang memuat "PAIRING CODE" dulu.
-            c=$(printf '%s\n' "$blk" | grep -iE 'pairing code *:' | grep -oE '[A-Z0-9]{4}-[A-Z0-9]{4}' | tail -n1)
-            [ -z "$c" ] && c=$(printf '%s\n' "$blk" | grep -oE '(^|[^A-Za-z0-9])[A-Z0-9]{4}-[A-Z0-9]{4}([^A-Za-z0-9]|$)' | grep -oE '[A-Z0-9]{4}-[A-Z0-9]{4}' | tail -n1)
+            c=$(printf '%s\n' "$blk" | grep -oE '\b[A-Z0-9]{4}-[A-Z0-9]{4}\b' | tail -n1)
             [ -z "$c" ] && c=$(printf '%s\n' "$blk" | grep -oE '^[^A-Za-z0-9]*[A-Z0-9]{8}[^A-Za-z0-9]*$' | grep -oE '[A-Z0-9]{8}' | tail -n1)
             printf '%s\n' "$c"
           }
-          stop_bot() {
-            local pid; pid=$(cat /tmp/pair.pid 2>/dev/null || true)
-            [ -n "$pid" ] && kill -TERM -- "-$pid" 2>/dev/null || true
-          }
+          # Berhasil = session terdeteksi, atau bot sudah mencetak banner ONLINE
+          paired_ok()   { has_session || { [ -f "$LOG" ] && clean < "$LOG" | grep -q 'ONLINE'; }; }
+          stop_bot()    { local pid; pid=$(cat /tmp/pair.pid 2>/dev/null || true); [ -n "$pid" ] && kill -TERM -- "-$pid" 2>/dev/null || true; }
           banner() {
             local t; t=$(TZ=Asia/Jakarta date '+%H:%M:%S')
             echo "=============================="
@@ -458,18 +457,22 @@ jobs:
           source /tmp/lib.sh
           source /tmp/pair-lib.sh
 
-          if [ -z "$PAIRING_NUMBER" ]; then
-            echo "::error::bot_number kosong. Jalankan ulang workflow dan isi bot_number (628xxx) di form Run workflow."
+          if [ -z "${PAIRING_NUMBER:-}" ]; then
+            echo "::error::Nomor pairing kosong. Isi input bot_number (628xxx) atau secret WA_NUMBER, lalu jalankan ulang."
             exit 1
           fi
           echo "Nomor pairing: +$PAIRING_NUMBER"
 
+          # Prestart bot menyiapkan engine hibrida/model AI (bisa lama); tidak perlu untuk pairing.
+          # Run bot biasa di step "Start bot" tetap menjalankan prestart penuh.
+          export SKIP_PRESTART_HYBRIDS=1
+          # stdin dari /dev/null supaya bot tidak menunggu ketikan terminal
           setsid bash -c "while true; do $BOT_CMD; sleep 2; done" > "$LOG" 2>&1 < /dev/null &
           echo $! > /tmp/pair.pid
-          echo "Bot pairing jalan. Menunggu kode (maks 150 detik)..."
+          echo "Bot pairing jalan. Menunggu kode (maks 240 detik)..."
 
-          for i in $(seq 1 300); do
-            has_session && break
+          for i in $(seq 1 480); do
+            paired_ok && break
             code=$(latest_code)
             if [ -n "$code" ]; then
               echo "$code" > /tmp/pair.last
@@ -479,8 +482,8 @@ jobs:
             sleep 0.5
           done
 
-          if [ ! -f /tmp/pair.last ]; then
-            echo "::warning::Belum ada kode dalam 150 detik (lanjut menunggu di step berikutnya). 40 baris terakhir log bot:"
+          if [ ! -f /tmp/pair.last ] && ! paired_ok; then
+            echo "Belum ada kode dalam 240 detik. 40 baris terakhir log bot:"
             clean < "$LOG" | tail -n 40
           fi
 
@@ -495,7 +498,7 @@ jobs:
           last=$(cat /tmp/pair.last 2>/dev/null || true)
 
           for i in $(seq 1 900); do
-            has_session && break
+            paired_ok && break
             code=$(latest_code)
             if [ -n "$code" ] && [ "$code" != "$last" ]; then
               last="$code"
@@ -504,7 +507,7 @@ jobs:
             sleep 0.5
           done
 
-          if has_session; then
+          if paired_ok; then
             sleep 5
             stop_bot
             echo "=============================="
@@ -540,7 +543,7 @@ jobs:
           export RUN_DURATION
           echo "$RUN_DURATION" > /tmp/run.duration
 
-          cat > /tmp/run-loop.sh <<'EOS'
+          timeout -k 10 "$RUN_DURATION" bash -c '
           while true; do
             echo "=============================="
             echo "PROMISE BOT START: $BOT_CMD"
@@ -560,9 +563,7 @@ jobs:
               sleep 2
             fi
           done
-          EOS
-
-          timeout -k 10 "$RUN_DURATION" bash /tmp/run-loop.sh || true
+          ' || true
 
       # ═══════════ 5 · Penutup ═══════════
       - name: 🗄️ Backup akhir (session + storage + semua, hanya yang berubah)
