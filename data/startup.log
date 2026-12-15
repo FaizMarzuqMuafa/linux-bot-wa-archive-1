@@ -1,8 +1,8 @@
-=== Asta Boot Log (2026-12-15T17:01:36.111Z) ===
-[2026-12-15T17:01:36.450Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
-[2026-12-15T17:01:37.330Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
-[2026-12-15T17:01:37.380Z] [LOG] [Database] Siap [LOKAL data/database.json]
-[2026-12-15T17:01:37.396Z] [LOG] 
+=== Asta Boot Log (2026-12-15T17:07:26.586Z) ===
+[2026-12-15T17:07:26.910Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
+[2026-12-15T17:07:27.792Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
+[2026-12-15T17:07:27.837Z] [LOG] [Database] Siap [LOKAL data/database.json]
+[2026-12-15T17:07:27.849Z] [LOG] 
 ╭────────────────────────────────────────────────╮
 │                                                │
 │        █████╗ ███████╗████████╗ █████╗         │
@@ -21,10 +21,42 @@
 │  Storage  : Local JSON                         │
 ╰────────────────────────────────────────────────╯
 
-[2026-12-15T17:01:37.396Z] [LOG] [Headless Pairing] Menggunakan PAIRING_NUMBER dari env: +6285187343572
-[2026-12-15T17:01:39.053Z] [LOG] 
+[2026-12-15T17:07:27.849Z] [LOG] [Headless Pairing] Menggunakan PAIRING_NUMBER dari env: +6288212949095
+[2026-12-15T17:07:29.335Z] [LOG] 
 ╭────────────────────────────────────────────╮
 │  PAIRING CODE : 1234-5678                  │
-│  Nomor        : +6285187343572             │
+│  Nomor        : +6288212949095             │
 ╰────────────────────────────────────────────╯
 
+[2026-12-15T17:09:26.163Z] [LOG] [Connection] Terputus — kode: 515 (Stream Errored (restart required))
+[2026-12-15T17:09:26.163Z] [LOG] [Reconnect] Restart stream diminta server (515), menyambung ulang dalam 0.8s...
+[2026-12-15T17:09:27.122Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.23.5 • v2.1.1             │
+│  Mode     : Public • Multi Prefix              │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-15T17:09:28.830Z] [LOG] 
+╭────────────────────────────────────────────╮
+│  ● ONLINE Asta Ready                       │
+│  Nomor : +6288212949095                    │
+│  LID   : 46390394781722                    │
+│  Waktu : 16/12/2026 00:09:28 WIB           │
+╰────────────────────────────────────────────╯
+
+[2026-12-15T17:09:28.833Z] [LOG] 
+[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
+[2026-12-15T17:09:28.835Z] [LOG] [Shutdown] Database berhasil disimpan.
