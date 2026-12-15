@@ -25,7 +25,7 @@ const DEFAULT_IDENTITY = {
         author: 'Alfredo Philia',
         asciiName: 'ASTA',
         asciiFont: 'ANSI Shadow',
-        number: '6285187343572',
+        number: '6288212949095',
         bio: ''
     },
     owner: {
