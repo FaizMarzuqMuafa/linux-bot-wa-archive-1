@@ -1,441 +1,299 @@
-"use strict";
-// Suppress fake static startup banner from cantarella package to prevent false "Connected" status
-const _origConsoleLog = console.log;
-console.log = function (...args) {
-  const text = args.map(a => typeof a === "string" ? a : "").join(" ");
-  if (
-    (text.includes("CANTARELLA") || text.includes("Cantarella")) &&
-    (text.includes("SYSTEM ONLINE") || text.includes("Connected"))
-  ) {
-    return;
-  }
-  return _origConsoleLog.apply(console, args);
-};
-function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } else { var newObj = {}; if (obj != null) { for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { newObj[key] = obj[key]; } } } newObj.default = obj; return newObj; } } function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }var _path = require('path'); var _path2 = _interopRequireDefault(_path);
-var _fs = require('fs'); var _fs2 = _interopRequireDefault(_fs);
-var _configjs = require('./config.js'); var _configjs2 = _interopRequireDefault(_configjs);
-var _connectionjs = require('./src/connection.js');
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { createHash, webcrypto } from 'node:crypto';
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+
+const __esmFilename = fileURLToPath(import.meta.url);
+const __esmDirname = path.dirname(__esmFilename);
+
+(function attachPersistentStartupLog() {
+    try {
+        const dataDir = path.join(__esmDirname, 'data');
+        const startupLogPath = path.join(dataDir, 'startup.log');
+        fs.mkdirSync(dataDir, { recursive: true });
+        fs.writeFileSync(startupLogPath, `=== Asta Boot Log (${new Date().toISOString()}) ===\n`, 'utf8');
+        const ansiRe = /\x1B\[[0-9;]*[A-Za-z]/g;
+        const maxBytes = 2 * 1024 * 1024;
+        let writtenBytes = 0;
+
+        for (const method of ['log', 'info', 'warn', 'error']) {
+            const orig = console[method].bind(console);
+            console[method] = (...args) => {
+                orig(...args);
+                if (writtenBytes >= maxBytes) return;
+                try {
+                    const text = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ').replace(ansiRe, '');
+                    const line = `[${new Date().toISOString()}] [${method.toUpperCase()}] ${text}\n`;
+                    writtenBytes += Buffer.byteLength(line);
+                    fs.appendFileSync(startupLogPath, line, 'utf8');
+                } catch (_) {}
+            };
+        }
+    } catch (_) {}
+})();
 
 
+(function loadDotEnv() {
+    try {
+        const envPath = path.join(__esmDirname, '.env');
+        if (!fs.existsSync(envPath)) return;
+        const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith('#')) continue;
+            const eqIdx = line.indexOf('=');
+            if (eqIdx <= 0) continue;
+            const key = line.slice(0, eqIdx).trim();
+            let val = line.slice(eqIdx + 1).trim();
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                val = val.slice(1, -1);
+            }
+            if (key && process.env[key] === undefined) {
+                process.env[key] = val;
+            }
+        }
+    } catch (_) {}
+})();
 
-
-
-
-var _handlerjs = require('./src/handler.js');
-var _ourinpluginsjs = require('./src/lib/ourin-plugins.js');
-var _ourindatabasejs = require('./src/lib/ourin-database.js');
-
-
-
-
-
-var _ourinschedulerjs = require('./src/lib/ourin-scheduler.js');
-var _ouringroupprotectionjs = require('./src/lib/ourin-group-protection.js');
-var _ourinsholatschedulerjs = require('./src/lib/ourin-sholat-scheduler.js');
-var _ourinnotifschedulerjs = require('./src/lib/ourin-notif-scheduler.js');
-var _ourinautojpmjs = require('./src/lib/ourin-auto-jpm.js');
-var _ourinmemorymonitorjs = require('./src/lib/ourin-memory-monitor.js');
-var _ourintempcleanerjs = require('./src/lib/ourin-temp-cleaner.js');
-var _ourindataprunerjs = require('./src/lib/ourin-data-pruner.js');
-var _ourinantibanjs = require('./src/lib/ourin-antiban.js');
-var _ourinassetmanagerjs = require('./src/lib/ourin-asset-manager.js');
-
-
-
-
-
-
-
-
-var _ourinloggerjs = require('./src/lib/ourin-logger.js');
-
-// agent initialized in main
-
-const LOG_NOISE = new Set([
-  "Closing",
-  "Opening",
-  "prekey",
-  "_chains",
-  "registrationId",
-  "chainKey",
-  "ephemeralKeyPair",
-  "rootKey",
-  "indexInfo",
-  "pendingPreKey",
-  "currentRatchet",
-  "baseKey",
-  "privKey",
-  "Session already",
-  "SessionEntry",
+const OPTIONAL_NATIVE_MODULES = new Set([
+    'sharp',
+    'canvas',
+    '@napi-rs/canvas',
+    'ffmpeg-static',
+    '@ffmpeg-installer/ffmpeg',
+    'jimp',
+    'link-preview-js',
+    'qrcode-terminal'
 ]);
 
-function _isNoise(args) {
-  const first = typeof args[0] === "string" ? args[0] : "";
-  for (const noise of LOG_NOISE) {
-    if (first.includes(noise)) return true;
-  }
-  return false;
+function isPackageInstalled(mod) {
+    const parts = mod.split('/');
+    const pkgPath = path.join(__esmDirname, 'node_modules', ...parts, 'package.json');
+    const dirPath = path.join(__esmDirname, 'node_modules', ...parts);
+    return fs.existsSync(pkgPath) || fs.existsSync(dirPath);
 }
 
-const _log = console.log;
-const _info = console.info;
-const _warn = console.warn;
-
-console.log = (...args) => {
-  if (_isNoise(args)) return;
-  _log.apply(console, args);
-};
-
-console.info = (...args) => {
-  if (_isNoise(args)) return;
-  _info.apply(console, args);
-};
-
-console.warn = (...args) => {
-  if (_isNoise(args)) return;
-  _warn.apply(console, args);
-};
-
-const startTime = Date.now();
-
-let pluginWatcher = null;
-const reloadDebounce = new Map();
-const fileStatCache = new Map();
-
-function startDevWatcher(pluginsPath) {
-  if (pluginWatcher) pluginWatcher.close();
-
-  _ourinloggerjs.logger.system("dev", "Hot-Reload watcher active for plugins");
-
-  pluginWatcher = _fs2.default.watch(
-    pluginsPath,
-    { recursive: true },
-    (eventType, filename) => {
-      if (!filename || !filename.endsWith(".js")) return;
-
-      const existingTimeout = reloadDebounce.get(filename);
-      if (existingTimeout) clearTimeout(existingTimeout);
-
-      const timeout = setTimeout(async () => {
-        reloadDebounce.delete(filename);
-        const fullPath = _path2.default.join(pluginsPath, filename);
-
-        if (!_fs2.default.existsSync(fullPath)) {
-          fileStatCache.delete(fullPath);
-          const pluginName = _path2.default.basename(filename, ".js");
-          const { unloadPlugin } = await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-plugins.js")));
-          const result = unloadPlugin(pluginName);
-          if (result.success) _ourinloggerjs.logger.warn("plugin", `removed ${filename}`);
-          return;
-        }
-
-        try {
-          const stats = _fs2.default.statSync(fullPath);
-          const cached = fileStatCache.get(fullPath);
-          const changed =
-            !cached ||
-            cached.mtimeMs !== stats.mtimeMs ||
-            cached.size !== stats.size;
-          if (!changed) return;
-
-          fileStatCache.set(fullPath, {
-            mtimeMs: stats.mtimeMs,
-            size: stats.size,
-          });
-
-          const { hotReloadPlugin } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-plugins.js")));
-          const result = await hotReloadPlugin(fullPath);
-          if (!result.success) {
-            _ourinloggerjs.logger.error(
-              "plugin",
-              `reload failed: ${filename}: ${result.error}`,
-            );
-          }
-        } catch (error) {
-          _ourinloggerjs.logger.error(
-            "plugin",
-            `reload failed: ${filename}: ${error.message}`,
-          );
-        }
-      }, 500);
-
-      reloadDebounce.set(filename, timeout);
-    },
-  );
-
-  _ourinloggerjs.logger.debug("dev", `Monitoring directory: ${pluginsPath}`);
-}
-
-let srcWatcher = null;
-
-function startSrcWatcher(srcPath) {
-  if (srcWatcher) srcWatcher.close();
-
-  _ourinloggerjs.logger.system("dev", "Pantauan hot-reload buat src udah jalan bosku");
-
-  srcWatcher = _fs2.default.watch(srcPath, { recursive: true }, (eventType, filename) => {
-    if (!filename || !filename.endsWith(".js")) return;
-
-    const existingTimeout = reloadDebounce.get("src_" + filename);
-    if (existingTimeout) clearTimeout(existingTimeout);
-
-    const timeout = setTimeout(() => {
-      reloadDebounce.delete("src_" + filename);
-      const fullPath = _path2.default.join(srcPath, filename);
-      if (!_fs2.default.existsSync(fullPath)) {
-        _ourinloggerjs.logger.warn("dev", `src file removed: ${filename}`);
-        return;
-      }
-      _ourinloggerjs.logger.success("dev", `src changed: ${filename}`);
-    }, 500);
-
-    reloadDebounce.set("src_" + filename, timeout);
-  });
-
-  _ourinloggerjs.logger.debug("dev", `Monitoring directory: ${srcPath}`);
-}
-
-function setupAntiCrash() {
-  process.on("uncaughtException", (error, origin) => {
-    const ignoredErrors = [
-      "write EOF",
-      "ECONNRESET",
-      "EPIPE",
-      "ETIMEDOUT",
-      "ENOTFOUND",
-      "ECONNREFUSED",
-      "read ECONNRESET",
-    ];
-    const isIgnored = ignoredErrors.some(
-      (msg) => _optionalChain([error, 'access', _2 => _2.message, 'optionalAccess', _3 => _3.includes, 'call', _4 => _4(msg)]) || error.code === msg,
-    );
-    if (isIgnored) return;
-
-    _ourinloggerjs.logErrorBox.call(void 0, "uncaught exception", error.message);
-    console.error(_ourinloggerjs.c.gray(error.stack));
-    _ourinloggerjs.logger.system("system", "Engine is still running");
-  });
-
-  process.on("unhandledRejection", (reason, promise) => {
-    _ourinloggerjs.logErrorBox.call(void 0, "unhandled rejection", String(reason));
-    console.error(_ourinloggerjs.c.gray("Promise:"), promise);
-    _ourinloggerjs.logger.system("system", "Engine is still running");
-  });
-
-  process.on("warning", (warning) => {
-    _ourinloggerjs.logger.warn("system", `${warning.name}: ${warning.message}`);
-  });
-
-  process.on("SIGINT", async () => {
-    console.log("");
-    _ourinloggerjs.logger.system("system", "Received STOP signal (SIGINT)");
-    _ourinloggerjs.logger.info("database", "Saving data to local storage...");
+function getMissingRequiredModules() {
+    let requiredModules = ['chalk', 'axios', 'pino', 'baileys'];
     try {
-      const db = _ourindatabasejs.getDatabase.call(void 0, );
-      db.save();
-      _ourinloggerjs.logger.success("database", "All data successfully saved");
-    } catch (error) {
-      _ourinloggerjs.logger.warn("database", `save failed: ${error.message}`);
+        const pkg = JSON.parse(fs.readFileSync(path.join(__esmDirname, 'package.json'), 'utf8'));
+        if (pkg && pkg.dependencies && typeof pkg.dependencies === 'object') {
+            requiredModules = [...new Set([...Object.keys(pkg.dependencies), ...requiredModules])];
+        }
+    } catch (_) {}
+
+    const missing = [];
+    for (const mod of requiredModules) {
+        if (OPTIONAL_NATIVE_MODULES.has(mod)) continue;
+        if (!isPackageInstalled(mod)) {
+            missing.push(mod);
+        }
     }
-    _ourinloggerjs.logger.info("system", "Engine stopped safely");
-    process.exit(0);
-  });
-
-  process.on("SIGTERM", () => {
-    console.log("");
-    _ourinloggerjs.logger.system("system", "Received TERMINATE signal (SIGTERM)");
-    process.exit(0);
-  });
-
-  _ourinloggerjs.logger.success("system", "Sistem anti-crash nyala, aman terkendali 😎");
+    return missing;
 }
 
-async function main() {
-  try { const { initializeAgent } = require("./src/lib/ourin-agent.js"); await initializeAgent(); } catch (e) {}
-  await _ourinloggerjs.playBootSequence.call(void 0, {
-    name: _optionalChain([_configjs2.default, 'access', _5 => _5.bot, 'optionalAccess', _6 => _6.name]) || "Ourin-AI",
-    version: _optionalChain([_configjs2.default, 'access', _7 => _7.bot, 'optionalAccess', _8 => _8.version]) || "1.0.0",
-    developer: _optionalChain([_configjs2.default, 'access', _9 => _9.bot, 'optionalAccess', _10 => _10.developer]) || "Developer",
-    mode: _configjs2.default.mode || "public",
-  });
-  setupAntiCrash();
-
-  const dbPath = _path2.default.join(
-    process.cwd(),
-    _optionalChain([_configjs2.default, 'access', _11 => _11.database, 'optionalAccess', _12 => _12.path]) || "./database/main",
-  );
-  await _ourindatabasejs.initDatabase.call(void 0, dbPath);
-  const db = _ourindatabasejs.getDatabase.call(void 0, );
-
-  await _ourinloggerjs.spinText.call(void 0, "system", "Lagi muat aset lokal bentar...", { tone: "accent" });
-  await _ourinassetmanagerjs.preloadAssets.call(void 0, _configjs2.default.assets);
-
-  const savedMode = db.setting("botMode");
-  if (savedMode && (savedMode === "self" || savedMode === "public"))
-    _configjs2.default.mode = savedMode;
-  const savedPremium = db.setting("premiumUsers");
-  if (Array.isArray(savedPremium)) _configjs2.default.premiumUsers = savedPremium;
-  const savedBanned = db.setting("bannedUsers");
-  if (Array.isArray(savedBanned)) _configjs2.default.bannedUsers = savedBanned;
-
-  const pCount = Array.isArray(savedPremium) ? savedPremium.length : 0;
-  const bCount = Array.isArray(savedBanned) ? savedBanned.length : 0;
-  _ourinloggerjs.logger.success(
-    "database",
-    `Database sukses ke-load | Mode: ${_configjs2.default.mode} | Premium: ${pCount} | Banned: ${bCount}`,
-  );
-
-  const pluginsPath = _path2.default.join(process.cwd(), "plugins");
-  const pluginCount = await _ourinpluginsjs.loadPlugins.call(void 0, pluginsPath);
-  _ourinloggerjs.logger.success("plugin", `Sukses muat ${pluginCount} plugin!`);
-
-  if (_optionalChain([_configjs2.default, 'access', _13 => _13.dev, 'optionalAccess', _14 => _14.enabled]) && _optionalChain([_configjs2.default, 'access', _15 => _15.dev, 'optionalAccess', _16 => _16.watchPlugins]))
-    startDevWatcher(pluginsPath);
-  if (_optionalChain([_configjs2.default, 'access', _17 => _17.dev, 'optionalAccess', _18 => _18.enabled]) && _optionalChain([_configjs2.default, 'access', _19 => _19.dev, 'optionalAccess', _20 => _20.watchSrc])) {
-    const srcPath = _path2.default.join(process.cwd(), "src");
-    startSrcWatcher(srcPath);
-  }
-
-  _ourinschedulerjs.initScheduler.call(void 0, _configjs2.default);
-
-  const bootTime = Date.now() - startTime;
-  _ourinloggerjs.logger.success("boot", `Bot nyala mantap dalam ${bootTime}ms 🚀`);
-  _ourinloggerjs.divider.call(void 0, );
-  await _ourinloggerjs.spinText.call(void 0, "network", "Opening WhatsApp connection tunnel...", {
-    duration: 900,
-    tone: "accent",
-  });
-  _ourinloggerjs.logConnection.call(void 0, "connecting", "Lagi nyambungin ke WhatsApp nih...");
-  console.log("");
-
-  await _connectionjs.startConnection.call(void 0, {
-    onRawMessage: async (msg, sock) => {
-      try {
-        const db = _ourindatabasejs.getDatabase.call(void 0, );
-        await _ouringroupprotectionjs.handleAntiTagSW.call(void 0, msg, sock, db);
-      } catch (error) { }
-    },
-
-    onMessage: async (msg, sock) => {
-      try {
-        const handlerPromise = _handlerjs.messageHandler.call(void 0, msg, sock);
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Handler timeout")), 60000),
-        );
-        await Promise.race([handlerPromise, timeoutPromise]);
-      } catch (error) {
-        if (error.message !== "Handler timeout") {
-          _ourinloggerjs.logger.error("HANDLER", error.message);
-          if (_optionalChain([_configjs2.default, 'access', _21 => _21.dev, 'optionalAccess', _22 => _22.debugLog])) console.error(_ourinloggerjs.c.gray(error.stack));
-        }
-      }
-    },
-
-    onGroupUpdate: async (update, sock) => {
-      try {
-        await _handlerjs.groupHandler.call(void 0, update, sock);
-      } catch (error) {
-        _ourinloggerjs.logger.error("GROUP", error.message);
-      }
-    },
-
-    onMessageUpdate: async (updates, sock) => {
-      try {
-        await _handlerjs.messageUpdateHandler.call(void 0, updates, sock);
-      } catch (error) {
-        _ourinloggerjs.logger.error("MSG", error.message);
-      }
-    },
-
-    onGroupSettingsUpdate: async (update, sock) => {
-      try {
-        await _handlerjs.groupSettingsHandler.call(void 0, update, sock);
-      } catch (error) {
-        _ourinloggerjs.logger.error("GROUP", error.message);
-      }
-    },
-
-    onStubMessage: async (msg, sock) => {
-      try {
-        const db = _ourindatabasejs.getDatabase.call(void 0, );
-        await _handlerjs.handleAntiRemoveFromUpsert.call(void 0, msg, sock, db);
-      } catch (error) {
-        _ourinloggerjs.logger.error("ANTIDELETE", error.message);
-      }
-    },
-
-    onConnectionUpdate: async (update, sock) => {
-      if (update.connection === "open") {
+function runNpmInstallWithRetry(argsStr = '', maxAttempts = 3) {
+    const baseFlags = '--no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=15000 --fetch-retry-maxtimeout=90000';
+    const cmd = `npm install ${argsStr ? argsStr + ' ' : ''}${baseFlags}`.trim();
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
-          await _ourinantibanjs.initializeOurinAntiban.call(void 0, sock);
-        } catch (error) {
-          _ourinloggerjs.logger.error("ANTIBAN", `Gagal inisialisasi: ${error.message}`);
-        }
-        _ourinloggerjs.logConnection.call(void 0, "connected", _optionalChain([sock, 'access', _23 => _23.user, 'optionalAccess', _24 => _24.name]) || "Bot");
-        _ourinschedulerjs.loadScheduledMessages.call(void 0, sock);
-        _ourinschedulerjs.startGroupScheduleChecker.call(void 0, sock);
-        _ourinschedulerjs.startSewaChecker.call(void 0, sock);
-        _ourinschedulerjs.initScheduler.call(void 0, _configjs2.default, sock);
-        _ourinautojpmjs.initAutoJpmScheduler.call(void 0, sock);
-        _ourinsholatschedulerjs.initSholatScheduler.call(void 0, sock);
-        _ourinnotifschedulerjs.initNotifScheduler.call(void 0, sock);
-        try {
-          const { initSahurCron } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./plugins/religi/autosahur.js")));
-          initSahurCron(sock);
-        } catch (e2) { }
-        try {
-          const { startOtpPoller: _startOtp } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-otp-poller.js")));
-          _startOtp(sock);
-        } catch (e4) { }
-
-        try {
-          const { getAllJadibotSessions, restartJadibotSession } =
-            await Promise.resolve().then(() => _interopRequireWildcard(require("./src/lib/ourin-jadibot-manager.js")));
-          const sessions = getAllJadibotSessions();
-          if (sessions.length > 0) {
-            _ourinloggerjs.logger.info("JADIBOT", `Restoring ${sessions.length} session(s)`);
-            for (const session of sessions) {
-              try {
-                await restartJadibotSession(sock, session.id);
-                await new Promise((r) => setTimeout(r, 3000));
-              } catch (e) {
-                _ourinloggerjs.logger.error(
-                  "JADIBOT",
-                  `Failed restore ${session.id}: ${e.message}`,
-                );
-              }
+            console.log(`[Auto-Install] Menjalankan (${attempt}/${maxAttempts}): ${cmd}`);
+            execSync(cmd, { stdio: 'inherit', cwd: __esmDirname });
+            return true;
+        } catch (err) {
+            console.error(`[Auto-Install] Percobaan ${attempt}/${maxAttempts} gagal:`, err?.message || err);
+            if (attempt < maxAttempts) {
+                console.log('[Auto-Install] Mencoba ulang dalam 4 detik...');
+                Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 4000);
             }
-          }
-        } catch (e) {
-          _ourinloggerjs.logger.error("JADIBOT", `Gagal memulihkan: ${e.message}`);
         }
-
-        const devLabel = _optionalChain([_configjs2.default, 'access', _25 => _25.dev, 'optionalAccess', _26 => _26.enabled]) ? ` ${_ourinloggerjs.c.yellow("• dev")}` : "";
-        _ourinmemorymonitorjs.startMemoryMonitor.call(void 0, );
-        _ourintempcleanerjs.startTempCleaner.call(void 0, );
-        _ourindataprunerjs.startDailyPruner.call(void 0, );
-        _ourinloggerjs.logger.success("YEYYYY", `Semua sistem udah jalan mantap, langsug saja🚀`);
-        _ourinloggerjs.logger.success("NOTE", `Kalau ada error. mohon dimaklumi, soalnnya bukan bot bagus :)`);
-        _ourinloggerjs.divider.call(void 0, );
-      }
-    },
-  });
+    }
+    return false;
 }
 
-main().catch((error) => {
-  _ourinloggerjs.logErrorBox.call(void 0, "Fatal Error", error.message);
-  console.error(_ourinloggerjs.c.gray(error.stack));
-  process.exit(1);
+(function ensureDependencies() {
+    try {
+        const missing = getMissingRequiredModules();
+        if (!missing.length) return;
+
+        console.log(`[Startup] Ditemukan ${missing.length} modul belum terpasang: ${missing.join(', ')}`);
+        console.log('[Startup] Menjalankan auto-install dependencies...');
+        runNpmInstallWithRetry('', 3);
+
+        const stillMissing = getMissingRequiredModules();
+        if (stillMissing.length) {
+            console.log(`[Startup] Masih kurang ${stillMissing.length} modul (${stillMissing.join(', ')}), mencoba install satuan...`);
+            const targets = stillMissing.join(' ');
+            runNpmInstallWithRetry(targets, 2);
+        }
+
+        const finalMissing = getMissingRequiredModules();
+        if (!finalMissing.length) {
+            console.log('[Startup] Semua dependencies lengkap dan siap dijalankan.');
+        } else {
+            console.warn('[Startup] Beberapa modul masih belum terpasang:', finalMissing.join(', '));
+        }
+    } catch (e) {
+        console.error('[Startup] Gagal auto-install:', e.message);
+    }
+})();
+
+(function ensureHybridEngines() {
+    try {
+        if (process.env.SKIP_PRESTART_HYBRIDS === '1') return;
+        const goBin = path.join(__esmDirname, 'engines/go-media/bin', process.platform === 'win32' ? 'asta-media.exe' : 'asta-media');
+        const rustPrebuiltDir = path.join(__esmDirname, 'engines/rust-core/prebuilt');
+        const hasRustNode = (fs.existsSync(rustPrebuiltDir) && fs.readdirSync(rustPrebuiltDir).some((f) => f.endsWith('.node')))
+            || fs.existsSync(path.join(__esmDirname, 'engines/rust-core/index.node'));
+        const pyPreloaded = path.join(__esmDirname, 'engines/python-ai/models/.preloaded.json');
+        const pyReqFile = path.join(__esmDirname, 'engines/python-ai/requirements.txt');
+        const pyVenvMarker = path.join(__esmDirname, 'engines/python-ai/.venv/.deps-installed');
+        const pyLibsMarker = path.join(__esmDirname, 'engines/python-ai/.pylibs/.deps-installed');
+        let pyDepsMatch = false;
+        try {
+            const reqHash = createHash('sha256').update(fs.readFileSync(pyReqFile)).digest('hex');
+            const mFile = fs.existsSync(pyVenvMarker) ? pyVenvMarker : (fs.existsSync(pyLibsMarker) ? pyLibsMarker : null);
+            pyDepsMatch = Boolean(mFile && fs.readFileSync(mFile, 'utf8').trim() === reqHash);
+        } catch (_) {}
+        const setupScript = path.join(__esmDirname, 'scripts/setup-hybrids.mjs');
+
+        const targetRembg = process.env.REMBG_MODEL || 'isnet-general-use';
+        const targetWhisper = process.env.WHISPER_MODEL || 'deepdml/faster-whisper-large-v3-turbo-ct2';
+        let allModelsReady = false;
+        if (fs.existsSync(pyPreloaded)) {
+            try {
+                const pJson = JSON.parse(fs.readFileSync(pyPreloaded, 'utf8'));
+                const m = pJson?.models || {};
+                const rembgOk = m.rembg?.status === 'ready' && m.rembg?.model === targetRembg;
+                const whisperOk = m.whisper?.status === 'ready' && m.whisper?.model === targetWhisper;
+                const upscalerOk = m.upscaler?.status === 'ready' && m.upscaler?.path && fs.existsSync(m.upscaler.path);
+                const ocrOk = m.ocr?.status === 'ready';
+                allModelsReady = Boolean(rembgOk && whisperOk && upscalerOk && ocrOk);
+            } catch (_) {}
+        }
+
+        const needsPrep = !fs.existsSync(goBin) || !hasRustNode || !fs.existsSync(pyPreloaded) || !pyDepsMatch || !allModelsReady;
+        if (needsPrep && fs.existsSync(setupScript)) {
+            console.log('[Startup] Menyiapkan engine hibrida & model AI permanen...');
+            execSync(`"${process.execPath}" "${setupScript}"`, { stdio: 'inherit', cwd: __esmDirname });
+        }
+    } catch (e) {
+        console.warn('[Startup] Peringatan setup hibrida:', e?.message || e);
+    }
+})();
+
+
+
+process.env.FORCE_COLOR = '3';
+process.setMaxListeners(0);
+EventEmitter.defaultMaxListeners = 100;
+
+(function silenceLibsignalNoise() {
+    const noisyRe = /^(Closing (?:open |stale open )?session|Removing old closed session|Session already (?:closed|open)|Migrating session|Decrypted message with closed session|Opening session)/i;
+    const isNoisy = (args) => {
+        if (!args || args.length === 0) return false;
+        const first = typeof args[0] === 'string' ? args[0].trim() : '';
+        if (first && noisyRe.test(first)) return true;
+        if (args.length >= 2 && args[1] && typeof args[1] === 'object' && args[1].constructor?.name === 'SessionEntry') {
+            return true;
+        }
+        return false;
+    };
+    for (const method of ['log', 'info', 'warn']) {
+        const orig = console[method].bind(console);
+        console[method] = (...args) => {
+            if (isNoisy(args)) return;
+            return orig(...args);
+        };
+    }
+})();
+
+const _autoHealHistory = new Map();
+function tryAutoInstallMissingModule(err) {
+    try {
+        if (!err || (err.code !== 'ERR_MODULE_NOT_FOUND' && err.code !== 'MODULE_NOT_FOUND')) return false;
+        const msg = String(err.message || '');
+        const match = msg.match(/Cannot find (?:package|module) ['"]([^'"]+)['"]/i);
+        if (!match) return false;
+        const rawMod = match[1];
+        if (rawMod.startsWith('.') || rawMod.startsWith('/')) return false;
+        const pkgName = rawMod.startsWith('@')
+            ? rawMod.split('/').slice(0, 2).join('/')
+            : rawMod.split('/')[0];
+        if (!pkgName || OPTIONAL_NATIVE_MODULES.has(pkgName)) {
+            console.warn(`[Auto-Heal] Modul opsional '${pkgName}' tidak tersedia di perangkat ini (dilewati otomatis).`);
+            return false;
+        }
+        const now = Date.now();
+        const prev = _autoHealHistory.get(pkgName) || { count: 0, ts: 0 };
+        if (now - prev.ts < 120000 && prev.count >= 2) {
+            console.error(`[Auto-Heal] Batas percobaan install '${pkgName}' tercapai, lewati agar tidak loop.`);
+            return false;
+        }
+        _autoHealHistory.set(pkgName, { count: (now - prev.ts < 120000 ? prev.count : 0) + 1, ts: now });
+        console.log(`[Auto-Heal] Modul '${pkgName}' belum terpasang — menginstal otomatis...`);
+        const ok = runNpmInstallWithRetry(pkgName, 2);
+        if (ok) {
+            console.log(`[Auto-Heal] Modul '${pkgName}' berhasil diinstal! Merestart bot...`);
+            setTimeout(() => process.exit(1), 1500);
+            return true;
+        }
+    } catch (_) {}
+    return false;
+}
+
+process.on('uncaughtException', (err) => {
+    console.error('[Uncaught Exception]', err?.message || err);
+    tryAutoInstallMissingModule(err);
 });
 
-if (exports.default !== undefined) {
-  if (typeof exports.default === 'object' && exports.default !== null) {
-    module.exports = Object.assign(exports.default, exports);
-  } else {
-    module.exports = exports.default;
-  }
-  module.exports.default = exports.default;
+process.on('unhandledRejection', (err) => {
+    console.error('[Unhandled Rejection]', err?.message || err);
+    tryAutoInstallMissingModule(err);
+});
+
+const { baileys, makeWASocket } = await import('./src/core/baileys.js');
+if (typeof makeWASocket !== 'function') {
+    throw new TypeError('The installed baileys adapter does not expose makeWASocket.');
 }
+globalThis.__ASTA_BAILEYS__ = baileys;
+
+await import('./settings.js');
+const { default: chalk } = await import('chalk');
+const { startBot } = await import('./src/core/bot.js');
+const { globalSupervisor } = await import('./src/core/sidecar-supervisor.js');
+globalSupervisor.registerShutdownHooks();
+
+if (process.env.PORT && !global._healthServerStarted) {
+    try {
+        const port = parseInt(process.env.PORT, 10) || 3000;
+        const srv = http.createServer((req, res) => {
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+                status: 'ok',
+                bot: global.botname || 'ASTA',
+                version: global.versi || '1.0.0',
+                connected: Boolean(global.socket?.user?.id),
+                uptime: Math.floor(process.uptime())
+            }));
+        });
+        srv.listen(port, '0.0.0.0', () => {
+            console.log(chalk.cyan(`[Health] HTTP server aktif di port ${port} (Railway/Cloud ready)`));
+        });
+        srv.on('error', () => {});
+        global._healthServerStarted = true;
+    } catch (_) {}
+}
+
+function boot() {
+    startBot().catch((err) => {
+        console.error(chalk.red('[Boot] Gagal memulai bot:'), err);
+        setTimeout(boot, 10000);
+    });
+}
+
+boot();

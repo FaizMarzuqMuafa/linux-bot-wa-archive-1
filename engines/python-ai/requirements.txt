@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pillow>=11.0.0
+rembg>=2.0.59
+onnxruntime>=1.19.0
+rapidocr>=3.0.0
+pytesseract>=0.3.13
+faster-whisper>=1.1.0
+yt-dlp>=2025.1.15
+python-multipart>=0.0.12
+edge-tts>=7.0.0
+qrcode>=8.0

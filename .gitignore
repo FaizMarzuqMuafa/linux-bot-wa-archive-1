@@ -1,0 +1,13 @@
+node_modules/
+session/
+jadibot-session/
+tmp/
+bin/
+data/jadibot-media/
+data/media-list/
+.env
+*.log
+.DS_Store
+
+# Private downloader cookies; add locally, never commit or distribute.
+data/cookies.txt
