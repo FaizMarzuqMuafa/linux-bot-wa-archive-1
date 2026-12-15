@@ -1,0 +1,1 @@
+Placeholder aset gambar fallback umum menu. Ganti/unggah file asli bernama: menu.jpg

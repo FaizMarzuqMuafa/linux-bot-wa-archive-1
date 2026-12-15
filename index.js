@@ -1,471 +1,299 @@
-/**
-———–·「 Information 」·–———
-✧ bot name: elysia assistant
-✧ getsc & website: arthazyspace.my.id
-✧ creator/dev: arthazy
-✧ channel: https://whatsapp.com/channel/0029Vb8kDyn4Crfg144efj1O
-————–· 「 YT: ARTHAZYY 」·–————
- */
-import path from "path";
-import fs from "fs";
-import config from "./config.js";
-import { startConnection } from "./src/connection.js";
-import {
-  messageHandler,
-  groupHandler,
-  messageUpdateHandler,
-  groupSettingsHandler,
-  handleAntiRemoveFromUpsert,
-} from "./src/handler.js";
-import { loadPlugins, pluginStore } from "./src/lib/core/plugins.js";
-import { initDatabase, getDatabase } from "./src/lib/data/database.js";
-import {
-  initScheduler,
-  loadScheduledMessages,
-  startGroupScheduleChecker,
-  startSewaChecker,
-} from "./src/lib/system/scheduler.js";
-import { handleAntiTagSW } from "./src/lib/features/group-protection.js";
-import { initNotifScheduler } from "./src/lib/system/notif-scheduler.js";
-import { initAutoJpmScheduler } from "./src/lib/system/auto-jpm.js";
-import { startMemoryMonitor } from "./src/lib/system/memory-monitor.js";
-import { startTempCleaner } from "./src/lib/system/temp-cleaner.js";
-import { startSessionCleaner } from "./src/lib/system/session-cleaner.js";
-import { startDatabaseCacheCleaner } from "./src/lib/system/cache-cleaner.js";
-import { startDailyPruner } from "./src/lib/system/data-pruner.js";
-import { preloadThumbs } from "./src/lib/core/media.js";
-import {
-  logger,
-  c,
-  playBootSequence,
-  spinText,
-  logConnection,
-  logErrorBox,
-  divider,
-} from "./src/lib/core/logger.js";
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { createHash, webcrypto } from 'node:crypto';
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
-await import("./src/lib/core/agent.js")
-  .then((m) => m.initializeAgent())
-  .catch(() => { });
+const __esmFilename = fileURLToPath(import.meta.url);
+const __esmDirname = path.dirname(__esmFilename);
 
-const LOG_NOISE = new Set([
-  "Closing",
-  "Opening",
-  "prekey",
-  "_chains",
-  "registrationId",
-  "chainKey",
-  "ephemeralKeyPair",
-  "rootKey",
-  "indexInfo",
-  "pendingPreKey",
-  "currentRatchet",
-  "baseKey",
-  "privKey",
-  "Session already",
-  "SessionEntry",
-  "EmojiDB loaded",
-  "Emoji versions",
+(function attachPersistentStartupLog() {
+    try {
+        const dataDir = path.join(__esmDirname, 'data');
+        const startupLogPath = path.join(dataDir, 'startup.log');
+        fs.mkdirSync(dataDir, { recursive: true });
+        fs.writeFileSync(startupLogPath, `=== Asta Boot Log (${new Date().toISOString()}) ===\n`, 'utf8');
+        const ansiRe = /\x1B\[[0-9;]*[A-Za-z]/g;
+        const maxBytes = 2 * 1024 * 1024;
+        let writtenBytes = 0;
+
+        for (const method of ['log', 'info', 'warn', 'error']) {
+            const orig = console[method].bind(console);
+            console[method] = (...args) => {
+                orig(...args);
+                if (writtenBytes >= maxBytes) return;
+                try {
+                    const text = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ').replace(ansiRe, '');
+                    const line = `[${new Date().toISOString()}] [${method.toUpperCase()}] ${text}\n`;
+                    writtenBytes += Buffer.byteLength(line);
+                    fs.appendFileSync(startupLogPath, line, 'utf8');
+                } catch (_) {}
+            };
+        }
+    } catch (_) {}
+})();
+
+
+(function loadDotEnv() {
+    try {
+        const envPath = path.join(__esmDirname, '.env');
+        if (!fs.existsSync(envPath)) return;
+        const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith('#')) continue;
+            const eqIdx = line.indexOf('=');
+            if (eqIdx <= 0) continue;
+            const key = line.slice(0, eqIdx).trim();
+            let val = line.slice(eqIdx + 1).trim();
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                val = val.slice(1, -1);
+            }
+            if (key && process.env[key] === undefined) {
+                process.env[key] = val;
+            }
+        }
+    } catch (_) {}
+})();
+
+const OPTIONAL_NATIVE_MODULES = new Set([
+    'sharp',
+    'canvas',
+    '@napi-rs/canvas',
+    'ffmpeg-static',
+    '@ffmpeg-installer/ffmpeg',
+    'jimp',
+    'link-preview-js',
+    'qrcode-terminal'
 ]);
 
-function _isNoise(args) {
-  // Join string arguments so tagged/multi-argument dependency logs are filtered too.
-  const message = args.filter((arg) => typeof arg === "string").join(" ");
-  for (const noise of LOG_NOISE) {
-    if (message.includes(noise)) return true;
-  }
-  return false;
+function isPackageInstalled(mod) {
+    const parts = mod.split('/');
+    const pkgPath = path.join(__esmDirname, 'node_modules', ...parts, 'package.json');
+    const dirPath = path.join(__esmDirname, 'node_modules', ...parts);
+    return fs.existsSync(pkgPath) || fs.existsSync(dirPath);
 }
 
-const _log = console.log;
-const _info = console.info;
-const _warn = console.warn;
-
-console.log = (...args) => {
-  if (_isNoise(args)) return;
-  _log.apply(console, args);
-};
-
-console.info = (...args) => {
-  if (_isNoise(args)) return;
-  _info.apply(console, args);
-};
-
-console.warn = (...args) => {
-  if (_isNoise(args)) return;
-  _warn.apply(console, args);
-};
-
-const startTime = Date.now();
-
-let pluginWatcher = null;
-const reloadDebounce = new Map();
-const fileStatCache = new Map();
-
-function startDevWatcher(pluginsPath) {
-  if (pluginWatcher) pluginWatcher.close();
-
-  logger.system("dev", "Hot-Reload watcher active for plugins");
-
-  pluginWatcher = fs.watch(
-    pluginsPath,
-    { recursive: true },
-    (eventType, filename) => {
-      if (!filename || !filename.endsWith(".js")) return;
-
-      const existingTimeout = reloadDebounce.get(filename);
-      if (existingTimeout) clearTimeout(existingTimeout);
-
-      const timeout = setTimeout(async () => {
-        reloadDebounce.delete(filename);
-        const fullPath = path.join(pluginsPath, filename);
-
-        if (!fs.existsSync(fullPath)) {
-          fileStatCache.delete(fullPath);
-          const pluginName = path.basename(filename, ".js");
-          const { unloadPlugin } = await import("./src/lib/core/plugins.js");
-          const result = unloadPlugin(pluginName);
-          if (result.success) logger.warn("plugin", `removed ${filename}`);
-          return;
-        }
-
-        try {
-          const stats = fs.statSync(fullPath);
-          const cached = fileStatCache.get(fullPath);
-          const changed =
-            !cached ||
-            cached.mtimeMs !== stats.mtimeMs ||
-            cached.size !== stats.size;
-          if (!changed) return;
-
-          fileStatCache.set(fullPath, {
-            mtimeMs: stats.mtimeMs,
-            size: stats.size,
-          });
-
-          const { hotReloadPlugin } =
-            await import("./src/lib/core/plugins.js");
-          const result = await hotReloadPlugin(fullPath);
-          if (!result.success) {
-            logger.error(
-              "plugin",
-              `reload failed: ${filename}: ${result.error}`,
-            );
-          }
-        } catch (error) {
-          logger.error(
-            "plugin",
-            `reload failed: ${filename}: ${error.message}`,
-          );
-        }
-      }, 500);
-
-      reloadDebounce.set(filename, timeout);
-    },
-  );
-
-  logger.debug("dev", `Monitoring directory: ${pluginsPath}`);
-}
-
-let srcWatcher = null;
-
-function startSrcWatcher(srcPath) {
-  if (srcWatcher) srcWatcher.close();
-
-  logger.system("dev", "Hot-Reload watcher active for src");
-
-  srcWatcher = fs.watch(srcPath, { recursive: true }, (eventType, filename) => {
-    if (!filename || !filename.endsWith(".js")) return;
-
-    const existingTimeout = reloadDebounce.get("src_" + filename);
-    if (existingTimeout) clearTimeout(existingTimeout);
-
-    const timeout = setTimeout(() => {
-      reloadDebounce.delete("src_" + filename);
-      const fullPath = path.join(srcPath, filename);
-      if (!fs.existsSync(fullPath)) {
-        logger.warn("dev", `src file removed: ${filename}`);
-        return;
-      }
-      logger.success("dev", `src changed: ${filename}`);
-    }, 500);
-
-    reloadDebounce.set("src_" + filename, timeout);
-  });
-
-  logger.debug("dev", `Monitoring directory: ${srcPath}`);
-}
-
-function setupAntiCrash() {
-  process.on("uncaughtException", (error, origin) => {
-    const ignoredErrors = [
-      "write EOF",
-      "ECONNRESET",
-      "EPIPE",
-      "ETIMEDOUT",
-      "ENOTFOUND",
-      "ECONNREFUSED",
-      "read ECONNRESET",
-    ];
-    const isIgnored = ignoredErrors.some(
-      (msg) => error.message?.includes(msg) || error.code === msg,
-    );
-    if (isIgnored) return;
-
-    logErrorBox("uncaught exception", error.message);
-    console.error(c.gray(error.stack));
-    logger.system("system", "Engine is still running");
-  });
-
-  process.on("unhandledRejection", (reason, promise) => {
-    logErrorBox("unhandled rejection", String(reason));
-    console.error(c.gray("Promise:"), promise);
-    logger.system("system", "Engine is still running");
-  });
-
-  process.on("warning", (warning) => {
-    logger.warn("system", `${warning.name}: ${warning.message}`);
-  });
-
-  process.on("SIGINT", async () => {
-    console.log("");
-    logger.system("system", "Received STOP signal (SIGINT)");
-    logger.info("database", "Saving data to local storage...");
+function getMissingRequiredModules() {
+    let requiredModules = ['chalk', 'axios', 'pino', 'baileys'];
     try {
-      const db = getDatabase();
-      db.save();
-      logger.success("database", "All data successfully saved");
-    } catch (error) {
-      logger.warn("database", `save failed: ${error.message}`);
+        const pkg = JSON.parse(fs.readFileSync(path.join(__esmDirname, 'package.json'), 'utf8'));
+        if (pkg && pkg.dependencies && typeof pkg.dependencies === 'object') {
+            requiredModules = [...new Set([...Object.keys(pkg.dependencies), ...requiredModules])];
+        }
+    } catch (_) {}
+
+    const missing = [];
+    for (const mod of requiredModules) {
+        if (OPTIONAL_NATIVE_MODULES.has(mod)) continue;
+        if (!isPackageInstalled(mod)) {
+            missing.push(mod);
+        }
     }
-    logger.info("system", "Engine stopped safely");
-    process.exit(0);
-  });
-
-  process.on("SIGTERM", () => {
-    console.log("");
-    logger.system("system", "Received TERMINATE signal (SIGTERM)");
-    process.exit(0);
-  });
-
-  logger.success("system", "Anti-Crash Protection is Active");
+    return missing;
 }
 
-function printElysiaWelcome() {
-  const banner = [
-    "███████╗██╗     ██╗   ██╗███████╗██╗ █████╗ ",
-    "██╔════╝██║     ╚██╗ ██╔╝██╔════╝██║██╔══██╗",
-    "█████╗  ██║      ╚████╔╝ ███████╗██║███████║",
-    "██╔══╝  ██║       ╚██╔╝  ╚════██║██║██╔══██║",
-    "███████╗███████╗   ██║   ███████║██║██║  ██║",
-    "╚══════╝╚══════╝   ╚═╝   ╚══════╝╚═╝╚═╝  ╚═╝",
-  ].join("\n");
-  const rainbow = (text) => {
-    const colors = [31, 33, 32, 36, 34, 35];
-    return [...text].map((ch, i) => `\x1b[1;${colors[i % colors.length]}m${ch}\x1b[0m`).join("");
-  };
-  console.log("\n" + rainbow(banner) + "\n");
-  console.log("\x1b[1;36mHALLO SELAMAT DATANG DI Elysia Assistant\x1b[0m");
-  console.log("\x1b[1;33mNAMA BOT: \x1b[1;37mElysia Assistant\x1b[0m");
-  console.log("\x1b[1;35mUSER: \x1b[1;37mFREE\x1b[0m");
-  const pairingDigits = String(config.session?.pairingNumber || "").replace(/\D/g, "");
-  const maskedNumber =
-    pairingDigits.length > 7
-      ? `+${pairingDigits.slice(0, 5)}${"•".repeat(pairingDigits.length - 8)}${pairingDigits.slice(-3)}`
-      : pairingDigits
-        ? `+${pairingDigits}`
-        : "";
-  const nomorText =
-    config.session?.usePairingCode === false
-      ? "SCAN QR CODE"
-      : maskedNumber
-        ? `${maskedNumber} (dari config.js)`
-        : "KETIK NOMOR DI TERMINAL";
-  console.log(`\x1b[1;32mNOMOR: \x1b[1;37m${nomorText}\x1b[0m`);
-}
-
-async function main() {
-  printElysiaWelcome();
-  // Keep the welcome screen clean: hide routine startup/status logs below it.
-  // console.error remains available for actual errors.
-  // console.log = () => {};
-  // console.info = () => {};
-  // console.warn = () => {};
-  await playBootSequence({
-    name: config.bot?.name || "Elysia Assistant",
-    version: config.bot?.version || "1.0.0",
-    developer: config.bot?.developer || "Developer",
-    mode: config.mode || "public",
-  });
-  setupAntiCrash();
-
-  const dbPath = path.join(
-    process.cwd(),
-    config.database?.path || "./database/main",
-  );
-  await initDatabase(dbPath);
-  const db = getDatabase();
-
-  await spinText("system", "Starting local asset cache server...", { tone: "accent" });
-  await preloadThumbs();
-
-  const savedMode = db.setting("botMode");
-  if (savedMode && (savedMode === "self" || savedMode === "public"))
-    config.mode = savedMode;
-  const savedPremium = db.setting("premiumUsers");
-  if (Array.isArray(savedPremium)) config.premiumUsers = savedPremium;
-  const savedBanned = db.setting("bannedUsers");
-  if (Array.isArray(savedBanned)) config.bannedUsers = savedBanned;
-
-  const pCount = Array.isArray(savedPremium) ? savedPremium.length : 0;
-  const bCount = Array.isArray(savedBanned) ? savedBanned.length : 0;
-  logger.success(
-    "database",
-    `Database initialized | Mode: ${config.mode} | Premium: ${pCount} | Banned: ${bCount}`,
-  );
-
-  const pluginsPath = path.join(process.cwd(), "plugins");
-  const pluginCount = await loadPlugins(pluginsPath);
-  logger.success("plugin", `${pluginCount} modules loaded successfully`);
-
-  if (config.dev?.enabled && config.dev?.watchPlugins)
-    startDevWatcher(pluginsPath);
-  if (config.dev?.enabled && config.dev?.watchSrc) {
-    const srcPath = path.join(process.cwd(), "src");
-    startSrcWatcher(srcPath);
-  }
-
-  initScheduler(config);
-
-  const bootTime = Date.now() - startTime;
-  logger.success("boot", `System initialized in ${bootTime}ms`);
-  divider();
-  await spinText("network", "Opening WhatsApp connection tunnel...", {
-    duration: 900,
-    tone: "accent",
-  });
-  logConnection("connecting", "Establishing session and handshake protocol");
-  console.log("");
-
-  await startConnection({
-    onRawMessage: async (msg, sock) => {
-      try {
-        const db = getDatabase();
-        await handleAntiTagSW(msg, sock, db);
-      } catch (error) { }
-    },
-
-    onMessage: async (msg, sock) => {
-      try {
-        const handlerPromise = messageHandler(msg, sock);
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Handler timeout")), 60000),
-        );
-        await Promise.race([handlerPromise, timeoutPromise]);
-      } catch (error) {
-        if (error.message !== "Handler timeout") {
-          logger.error("HANDLER", error.message);
-          if (config.dev?.debugLog) console.error(c.gray(error.stack));
-        }
-      }
-    },
-
-    onGroupUpdate: async (update, sock) => {
-      try {
-        await groupHandler(update, sock);
-      } catch (error) {
-        logger.error("GROUP", error.message);
-      }
-    },
-
-    onMessageUpdate: async (updates, sock) => {
-      try {
-        await messageUpdateHandler(updates, sock);
-      } catch (error) {
-        logger.error("MSG", error.message);
-      }
-    },
-
-    onGroupSettingsUpdate: async (update, sock) => {
-      try {
-        await groupSettingsHandler(update, sock);
-      } catch (error) {
-        logger.error("GROUP", error.message);
-      }
-    },
-
-    onStubMessage: async (msg, sock) => {
-      try {
-        const db = getDatabase();
-        await handleAntiRemoveFromUpsert(msg, sock, db);
-      } catch (error) {
-        logger.error("ANTIDELETE", error.message);
-      }
-    },
-
-    onConnectionUpdate: async (update, sock) => {
-      if (update.connection === "open") {
-        if (global.__elysiaFirstOpenDone) return;
-        global.__elysiaFirstOpenDone = true;
-        logConnection("connected", sock.user?.name || "Bot");
-        loadScheduledMessages(sock);
-        startGroupScheduleChecker(sock);
-        startSewaChecker(sock);
-        initScheduler(config, sock);
-        initAutoJpmScheduler(sock);
-        initNotifScheduler(sock);
-
+function runNpmInstallWithRetry(argsStr = '', maxAttempts = 3) {
+    const baseFlags = '--no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=15000 --fetch-retry-maxtimeout=90000';
+    const cmd = `npm install ${argsStr ? argsStr + ' ' : ''}${baseFlags}`.trim();
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
-          const { getAllJadibotSessions, restartJadibotSession } =
-            await import("./src/lib/features/jadibot-manager.js");
-          const sessions = getAllJadibotSessions();
-          if (sessions.length > 0) {
-            logger.info("JADIBOT", `Restoring ${sessions.length} session(s)`);
-            for (const session of sessions) {
-              try {
-                await restartJadibotSession(sock, session.id);
-                await new Promise((r) => setTimeout(r, 3000));
-              } catch (e) {
-                logger.error(
-                  "JADIBOT",
-                  `Failed restore ${session.id}: ${e.message}`,
-                );
-              }
+            console.log(`[Auto-Install] Menjalankan (${attempt}/${maxAttempts}): ${cmd}`);
+            execSync(cmd, { stdio: 'inherit', cwd: __esmDirname });
+            return true;
+        } catch (err) {
+            console.error(`[Auto-Install] Percobaan ${attempt}/${maxAttempts} gagal:`, err?.message || err);
+            if (attempt < maxAttempts) {
+                console.log('[Auto-Install] Mencoba ulang dalam 4 detik...');
+                Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 4000);
             }
-          }
-        } catch (e) {
-          logger.error("JADIBOT", `Gagal memulihkan: ${e.message}`);
         }
-
-        // Auto follow newsletter resmi Elysia Assistant
-        try {
-          await sock.newsletterFollow("120363378452966556@newsletter");
-          logger.success(
-            "newsletter",
-            "Auto-follow newsletter: 120363378452966556@newsletter",
-          );
-        } catch (e) {
-          logger.warn(
-            "newsletter",
-            `Auto-follow skipped: ${e.message}`,
-          );
-        }
-
-        const devLabel = config.dev?.enabled ? ` ${c.yellow("• dev")}` : "";
-        startMemoryMonitor();
-        startTempCleaner();
-        startSessionCleaner();
-        startDatabaseCacheCleaner();
-        startDailyPruner();
-        logger.success("ready", `All subsystems are fully operational${devLabel}`);
-        divider();
-      }
-    },
-  });
+    }
+    return false;
 }
 
-main().catch((error) => {
-  logErrorBox("Fatal Error", error.message);
-  console.error(c.gray(error.stack));
-  process.exit(1);
+(function ensureDependencies() {
+    try {
+        const missing = getMissingRequiredModules();
+        if (!missing.length) return;
+
+        console.log(`[Startup] Ditemukan ${missing.length} modul belum terpasang: ${missing.join(', ')}`);
+        console.log('[Startup] Menjalankan auto-install dependencies...');
+        runNpmInstallWithRetry('', 3);
+
+        const stillMissing = getMissingRequiredModules();
+        if (stillMissing.length) {
+            console.log(`[Startup] Masih kurang ${stillMissing.length} modul (${stillMissing.join(', ')}), mencoba install satuan...`);
+            const targets = stillMissing.join(' ');
+            runNpmInstallWithRetry(targets, 2);
+        }
+
+        const finalMissing = getMissingRequiredModules();
+        if (!finalMissing.length) {
+            console.log('[Startup] Semua dependencies lengkap dan siap dijalankan.');
+        } else {
+            console.warn('[Startup] Beberapa modul masih belum terpasang:', finalMissing.join(', '));
+        }
+    } catch (e) {
+        console.error('[Startup] Gagal auto-install:', e.message);
+    }
+})();
+
+(function ensureHybridEngines() {
+    try {
+        if (process.env.SKIP_PRESTART_HYBRIDS === '1') return;
+        const goBin = path.join(__esmDirname, 'engines/go-media/bin', process.platform === 'win32' ? 'asta-media.exe' : 'asta-media');
+        const rustPrebuiltDir = path.join(__esmDirname, 'engines/rust-core/prebuilt');
+        const hasRustNode = (fs.existsSync(rustPrebuiltDir) && fs.readdirSync(rustPrebuiltDir).some((f) => f.endsWith('.node')))
+            || fs.existsSync(path.join(__esmDirname, 'engines/rust-core/index.node'));
+        const pyPreloaded = path.join(__esmDirname, 'engines/python-ai/models/.preloaded.json');
+        const pyReqFile = path.join(__esmDirname, 'engines/python-ai/requirements.txt');
+        const pyVenvMarker = path.join(__esmDirname, 'engines/python-ai/.venv/.deps-installed');
+        const pyLibsMarker = path.join(__esmDirname, 'engines/python-ai/.pylibs/.deps-installed');
+        let pyDepsMatch = false;
+        try {
+            const reqHash = createHash('sha256').update(fs.readFileSync(pyReqFile)).digest('hex');
+            const mFile = fs.existsSync(pyVenvMarker) ? pyVenvMarker : (fs.existsSync(pyLibsMarker) ? pyLibsMarker : null);
+            pyDepsMatch = Boolean(mFile && fs.readFileSync(mFile, 'utf8').trim() === reqHash);
+        } catch (_) {}
+        const setupScript = path.join(__esmDirname, 'scripts/setup-hybrids.mjs');
+
+        const targetRembg = process.env.REMBG_MODEL || 'isnet-general-use';
+        const targetWhisper = process.env.WHISPER_MODEL || 'deepdml/faster-whisper-large-v3-turbo-ct2';
+        let allModelsReady = false;
+        if (fs.existsSync(pyPreloaded)) {
+            try {
+                const pJson = JSON.parse(fs.readFileSync(pyPreloaded, 'utf8'));
+                const m = pJson?.models || {};
+                const rembgOk = m.rembg?.status === 'ready' && m.rembg?.model === targetRembg;
+                const whisperOk = m.whisper?.status === 'ready' && m.whisper?.model === targetWhisper;
+                const upscalerOk = m.upscaler?.status === 'ready' && m.upscaler?.path && fs.existsSync(m.upscaler.path);
+                const ocrOk = m.ocr?.status === 'ready';
+                allModelsReady = Boolean(rembgOk && whisperOk && upscalerOk && ocrOk);
+            } catch (_) {}
+        }
+
+        const needsPrep = !fs.existsSync(goBin) || !hasRustNode || !fs.existsSync(pyPreloaded) || !pyDepsMatch || !allModelsReady;
+        if (needsPrep && fs.existsSync(setupScript)) {
+            console.log('[Startup] Menyiapkan engine hibrida & model AI permanen...');
+            execSync(`"${process.execPath}" "${setupScript}"`, { stdio: 'inherit', cwd: __esmDirname });
+        }
+    } catch (e) {
+        console.warn('[Startup] Peringatan setup hibrida:', e?.message || e);
+    }
+})();
+
+
+
+process.env.FORCE_COLOR = '3';
+process.setMaxListeners(0);
+EventEmitter.defaultMaxListeners = 100;
+
+(function silenceLibsignalNoise() {
+    const noisyRe = /^(Closing (?:open |stale open )?session|Removing old closed session|Session already (?:closed|open)|Migrating session|Decrypted message with closed session|Opening session)/i;
+    const isNoisy = (args) => {
+        if (!args || args.length === 0) return false;
+        const first = typeof args[0] === 'string' ? args[0].trim() : '';
+        if (first && noisyRe.test(first)) return true;
+        if (args.length >= 2 && args[1] && typeof args[1] === 'object' && args[1].constructor?.name === 'SessionEntry') {
+            return true;
+        }
+        return false;
+    };
+    for (const method of ['log', 'info', 'warn']) {
+        const orig = console[method].bind(console);
+        console[method] = (...args) => {
+            if (isNoisy(args)) return;
+            return orig(...args);
+        };
+    }
+})();
+
+const _autoHealHistory = new Map();
+function tryAutoInstallMissingModule(err) {
+    try {
+        if (!err || (err.code !== 'ERR_MODULE_NOT_FOUND' && err.code !== 'MODULE_NOT_FOUND')) return false;
+        const msg = String(err.message || '');
+        const match = msg.match(/Cannot find (?:package|module) ['"]([^'"]+)['"]/i);
+        if (!match) return false;
+        const rawMod = match[1];
+        if (rawMod.startsWith('.') || rawMod.startsWith('/')) return false;
+        const pkgName = rawMod.startsWith('@')
+            ? rawMod.split('/').slice(0, 2).join('/')
+            : rawMod.split('/')[0];
+        if (!pkgName || OPTIONAL_NATIVE_MODULES.has(pkgName)) {
+            console.warn(`[Auto-Heal] Modul opsional '${pkgName}' tidak tersedia di perangkat ini (dilewati otomatis).`);
+            return false;
+        }
+        const now = Date.now();
+        const prev = _autoHealHistory.get(pkgName) || { count: 0, ts: 0 };
+        if (now - prev.ts < 120000 && prev.count >= 2) {
+            console.error(`[Auto-Heal] Batas percobaan install '${pkgName}' tercapai, lewati agar tidak loop.`);
+            return false;
+        }
+        _autoHealHistory.set(pkgName, { count: (now - prev.ts < 120000 ? prev.count : 0) + 1, ts: now });
+        console.log(`[Auto-Heal] Modul '${pkgName}' belum terpasang — menginstal otomatis...`);
+        const ok = runNpmInstallWithRetry(pkgName, 2);
+        if (ok) {
+            console.log(`[Auto-Heal] Modul '${pkgName}' berhasil diinstal! Merestart bot...`);
+            setTimeout(() => process.exit(1), 1500);
+            return true;
+        }
+    } catch (_) {}
+    return false;
+}
+
+process.on('uncaughtException', (err) => {
+    console.error('[Uncaught Exception]', err?.message || err);
+    tryAutoInstallMissingModule(err);
 });
+
+process.on('unhandledRejection', (err) => {
+    console.error('[Unhandled Rejection]', err?.message || err);
+    tryAutoInstallMissingModule(err);
+});
+
+const { baileys, makeWASocket } = await import('./src/core/baileys.js');
+if (typeof makeWASocket !== 'function') {
+    throw new TypeError('The installed baileys adapter does not expose makeWASocket.');
+}
+globalThis.__ASTA_BAILEYS__ = baileys;
+
+await import('./settings.js');
+const { default: chalk } = await import('chalk');
+const { startBot } = await import('./src/core/bot.js');
+const { globalSupervisor } = await import('./src/core/sidecar-supervisor.js');
+globalSupervisor.registerShutdownHooks();
+
+if (process.env.PORT && !global._healthServerStarted) {
+    try {
+        const port = parseInt(process.env.PORT, 10) || 3000;
+        const srv = http.createServer((req, res) => {
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+                status: 'ok',
+                bot: global.botname || 'ASTA',
+                version: global.versi || '1.0.0',
+                connected: Boolean(global.socket?.user?.id),
+                uptime: Math.floor(process.uptime())
+            }));
+        });
+        srv.listen(port, '0.0.0.0', () => {
+            console.log(chalk.cyan(`[Health] HTTP server aktif di port ${port} (Railway/Cloud ready)`));
+        });
+        srv.on('error', () => {});
+        global._healthServerStarted = true;
+    } catch (_) {}
+}
+
+function boot() {
+    startBot().catch((err) => {
+        console.error(chalk.red('[Boot] Gagal memulai bot:'), err);
+        setTimeout(boot, 10000);
+    });
+}
+
+boot();

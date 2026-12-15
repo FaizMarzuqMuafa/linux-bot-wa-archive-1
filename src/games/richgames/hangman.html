@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Hangman Kata — ASTA</title>
+<style>
+:root{
+  --bg:#091a1d;--card:#10292e;--card2:#173940;--ink:#f0fdfa;--soft:#99f6e4;
+  --line:#204f58;--acc:#14b8a6;--warn:#fbbf24;--red:#ef4444;
+  --sys:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:transparent;color:var(--ink);font-family:var(--sys);min-height:100vh;}
+.app{
+  width:100%;border-radius:14px;overflow:hidden;padding:12px;
+  background:radial-gradient(circle at 85% 0%,rgba(20,184,166,.18) 0%,transparent 48%),linear-gradient(180deg,#0e262b 0%,#091a1d 100%);
+  border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.6);
+}
+.top{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#0d9488);color:#042f2e;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.title{font-size:14.5px;font-weight:800;}
+.sub{font-size:10.5px;color:var(--soft);margin-top:2px;}
+.hud{display:flex;gap:6px;margin-bottom:10px;}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:7px 8px;text-align:center;}
+.stat b{display:block;font-size:14px;color:#fff;}
+.stat span{font-size:10px;color:var(--soft);}
+.word-box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 10px;text-align:center;margin-bottom:10px;}
+.word{font-size:22px;font-weight:900;letter-spacing:4px;word-break:break-word;margin-bottom:6px;}
+.hint{font-size:12px;color:var(--soft);}
+.kb{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px;}
+.key{padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:13px;font-weight:800;cursor:pointer;}
+.key.ok{background:rgba(20,184,166,.3);border-color:var(--acc);color:#fff;}
+.key.no{background:rgba(239,68,68,.22);border-color:var(--red);opacity:.55;}
+.key:disabled{cursor:default;}
+.msg{text-align:center;font-size:12.5px;min-height:20px;margin-bottom:10px;color:var(--warn);}
+.btn{width:100%;border:0;border-radius:10px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#14b8a6,#0d9488);color:#042f2e;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo">🔤</div>
+    <div><div class="title">Hangman — Tebak Kata</div><div class="sub">Tebak huruf demi huruf sebelum nyawa habis</div></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><b id="lives">❤️❤️❤️❤️❤️❤️</b><span>Nyawa</span></div>
+    <div class="stat"><b id="score">0</b><span>Skor</span></div>
+  </div>
+  <div class="word-box">
+    <div class="word" id="word">_ _ _</div>
+    <div class="hint" id="hint">Petunjuk...</div>
+  </div>
+  <div class="kb" id="kb"></div>
+  <div class="msg" id="msg"></div>
+  <button class="btn" onclick="nextRound()">🔄 Kata Berikutnya</button>
+</div>
+<script>
+const WORDS=[
+  {w:'INDONESIA',h:'Negara kepulauan terbesar di Asia Tenggara'},
+  {w:'WHATSAPP',h:'Aplikasi chat populer warna hijau'},
+  {w:'KOMPUTER',h:'Perangkat elektronik pengolah data'},
+  {w:'ALGORITMA',h:'Urutan langkah logis dalam pemrograman'},
+  {w:'ASTRONOT',h:'Orang yang pergi ke luar angkasa'},
+  {w:'DINOSAURUS',h:'Hewan purba raksasa yang sudah punah'},
+  {w:'PERPUSTAKAAN',h:'Tempat menyimpan dan meminjam buku'},
+  {w:'PELANGI',h:'Lengkungan warna-warni setelah hujan'},
+  {w:'NUSANTARA',h:'Sebutan kepulauan Indonesia sejak dulu'},
+  {w:'MATEMATIKA',h:'Ilmu tentang angka, rumus, dan logika'},
+  {w:'FOTOGRAFI',h:'Seni mengambil gambar dengan kamera'},
+  {w:'ROBOTIKA',h:'Ilmu merancang dan membuat robot'},
+  {w:'SAMUDRA',h:'Lautan yang sangat luas'},
+  {w:'KUPUKUPU',h:'Serangga bersayap indah hasil metamorfosis ulat'}
+];
+let cur=null,guessed=new Set(),lives=6,score=0,over=false,idx=0;
+const pool=[...WORDS].sort(()=>Math.random()-.5);
+function render(){
+  const masked=[...cur.w].map(c=>guessed.has(c)?c:'_').join(' ');
+  document.getElementById('word').textContent=masked;
+  document.getElementById('hint').textContent='💡 '+cur.h;
+  document.getElementById('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(Math.max(0,6-lives));
+  document.getElementById('score').textContent=score;
+  const kb=document.getElementById('kb');kb.innerHTML='';
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(ch=>{
+    const b=document.createElement('button');b.className='key';b.textContent=ch;
+    if(guessed.has(ch)){
+      b.classList.add(cur.w.includes(ch)?'ok':'no');b.disabled=true;
+    }else if(over){b.disabled=true;}
+    b.onclick=()=>guess(ch);
+    kb.appendChild(b);
+  });
+}
+function guess(ch){
+  if(over||guessed.has(ch))return;
+  guessed.add(ch);
+  if(!cur.w.includes(ch))lives--;
+  const won=[...cur.w].every(c=>guessed.has(c));
+  if(won){
+    over=true;score+=10+lives*2;
+    document.getElementById('msg').textContent=`🎉 Benar! Katanya: ${cur.w}`;
+  }else if(lives<=0){
+    over=true;
+    document.getElementById('msg').textContent=`💀 Nyawa habis! Jawaban: ${cur.w}`;
+  }
+  render();
+}
+function nextRound(){
+  cur=pool[idx%pool.length];idx++;
+  guessed.clear();lives=6;over=false;
+  document.getElementById('msg').textContent='';
+  render();
+}
+nextRound();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "runtime": {
+    "moduleType": "module",
+    "node": ">=20.0.0",
+    "entrypoint": "index.js"
+  },
+  "baileys": {
+    "package": "baileys",
+    "version": "^7.1.1",
+    "module": "ESM",
+    "authHelper": "useMultiFileAuthState"
+  },
+  "startup": {
+    "prestart": "scripts/prestart.mjs",
+    "legacyPatchPolicy": "WhiskeySockets/Baileys ESM resmi dimuat langsung melalui adapter src/core/baileys.js + src/core/baileys-helper.js.",
+    "memoryStoreAdapter": "src/core/memory-store.js",
+    "protobufFactory": "WebMessageInfo.create"
+  },
+  "secrets": {
+    "mongoUriEnvironmentVariable": "MONGO_URI",
+    "embeddedMongoCredentials": false
+  },
+  "verification": {
+    "syntax": "node scripts/check-syntax.js",
+    "invariants": "node scripts/verify-connection-invariants.js",
+    "unit": "node --test test/*.test.js"
+  }
+}
