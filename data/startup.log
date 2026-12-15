@@ -343,3 +343,79 @@
 [2026-12-15T23:12:06.155Z] [LOG] [MSG][Main][CHANNEL] 120363380388430434 -> 120363380388430434@newsletter [questionMessage]
 [2026-12-15T23:12:45.186Z] [LOG] [MSG][Main][GROUP] 38681280811012 -> 120363426582415231@g.us [stub]
 [2026-12-15T23:19:25.086Z] [LOG] [MSG][Main][GROUP] Ridzz (24610296852721) -> 120363413289344415@g.us [stub]
+[2026-12-15T23:30:28.034Z] [LOG] [MSG][Main][GROUP] Arzz (9067430985889) -> 120363426582415231@g.us [stub]
+[2026-12-15T23:32:14.303Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .ping
+[2026-12-15T23:32:14.304Z] [LOG] ╭─ 06:32:14 ─  OWNER  .ping
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .ping
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:32:14.501Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:32:14.502Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🏓
+[2026-12-15T23:32:14.502Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:32:14.502Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `⌜ Ping ⌟` > ◦ Kecepatan : *5 ms* > ◦ Status : *Sangat Cepat*
+[2026-12-15T23:32:18.138Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T23:32:18.138Z] [LOG] ╭─ 06:32:18 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:32:18.271Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:32:18.937Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [videoMessage]: ʜᴀʟᴏ, @6288212949095 sᴇʟᴀᴍᴀᴛ ᴅᴀᴛᴀɴɢ ᴅɪ *ᴀsᴛᴀ* _5-ʟᴇᴀғ ɢʀɪᴍᴏɪʀᴇ • ᴀɴᴛɪ-ᴍᴀɢɪᴄ sʏsᴛᴇᴍ_ `[ 𝗕 𝗢 𝗧 𝗜 𝗡 𝗙 𝗢 ]` > ᴄʀᴇᴀᴛᴏʀ : ᴘᴀɪs > ɴᴀᴍᴇ : *ᴀsᴛᴀ* > ᴍᴏᴅᴇ : 𝚙𝚞𝚋𝚕𝚒𝚌 > sᴛʏʟᴇ : 𝟺 (𝚒𝚖𝚊𝚐𝚎) > ғɪᴛᴜʀ : 𝟷𝟸𝟺𝟸 ᴄᴏᴍᴍᴀɴᴅ > ᴀᴄᴛɪᴠᴇ : 𝟹 𝙹𝚊𝚖, 𝟺𝟽 𝙼𝚎𝚗𝚒𝚝 `[ 𝗨 𝗦 𝗘 𝗥 𝗜 𝗡 𝗙 𝗢 ]` > ɴᴀᴍᴀ : idk > ʀᴏʟᴇ : ᴏᴡɴᴇʀ > ʟɪᴍɪᴛ : ∞ 𝚄𝚗𝚕𝚒𝚖𝚒𝚝𝚎𝚍 `[ 𝗠 𝗔 𝗜 𝗡 𝗠 𝗘 𝗡 𝗨 ]` > ◦ .𝚊𝚕𝚕𝚖𝚎𝚗𝚞 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚛𝚘𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚘𝚠𝚗𝚎𝚛 > ◦ .𝚖𝚎𝚗𝚞-𝚜𝚎𝚝𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚌𝚑𝚊𝚗𝚗𝚎𝚕 > ◦ .𝚖𝚎𝚗𝚞-𝚓𝚊𝚐𝚊𝚐𝚛𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚒𝚗𝚜𝚙𝚎𝚌𝚝𝚘𝚛 `[ 𝗙 𝗘 𝗔 𝗧 𝗨 𝗥 𝗘 ]` > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚒 > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚊𝚖𝚎 > ◦ .𝚖𝚎𝚗𝚞-𝚙𝚛𝚎𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚛𝚒𝚌𝚑 > ◦ .𝚖𝚎𝚗𝚞-𝚎...
+[2026-12-15T23:32:18.986Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T23:32:19.156Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T23:32:19.156Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:32:40.952Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 5
+[2026-12-15T23:32:40.953Z] [LOG] ╭─ 06:32:40 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 5
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:32:41.065Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:32:41.065Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:32:41.066Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 5. Wide GIF + Readmore > ᴋᴇʏ : wide-gif > ᴅᴇsᴋʀɪᴘsɪ : GIF lebar 16:9 (menuv5.mp4) dengan quoted centang biru & isi menu tersembunyi di Baca Selengkapnya.
+[2026-12-15T23:32:45.705Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T23:32:45.706Z] [LOG] ╭─ 06:32:45 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:32:45.844Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:32:46.397Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [videoMessage]: ✦ *ᴀsᴛᴀ* — _5-Leaf Grimoire_ > _Tap "Baca selengkapnya" untuk membuka menu_ ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎...
+[2026-12-15T23:32:46.447Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T23:32:47.215Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T23:32:47.216Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:33:14.392Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .allmenu
+[2026-12-15T23:33:14.393Z] [LOG] ╭─ 06:33:14 ─  OWNER  .allmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .allmenu
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:33:14.513Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:33:14.904Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [videoMessage]: ✦ *ᴀsᴛᴀ* — _5-Leaf Grimoire_ > _Tap "Baca selengkapnya" untuk membuka menu_ ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎...
+[2026-12-15T23:33:14.954Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T23:33:15.175Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T23:33:15.176Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:33:42.210Z] [LOG] [MSG][Main][GROUP] hello Im Oxyeay (30482104344764) -> 120363430661251179@g.us [imageMessage]: OP? 25K SAJA MEM 387 BLM ACC BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
+[2026-12-15T23:34:54.298Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .ulartanggarich
+[2026-12-15T23:34:54.298Z] [LOG] ╭─ 06:34:54 ─  OWNER  .ulartanggarich
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .ulartanggarich
+╰──────────────────────────────────────────────────────
+[2026-12-15T23:34:54.412Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T23:34:54.412Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T23:40:15.100Z] [LOG] [MSG][Main][GROUP] hello Im Oxyeay (30482104344764) -> 120363430661251179@g.us [imageMessage]: OP? 13K EX PM AJA..NEPIS? KE PM MEMBER ON/AKTIF BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR NO TEST VOTING (KBNYKAN PHP) MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
+[2026-12-15T23:44:48.645Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 2 file sampah sesi (creds.json tetap aman).
