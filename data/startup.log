@@ -1,9 +1,9 @@
-=== Asta Boot Log (2026-12-15T19:43:32.803Z) ===
-[2026-12-15T19:43:33.125Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
-[2026-12-15T19:43:34.270Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
-[2026-12-15T19:43:34.316Z] [LOG] [Database] Siap [LOKAL data/database.json]
-[2026-12-15T19:43:34.317Z] [WARN] [Auth] SQLite auth fallback ke multi-file JSON: `better-sqlite3` is required for `useSqliteAuthState`. Install it as a peer dependency: `npm install better-sqlite3` (or `yarn add better-sqlite3`).
-[2026-12-15T19:43:34.333Z] [LOG] 
+=== Asta Boot Log (2026-12-15T19:44:43.304Z) ===
+[2026-12-15T19:44:43.307Z] [LOG] [Startup] Menyiapkan engine hibrida & model AI permanen...
+[2026-12-15T19:44:47.530Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
+[2026-12-15T19:44:48.256Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
+[2026-12-15T19:44:48.304Z] [LOG] [Database] Siap [LOKAL data/database.json]
+[2026-12-15T19:44:48.324Z] [LOG] 
 ╭────────────────────────────────────────────────╮
 │                                                │
 │        █████╗ ███████╗████████╗ █████╗         │
@@ -22,43 +22,289 @@
 │  Storage  : Local JSON                         │
 ╰────────────────────────────────────────────────╯
 
-[2026-12-15T19:43:34.333Z] [LOG] [Headless Pairing] Menggunakan PAIRING_NUMBER dari env: +6285187343572
-[2026-12-15T19:43:35.936Z] [LOG] 
-╭────────────────────────────────────────────╮
-│  PAIRING CODE : 1234-5678                  │
-│  Nomor        : +6285187343572             │
-╰────────────────────────────────────────────╯
-
-[2026-12-15T19:44:16.297Z] [LOG] [Connection] Terputus — kode: 515 (Stream Errored (restart required))
-[2026-12-15T19:44:16.297Z] [LOG] [Reconnect] Restart stream diminta server (515), menyambung ulang dalam 0.8s...
-[2026-12-15T19:44:17.263Z] [LOG] 
-╭────────────────────────────────────────────────╮
-│                                                │
-│        █████╗ ███████╗████████╗ █████╗         │
-│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
-│       ███████║███████╗   ██║   ███████║        │
-│       ██╔══██║╚════██║   ██║   ██╔══██║        │
-│       ██║  ██║███████║   ██║   ██║  ██║        │
-│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
-│      5-Leaf Grimoire • Anti-Magic System       │
-│                                                │
-├────────────────────────────────────────────────┤
-│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
-│  Owner    : pais (6288212949095)               │
-│  Runtime  : Node v22.23.5 • v2.1.1             │
-│  Mode     : Public • Multi Prefix              │
-│  Storage  : Local JSON                         │
-╰────────────────────────────────────────────────╯
-
-[2026-12-15T19:44:18.713Z] [LOG] 
+[2026-12-15T19:44:49.748Z] [LOG] 
 ╭────────────────────────────────────────────╮
 │  ● ONLINE Asta Ready                       │
 │  Nomor : +6285187343572                    │
 │  LID   : 106855313465588                   │
-│  Waktu : 16/12/2026 02:44:18 WIB           │
+│  Waktu : 16/12/2026 02:44:49 WIB           │
 ╰────────────────────────────────────────────╯
 
-[2026-12-15T19:44:19.233Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-15T19:44:19.278Z] [LOG] 
-[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
-[2026-12-15T19:44:19.280Z] [LOG] [Shutdown] Database berhasil disimpan.
+[2026-12-15T19:44:51.094Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:51.095Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:51.096Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:51.223Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:51.224Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:54.047Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:44:54.048Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .setmenu
+[2026-12-15T19:44:54.048Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .menu
+[2026-12-15T19:44:54.050Z] [LOG] ╭─ 02:44:54 ─  OWNER   SELF-WA  .setmenu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .setmenu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:44:54.053Z] [LOG] ╭─ 02:44:54 ─  OWNER   SELF-WA  .menu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:44:54.058Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .menu
+[2026-12-15T19:44:54.061Z] [LOG] ╭─ 02:44:54 ─  OWNER   SELF-WA  .menu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:44:54.473Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:44:54.474Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:44:54.474Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [extendedTextMessage]: `⌜ PENGATURAN TAMPILAN MENU ⌟` ✅ *1. Interactive Deck (Default)* (`interactive`) _1 pesan interaktif: header media/GIF, info bot & user, tombol kategori, quoted lokasi & banner waktu._ ▫️ *2. Rich HTML 9:16* (`rich`) _Papan web interaktif 9:16 tema ASTA dengan foto brand kiri atas (menuv2.jpg), live search & filter._ ▫️ *3. Document Thumbnail* (`doc`) _Dokumen PDF (menuv3.png) + header externalAdReply (menuv3.jpg) dan caption terstruktur._ ▫️ *4. Square GIF 1:1* (`image`) _Video GIF 1:1 (menuv4.mp4, fallback gambar) dengan caption terstruktur tanpa tombol._ ▫️ *5. Wide GIF + Readmore* (`wide-gif`) _GIF lebar 16:9 (menuv5.mp4) dengan quoted centang biru & isi menu tersembunyi di Baca Selengkapnya._ ...
+[2026-12-15T19:44:54.574Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:44:55.034Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6285187343572@s.whatsapp.net
+[2026-12-15T19:44:55.363Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [audioMessage]
+[2026-12-15T19:44:55.364Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:03.627Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:45:07.166Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .setmenu2
+[2026-12-15T19:45:12.928Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:45:17.814Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .setmenu 2
+[2026-12-15T19:45:17.815Z] [LOG] ╭─ 02:45:17 ─  OWNER   SELF-WA  .setmenu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .setmenu 2
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:17.927Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:17.927Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:17.927Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 2. Rich HTML 9:16 > ᴋᴇʏ : rich > ᴅᴇsᴋʀɪᴘsɪ : Papan web interaktif 9:16 tema ASTA dengan foto brand kiri atas (menuv2.jpg), live search & filter.
+[2026-12-15T19:45:21.628Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [extendedTextMessage]: .menu
+[2026-12-15T19:45:21.629Z] [LOG] ╭─ 02:45:21 ─  OWNER   SELF-WA  .menu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:21.777Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:21.936Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6285187343572@s.whatsapp.net
+[2026-12-15T19:45:22.263Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [audioMessage]
+[2026-12-15T19:45:22.263Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:22.481Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:45:36.378Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:45:36.397Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:45:36.398Z] [LOG] ╭─ 02:45:36 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:36.737Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:36.869Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:45:37.166Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:45:37.167Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:49.447Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 1
+[2026-12-15T19:45:49.448Z] [LOG] ╭─ 02:45:49 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 1
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:49.559Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:49.559Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:49.560Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 1. Interactive Deck (Default) > ᴋᴇʏ : interactive > ᴅᴇsᴋʀɪᴘsɪ : 1 pesan interaktif: header media/GIF, info bot & user, tombol kategori, quoted lokasi & banner waktu.
+[2026-12-15T19:45:52.503Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:45:52.504Z] [LOG] ╭─ 02:45:52 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:52.660Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:53.356Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:45:53.753Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:45:53.754Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:45:58.391Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu
+[2026-12-15T19:45:58.392Z] [LOG] ╭─ 02:45:58 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:45:58.507Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:45:58.508Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `⌜ PENGATURAN TAMPILAN MENU ⌟` ✅ *1. Interactive Deck (Default)* (`interactive`) _1 pesan interaktif: header media/GIF, info bot & user, tombol kategori, quoted lokasi & banner waktu._ ▫️ *2. Rich HTML 9:16* (`rich`) _Papan web interaktif 9:16 tema ASTA dengan foto brand kiri atas (menuv2.jpg), live search & filter._ ▫️ *3. Document Thumbnail* (`doc`) _Dokumen PDF (menuv3.png) + header externalAdReply (menuv3.jpg) dan caption terstruktur._ ▫️ *4. Square GIF 1:1* (`image`) _Video GIF 1:1 (menuv4.mp4, fallback gambar) dengan caption terstruktur tanpa tombol._ ▫️ *5. Wide GIF + Readmore* (`wide-gif`) _GIF lebar 16:9 (menuv5.mp4) dengan quoted centang biru & isi menu tersembunyi di Baca Selengkapnya._ ...
+[2026-12-15T19:45:58.508Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:04.328Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:46:14.837Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 3
+[2026-12-15T19:46:14.838Z] [LOG] ╭─ 02:46:14 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 3
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:14.947Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:14.948Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:14.948Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 3. Document Thumbnail > ᴋᴇʏ : doc > ᴅᴇsᴋʀɪᴘsɪ : Dokumen PDF (menuv3.png) + header externalAdReply (menuv3.jpg) dan caption terstruktur.
+[2026-12-15T19:46:17.368Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:46:17.369Z] [LOG] ╭─ 02:46:17 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:17.498Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:17.865Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [documentMessage]: ʜᴀʟᴏ, @6288212949095 sᴇʟᴀᴍᴀᴛ ᴅᴀᴛᴀɴɢ ᴅɪ *ᴀsᴛᴀ* _5-ʟᴇᴀғ ɢʀɪᴍᴏɪʀᴇ • ᴀɴᴛɪ-ᴍᴀɢɪᴄ sʏsᴛᴇᴍ_ `[ 𝗕 𝗢 𝗧 𝗜 𝗡 𝗙 𝗢 ]` > ᴄʀᴇᴀᴛᴏʀ : ᴘᴀɪs > ɴᴀᴍᴇ : *ᴀsᴛᴀ* > ᴍᴏᴅᴇ : 𝚙𝚞𝚋𝚕𝚒𝚌 > sᴛʏʟᴇ : 𝟹 (𝚍𝚘𝚌) > ғɪᴛᴜʀ : 𝟷𝟸𝟺𝟸 ᴄᴏᴍᴍᴀɴᴅ > ᴀᴄᴛɪᴠᴇ : 𝟷 𝙼𝚎𝚗𝚒𝚝 `[ 𝗨 𝗦 𝗘 𝗥 𝗜 𝗡 𝗙 𝗢 ]` > ɴᴀᴍᴀ : idk > ʀᴏʟᴇ : ᴏᴡɴᴇʀ > ʟɪᴍɪᴛ : ∞ 𝚄𝚗𝚕𝚒𝚖𝚒𝚝𝚎𝚍 `[ 𝗠 𝗔 𝗜 𝗡 𝗠 𝗘 𝗡 𝗨 ]` > ◦ .𝚊𝚕𝚕𝚖𝚎𝚗𝚞 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚛𝚘𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚘𝚠𝚗𝚎𝚛 > ◦ .𝚖𝚎𝚗𝚞-𝚜𝚎𝚝𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚌𝚑𝚊𝚗𝚗𝚎𝚕 > ◦ .𝚖𝚎𝚗𝚞-𝚓𝚊𝚐𝚊𝚐𝚛𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚒𝚗𝚜𝚙𝚎𝚌𝚝𝚘𝚛 `[ 𝗙 𝗘 𝗔 𝗧 𝗨 𝗥 𝗘 ]` > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚒 > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚊𝚖𝚎 > ◦ .𝚖𝚎𝚗𝚞-𝚙𝚛𝚎𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚛𝚒𝚌𝚑 > ◦ .𝚖𝚎𝚗𝚞-𝚎𝚡𝚝𝚛𝚊 > ◦ ....
+[2026-12-15T19:46:17.942Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:46:18.322Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:46:18.323Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:24.644Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 5
+[2026-12-15T19:46:24.645Z] [LOG] ╭─ 02:46:24 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 5
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:24.760Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:24.761Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:24.761Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 5. Wide GIF + Readmore > ᴋᴇʏ : wide-gif > ᴅᴇsᴋʀɪᴘsɪ : GIF lebar 16:9 (menuv5.mp4) dengan quoted centang biru & isi menu tersembunyi di Baca Selengkapnya.
+[2026-12-15T19:46:25.129Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:46:27.861Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:46:27.862Z] [LOG] ╭─ 02:46:27 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:28.008Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:28.515Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [videoMessage]: ✦ *ᴀsᴛᴀ* — _5-Leaf Grimoire_ > _Tap "Baca selengkapnya" untuk membuka menu_ ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎...
+[2026-12-15T19:46:28.564Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:46:28.778Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:46:28.778Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:41.260Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 4
+[2026-12-15T19:46:41.261Z] [LOG] ╭─ 02:46:41 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 4
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:41.370Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:41.370Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:41.371Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 4. Square GIF 1:1 > ᴋᴇʏ : image > ᴅᴇsᴋʀɪᴘsɪ : Video GIF 1:1 (menuv4.mp4, fallback gambar) dengan caption terstruktur tanpa tombol.
+[2026-12-15T19:46:43.070Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:46:43.071Z] [LOG] ╭─ 02:46:43 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:43.209Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:43.550Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [videoMessage]: ʜᴀʟᴏ, @6288212949095 sᴇʟᴀᴍᴀᴛ ᴅᴀᴛᴀɴɢ ᴅɪ *ᴀsᴛᴀ* _5-ʟᴇᴀғ ɢʀɪᴍᴏɪʀᴇ • ᴀɴᴛɪ-ᴍᴀɢɪᴄ sʏsᴛᴇᴍ_ `[ 𝗕 𝗢 𝗧 𝗜 𝗡 𝗙 𝗢 ]` > ᴄʀᴇᴀᴛᴏʀ : ᴘᴀɪs > ɴᴀᴍᴇ : *ᴀsᴛᴀ* > ᴍᴏᴅᴇ : 𝚙𝚞𝚋𝚕𝚒𝚌 > sᴛʏʟᴇ : 𝟺 (𝚒𝚖𝚊𝚐𝚎) > ғɪᴛᴜʀ : 𝟷𝟸𝟺𝟸 ᴄᴏᴍᴍᴀɴᴅ > ᴀᴄᴛɪᴠᴇ : 𝟷 𝙼𝚎𝚗𝚒𝚝 `[ 𝗨 𝗦 𝗘 𝗥 𝗜 𝗡 𝗙 𝗢 ]` > ɴᴀᴍᴀ : idk > ʀᴏʟᴇ : ᴏᴡɴᴇʀ > ʟɪᴍɪᴛ : ∞ 𝚄𝚗𝚕𝚒𝚖𝚒𝚝𝚎𝚍 `[ 𝗠 𝗔 𝗜 𝗡 𝗠 𝗘 𝗡 𝗨 ]` > ◦ .𝚊𝚕𝚕𝚖𝚎𝚗𝚞 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚛𝚘𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚘𝚠𝚗𝚎𝚛 > ◦ .𝚖𝚎𝚗𝚞-𝚜𝚎𝚝𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚌𝚑𝚊𝚗𝚗𝚎𝚕 > ◦ .𝚖𝚎𝚗𝚞-𝚓𝚊𝚐𝚊𝚐𝚛𝚞𝚙 > ◦ .𝚖𝚎𝚗𝚞-𝚒𝚗𝚜𝚙𝚎𝚌𝚝𝚘𝚛 `[ 𝗙 𝗘 𝗔 𝗧 𝗨 𝗥 𝗘 ]` > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚒 > ◦ .𝚖𝚎𝚗𝚞-𝚊𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚐𝚊𝚖𝚎 > ◦ .𝚖𝚎𝚗𝚞-𝚙𝚛𝚎𝚖 > ◦ .𝚖𝚎𝚗𝚞-𝚛𝚒𝚌𝚑 > ◦ .𝚖𝚎𝚗𝚞-𝚎𝚡𝚝𝚛𝚊 > ◦ ...
+[2026-12-15T19:46:43.600Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:46:43.861Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:46:43.862Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:51.065Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 1
+[2026-12-15T19:46:51.066Z] [LOG] ╭─ 02:46:51 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 1
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:51.176Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:51.177Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:51.177Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 1. Interactive Deck (Default) > ᴋᴇʏ : interactive > ᴅᴇsᴋʀɪᴘsɪ : 1 pesan interaktif: header media/GIF, info bot & user, tombol kategori, quoted lokasi & banner waktu.
+[2026-12-15T19:46:53.002Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:46:53.003Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:46:53.004Z] [LOG] ╭─ 02:46:53 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:53.162Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:53.792Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:46:54.086Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:46:54.086Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:58.545Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 2
+[2026-12-15T19:46:58.546Z] [LOG] ╭─ 02:46:58 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 2
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:46:58.656Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:46:58.656Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:46:58.657Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 2. Rich HTML 9:16 > ᴋᴇʏ : rich > ᴅᴇsᴋʀɪᴘsɪ : Papan web interaktif 9:16 tema ASTA dengan foto brand kiri atas (menuv2.jpg), live search & filter.
+[2026-12-15T19:47:00.469Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .menu
+[2026-12-15T19:47:00.469Z] [LOG] ╭─ 02:47:00 ─  OWNER  .menu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:47:00.599Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:47:00.699Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6288212949095@s.whatsapp.net
+[2026-12-15T19:47:01.021Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [audioMessage]
+[2026-12-15T19:47:01.021Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:47:07.660Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .setmenu 4
+[2026-12-15T19:47:07.661Z] [LOG] ╭─ 02:47:07 ─  OWNER  .setmenu
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .setmenu 4
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:47:07.770Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:47:07.770Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:47:07.770Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `🎨 𝗧𝗔𝗠𝗣𝗜𝗟𝗔𝗡 𝗠𝗘𝗡𝗨 𝗗𝗜𝗣𝗘𝗥𝗕𝗔𝗥𝗨𝗜` > sᴛʏʟᴇ ᴀᴋᴛɪғ : 4. Square GIF 1:1 > ᴋᴇʏ : image > ᴅᴇsᴋʀɪᴘsɪ : Video GIF 1:1 (menuv4.mp4, fallback gambar) dengan caption terstruktur tanpa tombol.
+[2026-12-15T19:47:15.155Z] [LOG] [MSG][Main][PRIVATE] idk (46390394781722) -> 46390394781722@lid [conversation]: .ping
+[2026-12-15T19:47:15.156Z] [LOG] ╭─ 02:47:15 ─  OWNER  .ping
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Private Chat (6288212949095@s.whatsapp.net)
+│ Pesan   : .ping
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:47:15.271Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-15T19:47:15.272Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: 🏓
+[2026-12-15T19:47:15.272Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-15T19:47:15.272Z] [LOG] [MSG][Main][PRIVATE] 6288212949095 -> 6288212949095@s.whatsapp.net [extendedTextMessage]: `⌜ Ping ⌟` > ◦ Kecepatan : *6 ms* > ◦ Status : *Sangat Cepat*
+[2026-12-15T19:47:15.478Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T19:47:23.838Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363427618821749@g.us [conversation]: .ping
+[2026-12-15T19:47:23.922Z] [LOG] ╭─ 02:47:23 ─  OWNER  .ping
+│ Kontak  : idk (android)
+│ JID     : 6288212949095@s.whatsapp.net
+│ LID     : 46390394781722@lid
+│ Lokasi  : Cadang (120363427618821749@g.us)
+│ Pesan   : .ping
+╰──────────────────────────────────────────────────────
+[2026-12-15T19:47:24.410Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: 🥶
+[2026-12-15T19:47:24.410Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: 🏓
+[2026-12-15T19:47:24.410Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: ✅
+[2026-12-15T19:47:24.410Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [extendedTextMessage]: `⌜ Ping ⌟` > ◦ Kecepatan : *2 ms* > ◦ Status : *Sangat Cepat*
+[2026-12-15T19:47:24.757Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [extendedTextMessage]: https://devcukurukuk.biz.id Tunggu sebentar ya, lagi aku urus dulu...
+[2026-12-15T19:47:25.746Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [extendedTextMessage]: https://devcukurukuk.biz.id ╭━━━〔 *SYSTEM INFO* 〕━━━⬣ ┃ ✦ Respon : 479 ms (Cepat) ╰━━━━━━━━━━━━━━━━⬣ ╭─▣「 *SERVER* 」▣─╮ │ ✦ OS : Ubuntu 26.04.1 LTS │ ✦ Kernel : 7.0.0-1020-azure │ ✦ Platform : linux (x64) │ ✦ Hostname : runnervm5g69j │ ✦ Uptime Server : 0d 1h 1m 17s ╰─➤ ╭─▣「 *CPU* 」▣─╮ │ ✦ Model : AMD EPYC 7763 64-Core Processor │ ✦ Core : 4 │ ✦ Pemakaian : ▰▰▱▱▱▱▱▱▱▱ 20.8% │ ✦ Load Avg : 0.18 / 0.16 / 0.16 (1m/5m/15m) │ ✦ Event Loop : 0.1% ╰─➤ ╭─▣「 *MEMORI* 」▣─╮ │ ✦ RAM Host : 1.32 GB / 15.61 GB │ ▰▱▱▱▱▱▱▱▱▱ 8.4% │ ✦ RAM Proses : 395.02 MB │ ✦ Heap : 213.09 MB / 223.73 MB │ ✦ External : 7.03 MB ╰─➤ ╭─▣「 *PENYIMPANAN* 」▣─╮ │ ✦ Terpakai : 61.46 GB / 144.35 GB │ ▰▰▰▰▱▱▱▱▱▱ 42.6% │ ✦ Sisa : 82....
+[2026-12-15T19:47:25.753Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [protocolMessage]
+[2026-12-15T19:51:40.630Z] [LOG] [MSG][Main][GROUP] YANZz Khusus Nebeng 2 (220882316353725) -> 120363407000822542@g.us [imageMessage]: *Gas tadi jeda 26slot lagi bos gasken 🫵💦*
+[2026-12-15T20:05:36.607Z] [LOG] [MSG][Main][GROUP] 158218676375657 -> 120363407000822542@g.us [stub]
+[2026-12-15T20:09:46.135Z] [LOG] [MSG][Main][CHANNEL] 120363284523463318 -> 120363284523463318@newsletter [imageMessage]: 📢 *INFORMASI PROJECT SCRIPT BOT TERBARU* Halo semuanya! 👋 Project script bot WhatsApp terbaru sedang dalam pengembangan. Nantikan update fitur, informasi perilisan, dan berbagai pembaruan menarik lainnya. 📌 Jangan lupa ikuti saluran kami agar tidak ketinggalan informasi dan perkembangan project kami! Terima kasih atas dukungannya! ❤️
+[2026-12-15T20:10:04.265Z] [LOG] [MSG][Main][CHANNEL] 120363350314602601 -> 120363350314602601@newsletter [imageMessage]: 📢 *INFORMASI PROJECT SCRIPT BOT TERBARU* Halo semuanya! 👋 Project script bot WhatsApp terbaru sedang dalam pengembangan. Nantikan update fitur, informasi perilisan, dan berbagai pembaruan menarik lainnya. 📌 Jangan lupa ikuti saluran kami agar tidak ketinggalan informasi dan perkembangan project kami! Terima kasih atas dukungannya! ❤️
+[2026-12-15T20:10:08.414Z] [LOG] [MSG][Main][CHANNEL] 120363380388430434 -> 120363380388430434@newsletter [stub]
+[2026-12-15T20:10:13.153Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-15T20:10:19.008Z] [LOG] [MSG][Main][CHANNEL] 120363402308674360 -> 120363402308674360@newsletter [imageMessage]: 📢 *INFORMASI PROJECT SCRIPT BOT TERBARU* Halo semuanya! 👋 Project script bot WhatsApp terbaru sedang dalam pengembangan. Nantikan update fitur, informasi perilisan, dan berbagai pembaruan menarik lainnya. 📌 Jangan lupa ikuti saluran kami agar tidak ketinggalan informasi dan perkembangan project kami! Terima kasih atas dukungannya! ❤️
