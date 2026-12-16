@@ -132,3 +132,6 @@
 [2026-12-16T20:32:46.932Z] [LOG] [MSG][Main][GROUP] kelontong (202517220691993) -> 120363427618821749@g.us [protocolMessage]
 [2026-12-16T20:32:48.961Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [extendedTextMessage]: https://devcukurukuk.biz.id ╭━━━〔 *SYSTEM INFO* 〕━━━⬣ ┃ ✦ Respon : 347 ms (Cepat) ╰━━━━━━━━━━━━━━━━⬣ ╭─▣「 *SERVER* 」▣─╮ │ ✦ OS : Ubuntu 26.04.1 LTS │ ✦ Kernel : 7.0.0-1018-aws │ ✦ Platform : linux (x64) │ ✦ Hostname : ip-10-0-138-102 │ ✦ Uptime Server : 0d 0h 39m 55s ╰─➤ ╭─▣「 *CPU* 」▣─╮ │ ✦ Model : Intel(R) Xeon(R) 6975P-C │ ✦ Core : 4 │ ✦ Pemakaian : ▰▱▱▱▱▱▱▱▱▱ 8.2% │ ✦ Load Avg : 0.04 / 0.01 / 0.00 (1m/5m/15m) │ ✦ Event Loop : 0.1% ╰─➤ ╭─▣「 *MEMORI* 」▣─╮ │ ✦ RAM Host : 1.33 GB / 15.33 GB │ ▰▱▱▱▱▱▱▱▱▱ 8.7% │ ✦ RAM Proses : 419.12 MB │ ✦ Heap : 214.76 MB / 223.37 MB │ ✦ External : 7.28 MB ╰─➤ ╭─▣「 *PENYIMPANAN* 」▣─╮ │ ✦ Terpakai : 57.93 GB / 144.35 GB │ ▰▰▰▰▱▱▱▱▱▱ 40.1% │ ✦ Sisa : 86.42 GB │...
 [2026-12-16T20:32:48.989Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [protocolMessage]
+[2026-12-16T20:55:18.631Z] [LOG] 
+[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
+[2026-12-16T20:55:18.709Z] [LOG] [Shutdown] Database berhasil disimpan.
