@@ -715,3 +715,58 @@
 [2026-12-17T20:15:58.547Z] [LOG] [MSG][Main][GROUP] qilwel (69553572814905) -> 120363417191165056@g.us [protocolMessage]
 [2026-12-17T20:16:44.257Z] [LOG] [MSG][Main][GROUP] NAJRIL (24937167327422) -> 120363417191165056@g.us [stub]
 [2026-12-17T20:18:00.468Z] [LOG] [MSG][Main][GROUP] 204707486294133 -> 120363426582415231@g.us [stub]
+[2026-12-17T20:19:53.923Z] [LOG] [MSG][Main][GROUP] 177095024070740 -> 120363407000822542@g.us [stub]
+[2026-12-17T20:20:37.857Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:20:46.148Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:21:09.760Z] [LOG] [MSG][Main][GROUP] kapp stur (168019523285102) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:21:38.704Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:21:55.409Z] [LOG] [MSG][Main][GROUP] fahri akbar (55594811711532) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:24:52.666Z] [LOG] [MSG][Main][GROUP] 29872286101544 -> 120363426582415231@g.us [stub]
+[2026-12-17T20:24:53.963Z] [LOG] [MSG][Main][GROUP] 69201234555056 -> 120363426582415231@g.us [stub]
+[2026-12-17T20:25:25.758Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:25:52.980Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:26:01.129Z] [LOG] [MSG][Main][GROUP] . (35262268723240) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:26:14.537Z] [LOG] [MSG][Main][GROUP] Naufal (144311001845952) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:30:29.116Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:30:39.536Z] [LOG] [MSG][Main][GROUP] dd (220972561002739) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:36:13.554Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:36:25.018Z] [LOG] [MSG][Main][GROUP] z (105485118255140) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:36:30.644Z] [LOG] [MSG][Main][GROUP] z (105485118255140) -> 120363417191165056@g.us [protocolMessage]
+[2026-12-17T20:39:20.404Z] [LOG] [MSG][Main][GROUP] 233320591958149 -> 120363407000822542@g.us [stub]
+[2026-12-17T20:40:08.400Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:40:22.840Z] [LOG] [MSG][Main][GROUP] apizarr (186380156145898) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:41:05.863Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:42:10.794Z] [LOG] [MSG][Main][GROUP] krisspulangadanasgorr (46553653837899) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:43:44.208Z] [LOG] [MSG][Main][GROUP] 261585805250802 -> 120363430878482461@g.us [stub]
+[2026-12-17T20:46:29.017Z] [LOG] [MSG][Main][GROUP] invite (120363417191165056) -> 120363417191165056@g.us [stub]
+[2026-12-17T20:46:37.839Z] [LOG] [MSG][Main][GROUP] chanif (262048973893804) -> 120363417191165056@g.us [protocolMessage]
+[2026-12-17T20:46:38.076Z] [LOG] [MSG][Main][GROUP] chanif (262048973893804) -> 120363417191165056@g.us [senderKeyDistributionMessage]
+[2026-12-17T20:48:35.161Z] [LOG] [Connection] Terputus — kode: 428 (Connection Terminated)
+[2026-12-17T20:48:35.161Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 4.3s (session aman)...
+[2026-12-17T20:48:39.578Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.23.5 • v2.1.1             │
+│  Mode     : Public • Multi Prefix              │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-17T20:48:40.368Z] [LOG] 
+╭────────────────────────────────────────────╮
+│  ● ONLINE Asta Ready                       │
+│  Nomor : +6285187343572                    │
+│  LID   : 106855313465588                   │
+│  Waktu : 18/12/2026 03:48:40 WIB           │
+╰────────────────────────────────────────────╯
+
