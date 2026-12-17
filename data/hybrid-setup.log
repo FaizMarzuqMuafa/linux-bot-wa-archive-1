@@ -1,4 +1,4 @@
-=== Asta Hybrid Setup (2026-12-16T20:58:29.551Z) ===
+=== Asta Hybrid Setup (2026-12-17T02:00:56.908Z) ===
 [HybridSetup] Go Media Foundry: READY (biner permanen sudah tersedia)
 [HybridSetup] Rust N-API Core: READY (addon permanen sudah tersedia)
 [HybridSetup] Python AI Worker deps: READY
@@ -7,5 +7,6 @@
 [HybridPreload] Model Real-ESRGAN sudah tersedia permanen -> /home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/python-ai/models/upscaler/RealESRGAN_x2plus.onnx
 [HybridPreload] Memverifikasi model RapidOCR ONNX...
 [HybridPreload] Selesai. Status tersimpan permanen di /home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/python-ai/models/.preloaded.json
+[0;93m2026-12-17 02:00:56.999201695 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 [HybridPreload] Peringatan rembg: Could not find/load shared object file 'libllvmlite.so' from resource location: 'llvmlite.binding'. This could mean that the library literally cannot be found, but may also mean that the permissions are incorrect or that a dependency of/a symbol in the library could not be resolved.
 [HybridSetup] Python AI models: PRELOADED PERMANEN
