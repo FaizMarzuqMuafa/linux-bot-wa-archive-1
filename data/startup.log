@@ -1,9 +1,9 @@
-=== Asta Boot Log (2026-12-19T19:54:10.966Z) ===
-[2026-12-19T19:54:10.969Z] [LOG] [Startup] Menyiapkan engine hibrida & model AI permanen...
-[2026-12-19T19:54:14.487Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
-[2026-12-19T19:54:15.132Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
-[2026-12-19T19:54:15.195Z] [LOG] [Database] Siap [LOKAL data/database.json]
-[2026-12-19T19:54:15.211Z] [LOG] 
+=== Asta Boot Log (2026-12-20T00:58:16.704Z) ===
+[2026-12-20T00:58:16.707Z] [LOG] [Startup] Menyiapkan engine hibrida & model AI permanen...
+[2026-12-20T00:58:20.713Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
+[2026-12-20T00:58:23.806Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
+[2026-12-20T00:58:23.878Z] [LOG] [Database] Siap [LOKAL data/database.json]
+[2026-12-20T00:58:23.889Z] [LOG] 
 ╭────────────────────────────────────────────────╮
 │                                                │
 │        █████╗ ███████╗████████╗ █████╗         │
@@ -22,151 +22,72 @@
 │  Storage  : Local JSON                         │
 ╰────────────────────────────────────────────────╯
 
-[2026-12-19T19:54:16.646Z] [LOG] 
+[2026-12-20T00:58:25.139Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [conversation]: Mntep, vps up r8c4
+[2026-12-20T00:58:25.155Z] [LOG] [MSG][Main][GROUP] putra (65791030521881) -> 120363430661251179@g.us [conversation]: *BB AN PM LUAN KALO KGK MAU PM LUAN NGK USAH BB AN* *BB AN PM LUAN KALO KGK MAU PM LUAN NGK USAH BB AN*
+[2026-12-20T00:58:25.306Z] [LOG] 
 ╭────────────────────────────────────────────╮
 │  ● ONLINE Asta Ready                       │
 │  Nomor : +6285187343572                    │
 │  LID   : 106855313465588                   │
-│  Waktu : 20/12/2026 02:54:16 WIB           │
+│  Waktu : 20/12/2026 07:58:25 WIB           │
 ╰────────────────────────────────────────────╯
 
-[2026-12-19T20:31:02.878Z] [LOG] [MSG][Main][GROUP] dhikzky (74819169177803) -> 120363430661251179@g.us [imageMessage]
-[2026-12-19T20:31:10.834Z] [LOG] [MSG][Main][GROUP] 136327211262155 -> 120363430661251179@g.us [imageMessage]: 📢🔥 OPEN JASA BOT WHATSAPP 🔥 🙏 Izin min, hapus aja kalau tidak diperbolehkan. 💸 PANEL BOT HARGA MURAH! 🤖 NOKOS KALIAN JUGA BISA DIJADIKAN BOT! 🛡️ FITUR BOT JAGA GRUP: ✅ Anti Link ✅ Anti Tag SW ✅ Anti Foto ✅ Anti Spam ✅ Anti Bot ✅ Bisa bikin stiker, DLL! 🚀 FITUR BOT JPM: ✅ Auto Up SWGC ✅ Auto Share ✅ DLL! ⚙️ BISA REQUEST BOT SESUAI KEINGINAN KALIAN! 🔥 MAU BOT APA? BISA DISKUSIKAN! 💬 MINAT? LANGSUNG PM! 📲 OWNER: https://wa.me/6289529438204?text=*BANG+MAU+SEWA+BOT+WHATSAPP* 🔥 HARGA MURAH, KUALITAS MANTAP!
-[2026-12-19T20:32:39.021Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [extendedTextMessage]: https://whatsapp.com/channel/0029VbEFsay2ZjCknkwrZ33z *REKOMENDASI FT PEPENG 2K DARI FI_RIL DIJAMIN 100% AMANAH 👇* > ⭕150 PENGIKUT FT CS FREE > ⭕MUSUH BOT² > ⭕ENAK BUAT PUSH SALDO > ⭕ADMIN FAST + BAIK > ⭕OPEN 24 JAM -5 ft freeee
-[2026-12-19T20:36:18.358Z] [LOG] [MSG][Main][CHANNEL] 120363432578135737 -> 120363432578135737@newsletter [audioStickerMessage]
-[2026-12-19T20:36:52.998Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-19T20:40:25.281Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363411162358831@g.us [imageMessage]: panas bgt anjg
-[2026-12-19T20:43:21.428Z] [LOG] [MSG][Main][GROUP] ❓ (205699573383348) -> 120363430878482461@g.us [extendedTextMessage]: info Dana 500 p
-[2026-12-19T20:46:03.378Z] [LOG] [MSG][Main][GROUP] Renxx nosep (255873481965712) -> 120363430661251179@g.us [imageMessage]: *AKUN ML NOSEP JIBRIL STORE* _. OWN : MOKAD_ _. SPEK LIAT SENDIRI_ _. KETERANGAN AKUN : MASIH✅_ _. HARGA : 30k_ _MINAT PM 6285894443518 WA PERTAMA_ *NOTE : INI AKUN NOSEP BUKAN MONSEP !!* *SPEK GG FULL SPEK KE PM*
-[2026-12-19T20:46:03.889Z] [LOG] [MSG][Main][GROUP] Renxx nosep (255873481965712) -> 120363430661251179@g.us [imageMessage]: *AKUN ML NOSEP JIBRIL STORE* _. OWN : MOKAD_ _. SPEK LIAT SENDIRI_ _. KETERANGAN AKUN : MASIH✅_ _. HARGA : 40k_ _MINAT PM 6285894443518 WA PERTAMA_ *NOTE : INI AKUN NOSEP BUKAN MONSEP !!* *SPEK GG FULL SPEK KE PM*
-[2026-12-19T20:54:15.794Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 10 file sampah sesi (creds.json tetap aman).
-[2026-12-19T21:04:32.611Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [extendedTextMessage]: https://chat.whatsapp.com/FV10X9CsXJ44D1eW74fOaj?s=cl&p=a&iam=2 > KOMUNITAS NEW (GA USA NGEHAMA) ALL ADMIN NO CHAT
-[2026-12-19T21:08:52.545Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [imageMessage]: https://www.mediafire.com/file/kfwzxajzew2y5jp/SCRIPT+OURIN+GEN2.zip/file 📢 UPDATE OURIN GEN2 ourin versi terbaru sudah tersedia! ada beberapa fitur yang diperbarui dan ditambahkan di versi kali ini. list update: - play - play2 - cekidch - pixiv - pinterest - hd - hd2 - remini - removeBG - toAnime - toChibi - toManga - bananaV2 - ytmp3 - ytmp4 - GPT-4o - prabowoai - jokowiai - kalkulatormbg - livefoto - ada tambahan dikit/ note:beberapa khusus yang berbayar🗿 Terima kasih sudah menggunakan Ourin! 🙌 NEXT UPDATE TANGGAL 27 *OURIN INFORMATION* https://whatsapp.com/channel/0029VbB37bgBfxoAmAlsgE0t *OURIN GEN2* https://whatsapp.com/channel/0029VbD5pmDInlqHiPufsg3X > EROR? LAPOR AJA KE ROOM CHAT OURIN
-[2026-12-19T21:18:00.763Z] [LOG] [MSG][Main][GROUP] Z (10639439298595) -> 120363430661251179@g.us [imageMessage]: *JUAL CEPAT* OPM!! EVO 3 MAX 1 V 400+ TW 500 *LOG GGL SEPAKET BIND* *SIAP MC* *SIAP ALREF* `SIS P MATI AJA` *BUTUH YANG SERIUS*
-[2026-12-19T21:54:15.761Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 3 file sampah sesi (creds.json tetap aman).
-[2026-12-19T21:57:07.291Z] [LOG] [MSG][Main][GROUP] kang stok anti pakis (144607975346316) -> 120363430661251179@g.us [extendedTextMessage]: *JOIN SEMUA GB DI TF 20K WAJIP JOIN SEMUA GB & SALURAN DAGET RAGU MU RUGI MU🤑💸* `JOIN SALURAN INFO DAGET` https://whatsapp.com/channel/0029Vb8rKMt9MF8w4SVlqC1C 1. RENTAL AKUN FF BY KAZEO https://whatsapp.com/channel/0029Vb91V3272WU26wWxb53m 2. Apk Bug Whatsapp, Jasbug, jasa desain, nokos, am premium https://whatsapp.com/channel/0029VbE8s1s4yltHzbEwnh3G 3. HELLO BOOST | SUNTIK SOSMED https://whatsapp.com/channel/0029VbDLT2yFi8xb1RpB4M36 4. *BINGUNG SALDO SISA 500P - 5K TAPI PENGEN MAIN FT CS? NIH GUA REKOMENDASIIN FT CS RECEH / PERAK AN* ⬇️🤩 https://whatsapp.com/channel/0029VbDxIU9GE56syQacuL1Y 5. all Info ft cs kazeo https://whatsapp.com/channel/0029VbDxIU9GE56syQacuL1Y 6. SL O...
-[2026-12-19T22:04:03.802Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [conversation]: pagi
-[2026-12-19T22:07:36.820Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [extendedTextMessage]: disana jam brp?, di malay jam set 7 > Ynz
-[2026-12-19T22:10:37.856Z] [LOG] [MSG][Main][GROUP] tfunk (146918399279334) -> 120363417191165056@g.us [imageMessage]
-[2026-12-19T22:16:38.690Z] [LOG] [MSG][Main][GROUP] DANZZSTORE (124868322443319) -> 120363407000822542@g.us [stub]
-[2026-12-19T22:16:47.729Z] [LOG] [MSG][Main][GROUP] DANZZSTORE (124868322443319) -> 120363407000822542@g.us [stub]
-[2026-12-19T22:16:53.889Z] [LOG] [MSG][Main][GROUP] Enggles Str (201628078616824) -> 120363407000822542@g.us [senderKeyDistributionMessage]
-[2026-12-19T22:19:14.671Z] [LOG] [MSG][Main][GROUP] Enggles Str (201628078616824) -> 120363407000822542@g.us [protocolMessage]
-[2026-12-19T22:20:48.465Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [imageMessage]: Memang babi, kemarin sidoarjo skrang yang indo maintance
-[2026-12-19T22:25:36.526Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Komplain ke gb di desk sl
-[2026-12-19T22:39:17.887Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [conversation]: 𝙏𝘼𝙒𝘼𝙍𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉/𝙂𝙍𝙐𝘽 𝙈𝙀𝙈 *20 - 200* 𝙔𝘼𝙉𝙂 𝘼𝘿𝘼 𝙋𝙈 𝘿𝘼𝙉𝘼 *50𝙠* 𝙏𝘼𝙒𝘼𝙍𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉/𝙂𝙍𝙐𝘽 𝙈𝙀𝙈 *20 - 200* 𝙔𝘼𝙉𝙂 𝘼𝘿𝘼 𝙋𝙈 𝘿𝘼𝙉𝘼 *50𝙠*
-[2026-12-19T22:41:38.807Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [extendedTextMessage]: bah dimalay
-[2026-12-19T22:41:46.554Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [conversation]: 6 kurang
-[2026-12-19T22:49:29.142Z] [LOG] [MSG][Main][GROUP] seinsomnia (127887550185618) -> 120363417191165056@g.us [imageMessage]: WTS IMY SZ S pala 4 sir
-[2026-12-19T22:54:15.773Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 6 file sampah sesi (creds.json tetap aman).
-[2026-12-19T23:00:25.826Z] [LOG] [MSG][Main][GROUP] seinsomnia (127887550185618) -> 120363417191165056@g.us [associatedChildMessage]
-[2026-12-19T23:00:29.225Z] [LOG] [MSG][Main][GROUP] 158824400969741 -> 120363426582415231@g.us [stub]
-[2026-12-19T23:04:21.705Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [albumMessage]
-[2026-12-19T23:04:23.534Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [imageMessage]: Membersihkan teras depan dan area loby
-[2026-12-19T23:04:24.239Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [imageMessage]
-[2026-12-19T23:04:24.957Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [imageMessage]
-[2026-12-19T23:18:23.008Z] [LOG] [MSG][Main][GROUP] dafa (47808002400332) -> 120363430146167881@g.us [imageMessage]: 30k+
-[2026-12-19T23:18:23.333Z] [LOG] [MSG][Main][GROUP] dafa (47808002400332) -> 120363430146167881@g.us [associatedChildMessage]
-[2026-12-19T23:18:57.404Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [questionMessage]
-[2026-12-19T23:24:06.681Z] [LOG] [MSG][Main][GROUP] za (108422926200899) -> 120363417191165056@g.us [reactionMessage]: 💦
-[2026-12-19T23:24:11.006Z] [LOG] [MSG][Main][GROUP] Hanzz Store (59318498021601) -> 120363430146167881@g.us [extendedTextMessage]: Yg mau download game buat top up gratis nih hey.link/16k7fg
-[2026-12-19T23:25:28.927Z] [LOG] [MSG][Main][GROUP] yes or no (135403709452535) -> 120363430661251179@g.us [imageMessage]: OP? 21K EX PM AJA..NEPIS? KE PM MEMBER ON/AKTIF BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR NO TEST VOTING (KBNYKAN PHP) MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
-[2026-12-19T23:26:27.057Z] [LOG] [MSG][Main][GROUP] MalAjah (184030943285325) -> 120363417191165056@g.us [extendedTextMessage]: ini ori kah?
-[2026-12-19T23:28:20.648Z] [LOG] [MSG][Main][GROUP] Idz? (69596488978582) -> 120363430661251179@g.us [extendedTextMessage]: *SUNTIK ALL SOSMED IDZ STR9* > LIKE TIKTOK💥 - 100 LIKE : 2K - 200 LIKE : 4K - 300 LIKE : 6K - 400 LIKE : 8K - 500 LIKE : 10 DST... > VIEW TIKTOK💦 - 1000 VIEW : 2K - 2000 VIEW : 4K - 3000 VIEW : 6K - 4000 VIEW : 8K - 5000 VIEW 10K DST... > PENGIKUT TIKTOK💢 - 100 PENGIKUT : 5K - 200 PENGIKUT : 10K - 300 PENGIKUT : 15K - 400 PENGIKUT : 20K - 500 PENGIKUT : 25K DST... > LIKE IG🗯 - 100 LIKE : 2K - 200 LIKE : 4K - 300 LIKE : 6K - 400 LIKE : 8K - 500 LIKE : 10 DST... > VIEW IG💣 - 1000 VIEW : 2K - 2000 VIEW : 4K - 3000 VIEW : 6K - 4000 VIEW : 8K - 5000 VIEW : 10K DST.. > PENGIKUT IG💤 - 100 PENGIKUT : 3K - 200 PENGIKUT : 6K - 300 PENGIKUT : 9K - 400 PENGIKUT : 12K - 500 PENGIKUT : 15K DST... > PENGIK...
-[2026-12-19T23:29:20.767Z] [LOG] [MSG][Main][GROUP] ACEL NOPE UTAMA (280908913471509) -> 120363430661251179@g.us [imageMessage]: TERTINGGI ANGKUT
-[2026-12-19T23:32:54.494Z] [LOG] [MSG][Main][GROUP] tfunk (146918399279334) -> 120363417191165056@g.us [extendedTextMessage]: knp mas
-[2026-12-19T23:33:30.603Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-19T23:33:34.847Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-19T23:33:35.430Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-19T23:33:36.025Z] [LOG] [MSG][Main][GROUP] . (33986327933021) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-19T23:34:59.587Z] [LOG] [MSG][Main][GROUP] 𝙉𝙄𝙉𝙀 || 𝙊𝙋𝙀𝙉 𝙈𝘾 / 𝙅𝙋 𝙁𝙍𝙀𝙀 (13027390832653) -> 120363430661251179@g.us [imageMessage]: Jp
-[2026-12-19T23:36:13.794Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [imageMessage]: Tolol anj lah, babi
-[2026-12-19T23:39:10.661Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Tunggu yak, bsa jadi lebih cepat, nnti w ksh 4 code redeem role pikachu free😑
-[2026-12-19T23:39:16.821Z] [LOG] [MSG][Main][GROUP] 157063414038538 -> 120363426582415231@g.us [stub]
-[2026-12-19T23:42:01.206Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [questionMessage]
-[2026-12-19T23:43:00.475Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [extendedTextMessage]: AL TRX ON JP FRE KE PM MC CULIK SAJA PAK DE
-[2026-12-19T23:47:03.703Z] [LOG] [MSG][Main][GROUP] . (12430121914623) -> 120363417191165056@g.us [imageMessage]: ts nikara sz l, lengkap 1xx
-[2026-12-19T23:47:05.416Z] [LOG] [MSG][Main][GROUP] . (12430121914623) -> 120363417191165056@g.us [associatedChildMessage]
-[2026-12-19T23:49:23.750Z] [LOG] [MSG][Main][GROUP] Serah (58837528793209) -> 120363430661251179@g.us [stub]
-[2026-12-19T23:49:36.096Z] [LOG] [MSG][Main][GROUP] introvert (146819665404095) -> 120363417191165056@g.us [extendedTextMessage]: https://chat.whatsapp.com/LtR04NEvyd53rWT5S3N0KP?s=cl&p=a&iam=2 nyari pengguna sekitar sini
-[2026-12-19T23:51:57.013Z] [LOG] [MSG][Main][GROUP] Calon Wapres 01 (187596000997565) -> 120363417191165056@g.us [imageMessage]: SISA INI YOK,SEKALIAN KIRIM HARI INI SZ M NOMIN LENGKAP 2XX AJA
-[2026-12-19T23:52:07.358Z] [LOG] [MSG][Main][GROUP] Calon Wapres 01 (187596000997565) -> 120363417191165056@g.us [associatedChildMessage]
-[2026-12-19T23:52:09.258Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [imageMessage]: P1 DI BOK 20K-5K
-[2026-12-19T23:53:48.461Z] [LOG] [MSG][Main][GROUP] tanzz Str (160538042581109) -> 120363430146167881@g.us [stub]
-[2026-12-19T23:53:53.692Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-19T23:53:58.167Z] [LOG] [MSG][Main][GROUP] tanzz Str (160538042581109) -> 120363430146167881@g.us [stub]
-[2026-12-19T23:54:04.028Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-19T23:54:15.798Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 14 file sampah sesi (creds.json tetap aman).
-[2026-12-19T23:55:02.350Z] [LOG] [MSG][Main][GROUP] tanzz Str (160538042581109) -> 120363430146167881@g.us [pollResultSnapshotMessage]: TF ACAK/DAGET
-[2026-12-19T23:55:27.105Z] [LOG] [MSG][Main][CHANNEL] 120363413531701847 -> 120363413531701847@newsletter [conversation]: bgst server mokad lupa backup gw > w
-[2026-12-19T23:56:08.914Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [extendedTextMessage]: JP FRE KU POST DI SL SINI
-[2026-12-19T23:56:32.165Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [questionReplyMessage]
-[2026-12-19T23:56:41.135Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [questionReplyMessage]
-[2026-12-19T23:56:58.785Z] [LOG] [MSG][Main][CHANNEL] 120363413531701847 -> 120363413531701847@newsletter [conversation]: semua data web code ga ke simpan, cuma kesimpan data yg baru update, web api gatau ada backupnya apa enggak > w
-[2026-12-19T23:58:56.957Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:35.421Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:37.000Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:38.986Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:40.649Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:42.495Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [stub]
-[2026-12-20T00:00:43.133Z] [LOG] [MSG][Main][GROUP] ramz (89546561724523) -> 120363430661251179@g.us [senderKeyDistributionMessage]
-[2026-12-20T00:00:52.415Z] [LOG] [MSG][Main][GROUP] farhan halim (237929108652117) -> 120363430661251179@g.us [senderKeyDistributionMessage]
-[2026-12-20T00:00:53.840Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [extendedTextMessage]: 𝗪𝗜𝗭𝗔𝗡𝗔𝗜𝗟𝗔 𝗔𝗗𝗠𝗜𝗡 𝗙𝗔𝗦𝗧 𝗥𝗘𝗦 𝗢𝗡, 𝗠𝗖 𝗖𝗨𝗟𝗜𝗞/𝗦𝗘𝗡𝗗 𝗟𝗜𝗡𝗞 𝗚𝗕, 𝗝𝗦 𝗣𝗘𝗥𝗟𝗜𝗡𝗞 𝟯𝗞 𝗝𝗔𝗦𝗔 𝗣𝗢𝗦𝗧 𝗙𝗥𝗘𝗘 𝗣𝗠 𝗔𝗦𝗔𝗟 𝗦𝗩 𝗡𝗢𝗠𝗢𝗥 𝗚𝗨𝗔*✨ @all
-[2026-12-20T00:01:54.440Z] [LOG] [MSG][Main][GROUP] Vannz (115556950774006) -> 120363430661251179@g.us [senderKeyDistributionMessage]
-[2026-12-20T00:02:01.099Z] [LOG] [MSG][Main][GROUP] JB BOTAK JAKUT (83447590719685) -> 120363430146167881@g.us [stickerMessage]
-[2026-12-20T00:02:08.270Z] [LOG] [MSG][Main][GROUP] JB BOTAK JAKUT (83447590719685) -> 120363430146167881@g.us [protocolMessage]
-[2026-12-20T00:02:15.478Z] [LOG] [MSG][Main][GROUP] JB BOTAK JAKUT (83447590719685) -> 120363430146167881@g.us [stickerMessage]
-[2026-12-20T00:02:19.591Z] [LOG] [MSG][Main][GROUP] JB BOTAK JAKUT (83447590719685) -> 120363430146167881@g.us [protocolMessage]
-[2026-12-20T00:02:47.901Z] [LOG] [MSG][Main][GROUP] Youtyz Ceo Muda (31418474332337) -> 120363430661251179@g.us [extendedTextMessage]: *DERESIN JASHER YOUTYZ CEO MUDA🔥* `ORDER JASHER` PM :083190091228 `YOUTYZ` > | REALL GB YOUTYZ CEO MUDA 🔥 *TITIK KUMPUL ADMIN UTAMA / JUAL BELI GB ISIAN,KB,LAGA,DLL,FT,JB,JS,SL / AKUN / PAYMENT* *DUNIA¹ KHUSUS | SL JS JB YOUTYZ CEO MUDA 🔥* https://chat.whatsapp.com/JE8NpRhAoQ7HUALoZMqfVR *DUNIA² KHUSUS | SL JS JB YOUTYZ CEO MUDA 🔥* https://chat.whatsapp.com/CW7nBA4ndih1AgVeIgzY8M *DUNIA¹ CUAN JS | JB GB YOUTYZ CEO MUDA⚡* https://chat.whatsapp.com/L3URjwE1dNC1zj7hjvJOD2 *DUNIA² CUAN JS | JB GB YOUTYZ CEO MUDA⚡* https://chat.whatsapp.com/JCfX7jQQv9B4bOuodFomL0 *DUNIA³ CUAN JS | JB GB YOUTYZ CEO MUDA⚡* https://chat.whatsapp.com/Bz8P0g9mZkHIAYq1gU8IUM *DUNIA⁴ CUAN JS | JB GB YOUTYZ CEO ...
-[2026-12-20T00:03:05.987Z] [LOG] [MSG][Main][GROUP] MalAjah (184030943285325) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-20T00:03:42.663Z] [LOG] [MSG][Main][CHANNEL] 120363428355171197 -> 120363428355171197@newsletter [questionReplyMessage]
-[2026-12-20T00:04:01.673Z] [LOG] [MSG][Main][CHANNEL] 120363413531701847 -> 120363413531701847@newsletter [conversation]: nice idup lagi, saatnya backup🗿🗿
-[2026-12-20T00:04:15.595Z] [LOG] [MSG][Main][CHANNEL] 120363428355171197 -> 120363428355171197@newsletter [questionReplyMessage]
-[2026-12-20T00:09:20.172Z] [LOG] [MSG][Main][CHANNEL] 120363413531701847 -> 120363413531701847@newsletter [imageMessage]: banyakan yg uploader > w
-[2026-12-20T00:11:34.610Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [extendedTextMessage]: sisa P2 10K AMBIL
-[2026-12-20T00:13:34.270Z] [LOG] [MSG][Main][CHANNEL] 120363413531701847 -> 120363413531701847@newsletter [conversation]: kayanya harus cepet² nambah auto backup deh
-[2026-12-20T00:13:46.768Z] [LOG] [MSG][Main][GROUP] ￴￴ ￴￴￴ ￴ ￴￴ ￴￴ ￴￴￴ ￴ (270394263113935) -> 120363417191165056@g.us [extendedTextMessage]: TAWARIN CYRAY SZ 30
-[2026-12-20T00:13:59.942Z] [LOG] [MSG][Main][GROUP] 125439586640049 -> 120363407000822542@g.us [stub]
-[2026-12-20T00:14:40.502Z] [LOG] [MSG][Main][GROUP] Rifael 18 str (71129590960368) -> 120363407000822542@g.us [extendedTextMessage]: *Cari akun/jual akun SG opm cuman 20-50k? masuk sini aja cuy* https://chat.whatsapp.com/L8tRdfLTtYY5AxvydCgQEt?s=cl&p=a&iam=2 *-2 member otw lelang SG opm!!!*
-[2026-12-20T00:14:44.578Z] [LOG] [MSG][Main][GROUP] Rifael 18 str (71129590960368) -> 120363407000822542@g.us [secretEncryptedMessage]
-[2026-12-20T00:15:48.648Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [imageMessage]: *SOLD OUT TQQ*
-[2026-12-20T00:18:11.475Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [imageMessage]: *JASPOT KY JB* *NO SELER +62 857-2452-6101* *NO REKBER ADMIN KY JB* *83835913492*
-[2026-12-20T00:20:06.087Z] [LOG] [MSG][Main][GROUP] Z (10639439298595) -> 120363430661251179@g.us [imageMessage]: *JUAL CEPAT* OPM!! EVO 3 MAX 1 V 400+ TW 500 *LOG GGL SEPAKET BIND* *SIAP MC* *SIAP ALREF* `SIS P MATI AJA` *BUTUH YANG SERIUS*
-[2026-12-20T00:20:09.566Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [extendedTextMessage]: *AL STOK SOLD OUT TQQ JURAGAN😇*
-[2026-12-20T00:20:42.255Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Sorry ya buat para user web jadibot, soalnya gangguan dri provider, nanti ku ksh kompensasi ya, sorry banget ini🙏🏻
-[2026-12-20T00:21:56.258Z] [LOG] [MSG][Main][CHANNEL] 120363388739599619 -> 120363388739599619@newsletter [conversation]: *bantu kasih emoji "😭/🤣/😂/🗿/👍" ke stiker di atas biar admin semangat up stikernya*
-[2026-12-20T00:25:57.221Z] [LOG] [MSG][Main][GROUP] Iky vs buyer php (194932123910375) -> 120363430146167881@g.us [imageMessage]: *JASPOT KY JB* *NO SELER +62 813-7374-749* *NO REKBER ADMIN KY JB* *83835913492*
-[2026-12-20T00:27:13.676Z] [LOG] [MSG][Main][GROUP] Master Cheff (121853171519573) -> 120363412964654020@g.us [stub]
-[2026-12-20T00:28:58.056Z] [LOG] [MSG][Main][GROUP] 231752912097389 -> 120363430661251179@g.us [stub]
-[2026-12-20T00:32:49.198Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [conversation]: 𝙄𝙉𝙁𝙊 𝘽𝘽𝘼𝙉 𝙂𝙒 𝙅𝙊𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙇𝙐 𝙇𝙐 𝙅𝙊𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙂𝙒
-[2026-12-20T00:33:11.604Z] [LOG] [MSG][Main][GROUP] dhikzky (74819169177803) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:35:36.624Z] [LOG] [MSG][Main][GROUP] invite (120363426582415231) -> 120363426582415231@g.us [stub]
-[2026-12-20T00:36:17.287Z] [LOG] [MSG][Main][GROUP] p (85371752853646) -> 120363417191165056@g.us [imageMessage]: size L masih baru
-[2026-12-20T00:36:57.557Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [conversation]: 𝙄𝙉𝙁𝙊 𝘽𝘽𝘼𝙉 𝙂𝙒 𝙅𝙊𝙄𝙉 𝙂𝙍𝙐𝘽/𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙇𝙐 𝙇𝙐 𝙅𝙊𝙄𝙉 𝙂𝙍𝙐𝘽 𝙂𝙒
-[2026-12-20T00:38:01.786Z] [LOG] [MSG][Main][GROUP] 𝗡𝗢𝗫𝗭𝗔 𝗞𝗪 𝗢𝗣𝗘𝗡 𝗠𝗖, 𝗝𝗣, 𝗝𝗦 (30903078236390) -> 120363430661251179@g.us [extendedTextMessage]: *#GASS DERESIN GB NOXZA DER🔥* 𝐃𝐔𝐍𝐈𝐀 𝐂𝐔𝐀𝐍² || 𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 & 𝐒𝐋 𝐍𝐎𝐗𝐙𝐀 𝐊𝐖 https://chat.whatsapp.com/BYitysEWeql9mqcitMUjFJ?s=cl&p=a&iam=2 *JUAL BELI GB ISIAN/FT/KB/LAGA & JASHER DLL* ━━━━━━◦ ❖ ◦◦ ❖ ◦━━━━━ *1025 MEM JASHER FREE /DAGET ANTI PERAK* #BOLEH JUALAN APAPUN DAN OPEN OWN KECUALI JUALAN BERBAU 18+ #KAU AJAK TEMAN MU MASUK GB KU, KU KASIH JASHARE FREE 1× BAWA BUKTI #HAMA JANGAN MASUK #GAS DERESIN
-[2026-12-20T00:39:36.870Z] [LOG] [MSG][Main][GROUP] king noff (53297088057499) -> 120363430661251179@g.us [imageMessage]: OPIN
-[2026-12-20T00:42:22.992Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [albumMessage]
-[2026-12-20T00:42:23.606Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]: 50+/pas all aman free cein hero max -2 tinggal beli emblem max siap mc asal fee lu
-[2026-12-20T00:42:24.232Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:24.680Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:25.103Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:25.734Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:26.100Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:26.824Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:27.690Z] [LOG] [MSG][Main][GROUP] . (27930658922710) -> 120363430661251179@g.us [imageMessage]
-[2026-12-20T00:42:44.323Z] [LOG] [MSG][Main][GROUP] king noff (53297088057499) -> 120363430661251179@g.us [protocolMessage]
-[2026-12-20T00:43:10.795Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [conversation]: 𝙄𝙉𝙁𝙊 𝘽𝘽𝘼𝙉 𝙂𝙒 𝙅𝙊𝙄𝙉 𝙂𝙍𝙐𝘽/𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙇𝙐 𝙇𝙐 𝙅𝙊𝙄𝙉 𝙂𝙍𝙐𝘽 𝙂𝙒
-[2026-12-20T00:43:57.869Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Wet guys, w beli vps lagi gnti node
-[2026-12-20T00:45:26.566Z] [LOG] [MSG][Main][GROUP] winnn utamaa pt dimas (24481917587711) -> 120363407000822542@g.us [extendedTextMessage]: yang ada gb isian send ke gua dong
-[2026-12-20T00:45:28.806Z] [LOG] [MSG][Main][GROUP] putra (65791030521881) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-20T00:45:46.586Z] [LOG] [MSG][Main][CHANNEL] 120363428355171197 -> 120363428355171197@newsletter [imageMessage]
-[2026-12-20T00:46:24.752Z] [LOG] [MSG][Main][GROUP] 𝗕𝗔𝗥𝗭𝗭 𝗢𝗣𝗘𝗡 𝗠𝗖, 𝗝𝗣, 𝗝𝗦 (168432175718436) -> 120363430661251179@g.us [extendedTextMessage]: `𝗔𝗟𝗟 𝗟𝗜𝗡𝗞 𝗚𝗕 𝗕𝗔𝗥𝗭𝗭👊🏻🔥` *TIKUM PALING RAME 2026🔥CARI GB/JUAL GB JAMIN LANGSUNG NEMU💯* 𝗚𝗕 𝗝𝗕 𝗕𝗔𝗥𝗭𝗭 || 𝗢𝗡𝗟𝗬 𝗝𝗨𝗔𝗟 𝗕𝗘𝗟𝗜 𝗚𝗕/𝗦𝗟 #𝟮💫✨ https://chat.whatsapp.com/H0WsR1XmTtz1S5P9sVthlv 𝗜𝗡𝗙𝗢 𝗝𝗔𝗦𝗛𝗘𝗥¹ || 𝗝𝗨𝗔𝗟 𝗕𝗘𝗟𝗜 𝗚𝗕 𝗕𝗔𝗥𝗭𝗭💫✨ https://chat.whatsapp.com/Hq2jXb6MnU5Djg7jDRtSHJ 𝗜𝗡𝗙𝗢 𝗝𝗔𝗦𝗛𝗘𝗥² || 𝗝𝗨𝗔𝗟 𝗕𝗘𝗟𝗜 𝗚𝗕 𝗕𝗔𝗥𝗭𝗭💫✨ https://chat.whatsapp.com/JjaAfRsMtKx8FTRw8pETnf 𝗜𝗡𝗙𝗢 𝗝𝗔𝗦𝗛𝗘𝗥³ || 𝗝𝗨𝗔𝗟 𝗕𝗘𝗟𝗜 𝗚𝗕 𝗕𝗔𝗥𝗭𝗭💫✨ https://chat.whatsapp.com/F6ASpi8M44E0In0qAPzgdk 𝗜𝗡𝗙𝗢 𝗝𝗔𝗦𝗛𝗘𝗥⁴ || 𝗝𝗨𝗔𝗟 𝗕𝗘𝗟𝗜 𝗚𝗕 𝗕𝗔𝗥𝗭𝗭💫✨ https://chat.whatsapp.com/Cc4MUtLa24T5499isTmSv9 𝗜𝗡...
-[2026-12-20T00:48:16.893Z] [LOG] [MSG][Main][GROUP] invite (120363426582415231) -> 120363426582415231@g.us [stub]
-[2026-12-20T00:50:02.839Z] [LOG] [MSG][Main][GROUP] Seven (275587331571931) -> 120363430661251179@g.us [extendedTextMessage]: OPEN OWN -3 SLOD OWN 25k NO IDENT `[BISA DP]` 20 IDENT `[BISA DP]` 📌IDEN * VC FUL MUKA * KK/KTP JELAS * POTO IDENT * POTO MEGANG IDENT * SHERLOK+REC * POTO FUL BADAN 1 📌BENERFIT * BEBAS OEPN * NO SETORAN * NO PUSH MEM * BEBAS OPEN FEEE * BOLEHH OPEN BARENG OWN LAEN * DI BERI KEPERCAYAAN BALMOND * DI DORONG SAMPE BALMOD * OWN PERMANEN * FT AN RAME * BEBAS OPEN MAU SAMPE JAM BRPA AJA * OPEN DI SALURN 2,7RB P * OPEN SISTEM LINK BIAR GA KENON NOMERNYA * OPEN BOLEH 2GB/2 LINK * SERING JUGA DAGET DI GB ALL OWN * RAGU SEPI? TES POLING BOS * WA LU KENON? GANTI FREE GA BAYAR ULANG * BOLEH GANTI NO * DI JAMIN BALMOD 100% * SEHARI BISA DPT 20GB+BEBAS OPEN FEEE BRP* *LINK SL* https://whatsapp.com/channel/...
-[2026-12-20T00:50:03.394Z] [LOG] [MSG][Main][GROUP] Seven (275587331571931) -> 120363430661251179@g.us [extendedTextMessage]: `OPEN JASHER / JS` 📌 10J : `8K` 📌 15J : `10K` 📌 1H. : `15K` 📌 1H+8J : `20K` 📌 2H : `25K` 📌 2H+5J : `30K` 📌 3H : `35K` `BENERFIT YANG DI DAPAT` * JS DI SHER DI SL 2,7P+MEM AKTIF * JS JAMIN DERES * JS JAMIN ONLY FT * JS DI BERI KEPERCAYAAN * JS DI SHER 3× 1H NYA * JS GA DERES? REFF 60% `TESTI` https://whatsapp.com/channel/0029Vb9PuP4JP213LhdqmP2e MINAT? SUNG CHAT⤵️ 081973151627
-[2026-12-20T00:51:25.806Z] [LOG] [MSG][Main][GROUP] . (143722624847902) -> 120363417191165056@g.us [imageMessage]: VIOLETTE SZ M SHOPEE ON
-[2026-12-20T00:53:07.919Z] [LOG] [MSG][Main][GROUP] dafa (47808002400332) -> 120363430146167881@g.us [imageMessage]: Log ggl bind on
-[2026-12-20T00:53:34.214Z] [LOG] [MSG][Main][GROUP] ross (114233631076560) -> 120363417191165056@g.us [extendedTextMessage]: OPEN YOK SEWAIN WA 5MENIT 10K 10MENIT 20K 20MENIT 30k 30 MENIT 50K WA NGANGGUR?CUANIN AJA ,
-[2026-12-20T00:53:39.419Z] [LOG] 
-[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
-[2026-12-20T00:53:39.498Z] [LOG] [Shutdown] Database berhasil disimpan.
+[2026-12-20T01:01:26.549Z] [LOG] [MSG][Main][GROUP] YANZz Khusus Nebeng 2 (220882316353725) -> 120363407000822542@g.us [imageMessage]: *pada on ?? List promo lagi gaa 😋🫵*
+[2026-12-20T01:01:28.533Z] [LOG] [MSG][Main][GROUP] yes or no (135403709452535) -> 120363430661251179@g.us [imageMessage]: OP? 21K EX PM AJA..NEPIS? KE PM MEMBER ON/AKTIF BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR NO TEST VOTING (KBNYKAN PHP) MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
+[2026-12-20T01:01:38.004Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [conversation]: 𝙄𝙉𝙁𝙊 𝘽𝘽𝘼𝙉 𝙂𝙒 𝙅𝙊𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙇𝙐 𝙇𝙐 𝙅𝙊𝙄𝙉 𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙂𝙒
+[2026-12-20T01:02:09.627Z] [LOG] [MSG][Main][GROUP] tanzz Str (160538042581109) -> 120363430146167881@g.us [extendedTextMessage]: Op
+[2026-12-20T01:02:22.586Z] [LOG] [Connection] Terputus — kode: 503 (Stream Errored (unknown))
+[2026-12-20T01:02:22.587Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 4.2s (session aman)...
+[2026-12-20T01:02:26.925Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.24.0 • v2.1.1             │
+│  Mode     : Public • Multi Prefix              │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-20T01:02:27.997Z] [LOG] 
+╭────────────────────────────────────────────╮
+│  ● ONLINE Asta Ready                       │
+│  Nomor : +6285187343572                    │
+│  LID   : 106855313465588                   │
+│  Waktu : 20/12/2026 08:02:27 WIB           │
+╰────────────────────────────────────────────╯
+
+[2026-12-20T01:02:56.179Z] [LOG] [MSG][Main][GROUP] invite (120363426582415231) -> 120363426582415231@g.us [stub]
+[2026-12-20T01:03:07.152Z] [LOG] [MSG][Main][GROUP] kall (171576175632478) -> 120363426582415231@g.us [stub]
+[2026-12-20T01:04:35.347Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [imageMessage]: Sialan harga naik, tau kan ya🗿🙏🏻
+[2026-12-20T01:05:41.375Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [pollCreationMessageV3]: Yok polling, ga polling gweh rugi
+[2026-12-20T01:06:11.879Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [pollResultSnapshotMessage]: 𝙆𝙐𝙄𝙎 𝘽𝙀𝙍𝙃𝘼𝘿𝙄𝘼𝙃 *3𝙆 𝙂𝘼𝙎𝙎𝙎 𝙂𝘼𝘼*
+[2026-12-20T01:06:51.016Z] [LOG] [MSG][Main][GROUP] dilz tw konsisten (2594898473034) -> 120363430661251179@g.us [conversation]: Need gb tikum pantau mem on pasti ya dana 0-30k mc setempat
+[2026-12-20T01:08:25.145Z] [LOG] [MSG][Main][GROUP] Calon Wapres 01 (187596000997565) -> 120363417191165056@g.us [imageMessage]: SISA INI YOK,SEKALIAN KIRIM HARI INI SZ M NOMIN LENGKAP 2XX AJA
+[2026-12-20T01:08:31.447Z] [LOG] [MSG][Main][GROUP] Calon Wapres 01 (187596000997565) -> 120363417191165056@g.us [associatedChildMessage]
+[2026-12-20T01:10:22.998Z] [LOG] [MSG][Main][GROUP] KING JUALAN (161860875726978) -> 120363430661251179@g.us [imageMessage]: *APK QR NO KTP 2K SAJA PROMO TERBATAS MINAT PM:085142509924* FUNGSI: -BISA BUAT MODAL AWAL JB BAGI LU YANG GAPUNYA KTP/DANA PREMIUM BISA PAKAI INI TANPA KTP(*HAMPIR SAMA KAYAK DANA PREMIUM*) -QR TANPA PAJAK -BISA TRANSFER KE SEMUA PAYMENT(ALLPAY) -BISA BUAT ADMIN FT
+[2026-12-20T01:10:23.752Z] [LOG] [MSG][Main][GROUP] KING JUALAN (161860875726978) -> 120363430661251179@g.us [imageMessage]: *APK DRAG ENTENG BANGET GAMPANG HS 2K SAJA PROMO TERBATAS MINAT PM:085142509924* FUNGSI: -ADA GRAFIK MC YANG BISA BUAT HP LU LANCAR -BISA BUAT AIM LU LEBIH BRUTAL -DI DRAG DIKIT LANGSUNG HS -AMAN 100 PERSEN ANTI BANED/BL -BISA BUAT FT BIAR WINSTREAK
+[2026-12-20T01:10:56.090Z] [LOG] [MSG][Main][GROUP] za (108422926200899) -> 120363417191165056@g.us [stub]
+[2026-12-20T01:12:39.322Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Yang vote di bwh kalo ga bntu bayarin aws aj
+[2026-12-20T01:14:17.291Z] [LOG] [MSG][Main][GROUP] ?? (123656889962544) -> 120363417191165056@g.us [imageMessage]: maharin ni 150+ sz m sisa 1 size s 1 yu satset pengiriman hari ini bisa cod kalo dket
+[2026-12-20T01:17:47.490Z] [LOG] [MSG][Main][GROUP] invite (120363426582415231) -> 120363426582415231@g.us [stub]
+[2026-12-20T01:22:09.402Z] [LOG] [MSG][Main][GROUP] yes or no (135403709452535) -> 120363430661251179@g.us [imageMessage]: OP? 17K EX PM AJA..NEPIS? KE PM MEMBER ON/AKTIF BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR NO TEST VOTING (KBNYKAN PHP) MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
+[2026-12-20T01:22:22.193Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [imageMessage]: 50+/pas all aman free cein hero max -2 tinggal beli emblem max siap mc asal fee lu
+[2026-12-20T01:22:22.882Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [imageMessage]
+[2026-12-20T01:22:23.283Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [imageMessage]
+[2026-12-20T01:22:23.707Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [imageMessage]
+[2026-12-20T01:22:24.058Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [albumMessage]
+[2026-12-20T01:22:24.558Z] [LOG] [MSG][Main][GROUP] nomer wiza kusus mc (227578203885817) -> 120363430661251179@g.us [imageMessage]
+[2026-12-20T01:23:57.842Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [extendedTextMessage]: Web nnti njier, ada kendala hapus container vps gbsa
+[2026-12-20T01:26:16.873Z] [LOG] [MSG][Main][GROUP] .... (225469291081814) -> 120363417191165056@g.us [extendedTextMessage]: Ada yg punya Fingerboard Thanksinsomnia
+[2026-12-20T01:27:19.826Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363430661251179@g.us [imageMessage]: 𝗢𝗣𝗘𝗡 𝗝𝗔𝗦𝗛𝗘𝗥 𝗕𝗬 𝗪𝗜𝗭𝗔𝗡𝗔𝗜𝗟𝗔📌 𝗢𝗣𝗘𝗡 𝗝𝗦 𝗩𝗜𝗜𝗣 𝗝𝗨𝗚𝗔 ⭐ 𝟭𝗟𝗜𝗡𝗞 𝗡𝗬𝗔 𝟭𝟬𝗞 𝟮𝗟𝗜𝗡𝗞 𝗡𝗬𝗔 𝟭𝟱𝗞 𝗝𝗦 𝗩𝗜𝗜𝗣 𝗜𝗧𝗨𝗨 𝗦𝗛𝗘𝗥 𝗡𝗬𝗔 𝗞𝗨 𝗧𝗔𝗚 𝗔𝗟 𝗟𝗜𝗡𝗞 𝗚𝗕 𝗠𝗨 𝗗𝗜 𝗚𝗕 𝗞𝗨 𝗗𝗜 𝗣𝗧 𝗞𝗨 𝗝𝗨𝗚𝗔😋 𝟭 𝗟𝗜𝗡𝗞 𝟯𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟮 𝗟𝗜𝗡𝗞 𝟰𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟯 𝗟𝗜𝗡𝗞 𝟱𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟭 𝗟𝗜𝗡𝗞 𝟲𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝟮 𝗟𝗜𝗡𝗞 𝟳𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝟯 𝗟𝗜𝗡𝗞 𝟴𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝗗𝗜 𝗦𝗛𝗘𝗥 𝗞𝗘 𝟱 𝗚𝗕 𝗚𝗪 +𝟯𝟬 𝗦𝗔𝗟𝗨𝗥𝗔𝗡 𝟭-𝟮𝗞 𝗣𝗘𝗡𝗚𝗜𝗞𝗨𝗧 𝗞𝗘 𝗔𝗟𝗟 𝗣𝗧 𝗚𝗨𝗔 𝗧𝗢𝗧𝗔𝗟 𝗣𝗧 𝗔𝗗𝗔 𝟮𝟬📌 𝗱𝗶 𝘀𝗵𝗲𝗿 𝗷𝘂𝗴𝗮 𝗸𝗲 𝟮 𝗵𝗽 𝟱 𝘀𝘄 𝘄𝗮 𝗶𝘀𝗶 𝗸𝗼𝗻𝘁𝗮𝗸 𝘄𝗮 𝗽𝗮𝗱𝗮 𝟵𝟬𝟬+ 𝗸𝗲 𝗮𝘁𝗮𝘀😋 𝗞𝗔𝗟𝗢𝗞 𝗡𝗢𝗣𝗘 𝗬𝗔𝗡𝗚 𝗨𝗧𝗔𝗠𝗔...
+[2026-12-20T01:27:20.634Z] [LOG] [MSG][Main][GROUP] Wiza (279379837997197) -> 120363431038284775@g.us [imageMessage]: 𝗢𝗣𝗘𝗡 𝗝𝗔𝗦𝗛𝗘𝗥 𝗕𝗬 𝗪𝗜𝗭𝗔𝗡𝗔𝗜𝗟𝗔📌 𝗢𝗣𝗘𝗡 𝗝𝗦 𝗩𝗜𝗜𝗣 𝗝𝗨𝗚𝗔 ⭐ 𝟭𝗟𝗜𝗡𝗞 𝗡𝗬𝗔 𝟭𝟬𝗞 𝟮𝗟𝗜𝗡𝗞 𝗡𝗬𝗔 𝟭𝟱𝗞 𝗝𝗦 𝗩𝗜𝗜𝗣 𝗜𝗧𝗨𝗨 𝗦𝗛𝗘𝗥 𝗡𝗬𝗔 𝗞𝗨 𝗧𝗔𝗚 𝗔𝗟 𝗟𝗜𝗡𝗞 𝗚𝗕 𝗠𝗨 𝗗𝗜 𝗚𝗕 𝗞𝗨 𝗗𝗜 𝗣𝗧 𝗞𝗨 𝗝𝗨𝗚𝗔😋 𝟭 𝗟𝗜𝗡𝗞 𝟯𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟮 𝗟𝗜𝗡𝗞 𝟰𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟯 𝗟𝗜𝗡𝗞 𝟱𝗞 𝟭𝘅 𝗦𝗛𝗘𝗥 𝟭 𝗟𝗜𝗡𝗞 𝟲𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝟮 𝗟𝗜𝗡𝗞 𝟳𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝟯 𝗟𝗜𝗡𝗞 𝟴𝗞 𝟮𝘅 𝗦𝗛𝗘𝗥 𝗗𝗜 𝗦𝗛𝗘𝗥 𝗞𝗘 𝟱 𝗚𝗕 𝗚𝗪 +𝟯𝟬 𝗦𝗔𝗟𝗨𝗥𝗔𝗡 𝟭-𝟮𝗞 𝗣𝗘𝗡𝗚𝗜𝗞𝗨𝗧 𝗞𝗘 𝗔𝗟𝗟 𝗣𝗧 𝗚𝗨𝗔 𝗧𝗢𝗧𝗔𝗟 𝗣𝗧 𝗔𝗗𝗔 𝟮𝟬📌 𝗱𝗶 𝘀𝗵𝗲𝗿 𝗷𝘂𝗴𝗮 𝗸𝗲 𝟮 𝗵𝗽 𝟱 𝘀𝘄 𝘄𝗮 𝗶𝘀𝗶 𝗸𝗼𝗻𝘁𝗮𝗸 𝘄𝗮 𝗽𝗮𝗱𝗮 𝟵𝟬𝟬+ 𝗸𝗲 𝗮𝘁𝗮𝘀😋 𝗞𝗔𝗟𝗢𝗞 𝗡𝗢𝗣𝗘 𝗬𝗔𝗡𝗚 𝗨𝗧𝗔𝗠𝗔...
+[2026-12-20T01:27:34.902Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [pollResultSnapshotMessage]: 𝙆𝙐𝙄𝙎 𝘽𝙀𝙍𝙃𝘼𝘿𝙄𝘼𝙃 *3𝙆 𝙂𝘼𝙎𝙎𝙎 𝙂𝘼𝘼*
