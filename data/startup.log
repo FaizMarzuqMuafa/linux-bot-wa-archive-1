@@ -1,9 +1,9 @@
-=== Asta Boot Log (2026-12-21T17:56:46.003Z) ===
-[2026-12-21T17:56:46.005Z] [LOG] [Startup] Menyiapkan engine hibrida & model AI permanen...
-[2026-12-21T17:56:48.678Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
-[2026-12-21T17:56:49.170Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
-[2026-12-21T17:56:49.223Z] [LOG] [Database] Siap [LOKAL data/database.json]
-[2026-12-21T17:56:49.235Z] [LOG] 
+=== Asta Boot Log (2026-12-21T22:58:44.645Z) ===
+[2026-12-21T22:58:44.647Z] [LOG] [Startup] Menyiapkan engine hibrida & model AI permanen...
+[2026-12-21T22:58:47.198Z] [WARN] [Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.
+[2026-12-21T22:58:48.186Z] [LOG] [HotReload] Aktif memantau 18 direktori plugin (auto-reload setiap perubahan .js).
+[2026-12-21T22:58:48.235Z] [LOG] [Database] Siap [LOKAL data/database.json]
+[2026-12-21T22:58:48.247Z] [LOG] 
 ╭────────────────────────────────────────────────╮
 │                                                │
 │        █████╗ ███████╗████████╗ █████╗         │
@@ -22,385 +22,40 @@
 │  Storage  : Local JSON                         │
 ╰────────────────────────────────────────────────╯
 
-[2026-12-21T17:56:50.619Z] [LOG] 
+[2026-12-21T22:58:49.364Z] [LOG] [MSG][Main][GROUP] alokgz (18043711287467) -> 120363426582415231@g.us [stub]
+[2026-12-21T22:58:49.517Z] [LOG] 
 ╭────────────────────────────────────────────╮
 │  ● ONLINE Asta Ready                       │
 │  Nomor : +6285187343572                    │
 │  LID   : 106855313465588                   │
-│  Waktu : 22/12/2026 00:56:50 WIB           │
+│  Waktu : 22/12/2026 05:58:49 WIB           │
 ╰────────────────────────────────────────────╯
 
-[2026-12-21T17:56:50.732Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: tempat yg bagus
-[2026-12-21T17:56:50.733Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: KAMU DULUAN
-[2026-12-21T17:56:50.733Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: lagi ngokang lu kann
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: tempat yang mungkin anda kenal
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [extendedTextMessage]: syalan
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: serlok
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: HEHEHE
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: lc ny jelek ah
-[2026-12-21T17:56:50.734Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [extendedTextMessage]: https://chat.whatsapp.com/FsGI3ZJLY4uLe4D0B3TX8f?s=cl&p=a&iam=2 > masuk sini mem ourin
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: yang satu cantik
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: TAPI BENERAN PERNAH LIAT
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: foto
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: baca jing
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [imageMessage]: bahan nih sir
-[2026-12-21T17:56:50.735Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: 🤤🤤🤤
-[2026-12-21T17:56:52.043Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: bikin sange ga
-[2026-12-21T17:56:52.532Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [secretEncryptedMessage]
-[2026-12-21T17:56:58.421Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: ngokang nanti lu
-[2026-12-21T17:56:59.313Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:57:10.208Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: enak?
-[2026-12-21T17:57:18.221Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [extendedTextMessage]: cobain aje
-[2026-12-21T17:57:19.798Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: udah tadi
-[2026-12-21T17:57:23.982Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: atlas enak tuh
-[2026-12-21T17:57:25.397Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: habis nyinte
-[2026-12-21T17:57:35.602Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [extendedTextMessage]: tenggak dulu sebelum
-[2026-12-21T17:57:37.056Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: mAaf boZs gW mInUm nyA Ale aLe😈
-[2026-12-21T17:57:43.187Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: rasa ny terbang"
-[2026-12-21T17:57:47.565Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: sama pejuh aku kan?
-[2026-12-21T17:57:48.186Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [extendedTextMessage]: gula batu nya satu
-[2026-12-21T17:57:49.587Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:57:52.474Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: gaenak ah
-[2026-12-21T17:57:55.869Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: IYAA SAYANGGG
-[2026-12-21T17:57:59.206Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: pake apaan
-[2026-12-21T17:58:04.828Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: 😭😭😭
-[2026-12-21T17:58:07.194Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: susu ap kecap
-[2026-12-21T17:58:19.881Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:58:27.435Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: saos
-[2026-12-21T17:58:28.363Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: nyinte apaan bang
-[2026-12-21T17:58:31.004Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:58:40.290Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: pedes dongg
-[2026-12-21T17:58:44.093Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: gw tau nya gele doang
-[2026-12-21T17:58:45.378Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T17:58:51.133Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: berarti nen aja
-[2026-12-21T17:58:53.512Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: ewe bang ewe
-[2026-12-21T17:59:00.396Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: rasanya gmna tu bang
-[2026-12-21T17:59:01.795Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: pm gua bales dongg
-[2026-12-21T17:59:04.196Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: udah
-[2026-12-21T17:59:08.152Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: BAGI WOK
-[2026-12-21T17:59:10.924Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: ya enak lah
-[2026-12-21T17:59:17.351Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: ah
-[2026-12-21T17:59:19.088Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: spil rasanya
-[2026-12-21T17:59:19.934Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: buat apa anjg 😭
-[2026-12-21T17:59:20.423Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T17:59:27.057Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: geli geli enak yak bang?
-[2026-12-21T17:59:35.668Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: bales pm gw
-[2026-12-21T17:59:37.491Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: asli enak bangt
-[2026-12-21T17:59:40.975Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: tipis' aje
-[2026-12-21T17:59:50.018Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: mantep rek
-[2026-12-21T17:59:55.873Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: gua crt di perut nya ama di muka trus crt di tt ahh enakk
-[2026-12-21T18:00:07.607Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [extendedTextMessage]: ga beres
-[2026-12-21T18:00:09.634Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: bukti nya mana wok
-[2026-12-21T18:00:16.746Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:00:22.498Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:00:23.192Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: bukti
-[2026-12-21T18:00:24.415Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [audioStickerMessage]
-[2026-12-21T18:00:25.747Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:00:33.968Z] [LOG] [MSG][Main][GROUP] ⭐ (55955505082397) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:00:37.348Z] [LOG] [MSG][Main][GROUP] Delli (9024430944458) -> 120363417191165056@g.us [audioStickerMessage]
-[2026-12-21T18:00:37.878Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: pm
-[2026-12-21T18:00:39.962Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T18:00:45.191Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: BUKTI
-[2026-12-21T18:00:46.662Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:00:49.754Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: pm wok
-[2026-12-21T18:00:51.634Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: udah tuh w cht
-[2026-12-21T18:00:59.695Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: 😭😭
-[2026-12-21T18:01:09.654Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: g di bales anjeng
-[2026-12-21T18:01:10.699Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: bos doksli
-[2026-12-21T18:01:21.852Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: iya nih anjeng
-[2026-12-21T18:01:28.087Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: colbar
-[2026-12-21T18:01:35.201Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: yeh lu mah bg pm dia lu blas gua kga
-[2026-12-21T18:01:36.202Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:01:46.182Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: pm gua kaga jir
-[2026-12-21T18:01:55.606Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: kamu mau col bareng aku?
-[2026-12-21T18:02:05.419Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: lu gila kak?
-[2026-12-21T18:02:08.752Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:02:10.784Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: gawaras
-[2026-12-21T18:02:24.005Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: KAK? MASA GW KAK SIH
-[2026-12-21T18:02:29.780Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: dri tdi ni seru
-[2026-12-21T18:02:30.371Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T18:02:32.167Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: lah emg cwe
-[2026-12-21T18:02:32.673Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: waras in
-[2026-12-21T18:02:38.053Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: gw cowo
-[2026-12-21T18:02:40.419Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: jir
-[2026-12-21T18:02:41.541Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: ko di ss bang
-[2026-12-21T18:02:48.800Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: oke om
-[2026-12-21T18:02:50.464Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: ey itu dia
-[2026-12-21T18:02:54.462Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: anjeng
-[2026-12-21T18:03:02.645Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: oke mba
-[2026-12-21T18:03:09.508Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: tambah anjeng
-[2026-12-21T18:03:15.195Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [audioStickerMessage]
-[2026-12-21T18:03:17.561Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: oke njeng
-[2026-12-21T18:03:24.967Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: iya njeng
-[2026-12-21T18:03:39.785Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: aduh
-[2026-12-21T18:03:48.898Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: udah ange berat
-[2026-12-21T18:03:51.308Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: udah dulu mau cudlle
-[2026-12-21T18:03:52.079Z] [LOG] [MSG][Main][GROUP] r!ne (118185336516610) -> 120363417191165056@g.us [extendedTextMessage]: mba tidur besok col lagi
-[2026-12-21T18:03:56.974Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: yang versi holikepter mna
-[2026-12-21T18:04:03.646Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:04:03.899Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: bangke emang
-[2026-12-21T18:04:33.578Z] [LOG] [MSG][Main][GROUP] Dandin KW (248065248260351) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:05:15.431Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: cewe gituan gua dapet dari tele bang
-[2026-12-21T18:05:17.800Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: cari aje
-[2026-12-21T18:06:09.216Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: ga ah sunat mahal" dapet yangg murahan
-[2026-12-21T18:06:15.617Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: lu pacar ny apa apa cuma ngwe doang
-[2026-12-21T18:06:24.710Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: kelas king
-[2026-12-21T18:06:24.720Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: pacarnya
-[2026-12-21T18:06:43.799Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [audioStickerMessage]
-[2026-12-21T18:07:01.819Z] [LOG] [MSG][Main][GROUP] Liquid (145733223223312) -> 120363430661251179@g.us [conversation]: npt laga gw pc bawa dana 10+ push saldo
-[2026-12-21T18:09:00.023Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: pacar lu udah dicoba orng?
-[2026-12-21T18:09:12.291Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: blom lah gila
-[2026-12-21T18:09:15.965Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: masi perawan
-[2026-12-21T18:09:21.631Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: ama gua udh 8 kali
-[2026-12-21T18:09:24.187Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: sunat ad yang gratis wkwk
-[2026-12-21T18:09:50.840Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: dijebolin lu mmg
-[2026-12-21T18:09:56.740Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:10:15.779Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: iya bang 😭
-[2026-12-21T18:10:47.989Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: lu dah nikah lum?
-[2026-12-21T18:10:51.481Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:11:02.494Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: blom jir wkwk
-[2026-12-21T18:11:18.101Z] [LOG] [MSG][Main][GROUP] 𝕰𝖙𝖍𝖊𝖗𝖓𝖆𝖑 (151139999858801) -> 120363417191165056@g.us [extendedTextMessage]: ada niatan nikahin?
-[2026-12-21T18:11:26.585Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: masi muda masa nikah mending ikut war tengsom
-[2026-12-21T18:11:36.396Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: gatau
-[2026-12-21T18:11:43.563Z] [LOG] [MSG][Main][GROUP] rdz (77885591289985) -> 120363417191165056@g.us [extendedTextMessage]: nyicil kawinnya dulu ye bang
-[2026-12-21T18:11:58.772Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: itu dia 😭
-[2026-12-21T18:12:05.477Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: ngewe dulu nikah belakangan
-[2026-12-21T18:12:11.260Z] [LOG] [MSG][Main][GROUP] 🪽 (9239212867747) -> 120363417191165056@g.us [audioStickerMessage]
-[2026-12-21T18:12:21.104Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [imageMessage]: LIST PRODUK OKKOTSU 2× UPDATE : 15.000 FULL UP : 30.000 RESELLER : 50.000 PARTNER : 70.000 OWNER : 80.000 STAFF : 100.000 DEVELOPER : pm hyu `WAJIB FULL UP - DEVELOPER` *BELI TITLE DI ATAS SUDAH DAPET 3 PRODUK SEKALIGUS* > script okkotsu | md > script okkotsu khusus jpm > script ubot,build, > apps okkotsu bvg > apps bvg lainya > diskon? chat aja langsung wa.me/6283145122631 wa.me/6285168827515 preview produk okkotsu 📌 https://whatsapp.com/channel/0029VbDTAm80gcfHVKZubd0x
-[2026-12-21T18:12:23.586Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: biar hubungan langgeng kaga bosen ye bang wkwk
-[2026-12-21T18:12:42.051Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: A1 bosq
-[2026-12-21T18:13:40.744Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: A1 bgttt
-[2026-12-21T18:13:52.197Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:13:52.962Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:13:59.738Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:13:59.760Z] [LOG] [MSG][Main][GROUP] Dandin KW (248065248260351) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:14:20.813Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:14:56.114Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [protocolMessage]
-[2026-12-21T18:15:06.252Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: sepi wkwk
-[2026-12-21T18:15:09.475Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: musiman
-[2026-12-21T18:15:17.725Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: 🤣🤣🤣
-[2026-12-21T18:15:32.539Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: info ngopi dingin jakpus ni
-[2026-12-21T18:15:38.022Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:15:39.674Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:16:01.952Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:16:17.213Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:16:21.143Z] [LOG] [MSG][Main][GROUP] JB VALLSTORE (NOPE NEW) (239462277714064) -> 120363407000822542@g.us [extendedTextMessage]: *BISSMILLAH ON MASI NAMPUNG FF KALIAN PAKKDE TAWARIN EPEP GAGAH MU PAKDEE ALLSPEK MASUK WAJIB LOG BIND /BIND SEPAKET OPM REPPER SG LAIN GPP ASAL GAGAH BERMAX GANJA DIKIT GPP ASAL BISA DI RESEL BALIK*
-[2026-12-21T18:16:23.434Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: rabu nyerang hawa dingin aja lek
-[2026-12-21T18:16:44.896Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: sini bang nanti gua kasih catuk😭
-[2026-12-21T18:16:46.948Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:16:53.893Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:16:55.366Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: anj jauh
-[2026-12-21T18:17:06.943Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: gw aja orang jateng
-[2026-12-21T18:17:15.371Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:17:15.527Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: ebuset
-[2026-12-21T18:17:23.271Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:17:24.086Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: cewe jateng mantep kali bang ada
-[2026-12-21T18:17:30.403Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:17:36.233Z] [LOG] [MSG][Main][GROUP] Dandin KW (248065248260351) -> 120363430661251179@g.us [extendedTextMessage]: JOIN GB FTCS : https://chat.whatsapp.com/Db1IXVNwRGQDtlfd4Y6qSE?s=cl&p=a&iam=2
-[2026-12-21T18:17:52.770Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:17:59.638Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:18:21.743Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: cwe gwe aje masi kls 12 bang
-[2026-12-21T18:18:28.774Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:18:38.509Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: ajarin mesum aja
-[2026-12-21T18:18:48.388Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:18:55.235Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:19:04.875Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:19:06.106Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: aduh tolong rispek lah
-[2026-12-21T18:19:11.076Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:19:14.114Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: anjj lc batam sini
-[2026-12-21T18:19:17.827Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T18:19:27.969Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: muluszz
-[2026-12-21T18:19:30.401Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: gw aj masi di bawah nya
-[2026-12-21T18:19:42.344Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: paketin sir ke jakpus rekber on wkwk
-[2026-12-21T18:20:03.790Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: gapapa mesumin dikit
-[2026-12-21T18:20:06.138Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: muda ape yg tua sirr
-[2026-12-21T18:20:24.943Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [extendedTextMessage]: dua duanya ok sii
-[2026-12-21T18:20:53.266Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: posisi lu lagi ama cwe lu ga cok
-[2026-12-21T18:21:17.906Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: lu yg panik
-[2026-12-21T18:21:27.971Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: salah nada itu
-[2026-12-21T18:21:35.991Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [secretEncryptedMessage]
-[2026-12-21T18:22:23.247Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: lc yang berisi tapi mantep di daerah mana lek
-[2026-12-21T18:22:36.562Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: dtang ke batam
-[2026-12-21T18:22:43.211Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: jauhom
-[2026-12-21T18:22:55.994Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: dikota nye bnyk
-[2026-12-21T18:22:57.124Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: smarang aje
-[2026-12-21T18:22:58.797Z] [LOG] [MSG][Main][GROUP] 𝙉𝙄𝙉𝙀 || 𝙊𝙋𝙀𝙉 𝙈𝘾 / 𝙅𝙋 𝙁𝙍𝙀𝙀 (13027390832653) -> 120363430661251179@g.us [extendedTextMessage]: 𝐀𝐋𝐋 𝐒𝐔𝐊 𝐒𝐈𝐍𝐈 𝐓𝐈𝐊𝐔𝐌 𝐏𝐀𝐋𝐈𝐍𝐆 𝐑𝐀𝐌𝐄 𝟐𝟎𝟐𝟔🔥𝐂𝐀𝐑𝐈 𝐆𝐁/𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 𝐉𝐀𝐌𝐈𝐍 𝐋𝐀𝐍𝐆𝐒𝐔𝐍𝐆 𝐍𝐄𝐌𝐔💯 𝐈𝐍𝐅𝐎 𝐉𝐀𝐒𝐇𝐄𝐑𝐄|| 𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 𝐁𝐘 𝐍𝐈𝐍𝐄 𝐗 𝐖𝐈𝐙𝐀#𝟏✨ https://chat.whatsapp.com/JqSsFsEqtYpHKxAnOad1w0?s=cl&p=a&iam=2 -REAL PT WIZA+OWN WIZA📌 -TEMPAT JUAL BELI GB/SL/NOKOS DLL📌 𝐓𝐈𝐓𝐈𝐊 𝐊𝐔𝐌𝐏𝐔𝐋 𝐀𝐃𝐌𝐈𝐍 𝐔𝐓𝐀𝐌𝐀 / 𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 𝐈𝐒𝐈𝐀𝐍,𝐊𝐁,𝐉𝐁,𝐅𝐓,𝐃𝐋𝐋/𝐀𝐊𝐔𝐍/𝐏𝐀𝐘𝐌𝐄𝐍𝐓⤴️
-[2026-12-21T18:23:12.511Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: ad yg mntep gaa
-[2026-12-21T18:23:13.355Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: gw kemaren" kesana
-[2026-12-21T18:23:19.810Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: ada laa
-[2026-12-21T18:23:24.882Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: banyak tempat
-[2026-12-21T18:23:35.878Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: jangan brisik syg
-[2026-12-21T18:23:38.156Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: muda ape tua
-[2026-12-21T18:23:44.418Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: yang muda la
-[2026-12-21T18:23:50.608Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: iss om
-[2026-12-21T18:23:50.792Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: yg tua uda ga enak
-[2026-12-21T18:24:00.021Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: halo syg
-[2026-12-21T18:24:12.733Z] [LOG] [MSG][Main][GROUP] Jeer (77812560081102) -> 120363417191165056@g.us [extendedTextMessage]: jkrta sarang nya
-[2026-12-21T18:24:19.286Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: ap omm
-[2026-12-21T18:24:37.035Z] [LOG] [MSG][Main][GROUP] laxaaa. (63617072365596) -> 120363417191165056@g.us [extendedTextMessage]: tidur yuk
-[2026-12-21T18:24:39.563Z] [LOG] [MSG][Main][GROUP] 𝙮𝙤𝙪𝙧𝙨𝙚𝙡𝙛 (77207204552712) -> 120363430661251179@g.us [conversation]: *YG PUNYA GB JUAL BELI SL/GB ATAU TIKUM RAME BAGI LINK/QR MO JOIN*
-[2026-12-21T18:24:39.639Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: bnya bncong
-[2026-12-21T18:24:58.730Z] [LOG] [MSG][Main][GROUP] Jeer (77812560081102) -> 120363417191165056@g.us [stickerMessage]
-[2026-12-21T18:25:06.467Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: kga lh gua cwo
-[2026-12-21T18:25:12.626Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: om
-[2026-12-21T18:25:54.600Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T18:25:58.143Z] [LOG] [MSG][Main][GROUP] Dandin KW (248065248260351) -> 120363430661251179@g.us [protocolMessage]
-[2026-12-21T18:27:55.252Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: pulang" lihat mobil" keren
-[2026-12-21T18:27:59.308Z] [LOG] [MSG][Main][GROUP] ares (169071538614341) -> 120363417191165056@g.us [imageMessage]
-[2026-12-21T18:29:06.084Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: ai apa bang🗿
-[2026-12-21T18:29:46.359Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: ga ngwe lagi lu
-[2026-12-21T18:30:32.304Z] [LOG] [MSG][Main][GROUP] nnn (3930650063095) -> 120363417191165056@g.us [extendedTextMessage]: gila masuk bgt nih kata kta nye
-[2026-12-21T18:31:00.607Z] [LOG] [MSG][Main][GROUP] hai.s (278280393494529) -> 120363417191165056@g.us [extendedTextMessage]: tidur lek
-[2026-12-21T18:41:37.116Z] [LOG] [MSG][Main][GROUP] PALܓܓܛܓ (133874919174279) -> 120363417191165056@g.us [extendedTextMessage]: keren bet
-[2026-12-21T18:56:49.754Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 50 file sampah sesi (creds.json tetap aman).
-[2026-12-21T18:58:57.758Z] [LOG] [MSG][Main][STATUS] What are you looking for (278825569124419) -> status@broadcast [videoMessage]: Tolong jangan di goreng harganya para riseler
-[2026-12-21T18:59:05.510Z] [LOG] [MSG][Main][GROUP] What are you looking for (278825569124419) -> 120363417191165056@g.us [groupStatusMentionMessage]
-[2026-12-21T19:00:18.911Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [imageMessage]: buy reseller dapet segini banyak > INI MASI SETENGAH LOH
-[2026-12-21T19:08:59.690Z] [LOG] [MSG][Main][GROUP] s (8791915556991) -> 120363417191165056@g.us [stub]
-[2026-12-21T19:09:26.940Z] [LOG] [MSG][Main][GROUP] 𝗢𝗭𝗬𝗬 𝗢𝗡𝗘 [𝗠𝗖/𝗝𝗣/𝗝𝗦] 𝗣𝗠 (266254334075077) -> 120363430661251179@g.us [imageMessage]: 𝗡𝗢𝗞𝗢𝗦 𝗜𝗡𝗗𝗢 𝗙𝗥𝗘𝗦𝗛 𝗦𝗜𝗦𝗔 𝗦𝗔𝗧𝗨 𝗢𝗣? 𝟯,𝟱𝗞 𝗔𝗝𝗔 𝗽𝗺 085381954152
-[2026-12-21T19:19:48.930Z] [LOG] [MSG][Main][GROUP] 𝗢𝗭𝗬𝗬 𝗢𝗡𝗘 [𝗠𝗖/𝗝𝗣/𝗝𝗦] 𝗣𝗠 (266254334075077) -> 120363430661251179@g.us [extendedTextMessage]: 𝗔𝗟𝗟 𝗦𝗨𝗞 𝗦𝗜𝗡𝗜 𝗖𝗔𝗥𝗜 𝗔𝗞𝗨𝗡/𝗚𝗕/𝗦𝗟 𝗝𝗢𝗜𝗡 𝗦𝗜𝗡𝗜 𝗝𝗔𝗠𝗜𝗡 𝗦𝗨𝗡𝗚 𝗡𝗘𝗠𝗨 ✨ 📌𝗣𝗧 𝗕𝗔𝗥𝗭𝗭 𝗫 𝗪𝗜𝗭𝗔 𝗥𝗘𝗔𝗟𝗟🔥 𝗜𝗡𝗙𝗢 𝗝𝗔𝗦𝗛𝗘𝗥¹ 𝗕𝗬 𝗢𝗭𝗬 💫 https://chat.whatsapp.com/CJoY7fE9WAOKYY67Hvv4uJ?s=cl&p=a&iam=2 𝗥𝗔𝗠𝗘𝗜𝗡 𝗚𝗕² 𝗔𝗟𝗟 𝗦𝗨𝗞𝗞 🔥🔥
-[2026-12-21T19:31:47.137Z] [LOG] [MSG][Main][GROUP] rzkdtya_ (123652595007571) -> 120363417191165056@g.us [imageMessage]: tt ke sz m dong orang baikk
-[2026-12-21T19:34:57.619Z] [LOG] [MSG][Main][GROUP] aja (231903303073910) -> 120363430661251179@g.us [imageMessage]: *VIDEO BOKEP MURAH TERJAMIN* *LIST HARGA VIDEO* *2K 45 VIDEO* *11K 500 VIDEO* *3K 85 VIDEO* *12K 600 VIDEO* *4K 115 VIDEO* *13K 725 VIDEO* *5K 165 VIDEO* *14K 850 VIDEO* *6K 200 VIDEO* *15K 1050 VIDEO* *7K 235 VIDEO* *8K 285 VIDEO* *9K 350 VIDEO* *10K 425 VIDEO* LIST HARGA GRUB BOKEP: *GRUB BOKEP TELEGRAM 5K* *GRUB BOKEP WHATSAPP 5K* *GRUB BOKEP WHATSAPP DAN TELEGRAM 8K* *SEMUANYA BISA REQUEST SESUAI KEMAUAN MASING* PAYMENT LEWAT: *DANA ON* *GOPAY ON* *QRIS ALLPAYMENT ON*
-[2026-12-21T19:38:01.936Z] [LOG] [MSG][Main][GROUP] 𝙉𝙄𝙉𝙀 || 𝙊𝙋𝙀𝙉 𝙈𝘾 / 𝙅𝙋 𝙁𝙍𝙀𝙀 (13027390832653) -> 120363430661251179@g.us [conversation]: ╰─❖ 𝗢𝗣𝗘𝗡 𝗕𝗬 𝗡𝗜𝗡𝗘🌀 𝗟𝗔𝗚𝗜 𝗣𝗥𝗢𝗠𝗢 𝗕𝗘𝗦𝗔𝗥 𝗕𝗘𝗦𝗔𝗥𝗔𝗡 𝗦𝗨𝗡𝗚 𝗔𝗝𝗔 𝗝𝗢𝗜𝗡 𝗠𝗨𝗠𝗣𝗨𝗡𝗚 𝗟𝗔𝗚𝗜 𝗗𝗜𝗦𝗞𝗢𝗡 😋 𝗢𝗣𝗘𝗡 𝗢𝗪𝗡 𝟮𝟬𝗞+𝗜𝗗𝗘𝗡𝗧 𝗢𝗣𝗘𝗡 𝗣𝗧 𝟮𝟱𝗞 📌 𝗜𝗗𝗘𝗡 𝗕𝗘𝗡𝗘𝗙𝗜𝗧 𝗝𝗢𝗜𝗡 𝗣𝗧 𝗕𝗜𝗦𝗔 𝗦𝗛𝗘𝗥 𝗚𝗕 𝗠𝗨 𝗗𝗜 𝗚𝗕 𝗨𝗧𝗔𝗠𝗔 𝗞𝗨 𝗝𝗘𝗗𝗔 𝟭 𝗝𝗔𝗠 𝗦𝗘𝗞𝗔𝗟𝗜 𝗦𝗛𝗘𝗥 𝗡𝗬𝗔 𝗞𝗨 𝗕𝗔𝗡𝗧𝗨 𝗝𝗨𝗚𝗔 𝗧𝗔𝗕𝗨𝗥𝗜𝗡 𝗦𝗘𝗧𝗜𝗔𝗣 𝗛𝗔𝗥𝗜 𝗟𝗜𝗡𝗞 𝗚𝗕 𝗠𝗨 📌 𝗡𝗢𝗠𝗘𝗥 𝗡𝗜𝗡𝗘:+6283125065256 utama : +6283157369165 kedua
-[2026-12-21T19:45:04.965Z] [LOG] [MSG][Main][GROUP] - (98977991098508) -> 120363417191165056@g.us [stub]
-[2026-12-21T19:45:53.778Z] [LOG] [MSG][Main][GROUP] akaa (200159183024219) -> 120363430661251179@g.us [imageMessage]: *VIDEO BOKEP MURAH TERJAMIN* *LIST HARGA VIDEO* *2K 45 VIDEO* *11K 500 VIDEO* *3K 85 VIDEO* *12K 600 VIDEO* *4K 115 VIDEO* *13K 725 VIDEO* *5K 165 VIDEO* *14K 850 VIDEO* *6K 200 VIDEO* *15K 1050 VIDEO* *7K 235 VIDEO* *8K 285 VIDEO* *9K 350 VIDEO* *10K 425 VIDEO* LIST HARGA GRUB BOKEP: *GRUB BOKEP TELEGRAM 5K* *GRUB BOKEP WHATSAPP 5K* *GRUB BOKEP WHATSAPP DAN TELEGRAM 8K* *SEMUANYA BISA REQUEST SESUAI KEMAUAN MASING* PAYMENT LEWAT: *DANA ON* *GOPAY ON* *QRIS ALLPAYMENT ON*
-[2026-12-21T19:56:49.750Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 2 file sampah sesi (creds.json tetap aman).
-[2026-12-21T19:59:18.798Z] [LOG] [Connection] Terputus — kode: 428 (Connection Terminated)
-[2026-12-21T19:59:18.798Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 5.0s (session aman)...
-[2026-12-21T19:59:23.907Z] [LOG] 
-╭────────────────────────────────────────────────╮
-│                                                │
-│        █████╗ ███████╗████████╗ █████╗         │
-│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
-│       ███████║███████╗   ██║   ███████║        │
-│       ██╔══██║╚════██║   ██║   ██╔══██║        │
-│       ██║  ██║███████║   ██║   ██║  ██║        │
-│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
-│      5-Leaf Grimoire • Anti-Magic System       │
-│                                                │
-├────────────────────────────────────────────────┤
-│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
-│  Owner    : pais (6288212949095)               │
-│  Runtime  : Node v22.24.0 • v2.1.1             │
-│  Mode     : Self • Multi Prefix                │
-│  Storage  : Local JSON                         │
-╰────────────────────────────────────────────────╯
-
-[2026-12-21T19:59:24.981Z] [LOG] 
-╭────────────────────────────────────────────╮
-│  ● ONLINE Asta Ready                       │
-│  Nomor : +6285187343572                    │
-│  LID   : 106855313465588                   │
-│  Waktu : 22/12/2026 02:59:24 WIB           │
-╰────────────────────────────────────────────╯
-
-[2026-12-21T19:59:41.124Z] [LOG] [MSG][Main][GROUP] DANZZSTORE (124868322443319) -> 120363407000822542@g.us [imageMessage]: Nokos indo fres SV 1h 5k aja Pm 0881026129219
-[2026-12-21T19:59:42.082Z] [LOG] [MSG][Main][GROUP] DANZZSTORE (124868322443319) -> 120363407000822542@g.us [imageMessage]: Open own/PT sl di sini admin msi sepi enak buat pos stok Harga bisik" aja di pm Di jamin balmond + ful dorongan 0881026129219
-[2026-12-21T19:59:42.456Z] [LOG] [MSG][Main][GROUP] DANZZSTORE (124868322443319) -> 120363407000822542@g.us [imageMessage]: Bagi yg mau beli apk Apk qr all pay no biaya admin 2k Apk suntik murah all sosmed+nokos 3k 0881026129219
-[2026-12-21T20:06:54.991Z] [LOG] [MSG][Main][GROUP] 21213766271023 -> 120363426582415231@g.us [stub]
-[2026-12-21T20:09:58.504Z] [LOG] [MSG][Main][STATUS] rezaa (262749154193481) -> status@broadcast [videoMessage]
-[2026-12-21T20:10:06.330Z] [LOG] [MSG][Main][GROUP] rezaa (262749154193481) -> 120363417191165056@g.us [groupStatusMentionMessage]
-[2026-12-21T20:10:37.621Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363427618821749@g.us [conversation]: .ping
-[2026-12-21T20:10:37.745Z] [LOG] ╭─ 03:10:37 ─  OWNER  .ping
-│ Kontak  : idk (android)
-│ JID     : 6288212949095@s.whatsapp.net
-│ LID     : 46390394781722@lid
-│ Lokasi  : Cadang (120363427618821749@g.us)
-│ Pesan   : .ping
-╰──────────────────────────────────────────────────────
-[2026-12-21T20:10:37.853Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [extendedTextMessage]: https://devcukurukuk.biz.id Tunggu sebentar ya, lagi aku urus dulu...
-[2026-12-21T20:10:37.966Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: 🥶
-[2026-12-21T20:10:37.966Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: 🏓
-[2026-12-21T20:10:37.966Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [reactionMessage]: ✅
-[2026-12-21T20:10:37.966Z] [LOG] [MSG][Main][GROUP] 6285187343572 -> 120363427618821749@g.us [extendedTextMessage]: `⌜ Ping ⌟` > ◦ Kecepatan : *2 ms* > ◦ Status : *Sangat Cepat*
-[2026-12-21T20:10:40.097Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [extendedTextMessage]: https://devcukurukuk.biz.id ╭━━━〔 *SYSTEM INFO* 〕━━━⬣ ┃ ✦ Respon : 60 ms (Sangat Cepat) ╰━━━━━━━━━━━━━━━━⬣ ╭─▣「 *SERVER* 」▣─╮ │ ✦ OS : Ubuntu 26.04.1 LTS │ ✦ Kernel : 7.0.0-1024-azure │ ✦ Platform : linux (x64) │ ✦ Hostname : runnervmee2he │ ✦ Uptime Server : 0d 4h 35m 27s ╰─➤ ╭─▣「 *CPU* 」▣─╮ │ ✦ Model : AMD EPYC 9V74 80-Core Processor │ ✦ Core : 4 │ ✦ Pemakaian : ▱▱▱▱▱▱▱▱▱▱ 3.0% │ ✦ Load Avg : 0.14 / 0.12 / 0.10 (1m/5m/15m) │ ✦ Event Loop : 0.3% ╰─➤ ╭─▣「 *MEMORI* 」▣─╮ │ ✦ RAM Host : 1.45 GB / 15.61 GB │ ▰▱▱▱▱▱▱▱▱▱ 9.3% │ ✦ RAM Proses : 481.70 MB │ ✦ Heap : 232.83 MB / 242.61 MB │ ✦ External : 10.91 MB ╰─➤ ╭─▣「 *PENYIMPANAN* 」▣─╮ │ ✦ Terpakai : 62.49 GB / 144.35 GB │ ▰▰▰▰▱▱▱▱▱▱ 43.3% │ ✦ Sis...
-[2026-12-21T20:10:40.101Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [protocolMessage]
-[2026-12-21T20:20:28.174Z] [LOG] [Connection] Terputus — kode: 428 (Connection Terminated)
-[2026-12-21T20:20:28.174Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 4.8s (session aman)...
-[2026-12-21T20:20:33.047Z] [LOG] 
-╭────────────────────────────────────────────────╮
-│                                                │
-│        █████╗ ███████╗████████╗ █████╗         │
-│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
-│       ███████║███████╗   ██║   ███████║        │
-│       ██╔══██║╚════██║   ██║   ██╔══██║        │
-│       ██║  ██║███████║   ██║   ██║  ██║        │
-│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
-│      5-Leaf Grimoire • Anti-Magic System       │
-│                                                │
-├────────────────────────────────────────────────┤
-│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
-│  Owner    : pais (6288212949095)               │
-│  Runtime  : Node v22.24.0 • v2.1.1             │
-│  Mode     : Self • Multi Prefix                │
-│  Storage  : Local JSON                         │
-╰────────────────────────────────────────────────╯
-
-[2026-12-21T20:20:34.268Z] [LOG] 
-╭────────────────────────────────────────────╮
-│  ● ONLINE Asta Ready                       │
-│  Nomor : +6285187343572                    │
-│  LID   : 106855313465588                   │
-│  Waktu : 22/12/2026 03:20:34 WIB           │
-╰────────────────────────────────────────────╯
-
-[2026-12-21T20:24:52.900Z] [LOG] [MSG][Main][GROUP] riim (267499891380273) -> 120363430661251179@g.us [extendedTextMessage]: *REKOMENDASI FT PEPENG 500P-2K DARI FI_RIL DIJAMIN 100% AMANAH*👇 *https://whatsapp.com/channel/0029VbEFsay2ZjCknkwrZ33z *REKOMENDASI FT TEKAN NISSxRILL 500P-2K DIJAMIN 100% AMANAH 👇* https://whatsapp.com/channel/0029VbE6AWT89inhsybzs32K > ⭕150 PENGIKUT FT CS FREE > ⭕MUSUH BOT² > ⭕ENAK BUAT PUSH SALDO > ⭕ADMIN FAST + BAIK > ⭕OPEN 24 JAM SETIAP 50P FT FREEE BANYAK BONUS 🎁
-[2026-12-21T20:33:30.690Z] [LOG] [MSG][Main][GROUP] dhikzky (74819169177803) -> 120363430661251179@g.us [conversation]: *N SL FT/GB JB DANA 25K HARUS MEM ON YANG SIAP PANTAU*
-[2026-12-21T20:41:54.566Z] [LOG] [MSG][Main][GROUP] 170029937127581 -> 120363412964654020@g.us [stub]
-[2026-12-21T20:56:49.762Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 16 file sampah sesi (creds.json tetap aman).
-[2026-12-21T21:16:06.057Z] [LOG] [MSG][Main][GROUP] 63179740704980 -> 120363426582415231@g.us [stub]
-[2026-12-21T21:20:27.844Z] [LOG] [MSG][Main][GROUP] 102066357833753 -> 120363426582415231@g.us [stub]
-[2026-12-21T21:34:38.271Z] [LOG] [MSG][Main][GROUP] ryy  (159361104142512) -> 120363417191165056@g.us [imageMessage]: fs slingbag MLB🥶
-[2026-12-21T21:38:42.379Z] [LOG] [MSG][Main][GROUP] 67796662767722 -> 120363426582415231@g.us [stub]
-[2026-12-21T21:53:48.768Z] [LOG] [MSG][Main][GROUP] PRIMZZ (165437895606348) -> 120363430661251179@g.us [extendedTextMessage]: #DERESIN JASHER DAMZZ 💫 𝐀𝐋𝐋 𝐒𝐔𝐊 𝐒𝐈𝐍𝐈 𝐓𝐈𝐊𝐔𝐌 𝐏𝐀𝐋𝐈𝐍𝐆 𝐑𝐀𝐌𝐄 𝟐𝟎𝟐𝟔🔥𝐂𝐀𝐑𝐈 𝐆𝐁/𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 𝐉𝐀𝐌𝐈𝐍 𝐋𝐀𝐍𝐆𝐒𝐔𝐍𝐆 𝐍𝐄𝐌𝐔💯 𝑫𝑼𝑵𝑰𝑨 𝑪𝑼𝑨𝑵 | | 𝑱𝑺 𝑱𝑩 𝑲𝑰𝑵𝑮 𝑫𝑨𝑴𝒁𝒁 𝑿 𝑳𝑬𝑶 𝑿 𝑾𝑰𝒁𝑨𝑨💫 https://chat.whatsapp.com/C96NTrOdIJ8KH5w1wAGVE3?s=cl&p=a&iam=2 𝑫𝑼𝑵𝑰𝑨³ 𝑪𝑼𝑨𝑵 | | 𝑱𝑺 𝑱𝑩 𝑲𝑰𝑵𝑮 𝑫𝑨𝑴𝒁𝒁💫 https://chat.whatsapp.com/GL3bs5zhESA89sZHHbH4rK?s=cl&p=a&iam=2 `RAMEIN NEW GB KING DAMZZ LEKKU🔥⤴️`
-[2026-12-21T21:54:17.263Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [conversation]: pagii
-[2026-12-21T21:56:49.751Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 4 file sampah sesi (creds.json tetap aman).
-[2026-12-21T21:57:03.268Z] [LOG] [MSG][Main][GROUP] 45291151585320 -> 120363431038284775@g.us [stub]
-[2026-12-21T22:21:26.188Z] [LOG] [MSG][Main][GROUP] 165700693917707 -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T22:22:15.071Z] [LOG] [MSG][Main][GROUP] 𝗡𝗢𝗫𝗭𝗔 𝗞𝗪 𝗢𝗣𝗘𝗡 𝗠𝗖, 𝗝𝗣, 𝗝𝗦 (30903078236390) -> 120363430661251179@g.us [extendedTextMessage]: *#GASS DERESIN GB NOXZA DER🔥* 𝐃𝐔𝐍𝐈𝐀 𝐂𝐔𝐀𝐍² || 𝐉𝐔𝐀𝐋 𝐁𝐄𝐋𝐈 𝐆𝐁 & 𝐒𝐋 𝐍𝐎𝐗𝐙𝐀 𝐊𝐖 https://chat.whatsapp.com/BYitysEWeql9mqcitMUjFJ?s=cl&p=a&iam=2 *JUAL BELI GB ISIAN/FT/KB/LAGA & JASHER DLL* ━━━━━━◦ ❖ ◦◦ ❖ ◦━━━━━ *1025 MEM JASHER FREE /DAGET ANTI PERAK* #BOLEH JUALAN APAPUN DAN OPEN OWN KECUALI JUALAN BERBAU 18+ #KAU AJAK TEMAN MU MASUK GB KU, KU KASIH JASHARE FREE 1× BAWA BUKTI #HAMA JANGAN MASUK #GAS DERESIN
-[2026-12-21T22:27:58.726Z] [LOG] [MSG][Main][GROUP] Faz (56178642006139) -> 120363417191165056@g.us [extendedTextMessage]: Buka tautan ini untuk bergabung ke grup WhatsApp saya: https://chat.whatsapp.com/GWN1oLWwBYYBP5ETz8ZIec?s=sw&p=a&iam=2 BANTU RAMEIN GUYS FJB BARU TERBIT
-[2026-12-21T22:33:03.644Z] [LOG] [MSG][Main][CHANNEL] 120363380388430434 -> 120363380388430434@newsletter [imageMessage]: Hmmm
-[2026-12-21T22:33:43.397Z] [LOG] [MSG][Main][GROUP] 165700693917707 -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T22:33:49.115Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
-[2026-12-21T22:33:53.380Z] [LOG] [MSG][Main][GROUP] Faz (56178642006139) -> 120363417191165056@g.us [extendedTextMessage]: Buka tautan ini untuk bergabung ke grup WhatsApp saya: https://chat.whatsapp.com/GWN1oLWwBYYBP5ETz8ZIec?s=sw&p=a&iam=2
-[2026-12-21T22:33:56.253Z] [LOG] [MSG][Main][CHANNEL] 120363380388430434 -> 120363380388430434@newsletter [questionMessage]
-[2026-12-21T22:41:35.151Z] [LOG] [Connection] Terputus — kode: 503 (Stream Errored (unknown))
-[2026-12-21T22:41:35.152Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 4.2s (session aman)...
-[2026-12-21T22:41:39.479Z] [LOG] 
-╭────────────────────────────────────────────────╮
-│                                                │
-│        █████╗ ███████╗████████╗ █████╗         │
-│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
-│       ███████║███████╗   ██║   ███████║        │
-│       ██╔══██║╚════██║   ██║   ██╔══██║        │
-│       ██║  ██║███████║   ██║   ██║  ██║        │
-│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
-│      5-Leaf Grimoire • Anti-Magic System       │
-│                                                │
-├────────────────────────────────────────────────┤
-│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
-│  Owner    : pais (6288212949095)               │
-│  Runtime  : Node v22.24.0 • v2.1.1             │
-│  Mode     : Self • Multi Prefix                │
-│  Storage  : Local JSON                         │
-╰────────────────────────────────────────────────╯
-
-[2026-12-21T22:41:40.607Z] [LOG] 
-╭────────────────────────────────────────────╮
-│  ● ONLINE Asta Ready                       │
-│  Nomor : +6285187343572                    │
-│  LID   : 106855313465588                   │
-│  Waktu : 22/12/2026 05:41:40 WIB           │
-╰────────────────────────────────────────────╯
-
-[2026-12-21T22:43:24.436Z] [LOG] [MSG][Main][GROUP] dafa (47808002400332) -> 120363430146167881@g.us [conversation]: Need akun ff polosan masuk ada ke pm
-[2026-12-21T22:45:48.168Z] [LOG] [MSG][Main][GROUP] 165700693917707 -> 120363430661251179@g.us [groupStatusMessageV2]
-[2026-12-21T22:48:22.440Z] [LOG] [MSG][Main][CHANNEL] 120363400911374213 -> 120363400911374213@newsletter [conversation]: https://wa.me/6285168827500 kesini ya
-[2026-12-21T22:50:49.386Z] [LOG] [MSG][Main][GROUP] wanz coba ragat wcembilan (71469111451783) -> 120363430661251179@g.us [conversation]: BB an gb pm butuh milyaran
-[2026-12-21T22:56:19.056Z] [LOG] 
-[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
-[2026-12-21T22:56:19.133Z] [LOG] [Shutdown] Database berhasil disimpan.
+[2026-12-21T22:59:18.217Z] [LOG] [MSG][Main][GROUP] 240510199419133 -> 120363426582415231@g.us [stub]
+[2026-12-21T23:00:12.578Z] [LOG] [MSG][Main][GROUP] ⏤͟͟͞͞✰str꙰✬ (158626849243364) -> 120363432261423776@g.us [interactiveResponseMessage]
+[2026-12-21T23:00:14.151Z] [LOG] [MSG][Main][GROUP] michelle (234986871459863) -> 120363432261423776@g.us [reactionMessage]: 🕒
+[2026-12-21T23:00:14.604Z] [LOG] [MSG][Main][GROUP] ⏤͟͟͞͞✰str꙰✬ (158626849243364) -> 120363432261423776@g.us [extendedTextMessage]: Gimana aku mau kerja kalau aku nggak dijadiin Admin? ◈ Cepetan jadiin aku Admin dulu, baru aku bantuin!
+[2026-12-21T23:00:14.903Z] [LOG] [MSG][Main][GROUP] michelle (234986871459863) -> 120363432261423776@g.us [extendedTextMessage]: ᴛᴇʀᴊᴀᴅɪ ᴋᴇꜱᴀʟᴀʜᴀɴ
+[2026-12-21T23:01:37.479Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [imageMessage]: 𝙍𝙀𝘼𝘿𝙔 𝙎𝘼𝙇𝙐𝙍𝘼𝙉 𝙁𝙏 𝘾𝙎 𝙈𝙀𝙈 𝙊𝙉 𝘼𝙇𝙇 𝙄𝙉𝘿𝙊 𝙑𝙄𝙀𝙒 𝙍𝘼𝙈𝙀 *62* 𝙋𝙀𝙉𝙂𝙄𝙆𝙐𝙏 𝙃𝘼𝙍𝙂𝘼 : *5𝙆* 𝙎𝙏𝘼𝙏𝙐𝙎 : 𝘔𝘈𝘚𝘐𝘏 ✅ 𝘾𝙃𝘼𝙏 088991397129
+[2026-12-21T23:01:47.639Z] [LOG] [MSG][Main][GROUP] Jaj (165700693917707) -> 120363430661251179@g.us [groupStatusMessageV2]
+[2026-12-21T23:02:13.925Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [extendedTextMessage]: ada rec?
+[2026-12-21T23:02:43.392Z] [LOG] [MSG][Main][GROUP] 𝙉𝙊𝙓𝙓 (20066808680650) -> 120363430661251179@g.us [protocolMessage]
+[2026-12-21T23:04:10.093Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:04:25.966Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:04:32.787Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:04:39.536Z] [LOG] [MSG][Main][GROUP] hihu (274727901896921) -> 120363417191165056@g.us [imageMessage]
+[2026-12-21T23:04:40.336Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:04:48.038Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:04:57.899Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:05:06.917Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:05:09.939Z] [LOG] [MSG][Main][GROUP] 105609403826248 -> 120363426582415231@g.us [stub]
+[2026-12-21T23:05:14.712Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:05:22.777Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [conditionalRevealMessage]
+[2026-12-21T23:06:17.448Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [stickerMessage]
+[2026-12-21T23:13:09.866Z] [LOG] [MSG][Main][GROUP] Jaj (165700693917707) -> 120363430661251179@g.us [groupStatusMessageV2]
+[2026-12-21T23:18:32.759Z] [LOG] [MSG][Main][GROUP] ~p (227393117655248) -> 120363417191165056@g.us [albumMessage]
+[2026-12-21T23:18:35.975Z] [LOG] [MSG][Main][GROUP] ~p (227393117655248) -> 120363417191165056@g.us [imageMessage]: SZ:L MINUS: mbulak titik KEL: - PRICE? 90 amlok Lok:SBY UTARA
+[2026-12-21T23:18:37.128Z] [LOG] [MSG][Main][GROUP] ~p (227393117655248) -> 120363417191165056@g.us [imageMessage]: Sz:all sz MINUS: NOMIN PRICE? 100 pas amlok Kel? - Lok:SBY UTARA
+[2026-12-21T23:18:38.642Z] [LOG] [MSG][Main][GROUP] ~p (227393117655248) -> 120363417191165056@g.us [imageMessage]
+[2026-12-21T23:18:44.059Z] [LOG] [MSG][Main][GROUP] yes or no (135403709452535) -> 120363430661251179@g.us [imageMessage]: OP? 12K EX PM AJA..NEPIS? KE PM MEMBER ON/AKTIF BEBAS CEK/MASUK DALAM GRUB *TIDAK ADA RIWAYAT KENON* *LINK GRUB WA ON* MEMBER ADA BBRPA NOKOS LUAR NO TEST VOTING (KBNYKAN PHP) MINAT? PM SAJA MC SETEMPAT BANTU JP IN ALL ADMIN GB!!
+[2026-12-21T23:18:45.772Z] [LOG] [MSG][Main][GROUP] yes or no (135403709452535) -> 120363430661251179@g.us [imageMessage]: OP? 21K EX NEPIS? MEM ON MEMBER GA FULL INDO ADA NOKOS LUAR BEBAS CEK PANTAU GRUB NO VOTING DLL SATSETIN AJA KE PM
