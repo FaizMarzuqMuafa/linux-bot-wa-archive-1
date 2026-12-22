@@ -36,3 +36,37 @@
 [2026-12-22T19:25:04.349Z] [LOG] [MSG][Main][GROUP] ~Rzx (162440495030482) -> 120363417191165056@g.us [stub]
 [2026-12-22T19:25:19.063Z] [LOG] [MSG][Main][GROUP] Haga (14208523628648) -> 120363417191165056@g.us [stub]
 [2026-12-22T19:25:24.473Z] [LOG] [MSG][Main][PRIVATE] 106855313465588 -> 106855313465588@lid [protocolMessage]
+[2026-12-22T19:47:22.262Z] [LOG] [Connection] Terputus — kode: 428 (Connection Terminated)
+[2026-12-22T19:47:22.263Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 4.1s (session aman)...
+[2026-12-22T19:47:26.456Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.24.0 • v2.1.1             │
+│  Mode     : Self • Multi Prefix                │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-22T19:47:27.594Z] [LOG] 
+╭────────────────────────────────────────────╮
+│  ● ONLINE Asta Ready                       │
+│  Nomor : +6285187343572                    │
+│  LID   : 106855313465588                   │
+│  Waktu : 23/12/2026 02:47:27 WIB           │
+╰────────────────────────────────────────────╯
+
+[2026-12-22T19:47:28.781Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363411162358831@g.us [videoMessage]: oke sudah hade
+[2026-12-22T19:59:26.301Z] [LOG] [MSG][Main][GROUP] rezaa (262749154193481) -> 120363417191165056@g.us [extendedTextMessage]: https://vt.tiktok.com/ZSGc9pNch/
+[2026-12-22T19:59:28.056Z] [LOG] [MSG][Main][GROUP] rezaa (262749154193481) -> 120363417191165056@g.us [extendedTextMessage]: bantui like pliss
+[2026-12-22T19:59:30.396Z] [LOG] [MSG][Main][GROUP] rezaa (262749154193481) -> 120363417191165056@g.us [stickerMessage]
+[2026-12-22T20:09:28.954Z] [LOG] [Auto Cleaner:Main] Berhasil membersihkan 13 file sampah sesi (creds.json tetap aman).
