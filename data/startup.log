@@ -1170,3 +1170,46 @@
 [2026-12-22T18:23:51.968Z] [LOG] [MSG][Main][GROUP] knzz (89610986229851) -> 120363430661251179@g.us [protocolMessage]
 [2026-12-22T18:30:53.783Z] [LOG] [MSG][Main][GROUP] . (62685534236685) -> 120363417191165056@g.us [imageMessage]: size:m 3++ kel:-plastik+stiker lok:tangkot/kalideres atau bt ke ginna
 [2026-12-22T18:31:25.248Z] [LOG] [MSG][Main][GROUP] Lok (140927188353164) -> 120363412964654020@g.us [conversation]: ,Punya nomor WA nganggur? Mending disewakan ✅ 💰 HARGA SEWA: • 1 menit → Rp 30.000 • 5 menit → Rp 50.000 • 15 menit → Rp 100.000 • 1 jam → Rp 200.000 • 5 jam → Rp 300.000 🔒 JAMINAN & KETENTUAN: ✅ Semua kontak, chat, dan grup tidak akan tersentuh ✅ Seluruh data pribadi tetap aman dan terjaga ✅ Nomor tetap bisa kamu gunakan sendiri selama masa sewa berjalan 💬 Mau tanya atau langsung sewa? Langsung hubungi saja ya!
+[2026-12-22T18:45:17.222Z] [LOG] [MSG][Main][GROUP] 90972625092610 -> 120363431038284775@g.us [stub]
+[2026-12-22T18:45:27.529Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363427618821749@g.us [conversation]: .tt https://vt.tiktok.com/ZSGcy5cuW/
+[2026-12-22T18:45:27.901Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [reactionMessage]: ✨
+[2026-12-22T18:45:30.466Z] [LOG] [MSG][Main][GROUP] idk (46390394781722) -> 120363427618821749@g.us [secretEncryptedMessage]
+[2026-12-22T18:45:34.187Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [videoMessage]: — DOWNLOADER TIKTOK — ❀ Judul : out story #outstroyofficial#music#lyrics#video#spotify ❀ Uploader : Ej Nay ❀ Durasi : 00:48 ❀ Views : 293,384
+[2026-12-22T18:45:36.037Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [audioMessage]
+[2026-12-22T18:45:36.043Z] [LOG] [MSG][Main][GROUP] kelontong (182425195966549) -> 120363427618821749@g.us [reactionMessage]: ✅
+[2026-12-22T18:49:57.180Z] [LOG] [Connection] Terputus — kode: 428 (Connection Terminated)
+[2026-12-22T18:49:57.180Z] [LOG] [Reconnect] Menyambung ulang (#1) dalam 5.0s (session aman)...
+[2026-12-22T18:50:02.259Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.24.0 • v2.1.1             │
+│  Mode     : Self • Multi Prefix                │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-22T18:50:03.128Z] [LOG] 
+╭────────────────────────────────────────────╮
+│  ● ONLINE Asta Ready                       │
+│  Nomor : +6285187343572                    │
+│  LID   : 106855313465588                   │
+│  Waktu : 23/12/2026 01:50:03 WIB           │
+╰────────────────────────────────────────────╯
+
+[2026-12-22T18:56:37.215Z] [LOG] [MSG][Main][GROUP] 71275636637889 -> 120363426582415231@g.us [stub]
+[2026-12-22T18:56:37.664Z] [LOG] [MSG][Main][GROUP] . (173294045102181) -> 120363417191165056@g.us [extendedTextMessage]: twrin ginna sz 28
+[2026-12-22T18:57:04.268Z] [LOG] [MSG][Main][GROUP] 105339156435018 -> 120363426582415231@g.us [stub]
+[2026-12-22T19:04:01.655Z] [LOG] [MSG][Main][GROUP] 176322164855037 -> 120363426582415231@g.us [stub]
+[2026-12-22T19:06:09.045Z] [LOG] 
+[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
+[2026-12-22T19:06:09.135Z] [LOG] [Shutdown] Database berhasil disimpan.
