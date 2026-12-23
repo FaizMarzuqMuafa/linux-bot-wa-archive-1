@@ -139,3 +139,73 @@
 [2026-12-23T22:54:33.752Z] [LOG] [MSG][Main][GROUP] kipa open jpmcjs (247506332069924) -> 120363430661251179@g.us [imageMessage]: n own free no ident yg bisa push mem no setoran ya
 [2026-12-23T22:56:04.138Z] [LOG] [MSG][Main][CHANNEL] 120363431680006732 -> 120363431680006732@newsletter [extendedTextMessage]: udh ada blm iz
 [2026-12-23T22:56:18.248Z] [LOG] [MSG][Main][GROUP] 𝗦𝗮𝗺𝗦𝘁𝘂𝗿𝗥𝗲𝗮𝗹 (216642982277221) -> 120363407000822542@g.us [imageMessage]: Tawarin epep dana sgini om,logbind/bindkos
+[2026-12-23T23:04:17.719Z] [LOG] [MSG][Main][PRIVATE] idk (175793414078643) -> 175793414078643@lid [interactiveMessage]
+[2026-12-23T23:04:26.081Z] [LOG] [MSG][Main][PRIVATE] idk (106855313465588) -> 106855313465588@lid [conversation]: .menu
+[2026-12-23T23:04:26.082Z] [LOG] ╭─ 06:04:26 ─  OWNER   SELF-WA  .menu
+│ Kontak  : idk (paired-wa)
+│ JID     : 6285187343572@s.whatsapp.net
+│ LID     : 106855313465588@lid
+│ Lokasi  : Private Chat (6285187343572@s.whatsapp.net)
+│ Pesan   : .menu
+╰──────────────────────────────────────────────────────
+[2026-12-23T23:04:26.303Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: 🥶
+[2026-12-23T23:04:27.026Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [videoMessage]: ✦ *ᴀsᴛᴀ* — _5-Leaf Grimoire_ > _Tap "Baca selengkapnya" untuk membuka menu_ ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎...
+[2026-12-23T23:04:27.076Z] [LOG] [AudioMenu] Mengirim audio menu (menu.ogg) ke 6285187343572@s.whatsapp.net
+[2026-12-23T23:04:27.438Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [audioMessage]
+[2026-12-23T23:04:27.438Z] [LOG] [MSG][Main][PRIVATE] 6285187343572 -> 6285187343572@s.whatsapp.net [reactionMessage]: ✅
+[2026-12-23T23:04:29.848Z] [LOG] [MSG][Main][PRIVATE] idk (273405286871212) -> 273405286871212@lid [interactiveMessage]
+[2026-12-23T23:04:41.781Z] [LOG] [MSG][Main][PRIVATE] idk (147957378752731) -> 147957378752731@lid [interactiveMessage]
+[2026-12-23T23:04:53.507Z] [LOG] [MSG][Main][PRIVATE] idk (65580694540307) -> 65580694540307@lid [interactiveMessage]
+[2026-12-23T23:05:05.505Z] [LOG] [MSG][Main][PRIVATE] idk (133272919138401) -> 133272919138401@lid [interactiveMessage]
+[2026-12-23T23:05:17.729Z] [LOG] [MSG][Main][PRIVATE] idk (205161997852867) -> 205161997852867@lid [interactiveMessage]
+[2026-12-23T23:05:29.589Z] [LOG] [MSG][Main][PRIVATE] idk (109431891165218) -> 109431891165218@lid [interactiveMessage]
+[2026-12-23T23:05:41.792Z] [LOG] [MSG][Main][PRIVATE] idk (1490504671481) -> 1490504671481@lid [interactiveMessage]
+[2026-12-23T23:05:53.751Z] [LOG] [MSG][Main][PRIVATE] idk (225851459260581) -> 225851459260581@lid [interactiveMessage]
+[2026-12-23T23:05:54.353Z] [LOG] [MSG][Main][CHANNEL] 120363431013499989 -> 120363431013499989@newsletter [conversation]: Susah ya fix payment gateaway🗿
+[2026-12-23T23:06:09.659Z] [LOG] [MSG][Main][PRIVATE] idk (253596729888772) -> 253596729888772@lid [interactiveMessage]
+[2026-12-23T23:06:21.605Z] [LOG] [MSG][Main][PRIVATE] idk (247892778422515) -> 247892778422515@lid [interactiveMessage]
+[2026-12-23T23:06:33.595Z] [LOG] [MSG][Main][PRIVATE] idk (108057602347234) -> 108057602347234@lid [interactiveMessage]
+[2026-12-23T23:06:45.731Z] [LOG] [MSG][Main][PRIVATE] idk (46274128687152) -> 46274128687152@lid [interactiveMessage]
+[2026-12-23T23:06:57.658Z] [LOG] [MSG][Main][PRIVATE] idk (173895105695952) -> 173895105695952@lid [interactiveMessage]
+[2026-12-23T23:07:09.399Z] [LOG] [MSG][Main][PRIVATE] idk (259094002814994) -> 259094002814994@lid [interactiveMessage]
+[2026-12-23T23:07:21.463Z] [LOG] [MSG][Main][PRIVATE] idk (202155654926532) -> 202155654926532@lid [interactiveMessage]
+[2026-12-23T23:07:33.676Z] [LOG] [MSG][Main][PRIVATE] idk (172103684870167) -> 172103684870167@lid [interactiveMessage]
+[2026-12-23T23:07:45.490Z] [LOG] [MSG][Main][PRIVATE] idk (23287363055849) -> 23287363055849@lid [interactiveMessage]
+[2026-12-23T23:07:57.518Z] [LOG] [MSG][Main][PRIVATE] idk (82292043210844) -> 82292043210844@lid [interactiveMessage]
+[2026-12-23T23:08:09.490Z] [LOG] [MSG][Main][PRIVATE] idk (217828292558888) -> 217828292558888@lid [interactiveMessage]
+[2026-12-23T23:08:21.640Z] [LOG] [MSG][Main][PRIVATE] idk (274337126965405) -> 274337126965405@lid [interactiveMessage]
+[2026-12-23T23:08:33.642Z] [LOG] [MSG][Main][PRIVATE] idk (45437197221902) -> 45437197221902@lid [interactiveMessage]
+[2026-12-23T23:08:45.604Z] [LOG] [MSG][Main][PRIVATE] idk (237005589987452) -> 237005589987452@lid [interactiveMessage]
+[2026-12-23T23:08:46.523Z] [LOG] [MSG][Main][PRIVATE] Wisky (45437197221902) -> 45437197221902@lid [protocolMessage]
+[2026-12-23T23:08:57.538Z] [LOG] [MSG][Main][PRIVATE] idk (274655122337832) -> 274655122337832@lid [interactiveMessage]
+[2026-12-23T23:09:09.310Z] [LOG] [MSG][Main][PRIVATE] idk (203474126000141) -> 203474126000141@lid [interactiveMessage]
+[2026-12-23T23:09:21.298Z] [LOG] [MSG][Main][PRIVATE] idk (147846095470744) -> 147846095470744@lid [interactiveMessage]
+[2026-12-23T23:09:23.877Z] [LOG] [Connection] Terputus — kode: 401 (Stream Errored (conflict))
+[2026-12-23T23:09:23.877Z] [LOG] 
+[Smart Pairing] Perangkat dikeluarkan oleh WhatsApp (Logged Out / kode 401).
+[2026-12-23T23:09:23.877Z] [LOG] [Smart Pairing] Menghapus folder session rusak & memulai ulang pairing otomatis dalam 2 detik...
+
+[2026-12-23T23:09:26.746Z] [WARN] [Auth] SQLite auth fallback ke multi-file JSON: `better-sqlite3` is required for `useSqliteAuthState`. Install it as a peer dependency: `npm install better-sqlite3` (or `yarn add better-sqlite3`).
+[2026-12-23T23:09:26.754Z] [LOG] 
+╭────────────────────────────────────────────────╮
+│                                                │
+│        █████╗ ███████╗████████╗ █████╗         │
+│       ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗        │
+│       ███████║███████╗   ██║   ███████║        │
+│       ██╔══██║╚════██║   ██║   ██╔══██║        │
+│       ██║  ██║███████║   ██║   ██║  ██║        │
+│       ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝        │
+│      5-Leaf Grimoire • Anti-Magic System       │
+│                                                │
+├────────────────────────────────────────────────┤
+│  Engine   : Baileys Multi-Device (WhiskeySockets/Baileys v7)│
+│  Owner    : pais (6288212949095)               │
+│  Runtime  : Node v22.24.0 • v2.1.1             │
+│  Mode     : Self • Multi Prefix                │
+│  Storage  : Local JSON                         │
+╰────────────────────────────────────────────────╯
+
+[2026-12-23T23:09:26.754Z] [LOG] 
+[2026-12-23T23:09:26.754Z] [LOG] Metode koneksi:
+[2026-12-23T23:09:26.754Z] [LOG] 1. Pairing Code
+[2026-12-23T23:09:26.754Z] [LOG] 2. Scan QR
