@@ -209,3 +209,6 @@
 [2026-12-23T23:09:26.754Z] [LOG] Metode koneksi:
 [2026-12-23T23:09:26.754Z] [LOG] 1. Pairing Code
 [2026-12-23T23:09:26.754Z] [LOG] 2. Scan QR
+[2026-12-24T01:23:20.662Z] [LOG] 
+[Shutdown] Menerima SIGTERM, menyimpan database terakhir...
+[2026-12-24T01:23:20.696Z] [LOG] [Shutdown] Database berhasil disimpan.
