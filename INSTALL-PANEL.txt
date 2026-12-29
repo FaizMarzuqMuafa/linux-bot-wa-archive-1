@@ -1,0 +1,27 @@
+CARA INSTALL DI PANEL RAM KECIL (target puncak RAM < 400 MB)
+==============================================================
+JANGAN "npm install" biasa. Furina punya 897 package; npm
+sekali jalan puncak RAM-nya terukur 778 MB di server asisten,
+panel kecil langsung OOM -> bad gateway.
+
+Jalankan script cicilan ini di terminal panel:
+
+  bash install-panel.sh
+
+Cara kerjanya:
+- Dependency inti diinstall 15-15 per kelompok, tiap kelompok
+  proses npm sendiri-sendiri, heap npm dikunci 192 MB,
+  download antre 2 socket. Puncak RAM tidak menumpuk.
+- 25 module yang tidak pernah dipakai sudah dibuang dari
+  package.json (termasuk tfjs-node, firebase-admin, pm2).
+- Puppeteer/Playwright/skia-canvas/puppeteer-real-browser
+  pindah ke optionalDependencies dan TIDAK diinstall script ini
+  (Chromium ratusan MB; fitur browser/skia nonaktif, bot jalan).
+- cantarelllaa diekstrak langsung dari .tgz, tanpa npm.
+- Binary canvas & ffmpeg dipasang terakhir, satu-satu.
+- Terukur di server asisten: puncak RAM 371 MB, node_modules
+  576 MB di disk, durasi ±5 menit (cache hangat; panel bisa
+  lebih lama). Disk besar itu normal dan disengaja.
+
+Kalau mau fitur browser juga (RAM panel harus lega):
+  npm install --include=optional

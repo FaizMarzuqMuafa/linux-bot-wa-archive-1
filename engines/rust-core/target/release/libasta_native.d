@@ -1,1 +1,0 @@
-/home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/rust-core/target/release/libasta_native.so: /home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/rust-core/build.rs /home/runner/work/linux-bot-wa-archive-1/linux-bot-wa-archive-1/engines/rust-core/src/lib.rs
