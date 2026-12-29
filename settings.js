@@ -79,10 +79,10 @@ global.emoji = [
 ]
 //==================setting bot===========================\\
 global.botname = "Furina | MD✨"
-global.ownernumber = '6285813708397'
-global.botnumber = '6285119732048'
-global.ownername = 'FallZx Infinity'
-global.ownerNumber = ["6285813708397@s.whatsapp.net"]
+global.ownernumber = '6288212949095'
+global.botnumber = '62884497476'
+global.ownername = 'pais'
+global.ownerNumber = ["6288212949095@s.whatsapp.net"]
 global.ownerweb = "https://fallxdstore.zone.id"
 global.websitex = ""
 global.wagc = "https://chat.whatsapp.com/DpuIfQNn4WZGG4O0YtDn7S"
