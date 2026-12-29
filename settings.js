@@ -12,7 +12,7 @@ global.botMute = false // false = ON (merespon semua), true = OFF
 //===============SETTING MENU==================\\
 global.channel = '120363186130999681@newsletter'
 global.gc = '120363421179070899@g.us'
-global.channeln = 'FallZx Infinity OFFC' 
+global.channeln = 'pais on top' 
 //===============SETTING MENU==================\\
 global.thumbnail = 'https://x.xcute.workers.dev/f/images/7a6f56f80dc6.jpg'
 global.thumbnailvid = 'https://x.xcute.workers.dev/f/videos/a1ad3beed558.mp4' //untuk ganti thumbnail menu wajib video ya
@@ -25,9 +25,9 @@ global.music = 'https://c.termai.cc/a194/YMx.mp3'
 global.ig = '@fallxd671'
 global.tele = '@fallxd781'
 global.ttowner = '@siapa_2022'
-global.ownername = 'FallZx Infinity'
-global.owner = ['6285813708397'] //ganti juga di database/owner.json
-global.ownernomer = '6285813708397' //ganti juga di database/owner.json
+global.ownername = 'pais on top'
+global.owner = ['6288212949095'] //ganti juga di database/owner.json
+global.ownernomer = '6288212949095' //ganti juga di database/owner.json
 global.socialm = 'GitHub: FallEzz'
 global.location = 'Indonesia' 
 global.telegramToken = '7815633108:AAG4rGswoE_8_z6F-uKmME2GRX9SMnhKo-k'
