@@ -1,18 +1,47 @@
 [
   [
-    "ACA8E23613BA1271CAE7828106466EF7",
-    {
-      "key": {
-        "remoteJid": "120363186130999681@newsletter",
-        "fromMe": false,
+    "0",
+    [
+      "ACA8E23613BA1271CAE7828106466EF7",
+      {
+        "key": {
+          "remoteJid": "120363186130999681@newsletter",
+          "fromMe": false,
+          "id": "ACA8E23613BA1271CAE7828106466EF7",
+          "server_id": "7394"
+        },
+        "messageTimestamp": 1798619544,
+        "broadcast": false,
+        "newsletterServerId": 7394,
+        "message": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQOOBqyy4mV1NKZIOwGqmZkK4wlDjT6E-gCDELdy-ACxR54kAhB7QTdKWh-0kp88-SOLc9Mb-FgwZPSKejEIY5yW5PhRVKTHg4Wp0OmZurRjFKvpeZ4qGLMn4sRVOspHSuMfiBnoUxVksMc?ccb=10-5&oh=01_Q5Aa6QEhUGVQb1FgDWbq29Ve8IuE8fFL1h94fZhOZUT-C3kU5A&oe=6B5C23E4&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "image/jpeg",
+            "caption": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥",
+            "fileSha256": "Mwhj05y0W732SPYmr7EPd8eN6KE2UV+am4TYkYxrpeA=",
+            "fileLength": "95831",
+            "height": 1599,
+            "width": 899,
+            "directPath": "/m1/v/t24/AQOOBqyy4mV1NKZIOwGqmZkK4wlDjT6E-gCDELdy-ACxR54kAhB7QTdKWh-0kp88-SOLc9Mb-FgwZPSKejEIY5yW5PhRVKTHg4Wp0OmZurRjFKvpeZ4qGLMn4sRVOspHSuMfiBnoUxVksMc?ccb=10-5&oh=01_Q5Aa6QEhUGVQb1FgDWbq29Ve8IuE8fFL1h94fZhOZUT-C3kU5A&oe=6B5C23E4&_nc_sid=5e03e0&_nc_hot=1798619544",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADwAIQMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAwECBQQGAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/aAAwDAQACEAMQAAAAwPRee2eidBfZl6q5nGs8Oln9HLfoODMkYLNZVetsKlLUokqAy1BkrmEAAf/EACQQAAEEAQQBBQEAAAAAAAAAAAEAAhESAwQQITETFCIyQVFS/9oACAEBAAE/AGfILTPAxxCecrQOO07M0T+herb/ACm9haN9CV5DkxE1JWqgHqCpCA9yYHNqR2OUzXDxAECxWdwobcn9Vl9yhqKiAhmHKdmJEKwRVHzEhOY9kdc9KTKnaoIAui3sXkBHg72HEBXI+kd5KJO//8QAGxEAAgMAAwAAAAAAAAAAAAAAAAECERIDIDH/2gAIAQIBAT8A416Qak6aMxIvJGk7Rsfb/8QAFxEAAwEAAAAAAAAAAAAAAAAAAREgAP/aAAgBAwEBPwA4hQr/AP/Z",
+            "contextInfo": {
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQNC2LKRubq9J50bPwqthp-EMemAkaaftIBqUumR3R6TY7hLdyJKGGXaf__fpRP42pCND4ugpp_bh1kgfxfVqqWiyhJJEhsbNoa-v2HjaQ01syx2pWv3pWU-bsV0T5vGzX6eYlRoQU62H9PgpoSjwt61wn9Ma2n_mObxDENOhw?ccb=10-5&oh=01_Q5Aa6QHvWXJmD0KDOuLg5X2wDSDJV0sLw7QosmXtzlCzCnTjZQ&oe=6B5C3F4F&_nc_sid=5e03e0",
+            "thumbnailSha256": "zn26j57qGx4DNOJIiRwxCDujMuwOxyHck1fX8B8jN2I="
+          }
+        },
         "id": "ACA8E23613BA1271CAE7828106466EF7",
-        "server_id": "7394"
-      },
-      "messageTimestamp": 1798619544,
-      "broadcast": false,
-      "newsletterServerId": 7394,
-      "message": {
-        "imageMessage": {
+        "isBaileys": false,
+        "chat": "120363186130999681@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363186130999681@newsletter",
+        "mtype": "imageMessage",
+        "msg": {
           "url": "https://mmg.whatsapp.net/m1/v/t24/AQOOBqyy4mV1NKZIOwGqmZkK4wlDjT6E-gCDELdy-ACxR54kAhB7QTdKWh-0kp88-SOLc9Mb-FgwZPSKejEIY5yW5PhRVKTHg4Wp0OmZurRjFKvpeZ4qGLMn4sRVOspHSuMfiBnoUxVksMc?ccb=10-5&oh=01_Q5Aa6QEhUGVQb1FgDWbq29Ve8IuE8fFL1h94fZhOZUT-C3kU5A&oe=6B5C23E4&_nc_sid=5e03e0&mms3=true",
           "mimetype": "image/jpeg",
           "caption": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥",
@@ -30,54 +59,50 @@
           },
           "thumbnailDirectPath": "/m1/v/t24/AQNC2LKRubq9J50bPwqthp-EMemAkaaftIBqUumR3R6TY7hLdyJKGGXaf__fpRP42pCND4ugpp_bh1kgfxfVqqWiyhJJEhsbNoa-v2HjaQ01syx2pWv3pWU-bsV0T5vGzX6eYlRoQU62H9PgpoSjwt61wn9Ma2n_mObxDENOhw?ccb=10-5&oh=01_Q5Aa6QHvWXJmD0KDOuLg5X2wDSDJV0sLw7QosmXtzlCzCnTjZQ&oe=6B5C3F4F&_nc_sid=5e03e0",
           "thumbnailSha256": "zn26j57qGx4DNOJIiRwxCDujMuwOxyHck1fX8B8jN2I="
-        }
-      },
-      "id": "ACA8E23613BA1271CAE7828106466EF7",
-      "isBaileys": false,
-      "chat": "120363186130999681@newsletter",
-      "fromMe": false,
-      "isGroup": false,
-      "sender": "120363186130999681@newsletter",
-      "mtype": "imageMessage",
-      "msg": {
-        "url": "https://mmg.whatsapp.net/m1/v/t24/AQOOBqyy4mV1NKZIOwGqmZkK4wlDjT6E-gCDELdy-ACxR54kAhB7QTdKWh-0kp88-SOLc9Mb-FgwZPSKejEIY5yW5PhRVKTHg4Wp0OmZurRjFKvpeZ4qGLMn4sRVOspHSuMfiBnoUxVksMc?ccb=10-5&oh=01_Q5Aa6QEhUGVQb1FgDWbq29Ve8IuE8fFL1h94fZhOZUT-C3kU5A&oe=6B5C23E4&_nc_sid=5e03e0&mms3=true",
-        "mimetype": "image/jpeg",
-        "caption": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥",
-        "fileSha256": "Mwhj05y0W732SPYmr7EPd8eN6KE2UV+am4TYkYxrpeA=",
-        "fileLength": "95831",
-        "height": 1599,
-        "width": 899,
-        "directPath": "/m1/v/t24/AQOOBqyy4mV1NKZIOwGqmZkK4wlDjT6E-gCDELdy-ACxR54kAhB7QTdKWh-0kp88-SOLc9Mb-FgwZPSKejEIY5yW5PhRVKTHg4Wp0OmZurRjFKvpeZ4qGLMn4sRVOspHSuMfiBnoUxVksMc?ccb=10-5&oh=01_Q5Aa6QEhUGVQb1FgDWbq29Ve8IuE8fFL1h94fZhOZUT-C3kU5A&oe=6B5C23E4&_nc_sid=5e03e0&_nc_hot=1798619544",
-        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADwAIQMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAwECBQQGAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/aAAwDAQACEAMQAAAAwPRee2eidBfZl6q5nGs8Oln9HLfoODMkYLNZVetsKlLUokqAy1BkrmEAAf/EACQQAAEEAQQBBQEAAAAAAAAAAAEAAhESAwQQITETFCIyQVFS/9oACAEBAAE/AGfILTPAxxCecrQOO07M0T+herb/ACm9haN9CV5DkxE1JWqgHqCpCA9yYHNqR2OUzXDxAECxWdwobcn9Vl9yhqKiAhmHKdmJEKwRVHzEhOY9kdc9KTKnaoIAui3sXkBHg72HEBXI+kd5KJO//8QAGxEAAgMAAwAAAAAAAAAAAAAAAAECERIDIDH/2gAIAQIBAT8A416Qak6aMxIvJGk7Rsfb/8QAFxEAAwEAAAAAAAAAAAAAAAAAAREgAP/aAAgBAwEBPwA4hQr/AP/Z",
-        "contextInfo": {
-          "pairedMediaType": "NOT_PAIRED_MEDIA",
-          "mediaDomainInfo": {
-            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
-          }
         },
-        "thumbnailDirectPath": "/m1/v/t24/AQNC2LKRubq9J50bPwqthp-EMemAkaaftIBqUumR3R6TY7hLdyJKGGXaf__fpRP42pCND4ugpp_bh1kgfxfVqqWiyhJJEhsbNoa-v2HjaQ01syx2pWv3pWU-bsV0T5vGzX6eYlRoQU62H9PgpoSjwt61wn9Ma2n_mObxDENOhw?ccb=10-5&oh=01_Q5Aa6QHvWXJmD0KDOuLg5X2wDSDJV0sLw7QosmXtzlCzCnTjZQ&oe=6B5C3F4F&_nc_sid=5e03e0",
-        "thumbnailSha256": "zn26j57qGx4DNOJIiRwxCDujMuwOxyHck1fX8B8jN2I="
-      },
-      "body": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥",
-      "mentionedJid": [],
-      "quoted": null,
-      "text": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥"
-    }
+        "body": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": "🎉 PROMO AKHIR TAHUN FALLZX STORE 🎉\n\nTahun ini ditutup pakai diskon.\nSemua produk, tanpa kecuali.\n\n🎟️ Kode: DISKONALL25\n💸 Potongan 25%, maks Rp15.000\n⏰ Terakhir 31 Desember 2026\n🎫 Kuota 100x pakai\n\nBayar QRIS, lunas terdeteksi otomatis.\nPanel langsung terkirim, nggak nunggu admin.\nGaransi panel 20 hari, riwayat transaksi tercatat.\n\nUpdate terbaru:\n🌙 Mornye Exclusive Premium\n🪼 Shorekeeper The Slashered\n💧 Furina Premium The Fontaine Gen 3\n\nUnggulan:\n🖥️ Panel Pterodactyl\n🤖 Cantarella Premium\n🤖 Sewa Bot & Jadibot WhatsApp\n🌐 Jasa Website & Fitur Custom\n\nOrder: store.roselynsound.my.id\nReseller dapat komisi, daftar di website.\n\n1 Januari harga normal lagi. Gas sekarang 🔥"
+      }
+    ]
   ],
   [
-    "ACEF230CEA12A16AAB5AA248A6E11F60",
-    {
-      "key": {
-        "remoteJid": "120363186130999681@newsletter",
-        "fromMe": false,
+    "1",
+    [
+      "ACEF230CEA12A16AAB5AA248A6E11F60",
+      {
+        "key": {
+          "remoteJid": "120363186130999681@newsletter",
+          "fromMe": false,
+          "id": "ACEF230CEA12A16AAB5AA248A6E11F60",
+          "server_id": "7395"
+        },
+        "messageTimestamp": 1798620649,
+        "broadcast": false,
+        "newsletterServerId": 7395,
+        "message": {
+          "questionMessage": {
+            "message": {
+              "extendedTextMessage": {
+                "text": "kirim pertanyaan apa aja bebas ",
+                "previewType": "NONE",
+                "contextInfo": {
+                  "isQuestion": true
+                },
+                "inviteLinkGroupTypeV2": "DEFAULT"
+              }
+            }
+          }
+        },
         "id": "ACEF230CEA12A16AAB5AA248A6E11F60",
-        "server_id": "7395"
-      },
-      "messageTimestamp": 1798620649,
-      "broadcast": false,
-      "newsletterServerId": 7395,
-      "message": {
-        "questionMessage": {
+        "isBaileys": false,
+        "chat": "120363186130999681@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363186130999681@newsletter",
+        "mtype": "questionMessage",
+        "msg": {
           "message": {
             "extendedTextMessage": {
               "text": "kirim pertanyaan apa aja bebas ",
@@ -88,47 +113,50 @@
               "inviteLinkGroupTypeV2": "DEFAULT"
             }
           }
-        }
-      },
-      "id": "ACEF230CEA12A16AAB5AA248A6E11F60",
-      "isBaileys": false,
-      "chat": "120363186130999681@newsletter",
-      "fromMe": false,
-      "isGroup": false,
-      "sender": "120363186130999681@newsletter",
-      "mtype": "questionMessage",
-      "msg": {
-        "message": {
-          "extendedTextMessage": {
-            "text": "kirim pertanyaan apa aja bebas ",
-            "previewType": "NONE",
-            "contextInfo": {
-              "isQuestion": true
-            },
-            "inviteLinkGroupTypeV2": "DEFAULT"
-          }
-        }
-      },
-      "body": "",
-      "mentionedJid": [],
-      "quoted": null,
-      "text": ""
-    }
+        },
+        "body": "",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": ""
+      }
+    ]
   ],
   [
-    "AC1B485CE8000029A6814DBA0A5CE4D3",
-    {
-      "key": {
-        "remoteJid": "120363186130999681@newsletter",
-        "fromMe": false,
+    "2",
+    [
+      "AC1B485CE8000029A6814DBA0A5CE4D3",
+      {
+        "key": {
+          "remoteJid": "120363186130999681@newsletter",
+          "fromMe": false,
+          "id": "AC1B485CE8000029A6814DBA0A5CE4D3",
+          "server_id": "7396"
+        },
+        "messageTimestamp": 1798620678,
+        "broadcast": false,
+        "newsletterServerId": 7396,
+        "message": {
+          "questionMessage": {
+            "message": {
+              "extendedTextMessage": {
+                "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
+                "previewType": "NONE",
+                "contextInfo": {
+                  "isQuestion": true
+                },
+                "inviteLinkGroupTypeV2": "DEFAULT"
+              }
+            }
+          }
+        },
         "id": "AC1B485CE8000029A6814DBA0A5CE4D3",
-        "server_id": "7396"
-      },
-      "messageTimestamp": 1798620678,
-      "broadcast": false,
-      "newsletterServerId": 7396,
-      "message": {
-        "questionMessage": {
+        "isBaileys": false,
+        "chat": "120363186130999681@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363186130999681@newsletter",
+        "mtype": "questionMessage",
+        "msg": {
           "message": {
             "extendedTextMessage": {
               "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
@@ -139,47 +167,66 @@
               "inviteLinkGroupTypeV2": "DEFAULT"
             }
           }
-        }
-      },
-      "id": "AC1B485CE8000029A6814DBA0A5CE4D3",
-      "isBaileys": false,
-      "chat": "120363186130999681@newsletter",
-      "fromMe": false,
-      "isGroup": false,
-      "sender": "120363186130999681@newsletter",
-      "mtype": "questionMessage",
-      "msg": {
-        "message": {
-          "extendedTextMessage": {
-            "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
-            "previewType": "NONE",
-            "contextInfo": {
-              "isQuestion": true
-            },
-            "inviteLinkGroupTypeV2": "DEFAULT"
-          }
-        }
-      },
-      "body": "",
-      "mentionedJid": [],
-      "quoted": null,
-      "text": ""
-    }
+        },
+        "body": "",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": ""
+      }
+    ]
   ],
   [
-    "3EB0DC3EB0714E47312B1A",
-    {
-      "key": {
-        "remoteJid": "120363388739599619@newsletter",
-        "fromMe": false,
+    "3",
+    [
+      "3EB0DC3EB0714E47312B1A",
+      {
+        "key": {
+          "remoteJid": "120363388739599619@newsletter",
+          "fromMe": false,
+          "id": "3EB0DC3EB0714E47312B1A",
+          "server_id": "1256"
+        },
+        "messageTimestamp": 1798622136,
+        "broadcast": false,
+        "newsletterServerId": 1256,
+        "message": {
+          "stickerMessage": {
+            "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c&mms3=true",
+            "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
+            "mimetype": "image/webp",
+            "height": 64,
+            "width": 64,
+            "directPath": "/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c",
+            "fileLength": "560676",
+            "firstFrameLength": 560476,
+            "isAnimated": true,
+            "contextInfo": {
+              "forwardingScore": 1,
+              "isForwarded": true,
+              "forwardedNewsletterMessageInfo": {
+                "newsletterJid": "120363414178196506@newsletter",
+                "serverMessageId": 163,
+                "newsletterName": "stiker suara tiktok",
+                "contentType": "UPDATE"
+              }
+            },
+            "stickerSentTs": "1798622137189",
+            "isAvatar": false,
+            "isAiSticker": false,
+            "isLottie": false
+          },
+          "messageContextInfo": {
+            "messageSecret": "WRdDuo+zfyCly/zBPKsnHpK6Hxs45CXGl5jiFUFy9R0="
+          }
+        },
         "id": "3EB0DC3EB0714E47312B1A",
-        "server_id": "1256"
-      },
-      "messageTimestamp": 1798622136,
-      "broadcast": false,
-      "newsletterServerId": 1256,
-      "message": {
-        "stickerMessage": {
+        "isBaileys": false,
+        "chat": "120363388739599619@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363388739599619@newsletter",
+        "mtype": "stickerMessage",
+        "msg": {
           "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c&mms3=true",
           "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
           "mimetype": "image/webp",
@@ -204,62 +251,51 @@
           "isAiSticker": false,
           "isLottie": false
         },
-        "messageContextInfo": {
-          "messageSecret": "WRdDuo+zfyCly/zBPKsnHpK6Hxs45CXGl5jiFUFy9R0="
-        }
-      },
-      "id": "3EB0DC3EB0714E47312B1A",
-      "isBaileys": false,
-      "chat": "120363388739599619@newsletter",
-      "fromMe": false,
-      "isGroup": false,
-      "sender": "120363388739599619@newsletter",
-      "mtype": "stickerMessage",
-      "msg": {
-        "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c&mms3=true",
-        "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
-        "mimetype": "image/webp",
-        "height": 64,
-        "width": 64,
-        "directPath": "/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c",
-        "fileLength": "560676",
-        "firstFrameLength": 560476,
-        "isAnimated": true,
-        "contextInfo": {
-          "forwardingScore": 1,
-          "isForwarded": true,
-          "forwardedNewsletterMessageInfo": {
-            "newsletterJid": "120363414178196506@newsletter",
-            "serverMessageId": 163,
-            "newsletterName": "stiker suara tiktok",
-            "contentType": "UPDATE"
-          }
-        },
-        "stickerSentTs": "1798622137189",
-        "isAvatar": false,
-        "isAiSticker": false,
-        "isLottie": false
-      },
-      "body": "",
-      "mentionedJid": [],
-      "quoted": null,
-      "text": ""
-    }
+        "body": "",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": ""
+      }
+    ]
   ],
   [
-    "3EB015B8BB47FE0F0CBEC5",
-    {
-      "key": {
-        "remoteJid": "120363388739599619@newsletter",
-        "fromMe": false,
+    "4",
+    [
+      "3EB015B8BB47FE0F0CBEC5",
+      {
+        "key": {
+          "remoteJid": "120363388739599619@newsletter",
+          "fromMe": false,
+          "id": "3EB015B8BB47FE0F0CBEC5",
+          "server_id": "1257"
+        },
+        "messageTimestamp": 1798622205,
+        "broadcast": false,
+        "newsletterServerId": 1257,
+        "message": {
+          "extendedTextMessage": {
+            "text": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻",
+            "contextInfo": {
+              "stanzaId": "3EB0DC3A81492F26F1F951",
+              "participant": "120363388739599619@newsletter",
+              "quotedMessage": {
+                "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+              },
+              "remoteJid": "120363388739599619@newsletter"
+            }
+          },
+          "messageContextInfo": {
+            "messageSecret": "87TCDgFbFdEYfKyk1MKS8Tf3zhX+hJlQWbZSlc7UneA="
+          }
+        },
         "id": "3EB015B8BB47FE0F0CBEC5",
-        "server_id": "1257"
-      },
-      "messageTimestamp": 1798622205,
-      "broadcast": false,
-      "newsletterServerId": 1257,
-      "message": {
-        "extendedTextMessage": {
+        "isBaileys": false,
+        "chat": "120363388739599619@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363388739599619@newsletter",
+        "mtype": "extendedTextMessage",
+        "msg": {
           "text": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻",
           "contextInfo": {
             "stanzaId": "3EB0DC3A81492F26F1F951",
@@ -270,11 +306,61 @@
             "remoteJid": "120363388739599619@newsletter"
           }
         },
+        "body": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻",
+        "mentionedJid": [],
+        "quoted": {
+          "text": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056",
+          "mtype": "conversation",
+          "id": "3EB0DC3A81492F26F1F951",
+          "chat": "120363388739599619@newsletter",
+          "isBaileys": false,
+          "sender": "120363388739599619@newsletter",
+          "fromMe": false,
+          "mentionedJid": [],
+          "fakeObj": {
+            "key": {
+              "remoteJid": "120363388739599619@newsletter",
+              "fromMe": false,
+              "id": "3EB0DC3A81492F26F1F951"
+            },
+            "message": {
+              "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+            }
+          }
+        },
+        "text": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻"
+      }
+    ]
+  ],
+  [
+    "3EB0EE7734E7CC2A752858",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "3EB0EE7734E7CC2A752858",
+        "server_id": "1258"
+      },
+      "messageTimestamp": 1798622810,
+      "broadcast": false,
+      "newsletterServerId": 1258,
+      "message": {
+        "extendedTextMessage": {
+          "text": "5 DETIK HAPUS YAA? 🤭⬆️",
+          "contextInfo": {
+            "stanzaId": "3EB0DC3A81492F26F1F951",
+            "participant": "120363388739599619@newsletter",
+            "quotedMessage": {
+              "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+            },
+            "remoteJid": "120363388739599619@newsletter"
+          }
+        },
         "messageContextInfo": {
-          "messageSecret": "87TCDgFbFdEYfKyk1MKS8Tf3zhX+hJlQWbZSlc7UneA="
+          "messageSecret": "bG+ZV32q81sjDJs9SCKLDhZtJT8+Hn50G6v7+EO5K9o="
         }
       },
-      "id": "3EB015B8BB47FE0F0CBEC5",
+      "id": "3EB0EE7734E7CC2A752858",
       "isBaileys": false,
       "chat": "120363388739599619@newsletter",
       "fromMe": false,
@@ -282,7 +368,7 @@
       "sender": "120363388739599619@newsletter",
       "mtype": "extendedTextMessage",
       "msg": {
-        "text": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻",
+        "text": "5 DETIK HAPUS YAA? 🤭⬆️",
         "contextInfo": {
           "stanzaId": "3EB0DC3A81492F26F1F951",
           "participant": "120363388739599619@newsletter",
@@ -292,7 +378,7 @@
           "remoteJid": "120363388739599619@newsletter"
         }
       },
-      "body": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻",
+      "body": "5 DETIK HAPUS YAA? 🤭⬆️",
       "mentionedJid": [],
       "quoted": {
         "text": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056",
@@ -314,7 +400,461 @@
           }
         }
       },
-      "text": "*ada yg lagi dirumah*?‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\nyg lagi dirumah wajib join situ☝🏻✨😻"
+      "text": "5 DETIK HAPUS YAA? 🤭⬆️"
+    }
+  ],
+  [
+    "3EB0807B4280002C8B641F",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "3EB0807B4280002C8B641F",
+        "server_id": "1259"
+      },
+      "messageTimestamp": 1798623415,
+      "broadcast": false,
+      "newsletterServerId": 1259,
+      "message": {
+        "extendedTextMessage": {
+          "text": "woi jomblo!!!‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\n*yang jomblo masuk 😏👆🏻*",
+          "contextInfo": {
+            "stanzaId": "3EB0DC3A81492F26F1F951",
+            "participant": "120363388739599619@newsletter",
+            "quotedMessage": {
+              "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+            },
+            "remoteJid": "120363388739599619@newsletter"
+          }
+        },
+        "messageContextInfo": {
+          "messageSecret": "VpD3LKO5ySxEIzUtQhVzPMfQRNaSBgIGrVG5RIVRvb4="
+        }
+      },
+      "id": "3EB0807B4280002C8B641F",
+      "isBaileys": false,
+      "chat": "120363388739599619@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363388739599619@newsletter",
+      "mtype": "extendedTextMessage",
+      "msg": {
+        "text": "woi jomblo!!!‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\n*yang jomblo masuk 😏👆🏻*",
+        "contextInfo": {
+          "stanzaId": "3EB0DC3A81492F26F1F951",
+          "participant": "120363388739599619@newsletter",
+          "quotedMessage": {
+            "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+          },
+          "remoteJid": "120363388739599619@newsletter"
+        }
+      },
+      "body": "woi jomblo!!!‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\n*yang jomblo masuk 😏👆🏻*",
+      "mentionedJid": [],
+      "quoted": {
+        "text": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056",
+        "mtype": "conversation",
+        "id": "3EB0DC3A81492F26F1F951",
+        "chat": "120363388739599619@newsletter",
+        "isBaileys": false,
+        "sender": "120363388739599619@newsletter",
+        "fromMe": false,
+        "mentionedJid": [],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "120363388739599619@newsletter",
+            "fromMe": false,
+            "id": "3EB0DC3A81492F26F1F951"
+          },
+          "message": {
+            "conversation": "https://whatsapp.com/channel/0029VbDusyjGJP8FAuTBD82b\n*sticc audio viral yang kalian cari🤩⤵️*\n> 21.056"
+          }
+        }
+      },
+      "text": "woi jomblo!!!‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎\n*yang jomblo masuk 😏👆🏻*"
+    }
+  ],
+  [
+    "A5B76B9975C7E11324F8BD2EA17B5DD6",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "A5B76B9975C7E11324F8BD2EA17B5DD6",
+        "server_id": "1260"
+      },
+      "messageTimestamp": 1798623562,
+      "broadcast": false,
+      "newsletterServerId": 1260,
+      "message": {
+        "audioMessage": {
+          "url": "https://mmg.whatsapp.net/m1/v/t24/AQNRu6kkL_o3g8QIBnhrAYuLgYMQ6xMSFRGGXBaLQUCMbkpe769WvQv_mJInglRujdFnDxqu41k--bcnjDsGBVgL0qtIVCP6uOCkL0b9Kgoa2-Xg4nS0diuOPKTvptb58GW7GRk6LA?ccb=10-5&oh=01_Q5Aa6QGvqN_Ha4BOeRBVldk7p257eqGULYlL8ooeqFzgtKUJzg&oe=6B5C4BAF&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "audio/ogg; codecs=opus",
+          "fileSha256": "J4BMddnwEXgXiljJ3eaCtH7Pzf5wfDx3aFPsUeYdgvM=",
+          "fileLength": "12618",
+          "seconds": 4,
+          "ptt": true,
+          "directPath": "/m1/v/t24/AQNRu6kkL_o3g8QIBnhrAYuLgYMQ6xMSFRGGXBaLQUCMbkpe769WvQv_mJInglRujdFnDxqu41k--bcnjDsGBVgL0qtIVCP6uOCkL0b9Kgoa2-Xg4nS0diuOPKTvptb58GW7GRk6LA?ccb=10-5&oh=01_Q5Aa6QGvqN_Ha4BOeRBVldk7p257eqGULYlL8ooeqFzgtKUJzg&oe=6B5C4BAF&_nc_sid=5e03e0",
+          "contextInfo": {
+            "stanzaId": "3EB0DC3EB0714E47312B1A",
+            "participant": "120363388739599619@newsletter",
+            "quotedMessage": {
+              "stickerMessage": {
+                "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
+                "mimetype": "image/webp",
+                "height": 64,
+                "width": 64,
+                "directPath": "/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c",
+                "fileLength": "560676",
+                "firstFrameLength": 560476,
+                "isAnimated": true,
+                "contextInfo": {
+                  "forwardingScore": 1,
+                  "isForwarded": true,
+                  "forwardOrigin": "UNKNOWN"
+                },
+                "stickerSentTs": "1798622136000",
+                "isAvatar": false,
+                "isAiSticker": false,
+                "isLottie": false,
+                "premium": 0
+              }
+            },
+            "quotedType": "EXPLICIT",
+            "mediaDomainInfo": {
+              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+            }
+          },
+          "waveform": "AAIsOkYwMzwwWGNWNVlNP0RCIxE7RkFBR0Y/PEIxQBZLQT5EPzdEQT5ERkFFSEhBNylCQzdHRUU2Qkc0Gg4gDQ=="
+        }
+      },
+      "id": "A5B76B9975C7E11324F8BD2EA17B5DD6",
+      "isBaileys": false,
+      "chat": "120363388739599619@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363388739599619@newsletter",
+      "mtype": "audioMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/m1/v/t24/AQNRu6kkL_o3g8QIBnhrAYuLgYMQ6xMSFRGGXBaLQUCMbkpe769WvQv_mJInglRujdFnDxqu41k--bcnjDsGBVgL0qtIVCP6uOCkL0b9Kgoa2-Xg4nS0diuOPKTvptb58GW7GRk6LA?ccb=10-5&oh=01_Q5Aa6QGvqN_Ha4BOeRBVldk7p257eqGULYlL8ooeqFzgtKUJzg&oe=6B5C4BAF&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "audio/ogg; codecs=opus",
+        "fileSha256": "J4BMddnwEXgXiljJ3eaCtH7Pzf5wfDx3aFPsUeYdgvM=",
+        "fileLength": "12618",
+        "seconds": 4,
+        "ptt": true,
+        "directPath": "/m1/v/t24/AQNRu6kkL_o3g8QIBnhrAYuLgYMQ6xMSFRGGXBaLQUCMbkpe769WvQv_mJInglRujdFnDxqu41k--bcnjDsGBVgL0qtIVCP6uOCkL0b9Kgoa2-Xg4nS0diuOPKTvptb58GW7GRk6LA?ccb=10-5&oh=01_Q5Aa6QGvqN_Ha4BOeRBVldk7p257eqGULYlL8ooeqFzgtKUJzg&oe=6B5C4BAF&_nc_sid=5e03e0",
+        "contextInfo": {
+          "stanzaId": "3EB0DC3EB0714E47312B1A",
+          "participant": "120363388739599619@newsletter",
+          "quotedMessage": {
+            "stickerMessage": {
+              "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
+              "mimetype": "image/webp",
+              "height": 64,
+              "width": 64,
+              "directPath": "/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c",
+              "fileLength": "560676",
+              "firstFrameLength": 560476,
+              "isAnimated": true,
+              "contextInfo": {
+                "forwardingScore": 1,
+                "isForwarded": true,
+                "forwardOrigin": "UNKNOWN"
+              },
+              "stickerSentTs": "1798622136000",
+              "isAvatar": false,
+              "isAiSticker": false,
+              "isLottie": false,
+              "premium": 0
+            }
+          },
+          "quotedType": "EXPLICIT",
+          "mediaDomainInfo": {
+            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+          }
+        },
+        "waveform": "AAIsOkYwMzwwWGNWNVlNP0RCIxE7RkFBR0Y/PEIxQBZLQT5EPzdEQT5ERkFFSEhBNylCQzdHRUU2Qkc0Gg4gDQ=="
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": {
+        "fileSha256": "/Np6aOUJ7RENqgV4Akej7MLcRVe2K3OAdlmM8P2NiAc=",
+        "mimetype": "image/webp",
+        "height": 64,
+        "width": 64,
+        "directPath": "/o1/v/t24/f2/m233/AQPIb7TdTAXJVc0-A_muML26mOC7TV6EIB7kG_skEq0h7NHRrFJtRYK-DLcd3Hfudh7AxR6HDqj4B3sDahLkBvPGrjay0PPMCxmfTMywvg?ccb=9-4&oh=01_Q5Aa6QE8bb-lLfzXbWSex43iTfwF7B4OpFU7-e6QxomUjaPllw&oe=6B5C4857&_nc_sid=e6ed6c",
+        "fileLength": "560676",
+        "firstFrameLength": 560476,
+        "isAnimated": true,
+        "contextInfo": {
+          "forwardingScore": 1,
+          "isForwarded": true,
+          "forwardOrigin": "UNKNOWN"
+        },
+        "stickerSentTs": "1798622136000",
+        "isAvatar": false,
+        "isAiSticker": false,
+        "isLottie": false,
+        "premium": 0
+      },
+      "text": ""
+    }
+  ],
+  [
+    "AC23BBEA9DE6256AC0296B3F97B2F85C",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC23BBEA9DE6256AC0296B3F97B2F85C",
+        "server_id": "7397"
+      },
+      "messageTimestamp": 1798623584,
+      "broadcast": false,
+      "newsletterServerId": 7397,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Dari kemarin perasaan banyak yang ngomong kapan nikah 🤔",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7396,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC1B485CE8000029A6814DBA0A5CE4D3"
+                      },
+                      "text": "Kapan nikahnya bang🤓"
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "AC23BBEA9DE6256AC0296B3F97B2F85C",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Dari kemarin perasaan banyak yang ngomong kapan nikah 🤔",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7396,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC1B485CE8000029A6814DBA0A5CE4D3"
+                    },
+                    "text": "Kapan nikahnya bang🤓"
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "AC2D290F11AC49D70BDF52F45168958F",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC2D290F11AC49D70BDF52F45168958F",
+        "server_id": "7398"
+      },
+      "messageTimestamp": 1798623684,
+      "broadcast": false,
+      "newsletterServerId": 7398,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Ori, rata rata dari tiktok ",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7396,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC1B485CE8000029A6814DBA0A5CE4D3"
+                      },
+                      "text": "ini sl suntik apa murni bang"
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "AC2D290F11AC49D70BDF52F45168958F",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Ori, rata rata dari tiktok ",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7396,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "kirim pertanyaan apa aja bebas. Pasti dijawab",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC1B485CE8000029A6814DBA0A5CE4D3"
+                    },
+                    "text": "ini sl suntik apa murni bang"
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "AC2ED908AFB717270CEACBA4DBA88D50",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC2ED908AFB717270CEACBA4DBA88D50",
+        "server_id": "7399"
+      },
+      "messageTimestamp": 1798623841,
+      "broadcast": false,
+      "newsletterServerId": 7399,
+      "message": {
+        "questionMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Kalian Taun baru pada Bakar bakar apa enggak ges?",
+              "previewType": "NONE",
+              "contextInfo": {
+                "isQuestion": true
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "AC2ED908AFB717270CEACBA4DBA88D50",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Kalian Taun baru pada Bakar bakar apa enggak ges?",
+            "previewType": "NONE",
+            "contextInfo": {
+              "isQuestion": true
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
     }
   ]
 ]
