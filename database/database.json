@@ -25141,7 +25141,21 @@
       "lastrampok": 0,
       "lastnebang": 0,
       "lastweekly": 0,
-      "lastmonthly": 0
+      "lastmonthly": 0,
+      "petfood": 0,
+      "botol": 0,
+      "kardus": 0,
+      "kaleng": 0,
+      "gelas": 0,
+      "plastik": 0,
+      "panda": 0,
+      "babihutan": 0,
+      "makanan": 0,
+      "bibitanggur": 0,
+      "bibitpisang": 0,
+      "bibitapel": 0,
+      "bibitmangga": 0,
+      "bibitjeruk": 0
     },
     "120363388739599619@newsletter": {
       "afkTime": -1,
@@ -25149,7 +25163,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 37,
+      "exp": 42,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25703,7 +25717,7 @@
     },
     "120363428355171197@newsletter": {
       "totalChat": {
-        "120363428355171197@newsletter": 1
+        "120363428355171197@newsletter": 2
       }
     },
     "120363388739599619@newsletter": {
