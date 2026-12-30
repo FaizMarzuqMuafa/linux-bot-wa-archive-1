@@ -9518,7 +9518,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 93,
+      "exp": 106,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -24508,7 +24508,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 186,
+      "exp": 198,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -24639,7 +24639,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 100000,
-      "exp": 131,
+      "exp": 158,
       "level": 0,
       "limit": 48,
       "freelimit": 0,
@@ -24901,7 +24901,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 7,
+      "exp": 18,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25294,7 +25294,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 22,
+      "exp": 29,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25708,11 +25708,11 @@
     },
     "120363427618821749@g.us": {
       "totalChat": {
-        "6288212949095@s.whatsapp.net": 13,
-        "120363427618821749@g.us": 21,
-        "6288231625715@s.whatsapp.net": 10,
-        "6285886913123@s.whatsapp.net": 3,
-        "628867627478@s.whatsapp.net": 2
+        "6288212949095@s.whatsapp.net": 15,
+        "120363427618821749@g.us": 22,
+        "6288231625715@s.whatsapp.net": 11,
+        "6285886913123@s.whatsapp.net": 5,
+        "628867627478@s.whatsapp.net": 5
       }
     },
     "120363428355171197@newsletter": {
@@ -25722,7 +25722,7 @@
     },
     "120363388739599619@newsletter": {
       "totalChat": {
-        "120363388739599619@newsletter": 21
+        "120363388739599619@newsletter": 23
       }
     }
   },
