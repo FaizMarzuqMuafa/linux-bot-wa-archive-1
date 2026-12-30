@@ -9518,7 +9518,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 106,
+      "exp": 116,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25163,7 +25163,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 67,
+      "exp": 78,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25294,7 +25294,7 @@
       "premiumTime": 0,
       "premium": false,
       "money": 0,
-      "exp": 29,
+      "exp": 37,
       "level": 0,
       "limit": 0,
       "freelimit": 0,
@@ -25603,7 +25603,7 @@
     },
     "120363186130999681@newsletter": {
       "totalChat": {
-        "120363186130999681@newsletter": 14
+        "120363186130999681@newsletter": 15
       }
     },
     "120363422956241554@newsletter": {
@@ -25712,7 +25712,7 @@
         "120363427618821749@g.us": 22,
         "6288231625715@s.whatsapp.net": 11,
         "6285886913123@s.whatsapp.net": 5,
-        "628867627478@s.whatsapp.net": 5
+        "628867627478@s.whatsapp.net": 8
       }
     },
     "120363428355171197@newsletter": {
@@ -25722,7 +25722,7 @@
     },
     "120363388739599619@newsletter": {
       "totalChat": {
-        "120363388739599619@newsletter": 27
+        "120363388739599619@newsletter": 34
       }
     }
   },
