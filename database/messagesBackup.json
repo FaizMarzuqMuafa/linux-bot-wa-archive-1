@@ -49,5 +49,95 @@
       "quoted": null,
       "text": ""
     }
+  ],
+  [
+    "ACC72434F9ED14CE2DF3366F5F5CBCD5",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "ACC72434F9ED14CE2DF3366F5F5CBCD5",
+        "participant": "6288212949095@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798725089,
+      "pushName": "𒀱",
+      "broadcast": false,
+      "message": {
+        "extendedTextMessage": {
+          "text": "mikir weh kta gua mah da",
+          "previewType": "NONE",
+          "inviteLinkGroupTypeV2": "DEFAULT"
+        },
+        "messageContextInfo": {
+          "messageSecret": "L05GDhWK4fg36WypIIslOInqSumJNsG3coqi2GBXDWc="
+        }
+      },
+      "id": "ACC72434F9ED14CE2DF3366F5F5CBCD5",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6288212949095@s.whatsapp.net",
+      "participant": "6288212949095@s.whatsapp.net",
+      "mtype": "extendedTextMessage",
+      "msg": {
+        "text": "mikir weh kta gua mah da",
+        "previewType": "NONE",
+        "inviteLinkGroupTypeV2": "DEFAULT"
+      },
+      "body": "mikir weh kta gua mah da",
+      "mentionedJid": [],
+      "quoted": {
+        "text": "hrus admin dlu keknya",
+        "mtype": "conversation",
+        "id": "ACBCD7F53203AB6CCDBC63159CB4AC75",
+        "chat": "120363427618821749@g.us",
+        "isBaileys": false,
+        "sender": "62895428283397@s.whatsapp.net",
+        "fromMe": false,
+        "mentionedJid": [],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": false,
+            "id": "ACBCD7F53203AB6CCDBC63159CB4AC75"
+          },
+          "message": {
+            "conversation": "hrus admin dlu keknya"
+          },
+          "participant": "62895428283397@s.whatsapp.net"
+        }
+      },
+      "text": "mikir weh kta gua mah da"
+    }
+  ],
+  [
+    "3EB000CDFCBD3F938D5669",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": true,
+        "id": "3EB000CDFCBD3F938D5669"
+      },
+      "message": {
+        "extendedTextMessage": {
+          "text": "Eh ada Tuan! Darimana aja nih? Furina nungguin dari tadi loh 🥺",
+          "contextInfo": {
+            "stanzaId": "ACC72434F9ED14CE2DF3366F5F5CBCD5",
+            "participant": "6288212949095@s.whatsapp.net",
+            "quotedMessage": {
+              "extendedTextMessage": {
+                "text": "mikir weh kta gua mah da",
+                "previewType": "NONE",
+                "inviteLinkGroupTypeV2": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "messageTimestamp": "1798725090",
+      "status": "PENDING",
+      "participant": ""
+    }
   ]
 ]
