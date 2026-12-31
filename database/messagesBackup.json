@@ -1,1 +1,69 @@
-[]
+[
+  [
+    "ACD34C096A2E547A84E682BC47E2F57D",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "ACD34C096A2E547A84E682BC47E2F57D",
+        "server_id": "1328"
+      },
+      "messageTimestamp": 1798748965,
+      "broadcast": false,
+      "newsletterServerId": 1328,
+      "message": {
+        "imageMessage": {
+          "url": "https://mmg.whatsapp.net/m1/v/t24/AQPpyRdmCiBQ0o6PjI_DVH3DBQyhB_GmgK3nAZFUL_T9hmGagwdO7m_9f6-3bpGo2qTwhdiufikqQBknhOSSSkjuedNJaWpB89h6nRe80vleFbGCDArLYtcma1jAhUpGs6CypM6sOWdfAzY?ccb=10-5&oh=01_Q5Aa6QHxIVM5HfBMT1VCVcZ8J3ggU5RdroV6pVvqtQCi5PY8Fw&oe=6B5E2EA3&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "image/jpeg",
+          "caption": "Selalu jadi bahan obr0lan 👌\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nTetap jadi pusăt s0rotan 🎉",
+          "fileSha256": "0Thyk09XIu+gGAxadmQlekTd4SPtrfd/JLmJ+EP7H8A=",
+          "fileLength": "72353",
+          "height": 1280,
+          "width": 1039,
+          "directPath": "/m1/v/t24/AQPpyRdmCiBQ0o6PjI_DVH3DBQyhB_GmgK3nAZFUL_T9hmGagwdO7m_9f6-3bpGo2qTwhdiufikqQBknhOSSSkjuedNJaWpB89h6nRe80vleFbGCDArLYtcma1jAhUpGs6CypM6sOWdfAzY?ccb=10-5&oh=01_Q5Aa6QHxIVM5HfBMT1VCVcZ8J3ggU5RdroV6pVvqtQCi5PY8Fw&oe=6B5E2EA3&_nc_sid=5e03e0",
+          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAgEFBgMEAQADAQEAAAAAAAAAAAAAAAABAgMABP/aAAwDAQACEAMQAAAAz+qyusiZRlRMstlHZq468lM6nLamKtDJOWf5IvXdlAadDR3Ml6q0TTPrf+Sz1QDt3XlINpPr6tOvixgCp8F7R0f18AQkAN0YNk4Bt//EACsQAAIBAgMIAQQDAAAAAAAAAAECAAMSBBFxEBMUISIxMlJBBSBTYRUjUf/aAAgBAQABPwBebDWU6ZVEAHxLW/yVKZZGBHxG5M2v2L5LrKZIpr1dwJmbjz5xnZ88o30+qWPMT+Nq+wlai1F7TsXyGsQdC6QgGNladIz1eo7w95v6vuYzMxzY57F8hrE8F02P4NpH8m1+wdxrExNO1eR7Q4qn+42Kp2nvGVrjylp2ihVs3lvTKJdqaky0y0xqIY5mYqgFS5dvEVN3u8+mLWqDIBjFw+JIBvnDYn8k4bE/khwmIYZF42BdQTnCMjsHcSnWSxeodoK1L2E3tH2EvT3WVnX4YRvIxUocPdd1zJYf0dnQCvPWf15tzhss7nPZ/8QAIREAAgICAgEFAAAAAAAAAAAAAQIAEQNREBIhMUJDUoH/2gAIAQIBAT8AyhiyBRZhw5z7J0fUIqZfVTOzfYyzs8ZKMpYHB4AEbsPhBl7xAfhjKAiNuE3XiXLPH//EAB4RAAEDBQEBAAAAAAAAAAAAAAEAAhEQEiExUQMg/9oACAEDAQE/AIBY6cCQmjza4G9XN7R5MIKByjxqVhBwoTO1J4rjxAz8/wD/2Q==",
+          "contextInfo": {
+            "pairedMediaType": "NOT_PAIRED_MEDIA",
+            "statusSourceType": "IMAGE",
+            "mediaDomainInfo": {
+              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+            }
+          },
+          "thumbnailDirectPath": "/m1/v/t24/AQPtdowtye56xW4T2VkR1iHXNywaTWnNIPApYR7yZvwd4D_ui6XTJzdSSw2JAe-5WuiSP_4OWkjdR-0Ic6ITbAfc7wtotOeW1e5ywVBXhy2rG9T3nhaaZwzDmoNLAUuHmiEQt93NdxirvVCuLbOg3_z8ZNOmSn0MXlMxVEYgSQ?ccb=10-5&oh=01_Q5Aa6QGD01WA_TMREa0GxnPhPs95eDY9aL69SSYQ8h04Gb0J_A&oe=6B5E4309&_nc_sid=5e03e0",
+          "thumbnailSha256": "eZ3NbokUlhYLiFgA5y6mMbyOHaHGw9shFyZSSoo9sRg="
+        }
+      },
+      "id": "ACD34C096A2E547A84E682BC47E2F57D",
+      "isBaileys": false,
+      "chat": "120363388739599619@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363388739599619@newsletter",
+      "mtype": "imageMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/m1/v/t24/AQPpyRdmCiBQ0o6PjI_DVH3DBQyhB_GmgK3nAZFUL_T9hmGagwdO7m_9f6-3bpGo2qTwhdiufikqQBknhOSSSkjuedNJaWpB89h6nRe80vleFbGCDArLYtcma1jAhUpGs6CypM6sOWdfAzY?ccb=10-5&oh=01_Q5Aa6QHxIVM5HfBMT1VCVcZ8J3ggU5RdroV6pVvqtQCi5PY8Fw&oe=6B5E2EA3&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "image/jpeg",
+        "caption": "Selalu jadi bahan obr0lan 👌\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nTetap jadi pusăt s0rotan 🎉",
+        "fileSha256": "0Thyk09XIu+gGAxadmQlekTd4SPtrfd/JLmJ+EP7H8A=",
+        "fileLength": "72353",
+        "height": 1280,
+        "width": 1039,
+        "directPath": "/m1/v/t24/AQPpyRdmCiBQ0o6PjI_DVH3DBQyhB_GmgK3nAZFUL_T9hmGagwdO7m_9f6-3bpGo2qTwhdiufikqQBknhOSSSkjuedNJaWpB89h6nRe80vleFbGCDArLYtcma1jAhUpGs6CypM6sOWdfAzY?ccb=10-5&oh=01_Q5Aa6QHxIVM5HfBMT1VCVcZ8J3ggU5RdroV6pVvqtQCi5PY8Fw&oe=6B5E2EA3&_nc_sid=5e03e0",
+        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAgEFBgMEAQADAQEAAAAAAAAAAAAAAAABAgMABP/aAAwDAQACEAMQAAAAz+qyusiZRlRMstlHZq468lM6nLamKtDJOWf5IvXdlAadDR3Ml6q0TTPrf+Sz1QDt3XlINpPr6tOvixgCp8F7R0f18AQkAN0YNk4Bt//EACsQAAIBAgMIAQQDAAAAAAAAAAECAAMSBBFxEBMUISIxMlJBBSBTYRUjUf/aAAgBAQABPwBebDWU6ZVEAHxLW/yVKZZGBHxG5M2v2L5LrKZIpr1dwJmbjz5xnZ88o30+qWPMT+Nq+wlai1F7TsXyGsQdC6QgGNladIz1eo7w95v6vuYzMxzY57F8hrE8F02P4NpH8m1+wdxrExNO1eR7Q4qn+42Kp2nvGVrjylp2ihVs3lvTKJdqaky0y0xqIY5mYqgFS5dvEVN3u8+mLWqDIBjFw+JIBvnDYn8k4bE/khwmIYZF42BdQTnCMjsHcSnWSxeodoK1L2E3tH2EvT3WVnX4YRvIxUocPdd1zJYf0dnQCvPWf15tzhss7nPZ/8QAIREAAgICAgEFAAAAAAAAAAAAAQIAEQNREBIhMUJDUoH/2gAIAQIBAT8AyhiyBRZhw5z7J0fUIqZfVTOzfYyzs8ZKMpYHB4AEbsPhBl7xAfhjKAiNuE3XiXLPH//EAB4RAAEDBQEBAAAAAAAAAAAAAAEAAhEQEiExUQMg/9oACAEDAQE/AIBY6cCQmjza4G9XN7R5MIKByjxqVhBwoTO1J4rjxAz8/wD/2Q==",
+        "contextInfo": {
+          "pairedMediaType": "NOT_PAIRED_MEDIA",
+          "statusSourceType": "IMAGE",
+          "mediaDomainInfo": {
+            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+          }
+        },
+        "thumbnailDirectPath": "/m1/v/t24/AQPtdowtye56xW4T2VkR1iHXNywaTWnNIPApYR7yZvwd4D_ui6XTJzdSSw2JAe-5WuiSP_4OWkjdR-0Ic6ITbAfc7wtotOeW1e5ywVBXhy2rG9T3nhaaZwzDmoNLAUuHmiEQt93NdxirvVCuLbOg3_z8ZNOmSn0MXlMxVEYgSQ?ccb=10-5&oh=01_Q5Aa6QGD01WA_TMREa0GxnPhPs95eDY9aL69SSYQ8h04Gb0J_A&oe=6B5E4309&_nc_sid=5e03e0",
+        "thumbnailSha256": "eZ3NbokUlhYLiFgA5y6mMbyOHaHGw9shFyZSSoo9sRg="
+      },
+      "body": "Selalu jadi bahan obr0lan 👌\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nTetap jadi pusăt s0rotan 🎉",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": "Selalu jadi bahan obr0lan 👌\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nTetap jadi pusăt s0rotan 🎉"
+    }
+  ]
+]
