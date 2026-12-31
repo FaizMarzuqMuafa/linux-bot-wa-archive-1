@@ -1,18 +1,48 @@
 [
   [
-    "AC6A508E7179C1EBAE1859830712A078",
-    {
-      "key": {
-        "remoteJid": "120363388739599619@newsletter",
-        "fromMe": false,
+    "0",
+    [
+      "AC6A508E7179C1EBAE1859830712A078",
+      {
+        "key": {
+          "remoteJid": "120363388739599619@newsletter",
+          "fromMe": false,
+          "id": "AC6A508E7179C1EBAE1859830712A078",
+          "server_id": "1323"
+        },
+        "messageTimestamp": 1798729217,
+        "broadcast": false,
+        "newsletterServerId": 1323,
+        "message": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQPcpCDA6rMffVOkzKYa77u8Gnn9A4NTKJ62lvBAr5UJ9Ia1KXv5JknpBf9AHF-oSjYKmTzx78Tbrshhz-V746eyZvx0fUyKP0Bah8Js-o6v7NqGybWc6u33yvXofmNxCPhtlERVLGo0h3M?ccb=10-5&oh=01_Q5Aa6QHbEhHorGSBZ2ScVB87hNT9W6t2yImitRbmyWPWr2UXUQ&oe=6B5DDAEC&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "image/jpeg",
+            "caption": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀",
+            "fileSha256": "/yiRr/lWL3wn3/ZMPwzLcqDe20ihf94Jy8erZ5+hFFQ=",
+            "fileLength": "70651",
+            "height": 1280,
+            "width": 1044,
+            "directPath": "/m1/v/t24/AQPcpCDA6rMffVOkzKYa77u8Gnn9A4NTKJ62lvBAr5UJ9Ia1KXv5JknpBf9AHF-oSjYKmTzx78Tbrshhz-V746eyZvx0fUyKP0Bah8Js-o6v7NqGybWc6u33yvXofmNxCPhtlERVLGo0h3M?ccb=10-5&oh=01_Q5Aa6QHbEhHorGSBZ2ScVB87hNT9W6t2yImitRbmyWPWr2UXUQ&oe=6B5DDAEC&_nc_sid=5e03e0",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAxAAACAwEBAAAAAAAAAAAAAAAABQEDBAIGAQADAQEBAAAAAAAAAAAAAAAAAQMEAgX/2gAMAwEAAhADEAAAAPTJnC2RSB3y5Ms0ppKbkoTOknWcA0ZWWmJy+iAIhXuy0lRPZ3Bj2rYT0WAcUot6GlnGfnXn1WYYYy3eeeSrTeEKEgirkA7vAP/EACoQAAIBAwEGBwADAAAAAAAAAAECAAMREjEEEBNBUXEUICEiMlJTFWFi/9oACAEBAAE/ADoYVNz3mJliplM3RfIdD2i0gytZpYCNcm51ibVw0VcZ4/8AzE2wuQMdzfE9pkRex3oqHEYcpwKf1gpopuBub4t28lEDhp28h0Mag4JgpVPrOFUuPSK4VAt5fedqoipwy3ulU+8y46y46wML6ymwYem+psVJqoqc4aaHlKm0orECle08UPxniR+MTbimlGfybjWlFqBlBHPfUBWrUuDrMh0MymRjFmFhKSkU0B6Rnrcaw0l2muoExXoIcrN7R/UAqYC6jK8AbP4i27//xAAgEQACAgICAgMAAAAAAAAAAAABAgARAyEQEzFRBFKh/9oACAECAQE/AMmU4mUiM/yWUjrFEQI1DUII8zGqltgHUqWffChgfWpbeL/Iy1wWY1uDGtDVzrX6zKiqBQqE3WuL4//EACQRAAICAgAEBwAAAAAAAAAAAAECABEDEgQQUpEgISIxQVGB/9oACAEDAQE/ACgyIQfsReFQMDZlGEVM5IQUfmB26jL5ZddRYvzlJ71+XEfblQjM4JAUdpvk6R2mNmYeoeH/2Q==",
+            "contextInfo": {
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "statusSourceType": "IMAGE",
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQMJpAdrcDSx4YK_QRwIPie9SuYWchnVZ3G1LI1c1awKXUrvOAIKzrDuEs_ON5-_rt4uBeiynaCiJTZ4QqWEstlZqscs26MHwKGeKDt2ibT1Omm1QlwNPtomRY25mOZXhqAOwIihFYph1QBXxFxkXloFA3cKqevAjBsAybK2eg?ccb=10-5&oh=01_Q5Aa6QGUGGU4msHCz15D6S9MA5JNsvmlZ_mpql8AWJ3crSQLfA&oe=6B5DE63C&_nc_sid=5e03e0",
+            "thumbnailSha256": "6hkFHCGhrk/tZ7QhDroQv7bjpjSXY+1H3dzLOp7kvEU="
+          }
+        },
         "id": "AC6A508E7179C1EBAE1859830712A078",
-        "server_id": "1323"
-      },
-      "messageTimestamp": 1798729217,
-      "broadcast": false,
-      "newsletterServerId": 1323,
-      "message": {
-        "imageMessage": {
+        "isBaileys": false,
+        "chat": "120363388739599619@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363388739599619@newsletter",
+        "mtype": "imageMessage",
+        "msg": {
           "url": "https://mmg.whatsapp.net/m1/v/t24/AQPcpCDA6rMffVOkzKYa77u8Gnn9A4NTKJ62lvBAr5UJ9Ia1KXv5JknpBf9AHF-oSjYKmTzx78Tbrshhz-V746eyZvx0fUyKP0Bah8Js-o6v7NqGybWc6u33yvXofmNxCPhtlERVLGo0h3M?ccb=10-5&oh=01_Q5Aa6QHbEhHorGSBZ2ScVB87hNT9W6t2yImitRbmyWPWr2UXUQ&oe=6B5DDAEC&_nc_sid=5e03e0&mms3=true",
           "mimetype": "image/jpeg",
           "caption": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀",
@@ -31,55 +61,65 @@
           },
           "thumbnailDirectPath": "/m1/v/t24/AQMJpAdrcDSx4YK_QRwIPie9SuYWchnVZ3G1LI1c1awKXUrvOAIKzrDuEs_ON5-_rt4uBeiynaCiJTZ4QqWEstlZqscs26MHwKGeKDt2ibT1Omm1QlwNPtomRY25mOZXhqAOwIihFYph1QBXxFxkXloFA3cKqevAjBsAybK2eg?ccb=10-5&oh=01_Q5Aa6QGUGGU4msHCz15D6S9MA5JNsvmlZ_mpql8AWJ3crSQLfA&oe=6B5DE63C&_nc_sid=5e03e0",
           "thumbnailSha256": "6hkFHCGhrk/tZ7QhDroQv7bjpjSXY+1H3dzLOp7kvEU="
-        }
-      },
-      "id": "AC6A508E7179C1EBAE1859830712A078",
-      "isBaileys": false,
-      "chat": "120363388739599619@newsletter",
-      "fromMe": false,
-      "isGroup": false,
-      "sender": "120363388739599619@newsletter",
-      "mtype": "imageMessage",
-      "msg": {
-        "url": "https://mmg.whatsapp.net/m1/v/t24/AQPcpCDA6rMffVOkzKYa77u8Gnn9A4NTKJ62lvBAr5UJ9Ia1KXv5JknpBf9AHF-oSjYKmTzx78Tbrshhz-V746eyZvx0fUyKP0Bah8Js-o6v7NqGybWc6u33yvXofmNxCPhtlERVLGo0h3M?ccb=10-5&oh=01_Q5Aa6QHbEhHorGSBZ2ScVB87hNT9W6t2yImitRbmyWPWr2UXUQ&oe=6B5DDAEC&_nc_sid=5e03e0&mms3=true",
-        "mimetype": "image/jpeg",
-        "caption": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀",
-        "fileSha256": "/yiRr/lWL3wn3/ZMPwzLcqDe20ihf94Jy8erZ5+hFFQ=",
-        "fileLength": "70651",
-        "height": 1280,
-        "width": 1044,
-        "directPath": "/m1/v/t24/AQPcpCDA6rMffVOkzKYa77u8Gnn9A4NTKJ62lvBAr5UJ9Ia1KXv5JknpBf9AHF-oSjYKmTzx78Tbrshhz-V746eyZvx0fUyKP0Bah8Js-o6v7NqGybWc6u33yvXofmNxCPhtlERVLGo0h3M?ccb=10-5&oh=01_Q5Aa6QHbEhHorGSBZ2ScVB87hNT9W6t2yImitRbmyWPWr2UXUQ&oe=6B5DDAEC&_nc_sid=5e03e0",
-        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAxAAACAwEBAAAAAAAAAAAAAAAABQEDBAIGAQADAQEBAAAAAAAAAAAAAAAAAQMEAgX/2gAMAwEAAhADEAAAAPTJnC2RSB3y5Ms0ppKbkoTOknWcA0ZWWmJy+iAIhXuy0lRPZ3Bj2rYT0WAcUot6GlnGfnXn1WYYYy3eeeSrTeEKEgirkA7vAP/EACoQAAIBAwEGBwADAAAAAAAAAAECAAMREjEEEBNBUXEUICEiMlJTFWFi/9oACAEBAAE/ADoYVNz3mJliplM3RfIdD2i0gytZpYCNcm51ibVw0VcZ4/8AzE2wuQMdzfE9pkRex3oqHEYcpwKf1gpopuBub4t28lEDhp28h0Mag4JgpVPrOFUuPSK4VAt5fedqoipwy3ulU+8y46y46wML6ymwYem+psVJqoqc4aaHlKm0orECle08UPxniR+MTbimlGfybjWlFqBlBHPfUBWrUuDrMh0MymRjFmFhKSkU0B6Rnrcaw0l2muoExXoIcrN7R/UAqYC6jK8AbP4i27//xAAgEQACAgICAgMAAAAAAAAAAAABAgARAyEQEzFRBFKh/9oACAECAQE/AMmU4mUiM/yWUjrFEQI1DUII8zGqltgHUqWffChgfWpbeL/Iy1wWY1uDGtDVzrX6zKiqBQqE3WuL4//EACQRAAICAgAEBwAAAAAAAAAAAAECABEDEgQQUpEgISIxQVGB/9oACAEDAQE/ACgyIQfsReFQMDZlGEVM5IQUfmB26jL5ZddRYvzlJ71+XEfblQjM4JAUdpvk6R2mNmYeoeH/2Q==",
-        "contextInfo": {
-          "pairedMediaType": "NOT_PAIRED_MEDIA",
-          "statusSourceType": "IMAGE",
-          "mediaDomainInfo": {
-            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
-          }
         },
-        "thumbnailDirectPath": "/m1/v/t24/AQMJpAdrcDSx4YK_QRwIPie9SuYWchnVZ3G1LI1c1awKXUrvOAIKzrDuEs_ON5-_rt4uBeiynaCiJTZ4QqWEstlZqscs26MHwKGeKDt2ibT1Omm1QlwNPtomRY25mOZXhqAOwIihFYph1QBXxFxkXloFA3cKqevAjBsAybK2eg?ccb=10-5&oh=01_Q5Aa6QGUGGU4msHCz15D6S9MA5JNsvmlZ_mpql8AWJ3crSQLfA&oe=6B5DE63C&_nc_sid=5e03e0",
-        "thumbnailSha256": "6hkFHCGhrk/tZ7QhDroQv7bjpjSXY+1H3dzLOp7kvEU="
-      },
-      "body": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀",
-      "mentionedJid": [],
-      "quoted": null,
-      "text": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀"
-    }
+        "body": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": "Bukan sekedar asal shăre 😎\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nIni emang gak main-main 👀"
+      }
+    ]
   ],
   [
-    "ACBB271DD22115F955102D22D7B97E8F",
-    {
-      "key": {
-        "remoteJid": "120363186130999681@newsletter",
-        "fromMe": false,
+    "1",
+    [
+      "ACBB271DD22115F955102D22D7B97E8F",
+      {
+        "key": {
+          "remoteJid": "120363186130999681@newsletter",
+          "fromMe": false,
+          "id": "ACBB271DD22115F955102D22D7B97E8F",
+          "server_id": "7422"
+        },
+        "messageTimestamp": 1798731013,
+        "broadcast": false,
+        "newsletterServerId": 7422,
+        "message": {
+          "videoMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQMeTR38nau4LU-sI3Jr7rvn4pOayOpT81HhvDkJoejOIW__QmGzGIASaRlAwvDTgNPEAX4yW3NVoaU7lYEBwDYlDeB1BVFqk8ZEMBni3_8yBPN1IbxHikhAQ310L0MAScsA7NmFyuEvjBQ?ccb=10-5&oh=01_Q5Aa6QEv2VyJffk58xXxh3uVqy-C8Di_ZbITNMpQTpSPB_ve1w&oe=6B5DDDB8&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "video/mp4",
+            "fileSha256": "4wRqKgILpmR8MePlHW5XL2tvCUUL3mQpxZbmlha9cyc=",
+            "fileLength": "4151359",
+            "seconds": 15,
+            "caption": "Woi login atas faktory",
+            "height": 576,
+            "width": 1280,
+            "directPath": "/m1/v/t24/AQMeTR38nau4LU-sI3Jr7rvn4pOayOpT81HhvDkJoejOIW__QmGzGIASaRlAwvDTgNPEAX4yW3NVoaU7lYEBwDYlDeB1BVFqk8ZEMBni3_8yBPN1IbxHikhAQ310L0MAScsA7NmFyuEvjBQ?ccb=10-5&oh=01_Q5Aa6QEv2VyJffk58xXxh3uVqy-C8Di_ZbITNMpQTpSPB_ve1w&oe=6B5DDDB8&_nc_sid=5e03e0",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAsAAADAQEBAAAAAAAAAAAAAAAAAgMEBQEBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAAAZLxNJMWIPYmHrSOeaSWmyCk/aKIOhoF0VmKkv/8QAJBAAAgICAgIBBQEAAAAAAAAAAQIAEQMSITEiQVEEEyMyYXH/2gAIAQEAAT8ADK5YlTMCjUzIVBsdmbAcvCxcBQOIwBBAhQ6gzIzehREvJkp9eB2ZjPPl7jFVsARnLGFbQE9xXC8Fox1F3D5AfMbAlf7PsaGvULFSDN1OPY/Exru5rqZtm4UwfTKBs0FFhfULqf1W4wvGDREQ3/R8TF+RASOowZjUxhlDRaa+fL1CcjqVahHR1oA2PUw0oIJozyHfU0VMlgcGf//EABcRAQEBAQAAAAAAAAAAAAAAAAEAMSD/2gAIAQIBAT8AOslVizW//8QAGREBAAMBAQAAAAAAAAAAAAAAAQARMRAg/9oACAEDAQE/APVXAA5uE//Z",
+            "contextInfo": {
+              "forwardingScore": 0,
+              "featureEligibilities": {
+                "canBeReshared": true
+              },
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "statusSourceType": "VIDEO",
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQP2fCVD-UesT9tjdDpXG7bte0MD84usJob4e8kOBST2E-J9Zbr5BLSJciOj9L4pWYUt93H9ruBWn1CGo_jYeDe42BsB7bJHH3_3k8gyk4oxwrI2Kjd_sbZfw0jjtViVBqttLQHq3mNbExjflOYTjc8LPvFCovPwK_j7ZHLbLYKtlMy57f2rOP6rz896OLUKnzb712hZiMW6jAfKmaWgAIfDyu1nFFEvy9ljQl5r5nkhkD2Tk4KbApRCEu34.jpg$1900861376250925592?ccb=10-5&oh=01_Q5Aa6QGTSs_XAwXoIIPSEWwvy4fjF5D2UMlZpxAvs2xh_1YPoQ&oe=6B5DFE00&_nc_sid=5e03e0",
+            "thumbnailSha256": "38OrHHIUz68vmTxlDQNtxBtUxsgKBo7coJ3qChKgWok=",
+            "externalShareFullVideoDurationInSeconds": 0,
+            "metadataUrl": "https://mmg.whatsapp.net/channel/video?id=1198734419334318"
+          }
+        },
         "id": "ACBB271DD22115F955102D22D7B97E8F",
-        "server_id": "7422"
-      },
-      "messageTimestamp": 1798731013,
-      "broadcast": false,
-      "newsletterServerId": 7422,
-      "message": {
-        "videoMessage": {
+        "isBaileys": false,
+        "chat": "120363186130999681@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363186130999681@newsletter",
+        "mtype": "videoMessage",
+        "msg": {
           "url": "https://mmg.whatsapp.net/m1/v/t24/AQMeTR38nau4LU-sI3Jr7rvn4pOayOpT81HhvDkJoejOIW__QmGzGIASaRlAwvDTgNPEAX4yW3NVoaU7lYEBwDYlDeB1BVFqk8ZEMBni3_8yBPN1IbxHikhAQ310L0MAScsA7NmFyuEvjBQ?ccb=10-5&oh=01_Q5Aa6QEv2VyJffk58xXxh3uVqy-C8Di_ZbITNMpQTpSPB_ve1w&oe=6B5DDDB8&_nc_sid=5e03e0&mms3=true",
           "mimetype": "video/mp4",
           "fileSha256": "4wRqKgILpmR8MePlHW5XL2tvCUUL3mQpxZbmlha9cyc=",
@@ -105,46 +145,404 @@
           "thumbnailSha256": "38OrHHIUz68vmTxlDQNtxBtUxsgKBo7coJ3qChKgWok=",
           "externalShareFullVideoDurationInSeconds": 0,
           "metadataUrl": "https://mmg.whatsapp.net/channel/video?id=1198734419334318"
+        },
+        "body": "Woi login atas faktory",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": "Woi login atas faktory"
+      }
+    ]
+  ],
+  [
+    "AC8B069C659F197CE6E7BDF3988AAB72",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC8B069C659F197CE6E7BDF3988AAB72",
+        "server_id": "7423"
+      },
+      "messageTimestamp": 1798733305,
+      "broadcast": false,
+      "newsletterServerId": 7423,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "imageMessage": {
+              "url": "https://mmg.whatsapp.net/m1/v/t24/AQNmGTfh9jnReNn44gue8eYJKDkGJGGhSuXgXHBQIPG3mIVENy2_kkYndVnoLVzOK_ro--WXU4DmjiOtT87G72bAIicdAz7AIcvJITksyt42c1jiPnPb6kOoPjPn6uLAOJECWX4jvQI2kcY?ccb=10-5&oh=01_Q5Aa6QF5Hv7ZPFxP7izacOTInZ_AfvKryH5HJwBIWe151zzlXA&oe=6B5DFE08&_nc_sid=5e03e0&mms3=true",
+              "mimetype": "image/jpeg",
+              "caption": "Masuk aja. \nId Room : 87450889\nPw : 11",
+              "fileSha256": "R1YXgAxN0qrPPrL/n4b6S8HRmbXpF+Km4USoZd78s7s=",
+              "fileLength": "92627",
+              "height": 714,
+              "width": 1599,
+              "directPath": "/m1/v/t24/AQNmGTfh9jnReNn44gue8eYJKDkGJGGhSuXgXHBQIPG3mIVENy2_kkYndVnoLVzOK_ro--WXU4DmjiOtT87G72bAIicdAz7AIcvJITksyt42c1jiPnPb6kOoPjPn6uLAOJECWX4jvQI2kcY?ccb=10-5&oh=01_Q5Aa6QF5Hv7ZPFxP7izacOTInZ_AfvKryH5HJwBIWe151zzlXA&oe=6B5DFE08&_nc_sid=5e03e0",
+              "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAtAAACAwEAAAAAAAAAAAAAAAAAAgEDBAUBAQEBAAAAAAAAAAAAAAAAAAABAv/aAAwDAQACEAMQAAAA59tHWl4bdTk7jQSqDKiAK1mZo0zlv0BJJW5ssZoD/8QAIRABAAICAgIDAQEAAAAAAAAAAQACAxEEEhAhMTJRE0H/2gAIAQEAAT8A4n8uti90nJcRiCl1Z09bBmjXqdP9nW09wP1j8s4mSuOz2IXwW+Ss5F8DiSmtx+fB5ZTU6srWOLIvqjER0kPLDbBZ3RhyMmvuxv292ds7wvW1fqepj6Ft2BPycm2N10qE/8QAHBEAAgICAwAAAAAAAAAAAAAAAAECERIhICIx/9oACAECAQE/AOuW0M3xok1H1ido/8QAGREAAgMBAAAAAAAAAAAAAAAAAREAAhAg/9oACAEDAQE/AHaA9rP/2Q==",
+              "contextInfo": {
+                "pairedMediaType": "NOT_PAIRED_MEDIA",
+                "statusSourceType": "IMAGE",
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7421,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC9665CEEFC22F3A5445475266D855A0"
+                      },
+                      "text": "bikin room bang, factory"
+                    }
+                  }
+                },
+                "mediaDomainInfo": {
+                  "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                }
+              },
+              "thumbnailDirectPath": "/m1/v/t24/AQPYc3KJpNzbd35Q3HpvwAwYMqAy2cHNIoX2xHvnV9ZU9c-icAKpJdMQiU3GJAnUx19GGTN60Y-ldZ5Qv4dn7zda5CGaR3gLA4rDBxyLBA3RHKakuiEdWIJa7ek5jB7MxviqP1jdB_yEHRQwq0gh1ctJD_c6VSZIWd6KWWBAKQ?ccb=10-5&oh=01_Q5Aa6QGmvwEnJvB2I3igvze3w_CMtle39ZpGR9APVFgnQ66z9w&oe=6B5DDC9E&_nc_sid=5e03e0",
+              "thumbnailSha256": "5EylPgvOyS9N3WP9aEKspww5BC5ViUN9G5dJRn2K1Ts="
+            }
+          }
         }
       },
-      "id": "ACBB271DD22115F955102D22D7B97E8F",
+      "id": "AC8B069C659F197CE6E7BDF3988AAB72",
       "isBaileys": false,
       "chat": "120363186130999681@newsletter",
       "fromMe": false,
       "isGroup": false,
       "sender": "120363186130999681@newsletter",
-      "mtype": "videoMessage",
+      "mtype": "questionReplyMessage",
       "msg": {
-        "url": "https://mmg.whatsapp.net/m1/v/t24/AQMeTR38nau4LU-sI3Jr7rvn4pOayOpT81HhvDkJoejOIW__QmGzGIASaRlAwvDTgNPEAX4yW3NVoaU7lYEBwDYlDeB1BVFqk8ZEMBni3_8yBPN1IbxHikhAQ310L0MAScsA7NmFyuEvjBQ?ccb=10-5&oh=01_Q5Aa6QEv2VyJffk58xXxh3uVqy-C8Di_ZbITNMpQTpSPB_ve1w&oe=6B5DDDB8&_nc_sid=5e03e0&mms3=true",
-        "mimetype": "video/mp4",
-        "fileSha256": "4wRqKgILpmR8MePlHW5XL2tvCUUL3mQpxZbmlha9cyc=",
-        "fileLength": "4151359",
-        "seconds": 15,
-        "caption": "Woi login atas faktory",
-        "height": 576,
-        "width": 1280,
-        "directPath": "/m1/v/t24/AQMeTR38nau4LU-sI3Jr7rvn4pOayOpT81HhvDkJoejOIW__QmGzGIASaRlAwvDTgNPEAX4yW3NVoaU7lYEBwDYlDeB1BVFqk8ZEMBni3_8yBPN1IbxHikhAQ310L0MAScsA7NmFyuEvjBQ?ccb=10-5&oh=01_Q5Aa6QEv2VyJffk58xXxh3uVqy-C8Di_ZbITNMpQTpSPB_ve1w&oe=6B5DDDB8&_nc_sid=5e03e0",
-        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAsAAADAQEBAAAAAAAAAAAAAAAAAgMEBQEBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAAAZLxNJMWIPYmHrSOeaSWmyCk/aKIOhoF0VmKkv/8QAJBAAAgICAgIBBQEAAAAAAAAAAQIAEQMSITEiQVEEEyMyYXH/2gAIAQEAAT8ADK5YlTMCjUzIVBsdmbAcvCxcBQOIwBBAhQ6gzIzehREvJkp9eB2ZjPPl7jFVsARnLGFbQE9xXC8Fox1F3D5AfMbAlf7PsaGvULFSDN1OPY/Exru5rqZtm4UwfTKBs0FFhfULqf1W4wvGDREQ3/R8TF+RASOowZjUxhlDRaa+fL1CcjqVahHR1oA2PUw0oIJozyHfU0VMlgcGf//EABcRAQEBAQAAAAAAAAAAAAAAAAEAMSD/2gAIAQIBAT8AOslVizW//8QAGREBAAMBAQAAAAAAAAAAAAAAAQARMRAg/9oACAEDAQE/APVXAA5uE//Z",
-        "contextInfo": {
-          "forwardingScore": 0,
-          "featureEligibilities": {
-            "canBeReshared": true
+        "message": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQNmGTfh9jnReNn44gue8eYJKDkGJGGhSuXgXHBQIPG3mIVENy2_kkYndVnoLVzOK_ro--WXU4DmjiOtT87G72bAIicdAz7AIcvJITksyt42c1jiPnPb6kOoPjPn6uLAOJECWX4jvQI2kcY?ccb=10-5&oh=01_Q5Aa6QF5Hv7ZPFxP7izacOTInZ_AfvKryH5HJwBIWe151zzlXA&oe=6B5DFE08&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "image/jpeg",
+            "caption": "Masuk aja. \nId Room : 87450889\nPw : 11",
+            "fileSha256": "R1YXgAxN0qrPPrL/n4b6S8HRmbXpF+Km4USoZd78s7s=",
+            "fileLength": "92627",
+            "height": 714,
+            "width": 1599,
+            "directPath": "/m1/v/t24/AQNmGTfh9jnReNn44gue8eYJKDkGJGGhSuXgXHBQIPG3mIVENy2_kkYndVnoLVzOK_ro--WXU4DmjiOtT87G72bAIicdAz7AIcvJITksyt42c1jiPnPb6kOoPjPn6uLAOJECWX4jvQI2kcY?ccb=10-5&oh=01_Q5Aa6QF5Hv7ZPFxP7izacOTInZ_AfvKryH5HJwBIWe151zzlXA&oe=6B5DFE08&_nc_sid=5e03e0",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAtAAACAwEAAAAAAAAAAAAAAAAAAgEDBAUBAQEBAAAAAAAAAAAAAAAAAAABAv/aAAwDAQACEAMQAAAA59tHWl4bdTk7jQSqDKiAK1mZo0zlv0BJJW5ssZoD/8QAIRABAAICAgIDAQEAAAAAAAAAAQACAxEEEhAhMTJRE0H/2gAIAQEAAT8A4n8uti90nJcRiCl1Z09bBmjXqdP9nW09wP1j8s4mSuOz2IXwW+Ss5F8DiSmtx+fB5ZTU6srWOLIvqjER0kPLDbBZ3RhyMmvuxv292ds7wvW1fqepj6Ft2BPycm2N10qE/8QAHBEAAgICAwAAAAAAAAAAAAAAAAECERIhICIx/9oACAECAQE/AOuW0M3xok1H1ido/8QAGREAAgMBAAAAAAAAAAAAAAAAAREAAhAg/9oACAEDAQE/AHaA9rP/2Q==",
+            "contextInfo": {
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "statusSourceType": "IMAGE",
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7421,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC9665CEEFC22F3A5445475266D855A0"
+                    },
+                    "text": "bikin room bang, factory"
+                  }
+                }
+              },
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQPYc3KJpNzbd35Q3HpvwAwYMqAy2cHNIoX2xHvnV9ZU9c-icAKpJdMQiU3GJAnUx19GGTN60Y-ldZ5Qv4dn7zda5CGaR3gLA4rDBxyLBA3RHKakuiEdWIJa7ek5jB7MxviqP1jdB_yEHRQwq0gh1ctJD_c6VSZIWd6KWWBAKQ?ccb=10-5&oh=01_Q5Aa6QGmvwEnJvB2I3igvze3w_CMtle39ZpGR9APVFgnQ66z9w&oe=6B5DDC9E&_nc_sid=5e03e0",
+            "thumbnailSha256": "5EylPgvOyS9N3WP9aEKspww5BC5ViUN9G5dJRn2K1Ts="
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "AC1853EB76812806FCA53EFAED3CA696",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC1853EB76812806FCA53EFAED3CA696",
+        "server_id": "7424"
+      },
+      "messageTimestamp": 1798734025,
+      "broadcast": false,
+      "newsletterServerId": 7424,
+      "message": {
+        "imageMessage": {
+          "url": "https://mmg.whatsapp.net/m1/v/t24/AQNkz-5D5y0v9dNqUQP2MN-3jIXVpkatwJ9w4HiGcLWFw166GoFpi9l89WLbehbBdUDwYRGf4Ygxx1j75dn9Ln2pVrnLb_c0ioSuWf3mjmbnxQ4k0BDzOI_eqenCyF4VFOkXo1blvkdr0Xo?ccb=10-5&oh=01_Q5Aa6QFzfkL0FOoV4yumxA0JfsYxRRSM0BTQ5XAxeC4ZgqE1ew&oe=6B5DFEDD&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "image/jpeg",
+          "caption": "Gelo rame bet jir 😹😹😹",
+          "fileSha256": "2iJESB/KxfphD4XSunmJ9eWHrFzt3OcwJylQ77boZz8=",
+          "fileLength": "106411",
+          "height": 714,
+          "width": 1599,
+          "directPath": "/m1/v/t24/AQNkz-5D5y0v9dNqUQP2MN-3jIXVpkatwJ9w4HiGcLWFw166GoFpi9l89WLbehbBdUDwYRGf4Ygxx1j75dn9Ln2pVrnLb_c0ioSuWf3mjmbnxQ4k0BDzOI_eqenCyF4VFOkXo1blvkdr0Xo?ccb=10-5&oh=01_Q5Aa6QFzfkL0FOoV4yumxA0JfsYxRRSM0BTQ5XAxeC4ZgqE1ew&oe=6B5DFEDD&_nc_sid=5e03e0",
+          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAuAAADAQEBAAAAAAAAAAAAAAAAAQMFBAIBAQEBAQAAAAAAAAAAAAAAAAABAgP/2gAMAwEAAhADEAAAAM+sNZcM1sncRRQmEshB6pFl3zW0a8MYd/O5R3Ff/8QAIRAAAwACAgICAwAAAAAAAAAAAAECAxEEIRIxEEETIjL/2gAIAQEAAT8A4n4nNK7aOS8SxJRdNnh1tI1KXXs0/Z2KaFDb7ZSabRxMk46e0K8Fe1JyLwPE1Gtj9muhfFjI0eLFI8V76hjTXTWmI+yhkNbKrfo82hcjJr+2PI67p7Z5k/t9ox8fHLVXSZzoxT4+Gj//xAAdEQABBAIDAAAAAAAAAAAAAAACAAEQERIhIjFB/9oACAECAQE/AOOW2i1uPYpGYh26EmJrZf/EABkRAQADAQEAAAAAAAAAAAAAAAEAAhEgMf/aAAgBAwEBPwDbHkHsqsTJ/9k=",
+          "contextInfo": {
+            "pairedMediaType": "NOT_PAIRED_MEDIA",
+            "statusSourceType": "IMAGE",
+            "mediaDomainInfo": {
+              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+            }
           },
+          "thumbnailDirectPath": "/m1/v/t24/AQPpfcVjwmz9VfRShQ8ZrWctoKsdv3UQPbDZ4x9qV6JMsuu1ZUytNjtgLFX1d05dqwYdpFtLakY2N-F5o0vdPpZZwFWVOtKelUCqetztFqixMsIY_a3qhie_8eenkAECUF9wcCr5K58FlcUCLDm_9bRR2B123spjDssxuPv4ww?ccb=10-5&oh=01_Q5Aa6QE1rlyEeCBB6r_abG82ndJjz_YghrSGr3EjX_Cy4g7_Aw&oe=6B5DF740&_nc_sid=5e03e0",
+          "thumbnailSha256": "OtqXZiSXbZODXmHXZEA0a6QIfphFBqD3M+ksoxe148M="
+        }
+      },
+      "id": "AC1853EB76812806FCA53EFAED3CA696",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "imageMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/m1/v/t24/AQNkz-5D5y0v9dNqUQP2MN-3jIXVpkatwJ9w4HiGcLWFw166GoFpi9l89WLbehbBdUDwYRGf4Ygxx1j75dn9Ln2pVrnLb_c0ioSuWf3mjmbnxQ4k0BDzOI_eqenCyF4VFOkXo1blvkdr0Xo?ccb=10-5&oh=01_Q5Aa6QFzfkL0FOoV4yumxA0JfsYxRRSM0BTQ5XAxeC4ZgqE1ew&oe=6B5DFEDD&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "image/jpeg",
+        "caption": "Gelo rame bet jir 😹😹😹",
+        "fileSha256": "2iJESB/KxfphD4XSunmJ9eWHrFzt3OcwJylQ77boZz8=",
+        "fileLength": "106411",
+        "height": 714,
+        "width": 1599,
+        "directPath": "/m1/v/t24/AQNkz-5D5y0v9dNqUQP2MN-3jIXVpkatwJ9w4HiGcLWFw166GoFpi9l89WLbehbBdUDwYRGf4Ygxx1j75dn9Ln2pVrnLb_c0ioSuWf3mjmbnxQ4k0BDzOI_eqenCyF4VFOkXo1blvkdr0Xo?ccb=10-5&oh=01_Q5Aa6QFzfkL0FOoV4yumxA0JfsYxRRSM0BTQ5XAxeC4ZgqE1ew&oe=6B5DFEDD&_nc_sid=5e03e0",
+        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIACAASAMBIgACEQEDEQH/xAAuAAADAQEBAAAAAAAAAAAAAAAAAQMFBAIBAQEBAQAAAAAAAAAAAAAAAAABAgP/2gAMAwEAAhADEAAAAM+sNZcM1sncRRQmEshB6pFl3zW0a8MYd/O5R3Ff/8QAIRAAAwACAgICAwAAAAAAAAAAAAECAxEEIRIxEEETIjL/2gAIAQEAAT8A4n4nNK7aOS8SxJRdNnh1tI1KXXs0/Z2KaFDb7ZSabRxMk46e0K8Fe1JyLwPE1Gtj9muhfFjI0eLFI8V76hjTXTWmI+yhkNbKrfo82hcjJr+2PI67p7Z5k/t9ox8fHLVXSZzoxT4+Gj//xAAdEQABBAIDAAAAAAAAAAAAAAACAAEQERIhIjFB/9oACAECAQE/AOOW2i1uPYpGYh26EmJrZf/EABkRAQADAQEAAAAAAAAAAAAAAAEAAhEgMf/aAAgBAwEBPwDbHkHsqsTJ/9k=",
+        "contextInfo": {
           "pairedMediaType": "NOT_PAIRED_MEDIA",
-          "statusSourceType": "VIDEO",
+          "statusSourceType": "IMAGE",
           "mediaDomainInfo": {
             "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
           }
         },
-        "thumbnailDirectPath": "/m1/v/t24/AQP2fCVD-UesT9tjdDpXG7bte0MD84usJob4e8kOBST2E-J9Zbr5BLSJciOj9L4pWYUt93H9ruBWn1CGo_jYeDe42BsB7bJHH3_3k8gyk4oxwrI2Kjd_sbZfw0jjtViVBqttLQHq3mNbExjflOYTjc8LPvFCovPwK_j7ZHLbLYKtlMy57f2rOP6rz896OLUKnzb712hZiMW6jAfKmaWgAIfDyu1nFFEvy9ljQl5r5nkhkD2Tk4KbApRCEu34.jpg$1900861376250925592?ccb=10-5&oh=01_Q5Aa6QGTSs_XAwXoIIPSEWwvy4fjF5D2UMlZpxAvs2xh_1YPoQ&oe=6B5DFE00&_nc_sid=5e03e0",
-        "thumbnailSha256": "38OrHHIUz68vmTxlDQNtxBtUxsgKBo7coJ3qChKgWok=",
-        "externalShareFullVideoDurationInSeconds": 0,
-        "metadataUrl": "https://mmg.whatsapp.net/channel/video?id=1198734419334318"
+        "thumbnailDirectPath": "/m1/v/t24/AQPpfcVjwmz9VfRShQ8ZrWctoKsdv3UQPbDZ4x9qV6JMsuu1ZUytNjtgLFX1d05dqwYdpFtLakY2N-F5o0vdPpZZwFWVOtKelUCqetztFqixMsIY_a3qhie_8eenkAECUF9wcCr5K58FlcUCLDm_9bRR2B123spjDssxuPv4ww?ccb=10-5&oh=01_Q5Aa6QE1rlyEeCBB6r_abG82ndJjz_YghrSGr3EjX_Cy4g7_Aw&oe=6B5DF740&_nc_sid=5e03e0",
+        "thumbnailSha256": "OtqXZiSXbZODXmHXZEA0a6QIfphFBqD3M+ksoxe148M="
       },
-      "body": "Woi login atas faktory",
+      "body": "Gelo rame bet jir 😹😹😹",
       "mentionedJid": [],
       "quoted": null,
-      "text": "Woi login atas faktory"
+      "text": "Gelo rame bet jir 😹😹😹"
+    }
+  ],
+  [
+    "AC7D6973696F21CB34881F0845DE6F38",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC7D6973696F21CB34881F0845DE6F38",
+        "server_id": "7425"
+      },
+      "messageTimestamp": 1798734320,
+      "broadcast": false,
+      "newsletterServerId": 7425,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "imageMessage": {
+              "url": "https://mmg.whatsapp.net/m1/v/t24/AQOYd_Dnu-RQ0Sbot7JtTidwqlKk81ory4VAFGH0oBn8FZg1DddQNuEgXQMFmMYZzYsB5cAP4amE5osrUiC3wxDnOIjb3CZaqOhNoWgP7e35GdnYEl7xmHkPXHG_jWVgE9AMni-1mTdcv7k?ccb=10-5&oh=01_Q5Aa6QF5L0El6lVLjN7ixTlXlWH24tCBRAqw983cOEax14YTCw&oe=6B5E0C22&_nc_sid=5e03e0&mms3=true",
+              "mimetype": "image/jpeg",
+              "caption": "Room baru nih \n\nID :  87535273",
+              "fileSha256": "74Y4/Irx8evyQsOV99aaeKqC3P1FdoRI+LPTzNFCSsE=",
+              "fileLength": "137783",
+              "height": 1599,
+              "width": 899,
+              "directPath": "/m1/v/t24/AQOYd_Dnu-RQ0Sbot7JtTidwqlKk81ory4VAFGH0oBn8FZg1DddQNuEgXQMFmMYZzYsB5cAP4amE5osrUiC3wxDnOIjb3CZaqOhNoWgP7e35GdnYEl7xmHkPXHG_jWVgE9AMni-1mTdcv7k?ccb=10-5&oh=01_Q5Aa6QF5L0El6lVLjN7ixTlXlWH24tCBRAqw983cOEax14YTCw&oe=6B5E0C22&_nc_sid=5e03e0",
+              "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADwAIQMBIgACEQEDEQH/xAAuAAADAQEBAQAAAAAAAAAAAAAABAUDAQYCAQEBAQAAAAAAAAAAAAAAAAACAQD/2gAMAwEAAhADEAAAAIDGlPKep6iEdMOiNCqoNO+eozzlzpDT0V2S2muYyIGhJp3dGJvq2iPD5Dv/xAAlEAACAgIBAwMFAAAAAAAAAAABAgARAwQSBRAhFCJRMTJBUmH/2gAIAQEAAT8AxpzYLU9HkLhQtkw6WUUpxTPrPgNN21VHJWmmpfZBm2yI+Ll+06gVLWDdk9tQe4TWATYQnwJ1Qo4WmmYk8R8dtSuYCx3c/meSfMzj3SpjJUKVsS7MZgFImcG7nmY8oC0TAy/MLAzOh4AziZxoKf5OcRruZHsAS5hplNj6J2ViDYj/AGqe3//EABwRAAICAgMAAAAAAAAAAAAAAAEQACECETFRYf/aAAgBAgEBPwA7hJr1VKWXM7WJ2H//xAAYEQEBAAMAAAAAAAAAAAAAAAAQAQARMf/aAAgBAwEBPwDNda0r/9k=",
+              "contextInfo": {
+                "pairedMediaType": "NOT_PAIRED_MEDIA",
+                "statusSourceType": "IMAGE",
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7421,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC9665CEEFC22F3A5445475266D855A0"
+                      },
+                      "text": "lagi bg"
+                    }
+                  }
+                },
+                "mediaDomainInfo": {
+                  "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                }
+              },
+              "thumbnailDirectPath": "/m1/v/t24/AQNASMb4atutAR5JjiKuXXiVWB0BKEc4X-K80IR8NZ_K64oJLYSzzpBwwV9heo6Czbxm8TllhO9XuKGFewuedT41SRrxZZJgaGP7Ou25ZtY7nFp1fu-4zGoc_7eQ0dyXUZGdgU9KTRDEVP6hFKWybayxKhdYhq0jJYD-PBftvA?ccb=10-5&oh=01_Q5Aa6QFKgKGOxteJIGpmIrz_n2reR4ubzeAwuSfavYJBPA6iJw&oe=6B5E0D09&_nc_sid=5e03e0",
+              "thumbnailSha256": "z/nLkMln0RSjoGlh9jNt6fIjVDT9aBMDX9U2ok7jiK8="
+            }
+          }
+        }
+      },
+      "id": "AC7D6973696F21CB34881F0845DE6F38",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQOYd_Dnu-RQ0Sbot7JtTidwqlKk81ory4VAFGH0oBn8FZg1DddQNuEgXQMFmMYZzYsB5cAP4amE5osrUiC3wxDnOIjb3CZaqOhNoWgP7e35GdnYEl7xmHkPXHG_jWVgE9AMni-1mTdcv7k?ccb=10-5&oh=01_Q5Aa6QF5L0El6lVLjN7ixTlXlWH24tCBRAqw983cOEax14YTCw&oe=6B5E0C22&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "image/jpeg",
+            "caption": "Room baru nih \n\nID :  87535273",
+            "fileSha256": "74Y4/Irx8evyQsOV99aaeKqC3P1FdoRI+LPTzNFCSsE=",
+            "fileLength": "137783",
+            "height": 1599,
+            "width": 899,
+            "directPath": "/m1/v/t24/AQOYd_Dnu-RQ0Sbot7JtTidwqlKk81ory4VAFGH0oBn8FZg1DddQNuEgXQMFmMYZzYsB5cAP4amE5osrUiC3wxDnOIjb3CZaqOhNoWgP7e35GdnYEl7xmHkPXHG_jWVgE9AMni-1mTdcv7k?ccb=10-5&oh=01_Q5Aa6QF5L0El6lVLjN7ixTlXlWH24tCBRAqw983cOEax14YTCw&oe=6B5E0C22&_nc_sid=5e03e0",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADwAIQMBIgACEQEDEQH/xAAuAAADAQEBAQAAAAAAAAAAAAAABAUDAQYCAQEBAQAAAAAAAAAAAAAAAAACAQD/2gAMAwEAAhADEAAAAIDGlPKep6iEdMOiNCqoNO+eozzlzpDT0V2S2muYyIGhJp3dGJvq2iPD5Dv/xAAlEAACAgIBAwMFAAAAAAAAAAABAgARAwQSBRAhFCJRMTJBUmH/2gAIAQEAAT8AxpzYLU9HkLhQtkw6WUUpxTPrPgNN21VHJWmmpfZBm2yI+Ll+06gVLWDdk9tQe4TWATYQnwJ1Qo4WmmYk8R8dtSuYCx3c/meSfMzj3SpjJUKVsS7MZgFImcG7nmY8oC0TAy/MLAzOh4AziZxoKf5OcRruZHsAS5hplNj6J2ViDYj/AGqe3//EABwRAAICAgMAAAAAAAAAAAAAAAEQACECETFRYf/aAAgBAgEBPwA7hJr1VKWXM7WJ2H//xAAYEQEBAAMAAAAAAAAAAAAAAAAQAQARMf/aAAgBAwEBPwDNda0r/9k=",
+            "contextInfo": {
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "statusSourceType": "IMAGE",
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7421,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC9665CEEFC22F3A5445475266D855A0"
+                    },
+                    "text": "lagi bg"
+                  }
+                }
+              },
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQNASMb4atutAR5JjiKuXXiVWB0BKEc4X-K80IR8NZ_K64oJLYSzzpBwwV9heo6Czbxm8TllhO9XuKGFewuedT41SRrxZZJgaGP7Ou25ZtY7nFp1fu-4zGoc_7eQ0dyXUZGdgU9KTRDEVP6hFKWybayxKhdYhq0jJYD-PBftvA?ccb=10-5&oh=01_Q5Aa6QFKgKGOxteJIGpmIrz_n2reR4ubzeAwuSfavYJBPA6iJw&oe=6B5E0D09&_nc_sid=5e03e0",
+            "thumbnailSha256": "z/nLkMln0RSjoGlh9jNt6fIjVDT9aBMDX9U2ok7jiK8="
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "AC00B296DA7E878A7A15DCBEEA8B46E4",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "AC00B296DA7E878A7A15DCBEEA8B46E4",
+        "server_id": "1324"
+      },
+      "messageTimestamp": 1798734437,
+      "broadcast": false,
+      "newsletterServerId": 1324,
+      "message": {
+        "imageMessage": {
+          "url": "https://mmg.whatsapp.net/m1/v/t24/AQOoRmo98-tAYlCHDBEO-9x7AnaRAtVo_ckVIheeD4LjQAwV-vTzzXLjGd83iZUQ8t5tIqyyNqhjEL_bKUQ6BLPxYlEWshd54Gmhpc_59XAaLznBFmW8HPugOowqBmZ8yi7kdwdYueLQQ2Q?ccb=10-5&oh=01_Q5Aa6QHMe_zg_7FRW3R93oZUeWJdTC5qKlw44LTsUpA-hmwMvg&oe=6B5E0542&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "image/jpeg",
+          "caption": "Yang lăyak jadi pilihăn 💥\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nRek0m yang terŭs dicari 💯",
+          "fileSha256": "sXQZvRvr37ToKDeQpdN0pyjwHjt5ldwUIm1abMT/fSk=",
+          "fileLength": "70976",
+          "height": 1280,
+          "width": 1039,
+          "directPath": "/m1/v/t24/AQOoRmo98-tAYlCHDBEO-9x7AnaRAtVo_ckVIheeD4LjQAwV-vTzzXLjGd83iZUQ8t5tIqyyNqhjEL_bKUQ6BLPxYlEWshd54Gmhpc_59XAaLznBFmW8HPugOowqBmZ8yi7kdwdYueLQQ2Q?ccb=10-5&oh=01_Q5Aa6QHMe_zg_7FRW3R93oZUeWJdTC5qKlw44LTsUpA-hmwMvg&oe=6B5E0542&_nc_sid=5e03e0",
+          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAwEEBQIGAQADAQEAAAAAAAAAAAAAAAAAAgMEAf/aAAwDAQACEAMQAAAA9LjbWQTXDR5a00u4bLQlzqZ2ji9l30keOs2JTUABGXoUaSV1HVM+lOe+Wm2AlFsDpmqWvXnsTVO8t6nnfQStWeEHjoOCYAO7AB//xAApEAACAQIEBAYDAAAAAAAAAAABAgADEhARITEEEyJRFCAyQVNxBSNh/9oACAEBAAE/ADsYdzjT9C/XkOxhRrjppMk7ywEzm1FAAgq1ZRqOz9QxqVFBYDeXDPMxX6tTpnARmBb5DsY2rHAbiIBYv15DsY9FgTOW/aLRcmCoqqFzgde+J4mnzOX7yqDedZl/YMwcwYSTEppowg2wfhqfMD+85an2lbiLHKrTBni3+ITxlT4xPG1PjEH5KopAKwNcoONcW1nzBly9jLl7GZjsYVvIAB3iAhF+oxrc3TaZvACfUBLR2E6gG/WNNoL8l6BrAGv9Iyw//8QAJREAAQMBBwUBAAAAAAAAAAAAAQACEQMQEiEiQVJhBBMUIDFR/9oACAECAQE/ABVbTdm1CPU0o1XcbygZCFJtU5tF4tPm1gIP5gje3Itj7ZJQY26Msq4zYqzWNDYEImYw9P/EACMRAAEDAgUFAAAAAAAAAAAAAAEAAgMREhAhUVKhBBMUIDH/2gAIAQMBAT8AljdIBbqh0suoVhRFFLI6MAheVJoMZxRouahZs5QfcchgTX6nPeCaN4Xck28Jji4Zj1//2Q==",
+          "contextInfo": {
+            "pairedMediaType": "NOT_PAIRED_MEDIA",
+            "statusSourceType": "IMAGE",
+            "mediaDomainInfo": {
+              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+            }
+          },
+          "thumbnailDirectPath": "/m1/v/t24/AQPUcHlePq-a1MMZrryTrEYdsQIXFmeajk5zHwbH0Ranpigf4LFDpi6WSZBzbIn6cLj7sGolMducm2QmE4_t1gVN3HtZGPt4d6Y1ksvJ7LfbCjfdXy9R5fJE4YyF-cuzlnG8rR6ZE9WdwaLVosJm_jubEDKRHLmANiujVSWzdw?ccb=10-5&oh=01_Q5Aa6QFGSAB00PwIzabedt5KeBx8W1n1iOJcM9nmMDj3kiCQeQ&oe=6B5DDEDC&_nc_sid=5e03e0",
+          "thumbnailSha256": "zKa5gvg/wsFa6j9AwH5yZQRZ2/i0iu9/FIAOZyre9SQ="
+        }
+      },
+      "id": "AC00B296DA7E878A7A15DCBEEA8B46E4",
+      "isBaileys": false,
+      "chat": "120363388739599619@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363388739599619@newsletter",
+      "mtype": "imageMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/m1/v/t24/AQOoRmo98-tAYlCHDBEO-9x7AnaRAtVo_ckVIheeD4LjQAwV-vTzzXLjGd83iZUQ8t5tIqyyNqhjEL_bKUQ6BLPxYlEWshd54Gmhpc_59XAaLznBFmW8HPugOowqBmZ8yi7kdwdYueLQQ2Q?ccb=10-5&oh=01_Q5Aa6QHMe_zg_7FRW3R93oZUeWJdTC5qKlw44LTsUpA-hmwMvg&oe=6B5E0542&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "image/jpeg",
+        "caption": "Yang lăyak jadi pilihăn 💥\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nRek0m yang terŭs dicari 💯",
+        "fileSha256": "sXQZvRvr37ToKDeQpdN0pyjwHjt5ldwUIm1abMT/fSk=",
+        "fileLength": "70976",
+        "height": 1280,
+        "width": 1039,
+        "directPath": "/m1/v/t24/AQOoRmo98-tAYlCHDBEO-9x7AnaRAtVo_ckVIheeD4LjQAwV-vTzzXLjGd83iZUQ8t5tIqyyNqhjEL_bKUQ6BLPxYlEWshd54Gmhpc_59XAaLznBFmW8HPugOowqBmZ8yi7kdwdYueLQQ2Q?ccb=10-5&oh=01_Q5Aa6QHMe_zg_7FRW3R93oZUeWJdTC5qKlw44LTsUpA-hmwMvg&oe=6B5E0542&_nc_sid=5e03e0",
+        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAAAwEEBQIGAQADAQEAAAAAAAAAAAAAAAAAAgMEAf/aAAwDAQACEAMQAAAA9LjbWQTXDR5a00u4bLQlzqZ2ji9l30keOs2JTUABGXoUaSV1HVM+lOe+Wm2AlFsDpmqWvXnsTVO8t6nnfQStWeEHjoOCYAO7AB//xAApEAACAQIEBAYDAAAAAAAAAAABAgADEhARITEEEyJRFCAyQVNxBSNh/9oACAEBAAE/ADsYdzjT9C/XkOxhRrjppMk7ywEzm1FAAgq1ZRqOz9QxqVFBYDeXDPMxX6tTpnARmBb5DsY2rHAbiIBYv15DsY9FgTOW/aLRcmCoqqFzgde+J4mnzOX7yqDedZl/YMwcwYSTEppowg2wfhqfMD+85an2lbiLHKrTBni3+ITxlT4xPG1PjEH5KopAKwNcoONcW1nzBly9jLl7GZjsYVvIAB3iAhF+oxrc3TaZvACfUBLR2E6gG/WNNoL8l6BrAGv9Iyw//8QAJREAAQMBBwUBAAAAAAAAAAAAAQACEQMQEiEiQVJhBBMUIDFR/9oACAECAQE/ABVbTdm1CPU0o1XcbygZCFJtU5tF4tPm1gIP5gje3Itj7ZJQY26Msq4zYqzWNDYEImYw9P/EACMRAAEDAgUFAAAAAAAAAAAAAAEAAgMREhAhUVKhBBMUIDH/2gAIAQMBAT8AljdIBbqh0suoVhRFFLI6MAheVJoMZxRouahZs5QfcchgTX6nPeCaN4Xck28Jji4Zj1//2Q==",
+        "contextInfo": {
+          "pairedMediaType": "NOT_PAIRED_MEDIA",
+          "statusSourceType": "IMAGE",
+          "mediaDomainInfo": {
+            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+          }
+        },
+        "thumbnailDirectPath": "/m1/v/t24/AQPUcHlePq-a1MMZrryTrEYdsQIXFmeajk5zHwbH0Ranpigf4LFDpi6WSZBzbIn6cLj7sGolMducm2QmE4_t1gVN3HtZGPt4d6Y1ksvJ7LfbCjfdXy9R5fJE4YyF-cuzlnG8rR6ZE9WdwaLVosJm_jubEDKRHLmANiujVSWzdw?ccb=10-5&oh=01_Q5Aa6QFGSAB00PwIzabedt5KeBx8W1n1iOJcM9nmMDj3kiCQeQ&oe=6B5DDEDC&_nc_sid=5e03e0",
+        "thumbnailSha256": "zKa5gvg/wsFa6j9AwH5yZQRZ2/i0iu9/FIAOZyre9SQ="
+      },
+      "body": "Yang lăyak jadi pilihăn 💥\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nRek0m yang terŭs dicari 💯",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": "Yang lăyak jadi pilihăn 💥\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nRek0m yang terŭs dicari 💯"
     }
   ]
 ]
