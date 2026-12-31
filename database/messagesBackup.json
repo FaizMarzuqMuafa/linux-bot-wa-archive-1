@@ -1,1 +1,53 @@
-[]
+[
+  [
+    "AC9665CEEFC22F3A5445475266D855A0",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC9665CEEFC22F3A5445475266D855A0",
+        "server_id": "7421"
+      },
+      "messageTimestamp": 1798724195,
+      "broadcast": false,
+      "newsletterServerId": 7421,
+      "message": {
+        "questionMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+              "previewType": "NONE",
+              "contextInfo": {
+                "isQuestion": true
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "AC9665CEEFC22F3A5445475266D855A0",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+            "previewType": "NONE",
+            "contextInfo": {
+              "isQuestion": true
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ]
+]
