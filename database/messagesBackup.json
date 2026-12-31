@@ -1,1 +1,127 @@
-[]
+[
+  [
+    "AC94D73F3471EBEA634D579A1B739B4D",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "AC94D73F3471EBEA634D579A1B739B4D",
+        "server_id": "7417"
+      },
+      "messageTimestamp": 1798707134,
+      "broadcast": false,
+      "newsletterServerId": 7417,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Muse ",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7414,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "imageMessage": {
+                          "mimetype": "image/jpeg",
+                          "caption": "Bansos Ei ay 3M. Enak banget bangke 🤤",
+                          "fileSha256": "LQf4HxJKElgatw/SGUPBPVmwrqXqJfedrzQOFd0opro=",
+                          "fileLength": "22145",
+                          "height": 523,
+                          "width": 720,
+                          "directPath": "/m1/v/t24/AQNg2l1qwV76SGfLc6bd6G5XJ3jgiU2yXMebqAWfXjhL8pl7lT_-pHkDNCCn8D4kulzN6kcIUxd22kF33c9TQXbIuPMVMP8OMtjG4Du98Di9vJX7nz-irsYYD4-DOWKirmwLgDA716XF1D0?ccb=10-5&oh=01_Q5Aa6QEZZ8JA76ub7Z_iveGgEdWJE2mbtZiE7AsLOoFx_PB_5w&oe=6B5D34E7&_nc_sid=5e03e0",
+                          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADQASAMBIgACEQEDEQH/xAAsAAEAAwEBAAAAAAAAAAAAAAAAAQIDBAUBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAADxdI3Ma9FDJqM2kGKwnfn6AgZtKEIFUCb0vYIJQllAqgUAAAAB/8QAIhAAAgIABgMBAQAAAAAAAAAAAAECEQMQEhNRYSAhMSIw/9oACAEBAAE/AIR1Gy+GbL4ZoRoRoRtm30SjRhmt8s19s/L5KiVEvtlyJmGPDl9tG3LlG1LlHssssn8MPwddDa4zn8IfwmQPQ68p5Wy2Wy2Wy2W8v//EABURAQEAAAAAAAAAAAAAAAAAADAR/9oACAECAQE/AChf/8QAFBEBAAAAAAAAAAAAAAAAAAAAQP/aAAgBAwEBPwAn/9k=",
+                          "contextInfo": {
+                            "pairedMediaType": "NOT_PAIRED_MEDIA",
+                            "isQuestion": true,
+                            "mediaDomainInfo": {
+                              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                            }
+                          },
+                          "thumbnailDirectPath": "/m1/v/t24/AQNZYPnKtaRvVrqB5-OId5zb0u_SnDg5BrUnQ_1PtQ2qN5GBeruUTlOW7q24y6T8UkoaBO1I8ArDVl9nlY-yIc7PXBmu581Zk4fISoVpgb9PYqEDJeZMF3Apu8Ybv5IstrUEUPOn-W1XocL51GqC7aSKVHTEg6SbzWX6MIDvLg?ccb=10-5&oh=01_Q5Aa6QHarCaFqAc3sLV7joZXbIONm9QHZFDCoutBU3_LBMFI9w&oe=6B5D4C7A&_nc_sid=5e03e0",
+                          "thumbnailSha256": "3zwUAm8epuWuOCT2JILWCL5LHfditlbtk7kEfBfk4k0="
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "ACA2F990628A35D33A372BFBCE54D33A"
+                      },
+                      "text": "Ai apa tuh mas? "
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "AC94D73F3471EBEA634D579A1B739B4D",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Muse ",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7414,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "imageMessage": {
+                        "mimetype": "image/jpeg",
+                        "caption": "Bansos Ei ay 3M. Enak banget bangke 🤤",
+                        "fileSha256": "LQf4HxJKElgatw/SGUPBPVmwrqXqJfedrzQOFd0opro=",
+                        "fileLength": "22145",
+                        "height": 523,
+                        "width": 720,
+                        "directPath": "/m1/v/t24/AQNg2l1qwV76SGfLc6bd6G5XJ3jgiU2yXMebqAWfXjhL8pl7lT_-pHkDNCCn8D4kulzN6kcIUxd22kF33c9TQXbIuPMVMP8OMtjG4Du98Di9vJX7nz-irsYYD4-DOWKirmwLgDA716XF1D0?ccb=10-5&oh=01_Q5Aa6QEZZ8JA76ub7Z_iveGgEdWJE2mbtZiE7AsLOoFx_PB_5w&oe=6B5D34E7&_nc_sid=5e03e0",
+                        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIADQASAMBIgACEQEDEQH/xAAsAAEAAwEBAAAAAAAAAAAAAAAAAQIDBAUBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAADxdI3Ma9FDJqM2kGKwnfn6AgZtKEIFUCb0vYIJQllAqgUAAAAB/8QAIhAAAgIABgMBAQAAAAAAAAAAAAECEQMQEhNRYSAhMSIw/9oACAEBAAE/AIR1Gy+GbL4ZoRoRoRtm30SjRhmt8s19s/L5KiVEvtlyJmGPDl9tG3LlG1LlHssssn8MPwddDa4zn8IfwmQPQ68p5Wy2Wy2Wy2W8v//EABURAQEAAAAAAAAAAAAAAAAAADAR/9oACAECAQE/AChf/8QAFBEBAAAAAAAAAAAAAAAAAAAAQP/aAAgBAwEBPwAn/9k=",
+                        "contextInfo": {
+                          "pairedMediaType": "NOT_PAIRED_MEDIA",
+                          "isQuestion": true,
+                          "mediaDomainInfo": {
+                            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                          }
+                        },
+                        "thumbnailDirectPath": "/m1/v/t24/AQNZYPnKtaRvVrqB5-OId5zb0u_SnDg5BrUnQ_1PtQ2qN5GBeruUTlOW7q24y6T8UkoaBO1I8ArDVl9nlY-yIc7PXBmu581Zk4fISoVpgb9PYqEDJeZMF3Apu8Ybv5IstrUEUPOn-W1XocL51GqC7aSKVHTEg6SbzWX6MIDvLg?ccb=10-5&oh=01_Q5Aa6QHarCaFqAc3sLV7joZXbIONm9QHZFDCoutBU3_LBMFI9w&oe=6B5D4C7A&_nc_sid=5e03e0",
+                        "thumbnailSha256": "3zwUAm8epuWuOCT2JILWCL5LHfditlbtk7kEfBfk4k0="
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "ACA2F990628A35D33A372BFBCE54D33A"
+                    },
+                    "text": "Ai apa tuh mas? "
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ]
+]
