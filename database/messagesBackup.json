@@ -1,1 +1,841 @@
-[]
+[
+  [
+    "ACDC50917DC8E394ECA8D68257F9B80B",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+        "participant": "6288212949095@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675237,
+      "pushName": "𒀱",
+      "broadcast": false,
+      "message": {
+        "conversation": ".menu",
+        "messageContextInfo": {
+          "messageSecret": "R4miWUM2qBK1Lfr9Q0vrJQ+owapl/TWJEgDc7rKvSJ8="
+        }
+      },
+      "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6288212949095@s.whatsapp.net",
+      "participant": "6288212949095@s.whatsapp.net",
+      "mtype": "conversation",
+      "msg": ".menu",
+      "body": ".menu",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ".menu",
+      "reactions": [
+        {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": true,
+            "id": "3EB08632E2F9F0BC3FE338"
+          },
+          "text": "🌸",
+          "senderTimestampMs": {
+            "low": -916057451,
+            "high": 418,
+            "unsigned": false
+          }
+        }
+      ]
+    }
+  ],
+  [
+    "3EB0E3B96D6AC6FBC01FAB",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "3EB0E3B96D6AC6FBC01FAB",
+        "participant": "628867627478@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675238,
+      "pushName": "forget about me",
+      "broadcast": false,
+      "message": {
+        "messageContextInfo": {
+          "deviceListMetadata": {},
+          "deviceListMetadataVersion": 2
+        },
+        "interactiveMessage": {
+          "header": {
+            "imageMessage": {
+              "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m231/AQMh6BgBmM-2nwfKErnXp77j51kKM-4-mT_WrojBoeCfJyZLz56HkWnZKkH6UaxfVAe6bsnKOOLgqjw_RYuSH_g8e-7bwAQbVueHPgt-rQ?ccb=9-4&oh=01_Q5Aa6QE8cGedpZaNqa9_CISQq9VFuRNa1f6nm61lTEXA5guCWw&oe=6B5D00C5&_nc_sid=e6ed6c&mms3=true",
+              "mimetype": "image/jpeg",
+              "fileSha256": "wGmpxwOQB5uPqUxL2JG7YhiLGYd7D3WDx9wGndFVzj8=",
+              "fileLength": "99011",
+              "height": 648,
+              "width": 1152,
+              "mediaKey": "bBYH9ZvyWRebBmSxoxFCP+Xgl9gqTurjrrp/9gvtNCs=",
+              "fileEncSha256": "bP6MkPHf73xu27jKrK6eQQh75DVeL5BTe7NzAYMGEvw=",
+              "directPath": "/o1/v/t24/f2/m231/AQMh6BgBmM-2nwfKErnXp77j51kKM-4-mT_WrojBoeCfJyZLz56HkWnZKkH6UaxfVAe6bsnKOOLgqjw_RYuSH_g8e-7bwAQbVueHPgt-rQ?ccb=9-4&oh=01_Q5Aa6QE8cGedpZaNqa9_CISQq9VFuRNa1f6nm61lTEXA5guCWw&oe=6B5D00C5&_nc_sid=e6ed6c",
+              "mediaKeyTimestamp": "1798675238",
+              "jpegThumbnail": "/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMEBQYC/8QAKhAAAgEDAgMHBQAAAAAAAAAAAQIDAAQREiEFMVEGEyJBYYGhFCMyNuH/xAAXAQADAQAAAAAAAAAAAAAAAAACAwQB/8QAHBEAAgICAwAAAAAAAAAAAAAAAAECESEyMUFR/9oADAMBAAIRAxEAPwB3B7dL6xfit6RNPMxWMMNokHQevWl8UtbR7aRtLBWXUxU7H3qTaxSW9nLFNcrEo8Uay7HB2GeXTyqJecQku7Zo40VLXTpDhs4boRzAFOXhao0smRFlcNDlE+2waQDbUQNj6+1H0wjgd5UlU4IAIwM7c6aLm4hfuUk0lY9IJwuADkY/tdPPPc4towZdXhVQ5PxmlEtZNBxx2fhNqzsWbvlGScn8Krh+xx+sij4ooo+yqWpFm3sJQeSyuAOgq47JAMQSMlI2058t/KiitXIK2R//2Q=="
+            },
+            "hasMediaAttachment": true
+          },
+          "body": {
+            "text": "Halo *𒀱*, Selamat Pagi 🌅\nSaya *Elysia Assistant*, asisten WhatsApp otomatis siap membantu kebutuhan kamu."
+          },
+          "footer": {
+            "text": "✦ *PROFILE*\n› Nama   : 𒀱\n› Status : 👑 Owner\n› Limit  : ∞\n\n✦ *SYSTEM*\n› Bot     : Elysia Assistant\n› Versi   : v6 free\n› Owner   : pais\n› Fitur   : 2077 command\n› Waktu   : 08.00 WITA\n› Uptime  : 22m 46s\n\nKetik *.allmenu* untuk melihat semua fitur."
+          },
+          "nativeFlowMessage": {
+            "buttons": [
+              {
+                "name": "single_select",
+                "buttonParamsJson": "{\"title\":\"Menu\",\"sections\":[{\"title\":\"MAIN MENU\",\"rows\":[{\"title\":\"📋 All Menu\",\"description\":\"Lihat semua 2077 fitur bot\",\"id\":\".allmenu\"},{\"title\":\"🕹️ Rich Menu\",\"description\":\"Buka tampilan HTML interaktif\",\"id\":\".richmenu\"},{\"title\":\"👤 Profile\",\"description\":\"Lihat informasi akun kamu\",\"id\":\".profile\"},{\"title\":\"📜 Rules\",\"description\":\"Baca panduan dan aturan bot\",\"id\":\".rules\"},{\"title\":\"👑 Owner Bot\",\"description\":\"Hubungi pengembang bot\",\"id\":\".owner\"}]},{\"title\":\"KATEGORI FITUR 1/4\",\"rows\":[{\"title\":\"🏠 MAIN\",\"description\":\"21 fitur tersedia\",\"id\":\".allmenu main\"},{\"title\":\"🤖 AI\",\"description\":\"3 fitur tersedia\",\"id\":\".allmenu ai\"},{\"title\":\"📥 DOWNLOAD\",\"description\":\"65 fitur tersedia\",\"id\":\".allmenu download\"},{\"title\":\"🔍 SEARCH\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu search\"},{\"title\":\"🛠️ TOOLS\",\"description\":\"313 fitur tersedia\",\"id\":\".allmenu tools\"},{\"title\":\"🖼️ STICKER\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu sticker\"},{\"title\":\"🎨 MAKER\",\"description\":\"159 fitur tersedia\",\"id\":\".allmenu maker\"},{\"title\":\"🎨 CANVAS\",\"description\":\"23 fitur tersedia\",\"id\":\".allmenu canvas\"},{\"title\":\"🔄 CONVERT\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu convert\"},{\"title\":\"🎧 AUDIO\",\"description\":\"22 fitur tersedia\",\"id\":\".allmenu audio\"}]},{\"title\":\"KATEGORI FITUR 2/4\",\"rows\":[{\"title\":\"🎚️ AUDIOFX\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu audiofx\"},{\"title\":\"📢 CHANNEL\",\"description\":\"21 fitur tersedia\",\"id\":\".allmenu channel\"},{\"title\":\"👥 GROUP\",\"description\":\"124 fitur tersedia\",\"id\":\".allmenu group\"},{\"title\":\"🎮 FUN\",\"description\":\"119 fitur tersedia\",\"id\":\".allmenu fun\"},{\"title\":\"🎯 GAME\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu game\"},{\"title\":\"🕹️ RICH\",\"description\":\"54 fitur tersedia\",\"id\":\".allmenu rich\"},{\"title\":\"🧩 TEBAK\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu tebak\"},{\"title\":\"⚔️ RPG\",\"description\":\"299 fitur tersedia\",\"id\":\".allmenu rpg\"},{\"title\":\"🏰 CLAN\",\"description\":\"28 fitur tersedia\",\"id\":\".allmenu clan\"},{\"title\":\"🎭 ROLEPLAY\",\"description\":\"13 fitur tersedia\",\"id\":\".allmenu roleplay\"}]},{\"title\":\"KATEGORI FITUR 3/4\",\"rows\":[{\"title\":\"🍥 ANIME\",\"description\":\"51 fitur tersedia\",\"id\":\".allmenu anime\"},{\"title\":\"🔮 CEK\",\"description\":\"119 fitur tersedia\",\"id\":\".allmenu cek\"},{\"title\":\"💌 MENFESS\",\"description\":\"11 fitur tersedia\",\"id\":\".allmenu menfess\"},{\"title\":\"🔎 STALKER\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu stalker\"},{\"title\":\"📊 USER\",\"description\":\"17 fitur tersedia\",\"id\":\".allmenu user\"},{\"title\":\"🪙 CRYPTO\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu crypto\"},{\"title\":\"📈 SAHAM\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu saham\"},{\"title\":\"📚 EDUKASI\",\"description\":\"35 fitur tersedia\",\"id\":\".allmenu edukasi\"},{\"title\":\"🕌 ISLAMI\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu islami\"},{\"title\":\"🔮 PRIMBON\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu primbon\"}]},{\"title\":\"KATEGORI FITUR 4/4\",\"rows\":[{\"title\":\"💬 QUOTES\",\"description\":\"64 fitur tersedia\",\"id\":\".allmenu quotes\"},{\"title\":\"🧮 KALKULATOR\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu kalkulator\"},{\"title\":\"💻 DEVTOOLS\",\"description\":\"35 fitur tersedia\",\"id\":\".allmenu devtools\"},{\"title\":\"▲ VERCEL\",\"description\":\"7 fitur tersedia\",\"id\":\".allmenu vercel\"},{\"title\":\"🛒 STORE\",\"description\":\"32 fitur tersedia\",\"id\":\".allmenu store\"},{\"title\":\"📨 JPM\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu jpm\"},{\"title\":\"📁 PREMIUM\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu premium\"},{\"title\":\"👑 OWNER\",\"description\":\"148 fitur tersedia\",\"id\":\".allmenu owner\"}]}],\"icon\":\"DEFAULT\"}"
+              },
+              {
+                "name": "single_select",
+                "buttonParamsJson": "{\"title\":\"Support\",\"sections\":[{\"title\":\"SUPPORT ELYSIA ASSISTANT\",\"rows\":[{\"title\":\"Contact Owner\",\"description\":\"Chat langsung dengan pengembang\",\"id\":\".owner\"},{\"title\":\"Donasi\",\"description\":\"Dukung pengembangan bot\",\"id\":\".donasi\"}]}],\"icon\":\"REVIEW\"}"
+              },
+              {
+                "name": "cta_url",
+                "buttonParamsJson": "{\"display_text\":\"Website\",\"url\":\"https://arthazyspace.my.id\",\"merchant_url\":\"https://arthazyspace.my.id\"}"
+              }
+            ],
+            "messageParamsJson": ""
+          },
+          "contextInfo": {
+            "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "6288212949095@s.whatsapp.net",
+            "quotedMessage": {
+              "conversation": ".menu"
+            },
+            "mentionedJid": [
+              "6288212949095@s.whatsapp.net"
+            ],
+            "forwardingScore": 1,
+            "isForwarded": true,
+            "forwardedNewsletterMessageInfo": {
+              "newsletterJid": "120363393471527483@newsletter",
+              "serverMessageId": 127,
+              "newsletterName": "Elysia Assistant"
+            }
+          }
+        }
+      },
+      "verifiedBizName": "forget about me",
+      "id": "3EB0E3B96D6AC6FBC01FAB",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "628867627478@s.whatsapp.net",
+      "participant": "628867627478@s.whatsapp.net",
+      "mtype": "interactiveMessage",
+      "msg": {
+        "header": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m231/AQMh6BgBmM-2nwfKErnXp77j51kKM-4-mT_WrojBoeCfJyZLz56HkWnZKkH6UaxfVAe6bsnKOOLgqjw_RYuSH_g8e-7bwAQbVueHPgt-rQ?ccb=9-4&oh=01_Q5Aa6QE8cGedpZaNqa9_CISQq9VFuRNa1f6nm61lTEXA5guCWw&oe=6B5D00C5&_nc_sid=e6ed6c&mms3=true",
+            "mimetype": "image/jpeg",
+            "fileSha256": "wGmpxwOQB5uPqUxL2JG7YhiLGYd7D3WDx9wGndFVzj8=",
+            "fileLength": "99011",
+            "height": 648,
+            "width": 1152,
+            "mediaKey": "bBYH9ZvyWRebBmSxoxFCP+Xgl9gqTurjrrp/9gvtNCs=",
+            "fileEncSha256": "bP6MkPHf73xu27jKrK6eQQh75DVeL5BTe7NzAYMGEvw=",
+            "directPath": "/o1/v/t24/f2/m231/AQMh6BgBmM-2nwfKErnXp77j51kKM-4-mT_WrojBoeCfJyZLz56HkWnZKkH6UaxfVAe6bsnKOOLgqjw_RYuSH_g8e-7bwAQbVueHPgt-rQ?ccb=9-4&oh=01_Q5Aa6QE8cGedpZaNqa9_CISQq9VFuRNa1f6nm61lTEXA5guCWw&oe=6B5D00C5&_nc_sid=e6ed6c",
+            "mediaKeyTimestamp": "1798675238",
+            "jpegThumbnail": "/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMEBQYC/8QAKhAAAgEDAgMHBQAAAAAAAAAAAQIDAAQREiEFMVEGEyJBYYGhFCMyNuH/xAAXAQADAQAAAAAAAAAAAAAAAAACAwQB/8QAHBEAAgICAwAAAAAAAAAAAAAAAAECESEyMUFR/9oADAMBAAIRAxEAPwB3B7dL6xfit6RNPMxWMMNokHQevWl8UtbR7aRtLBWXUxU7H3qTaxSW9nLFNcrEo8Uay7HB2GeXTyqJecQku7Zo40VLXTpDhs4boRzAFOXhao0smRFlcNDlE+2waQDbUQNj6+1H0wjgd5UlU4IAIwM7c6aLm4hfuUk0lY9IJwuADkY/tdPPPc4towZdXhVQ5PxmlEtZNBxx2fhNqzsWbvlGScn8Krh+xx+sij4ooo+yqWpFm3sJQeSyuAOgq47JAMQSMlI2058t/KiitXIK2R//2Q=="
+          },
+          "hasMediaAttachment": true
+        },
+        "body": {
+          "text": "Halo *𒀱*, Selamat Pagi 🌅\nSaya *Elysia Assistant*, asisten WhatsApp otomatis siap membantu kebutuhan kamu."
+        },
+        "footer": {
+          "text": "✦ *PROFILE*\n› Nama   : 𒀱\n› Status : 👑 Owner\n› Limit  : ∞\n\n✦ *SYSTEM*\n› Bot     : Elysia Assistant\n› Versi   : v6 free\n› Owner   : pais\n› Fitur   : 2077 command\n› Waktu   : 08.00 WITA\n› Uptime  : 22m 46s\n\nKetik *.allmenu* untuk melihat semua fitur."
+        },
+        "nativeFlowMessage": {
+          "buttons": [
+            {
+              "name": "single_select",
+              "buttonParamsJson": "{\"title\":\"Menu\",\"sections\":[{\"title\":\"MAIN MENU\",\"rows\":[{\"title\":\"📋 All Menu\",\"description\":\"Lihat semua 2077 fitur bot\",\"id\":\".allmenu\"},{\"title\":\"🕹️ Rich Menu\",\"description\":\"Buka tampilan HTML interaktif\",\"id\":\".richmenu\"},{\"title\":\"👤 Profile\",\"description\":\"Lihat informasi akun kamu\",\"id\":\".profile\"},{\"title\":\"📜 Rules\",\"description\":\"Baca panduan dan aturan bot\",\"id\":\".rules\"},{\"title\":\"👑 Owner Bot\",\"description\":\"Hubungi pengembang bot\",\"id\":\".owner\"}]},{\"title\":\"KATEGORI FITUR 1/4\",\"rows\":[{\"title\":\"🏠 MAIN\",\"description\":\"21 fitur tersedia\",\"id\":\".allmenu main\"},{\"title\":\"🤖 AI\",\"description\":\"3 fitur tersedia\",\"id\":\".allmenu ai\"},{\"title\":\"📥 DOWNLOAD\",\"description\":\"65 fitur tersedia\",\"id\":\".allmenu download\"},{\"title\":\"🔍 SEARCH\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu search\"},{\"title\":\"🛠️ TOOLS\",\"description\":\"313 fitur tersedia\",\"id\":\".allmenu tools\"},{\"title\":\"🖼️ STICKER\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu sticker\"},{\"title\":\"🎨 MAKER\",\"description\":\"159 fitur tersedia\",\"id\":\".allmenu maker\"},{\"title\":\"🎨 CANVAS\",\"description\":\"23 fitur tersedia\",\"id\":\".allmenu canvas\"},{\"title\":\"🔄 CONVERT\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu convert\"},{\"title\":\"🎧 AUDIO\",\"description\":\"22 fitur tersedia\",\"id\":\".allmenu audio\"}]},{\"title\":\"KATEGORI FITUR 2/4\",\"rows\":[{\"title\":\"🎚️ AUDIOFX\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu audiofx\"},{\"title\":\"📢 CHANNEL\",\"description\":\"21 fitur tersedia\",\"id\":\".allmenu channel\"},{\"title\":\"👥 GROUP\",\"description\":\"124 fitur tersedia\",\"id\":\".allmenu group\"},{\"title\":\"🎮 FUN\",\"description\":\"119 fitur tersedia\",\"id\":\".allmenu fun\"},{\"title\":\"🎯 GAME\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu game\"},{\"title\":\"🕹️ RICH\",\"description\":\"54 fitur tersedia\",\"id\":\".allmenu rich\"},{\"title\":\"🧩 TEBAK\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu tebak\"},{\"title\":\"⚔️ RPG\",\"description\":\"299 fitur tersedia\",\"id\":\".allmenu rpg\"},{\"title\":\"🏰 CLAN\",\"description\":\"28 fitur tersedia\",\"id\":\".allmenu clan\"},{\"title\":\"🎭 ROLEPLAY\",\"description\":\"13 fitur tersedia\",\"id\":\".allmenu roleplay\"}]},{\"title\":\"KATEGORI FITUR 3/4\",\"rows\":[{\"title\":\"🍥 ANIME\",\"description\":\"51 fitur tersedia\",\"id\":\".allmenu anime\"},{\"title\":\"🔮 CEK\",\"description\":\"119 fitur tersedia\",\"id\":\".allmenu cek\"},{\"title\":\"💌 MENFESS\",\"description\":\"11 fitur tersedia\",\"id\":\".allmenu menfess\"},{\"title\":\"🔎 STALKER\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu stalker\"},{\"title\":\"📊 USER\",\"description\":\"17 fitur tersedia\",\"id\":\".allmenu user\"},{\"title\":\"🪙 CRYPTO\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu crypto\"},{\"title\":\"📈 SAHAM\",\"description\":\"15 fitur tersedia\",\"id\":\".allmenu saham\"},{\"title\":\"📚 EDUKASI\",\"description\":\"35 fitur tersedia\",\"id\":\".allmenu edukasi\"},{\"title\":\"🕌 ISLAMI\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu islami\"},{\"title\":\"🔮 PRIMBON\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu primbon\"}]},{\"title\":\"KATEGORI FITUR 4/4\",\"rows\":[{\"title\":\"💬 QUOTES\",\"description\":\"64 fitur tersedia\",\"id\":\".allmenu quotes\"},{\"title\":\"🧮 KALKULATOR\",\"description\":\"30 fitur tersedia\",\"id\":\".allmenu kalkulator\"},{\"title\":\"💻 DEVTOOLS\",\"description\":\"35 fitur tersedia\",\"id\":\".allmenu devtools\"},{\"title\":\"▲ VERCEL\",\"description\":\"7 fitur tersedia\",\"id\":\".allmenu vercel\"},{\"title\":\"🛒 STORE\",\"description\":\"32 fitur tersedia\",\"id\":\".allmenu store\"},{\"title\":\"📨 JPM\",\"description\":\"25 fitur tersedia\",\"id\":\".allmenu jpm\"},{\"title\":\"📁 PREMIUM\",\"description\":\"9 fitur tersedia\",\"id\":\".allmenu premium\"},{\"title\":\"👑 OWNER\",\"description\":\"148 fitur tersedia\",\"id\":\".allmenu owner\"}]}],\"icon\":\"DEFAULT\"}"
+            },
+            {
+              "name": "single_select",
+              "buttonParamsJson": "{\"title\":\"Support\",\"sections\":[{\"title\":\"SUPPORT ELYSIA ASSISTANT\",\"rows\":[{\"title\":\"Contact Owner\",\"description\":\"Chat langsung dengan pengembang\",\"id\":\".owner\"},{\"title\":\"Donasi\",\"description\":\"Dukung pengembangan bot\",\"id\":\".donasi\"}]}],\"icon\":\"REVIEW\"}"
+            },
+            {
+              "name": "cta_url",
+              "buttonParamsJson": "{\"display_text\":\"Website\",\"url\":\"https://arthazyspace.my.id\",\"merchant_url\":\"https://arthazyspace.my.id\"}"
+            }
+          ],
+          "messageParamsJson": ""
+        },
+        "contextInfo": {
+          "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+          "participant": "6288212949095@s.whatsapp.net",
+          "quotedMessage": {
+            "conversation": ".menu"
+          },
+          "mentionedJid": [
+            "6288212949095@s.whatsapp.net"
+          ],
+          "forwardingScore": 1,
+          "isForwarded": true,
+          "forwardedNewsletterMessageInfo": {
+            "newsletterJid": "120363393471527483@newsletter",
+            "serverMessageId": 127,
+            "newsletterName": "Elysia Assistant"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [
+        "6288212949095@s.whatsapp.net"
+      ],
+      "quoted": {
+        "text": ".menu",
+        "mtype": "conversation",
+        "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+        "chat": "120363427618821749@g.us",
+        "isBaileys": false,
+        "sender": "6288212949095@s.whatsapp.net",
+        "fromMe": false,
+        "mentionedJid": [
+          "6288212949095@s.whatsapp.net"
+        ],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": false,
+            "id": "ACDC50917DC8E394ECA8D68257F9B80B"
+          },
+          "message": {
+            "conversation": ".menu"
+          },
+          "participant": "6288212949095@s.whatsapp.net"
+        }
+      },
+      "text": ""
+    }
+  ],
+  [
+    "3EB07FBC6CEB4D301966F7",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "3EB07FBC6CEB4D301966F7",
+        "participant": "6285886913123@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675238,
+      "pushName": "but you never look back",
+      "broadcast": false,
+      "message": {
+        "interactiveMessage": {
+          "header": {
+            "title": "NERO-MD",
+            "subtitle": "Online · 07:00 WIB",
+            "hasMediaAttachment": false,
+            "locationMessage": {
+              "degreesLatitude": 35.6595,
+              "degreesLongitude": 139.7005,
+              "name": "❄ Nero-MD · Shibuya, Tokyo",
+              "address": "東京都渋谷区 · Shibuya, Tokyo 🇯🇵 · v2.3.1"
+            }
+          },
+          "body": {
+            "text": "╭─〔 ✦ *NERO-MD* ✦ 〕─╮\n│ 👋 Selamat pagi, @46390394781722\n│ 📅 Kamis, 31 Desember 2026  •  🕒 07:00 WIB\n╰──────────────────────╯\n\n╭─〔 📊 *STATUS AKUN* 〕─╮\n│ 👑 Peran  : Owner\n│ ✦ Credit : ∞ ✦ (Owner)\n│ 🎫 Status : premium 👑 (Owner)\n│ 🎁 Daily  : ∞ (Owner)\n╰──────────────────────╯\n\n╭─〔 🎮 *RPG DYNASTY* 〕─╮\n│ Belum mulai — ketik *.profile*\n│ 🧭 Buka RPG : *.rpg*\n╰──────────────────────╯\n\n╭─〔 📚 *MENU UTAMA* 〕─╮\n│ 📦 1933 fitur • 🗂 25 kategori\n│ 🔽 Pilih kategori di tombol bawah\n│ 📜 Semua fitur : *.menu all*\n╰──────────────────────╯\n\n_Pilih menu lewat tombol di bawah, ya._"
+          },
+          "footer": {
+            "text": "© Nero-MD"
+          },
+          "nativeFlowMessage": {
+            "buttons": [
+              {
+                "name": "single_select",
+                "buttonParamsJson": "{\"title\":\"📚 List Menu\",\"sections\":[{\"title\":\"╭─「𝗨𝗠𝗨𝗠」\",\"rows\":[{\"title\":\"乂 𝗙𝗨𝗡\",\"description\":\"📜 146 command\",\"id\":\".menu fun\"},{\"title\":\"📰 𝗕𝗘𝗥𝗜𝗧𝗔\",\"description\":\"📜 19 command\",\"id\":\".menu news\"},{\"title\":\"🔎 𝗦𝗘𝗔𝗥𝗖𝗛\",\"description\":\"📜 75 command\",\"id\":\".menu search\"},{\"title\":\"⛩️ 𝗔𝗡𝗜𝗠𝗘\",\"description\":\"📜 65 command\",\"id\":\".menu anime\"},{\"title\":\"🕵️ 𝗦𝗧𝗔𝗟𝗞\",\"description\":\"📜 41 command\",\"id\":\".menu stalk\"},{\"title\":\"📖 𝗡𝗢𝗩𝗘𝗟\",\"description\":\"📜 5 command\",\"id\":\".menu novel\"},{\"title\":\"✝️ 𝗖𝗛𝗥𝗜𝗦𝗧𝗜𝗔𝗡\",\"description\":\"📜 18 command\",\"id\":\".menu christian\"},{\"title\":\"🕌 𝗜𝗦𝗟𝗔𝗠𝗜𝗖\",\"description\":\"📜 18 command\",\"id\":\".menu islamic\"}]},{\"title\":\"╭─「𝗔𝗜 & 𝗧𝗢𝗢𝗟𝗦」\",\"rows\":[{\"title\":\"🧠 𝗔𝗜\",\"description\":\"📜 118 command\",\"id\":\".menu ai\"},{\"title\":\"🛠️ 𝗧𝗢𝗢𝗟𝗦\",\"description\":\"📜 211 command\",\"id\":\".menu tools\"},{\"title\":\"🔄 𝗖𝗢𝗡𝗩𝗘𝗥𝗧\",\"description\":\"📜 41 command\",\"id\":\".menu convert\"},{\"title\":\"🖼️ 𝗠𝗔𝗞𝗘𝗥\",\"description\":\"📜 24 command\",\"id\":\".menu canvas\"},{\"title\":\"🎬 𝗠𝗔𝗞𝗘 𝗩𝗜𝗗𝗘𝗢\",\"description\":\"📜 3 command\",\"id\":\".menu canvasvideo\"},{\"title\":\"🎨 𝗦𝗧𝗜𝗖𝗞𝗘𝗥\",\"description\":\"📜 51 command\",\"id\":\".menu sticker\"}]},{\"title\":\"╭─「𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗 & 𝗠𝗘𝗗𝗜𝗔」\",\"rows\":[{\"title\":\"📥 𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗𝗘𝗥\",\"description\":\"📜 42 command\",\"id\":\".menu downloader\"},{\"title\":\"🎬 𝗔𝗠𝗥𝗘𝗡𝗗𝗘𝗥\",\"description\":\"📜 2 command\",\"id\":\".menu amrender\"}]},{\"title\":\"╭─「𝗦𝗢𝗨𝗡𝗗」\",\"rows\":[{\"title\":\"🔊 𝗦𝗢𝗨𝗡𝗗\",\"description\":\"📜 86 command\",\"id\":\".menu sound\"}]},{\"title\":\"╭─「𝗚𝗔𝗠𝗘 & 𝗥𝗣𝗚」\",\"rows\":[{\"title\":\"🎮 𝗚𝗔𝗠𝗘\",\"description\":\"📜 280 command\",\"id\":\".menu game\"},{\"title\":\"🏰 𝗥𝗣𝗚 𝗗𝗬𝗡𝗔𝗦𝗧𝗬\",\"description\":\"📜 474 command\",\"id\":\".menu rpg\"}]},{\"title\":\"╭─「𝗚𝗥𝗢𝗨𝗣 & 𝗣𝗨𝗦𝗛」\",\"rows\":[{\"title\":\"👥 𝗚𝗥𝗢𝗨𝗣\",\"description\":\"📜 114 command\",\"id\":\".menu group\"},{\"title\":\"📤 𝗣𝗨𝗦𝗛\",\"description\":\"📜 6 command\",\"id\":\".menu push\"},{\"title\":\"📱 𝗡𝗢𝗞𝗢𝗦 𝗣𝗨𝗦𝗔𝗧 (𝗢𝗧𝗣)\",\"description\":\"📜 10 command\",\"id\":\".menu nokos\"}]},{\"title\":\"╭─「𝗦𝗜𝗦𝗧𝗘𝗠」\",\"rows\":[{\"title\":\"👑 𝗢𝗪𝗡𝗘𝗥\",\"description\":\"📜 31 command\",\"id\":\".menu owner\"},{\"title\":\"🏪 𝗦𝗧𝗢𝗥𝗘\",\"description\":\"📜 32 command\",\"id\":\".menu store\"},{\"title\":\"💎 𝗦𝗘𝗪𝗔 𝗕𝗢𝗧\",\"description\":\"📜 21 command\",\"id\":\".menu sewa\"}]}],\"icon\":\"DEFAULT\"}"
+              },
+              {
+                "name": "cta_url",
+                "buttonParamsJson": "{\"display_text\":\" \",\"url\":\"https://whatsapp.com/channel/0029Vb9zbkuLI8YQqprXe72S\",\"icon\":\"PROMOTION\"}"
+              },
+              {
+                "name": "quick_reply",
+                "buttonParamsJson": "{\"display_text\":\"📋 Semua Fitur\",\"id\":\".menu all\",\"icon\":\"DOCUMENT\"}"
+              }
+            ],
+            "messageParamsJson": "{\"bottom_sheet\":{\"list_title\":\"📂 Pilih Kategori\",\"button_title\":\"🍙 Lihat Kategori\",\"in_thread_buttons_limit\":3,\"divider_indices\":[1,2]},\"limited_time_offer\":{\"text\":\"NERO-MD\",\"url\":\"https://whatsapp.com/channel/0029Vb9zbkuLI8YQqprXe72S\",\"copy_code\":\"NERO\",\"expiration_time\":1798678838282}}"
+          },
+          "contextInfo": {
+            "stanzaId": "442D0C7DC86824A3",
+            "participant": "628111500998@s.whatsapp.net",
+            "quotedMessage": {
+              "conversation": "▶ Nero-MD"
+            },
+            "remoteJid": "628111500998@s.whatsapp.net",
+            "mentionedJid": [
+              "46390394781722@lid"
+            ]
+          }
+        }
+      },
+      "id": "3EB07FBC6CEB4D301966F7",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6285886913123@s.whatsapp.net",
+      "participant": "6285886913123@s.whatsapp.net",
+      "mtype": "interactiveMessage",
+      "msg": {
+        "header": {
+          "title": "NERO-MD",
+          "subtitle": "Online · 07:00 WIB",
+          "hasMediaAttachment": false,
+          "locationMessage": {
+            "degreesLatitude": 35.6595,
+            "degreesLongitude": 139.7005,
+            "name": "❄ Nero-MD · Shibuya, Tokyo",
+            "address": "東京都渋谷区 · Shibuya, Tokyo 🇯🇵 · v2.3.1"
+          }
+        },
+        "body": {
+          "text": "╭─〔 ✦ *NERO-MD* ✦ 〕─╮\n│ 👋 Selamat pagi, @46390394781722\n│ 📅 Kamis, 31 Desember 2026  •  🕒 07:00 WIB\n╰──────────────────────╯\n\n╭─〔 📊 *STATUS AKUN* 〕─╮\n│ 👑 Peran  : Owner\n│ ✦ Credit : ∞ ✦ (Owner)\n│ 🎫 Status : premium 👑 (Owner)\n│ 🎁 Daily  : ∞ (Owner)\n╰──────────────────────╯\n\n╭─〔 🎮 *RPG DYNASTY* 〕─╮\n│ Belum mulai — ketik *.profile*\n│ 🧭 Buka RPG : *.rpg*\n╰──────────────────────╯\n\n╭─〔 📚 *MENU UTAMA* 〕─╮\n│ 📦 1933 fitur • 🗂 25 kategori\n│ 🔽 Pilih kategori di tombol bawah\n│ 📜 Semua fitur : *.menu all*\n╰──────────────────────╯\n\n_Pilih menu lewat tombol di bawah, ya._"
+        },
+        "footer": {
+          "text": "© Nero-MD"
+        },
+        "nativeFlowMessage": {
+          "buttons": [
+            {
+              "name": "single_select",
+              "buttonParamsJson": "{\"title\":\"📚 List Menu\",\"sections\":[{\"title\":\"╭─「𝗨𝗠𝗨𝗠」\",\"rows\":[{\"title\":\"乂 𝗙𝗨𝗡\",\"description\":\"📜 146 command\",\"id\":\".menu fun\"},{\"title\":\"📰 𝗕𝗘𝗥𝗜𝗧𝗔\",\"description\":\"📜 19 command\",\"id\":\".menu news\"},{\"title\":\"🔎 𝗦𝗘𝗔𝗥𝗖𝗛\",\"description\":\"📜 75 command\",\"id\":\".menu search\"},{\"title\":\"⛩️ 𝗔𝗡𝗜𝗠𝗘\",\"description\":\"📜 65 command\",\"id\":\".menu anime\"},{\"title\":\"🕵️ 𝗦𝗧𝗔𝗟𝗞\",\"description\":\"📜 41 command\",\"id\":\".menu stalk\"},{\"title\":\"📖 𝗡𝗢𝗩𝗘𝗟\",\"description\":\"📜 5 command\",\"id\":\".menu novel\"},{\"title\":\"✝️ 𝗖𝗛𝗥𝗜𝗦𝗧𝗜𝗔𝗡\",\"description\":\"📜 18 command\",\"id\":\".menu christian\"},{\"title\":\"🕌 𝗜𝗦𝗟𝗔𝗠𝗜𝗖\",\"description\":\"📜 18 command\",\"id\":\".menu islamic\"}]},{\"title\":\"╭─「𝗔𝗜 & 𝗧𝗢𝗢𝗟𝗦」\",\"rows\":[{\"title\":\"🧠 𝗔𝗜\",\"description\":\"📜 118 command\",\"id\":\".menu ai\"},{\"title\":\"🛠️ 𝗧𝗢𝗢𝗟𝗦\",\"description\":\"📜 211 command\",\"id\":\".menu tools\"},{\"title\":\"🔄 𝗖𝗢𝗡𝗩𝗘𝗥𝗧\",\"description\":\"📜 41 command\",\"id\":\".menu convert\"},{\"title\":\"🖼️ 𝗠𝗔𝗞𝗘𝗥\",\"description\":\"📜 24 command\",\"id\":\".menu canvas\"},{\"title\":\"🎬 𝗠𝗔𝗞𝗘 𝗩𝗜𝗗𝗘𝗢\",\"description\":\"📜 3 command\",\"id\":\".menu canvasvideo\"},{\"title\":\"🎨 𝗦𝗧𝗜𝗖𝗞𝗘𝗥\",\"description\":\"📜 51 command\",\"id\":\".menu sticker\"}]},{\"title\":\"╭─「𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗 & 𝗠𝗘𝗗𝗜𝗔」\",\"rows\":[{\"title\":\"📥 𝗗𝗢𝗪𝗡𝗟𝗢𝗔𝗗𝗘𝗥\",\"description\":\"📜 42 command\",\"id\":\".menu downloader\"},{\"title\":\"🎬 𝗔𝗠𝗥𝗘𝗡𝗗𝗘𝗥\",\"description\":\"📜 2 command\",\"id\":\".menu amrender\"}]},{\"title\":\"╭─「𝗦𝗢𝗨𝗡𝗗」\",\"rows\":[{\"title\":\"🔊 𝗦𝗢𝗨𝗡𝗗\",\"description\":\"📜 86 command\",\"id\":\".menu sound\"}]},{\"title\":\"╭─「𝗚𝗔𝗠𝗘 & 𝗥𝗣𝗚」\",\"rows\":[{\"title\":\"🎮 𝗚𝗔𝗠𝗘\",\"description\":\"📜 280 command\",\"id\":\".menu game\"},{\"title\":\"🏰 𝗥𝗣𝗚 𝗗𝗬𝗡𝗔𝗦𝗧𝗬\",\"description\":\"📜 474 command\",\"id\":\".menu rpg\"}]},{\"title\":\"╭─「𝗚𝗥𝗢𝗨𝗣 & 𝗣𝗨𝗦𝗛」\",\"rows\":[{\"title\":\"👥 𝗚𝗥𝗢𝗨𝗣\",\"description\":\"📜 114 command\",\"id\":\".menu group\"},{\"title\":\"📤 𝗣𝗨𝗦𝗛\",\"description\":\"📜 6 command\",\"id\":\".menu push\"},{\"title\":\"📱 𝗡𝗢𝗞𝗢𝗦 𝗣𝗨𝗦𝗔𝗧 (𝗢𝗧𝗣)\",\"description\":\"📜 10 command\",\"id\":\".menu nokos\"}]},{\"title\":\"╭─「𝗦𝗜𝗦𝗧𝗘𝗠」\",\"rows\":[{\"title\":\"👑 𝗢𝗪𝗡𝗘𝗥\",\"description\":\"📜 31 command\",\"id\":\".menu owner\"},{\"title\":\"🏪 𝗦𝗧𝗢𝗥𝗘\",\"description\":\"📜 32 command\",\"id\":\".menu store\"},{\"title\":\"💎 𝗦𝗘𝗪𝗔 𝗕𝗢𝗧\",\"description\":\"📜 21 command\",\"id\":\".menu sewa\"}]}],\"icon\":\"DEFAULT\"}"
+            },
+            {
+              "name": "cta_url",
+              "buttonParamsJson": "{\"display_text\":\" \",\"url\":\"https://whatsapp.com/channel/0029Vb9zbkuLI8YQqprXe72S\",\"icon\":\"PROMOTION\"}"
+            },
+            {
+              "name": "quick_reply",
+              "buttonParamsJson": "{\"display_text\":\"📋 Semua Fitur\",\"id\":\".menu all\",\"icon\":\"DOCUMENT\"}"
+            }
+          ],
+          "messageParamsJson": "{\"bottom_sheet\":{\"list_title\":\"📂 Pilih Kategori\",\"button_title\":\"🍙 Lihat Kategori\",\"in_thread_buttons_limit\":3,\"divider_indices\":[1,2]},\"limited_time_offer\":{\"text\":\"NERO-MD\",\"url\":\"https://whatsapp.com/channel/0029Vb9zbkuLI8YQqprXe72S\",\"copy_code\":\"NERO\",\"expiration_time\":1798678838282}}"
+        },
+        "contextInfo": {
+          "stanzaId": "442D0C7DC86824A3",
+          "participant": "628111500998@s.whatsapp.net",
+          "quotedMessage": {
+            "conversation": "▶ Nero-MD"
+          },
+          "remoteJid": "628111500998@s.whatsapp.net",
+          "mentionedJid": [
+            "46390394781722@lid"
+          ]
+        }
+      },
+      "body": "",
+      "mentionedJid": [
+        "46390394781722@lid"
+      ],
+      "quoted": {
+        "text": "▶ Nero-MD",
+        "mtype": "conversation",
+        "id": "442D0C7DC86824A3",
+        "chat": "628111500998@s.whatsapp.net",
+        "isBaileys": false,
+        "sender": "628111500998@s.whatsapp.net",
+        "fromMe": false,
+        "mentionedJid": [
+          "46390394781722@lid"
+        ],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "628111500998@s.whatsapp.net",
+            "fromMe": false,
+            "id": "442D0C7DC86824A3"
+          },
+          "message": {
+            "conversation": "▶ Nero-MD"
+          },
+          "participant": "628111500998@s.whatsapp.net"
+        }
+      },
+      "text": ""
+    }
+  ],
+  [
+    "3EB0B2A8DC9199D6EDDC7E",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "3EB0B2A8DC9199D6EDDC7E",
+        "participant": "6288231625715@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675238,
+      "pushName": "look forward and never comeback",
+      "broadcast": false,
+      "message": {
+        "messageContextInfo": {
+          "deviceListMetadata": {},
+          "deviceListMetadataVersion": 2
+        },
+        "interactiveMessage": {
+          "header": {
+            "imageMessage": {
+              "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m628/AQMO0TwAHNZNnOIOCQeJ59bq4HMtxg_19KrznzH_HMHLUxseHNtpQqzabXkbb07MTNKTDj1GPUO7tGNxD5VHQTLXC0zEztmTwjRFTRdFPg?ccb=9-4&oh=01_Q5Aa6QHystdSZL27ZFp1ltO20ehaFQQGMKExsqibRMtofOY6ew&oe=6B5D2681&_nc_sid=e6ed6c&mms3=true",
+              "mimetype": "image/jpeg",
+              "fileSha256": "k8FC1JwmXv2cKYsfV3GQY+hWPsi/DXQf10VR/QVg1/I=",
+              "fileLength": "115327",
+              "height": 720,
+              "width": 1280,
+              "mediaKey": "lq1f+CA30COnLOCVx8S+QNUcII4TRnGd/OAIm8OVSsw=",
+              "fileEncSha256": "ZD3z7/iBMOaMaVkMGmUgWMLcnAxS4JiQGTIgWjBC1vI=",
+              "directPath": "/o1/v/t24/f2/m628/AQMO0TwAHNZNnOIOCQeJ59bq4HMtxg_19KrznzH_HMHLUxseHNtpQqzabXkbb07MTNKTDj1GPUO7tGNxD5VHQTLXC0zEztmTwjRFTRdFPg?ccb=9-4&oh=01_Q5Aa6QHystdSZL27ZFp1ltO20ehaFQQGMKExsqibRMtofOY6ew&oe=6B5D2681&_nc_sid=e6ed6c",
+              "mediaKeyTimestamp": "1798675238",
+              "jpegThumbnail": "/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAABgACAwQH/8QAKBAAAgEDAwEIAwAAAAAAAAAAAQIDAAURBBIhMQYTI0FRYZGhM4Gx/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAIDAf/EABkRAAIDAQAAAAAAAAAAAAAAAAABAhEhMf/aAAwDAQACEQMRAD8AUWnR6O1xuu6NZVO1ndhzxnjnge3X1rtkmimJijnjEjDAIYEg444865Zrbo9XumMUZkY53Fdw3Y68ewrWLLANMoAVZ1z3ciJyhOQCBnyzQb12zz+GKe4X3GrZ5ZO+w5Vd2/aeVH6HxSiXVnsvdHhSBm0OozLGgf8AG3Rtvtz0NHmQ2m9CKbUNC0Mm5WAyu4cBiPQj6NIXtUl0viz3KfwAvgoCBuXk4OPkml2i9RjLdQpACscDHPlR/tjPNBZJGhlkjYtjKMQfqqqmIPoLvoAuKgDjuI/5WfZxmN70GSTmXaeeowRj4qqoZSJ//9k="
+            },
+            "hasMediaAttachment": true
+          },
+          "body": {
+            "text": " "
+          },
+          "footer": {
+            "text": "╭ ┈──ׅ─┈─ׅ─┈─ׅ─┈─ׅ─\n│   ---- *⫹ INFO BOT ⫺* ----\n│╭ ┈──ׅ───ׅ──ׅ─┈─ׅ─\n││ *𖢷 ׁ 𖹭₊  Name   :* Kaguya MD\n││ *𖢷 ׁ 𖹭₊  Owner  :* pais\n││ *𖢷 ׁ 𖹭₊  Prefix :* .\n││ *𖢷 ׁ 𖹭₊  Versi  :* 10.0\n││ *𖢷 ׁ 𖹭₊  Mode   :* PUBLIC\n││ *𖢷 ׁ 𖹭₊  Uptime :* 4h 14m 41s\n││ *𖢷 ׁ 𖹭₊  Command:* 2967\n│╰┈─ׅ──ֺ─ֺ──ׅ──ׅ─ֺ─ֺ\n╰┈─ׅ──ֺ─ֺ───ׅ─  ׅ ⏝ׅ︶ ׅ 𝅄\n\n╭ ┈──ׅ─┈─ׅ─┈─ׅ─┈─ׅ─\n│  ---- *⫹ INFO USER ⫺* ----\n│╭ ┈──ׅ─┈─ׅ─┈─ׅ──ׅ─\n││ *𖢷 ׁ 𖹭₊  Name    :* 𒀱\n││ *𖢷 ׁ 𖹭₊  Status   :* Owner\n││ *𖢷 ׁ 𖹭₊  Level    :* 0 (Bronze)\n││ *𖢷 ׁ 𖹭₊  Limit    :* ∞\n││ *𖢷 ׁ 𖹭₊  Exp      :* 0\n│╰┈─ׅ──ֺ─ֺ──ׅ─ֺ─ֺ─ׅ─\n╰┈─ׅ──ֺ─ֺ───ׅ─  ׅ ⏝ׅ︶ ׅ 𝅄\n\n┇╭─•⪨  *`CMD CATEGORY`*\n┇├───────────\n┇│✎ all\n┇│✎ premium (40)\n┇│✎ ai (57)\n┇│✎ gacha-nokos (14)\n┇│✎ reseller-premku (12)\n┇│✎ store (43)\n┇│✎ sewa-bot (12)\n┇│✎ gopay-merchant (9)\n┇│✎ main (28)\n┇│✎ rich (33)\n┇│✎ panel (30)\n┇│✎ channel (26)\n┇│✎ cloud (64)\n┇│✎ group (176)\n┇│✎ jpm (63)\n┇│✎ sticker (51)\n┇│✎ maker (199)\n┇│✎ anime (26)\n┇│✎ download (88)\n┇│✎ stalker (14)\n┇│✎ fun (116)\n┇│✎ menfess (23)\n┇│✎ tools (160)\n┇│✎ search (87)\n┇│✎ clan (28)\n┇│✎ convert (135)\n┇│✎ cek (167)\n┇│✎ game (31)\n┇│✎ tebak (26)\n┇│✎ boardgame (288)\n┇│✎ wiki (125)\n┇│✎ roleplay (133)\n┇│✎ rpg (347)\n┇│✎ user (58)\n┇│✎ owner (260)\n┇╰──────────⌯⌲\n\n› ᴜꜱᴇ  : .ᴍᴇɴᴜ [ᴄᴀᴛᴇɢᴏʀʏ]\n› ᴇx   : .ᴍᴇɴᴜ ᴀʟʟ\n\n❏ ꜱᴄʀɪᴘᴛ *ᴋᴀɢᴜʏᴀ ᴍᴅ* ꜱᴇʟᴀʟᴜ ᴍᴇɴᴅᴀᴘᴀᴛᴋᴀɴ ᴜᴘᴅᴀᴛᴇ ᴛᴇʀʙᴀʀᴜ ᴍᴇʟᴀʟᴜɪ ᴄʜᴀɴɴᴇʟ ᴡʜᴀᴛꜱᴀᴘᴘ:\nhttps://whatsapp.com/channel/0029VabymHd4CrfnqPLPzk3n\n\n❏ ᴡᴇʙꜱɪᴛᴇ ʀᴇꜱᴍɪ ᴅᴇᴠᴇʟᴏᴘᴇʀ:\nhttps://devcukurukuk.biz.id\n\n*INFO WEBSITE PANEL LEGAL*\nhttps://zanspiwptero.shoppanel.my.id\n*KODE PROMO: YANNHEMAT*\n> LEGAL, AMAN, FAST, ANTI COLONG"
+          },
+          "nativeFlowMessage": {
+            "buttons": [
+              {
+                "name": "single_select",
+                "buttonParamsJson": "{\"title\":\"Menu\",\"sections\":[{\"title\":\"MAIN MENU\",\"rows\":[{\"title\":\"All Menu\",\"description\":\"Lihat semua 2967 fitur bot\",\"id\":\".menu all\"},{\"title\":\"Profile\",\"description\":\"Lihat informasi akun kamu\",\"id\":\".profile\"},{\"title\":\"Rules\",\"description\":\"Baca panduan dan aturan bot\",\"id\":\".rules\"},{\"title\":\"Owner Bot\",\"description\":\"Hubungi pengembang bot\",\"id\":\".owner\"}]},{\"title\":\"KATEGORI FITUR 1/4\",\"rows\":[{\"title\":\"💎 PREMIUM\",\"description\":\"40 fitur tersedia\",\"id\":\".menu premium\"},{\"title\":\"🤖 AI\",\"description\":\"57 fitur tersedia\",\"id\":\".menu ai\"},{\"title\":\"🎰 GACHA NOKOS\",\"description\":\"14 fitur tersedia\",\"id\":\".menu gacha-nokos\"},{\"title\":\"🛒 RESELLER PREMKU\",\"description\":\"12 fitur tersedia\",\"id\":\".menu reseller-premku\"},{\"title\":\"🏪 STORE\",\"description\":\"43 fitur tersedia\",\"id\":\".menu store\"},{\"title\":\"🤝 SEWA BOT\",\"description\":\"12 fitur tersedia\",\"id\":\".menu sewa-bot\"},{\"title\":\"💳 GOPAY MERCHANT\",\"description\":\"9 fitur tersedia\",\"id\":\".menu gopay-merchant\"},{\"title\":\"🏠 MAIN\",\"description\":\"28 fitur tersedia\",\"id\":\".menu main\"},{\"title\":\"🕹️ RICH\",\"description\":\"33 fitur tersedia\",\"id\":\".menu rich\"},{\"title\":\"🖥️ PANEL\",\"description\":\"30 fitur tersedia\",\"id\":\".menu panel\"}]},{\"title\":\"KATEGORI FITUR 2/4\",\"rows\":[{\"title\":\"📢 CHANNEL\",\"description\":\"26 fitur tersedia\",\"id\":\".menu channel\"},{\"title\":\"☁️ CLOUD\",\"description\":\"64 fitur tersedia\",\"id\":\".menu cloud\"},{\"title\":\"👥 GROUP\",\"description\":\"176 fitur tersedia\",\"id\":\".menu group\"},{\"title\":\"📨 JPM\",\"description\":\"63 fitur tersedia\",\"id\":\".menu jpm\"},{\"title\":\"🖼️ STICKER\",\"description\":\"51 fitur tersedia\",\"id\":\".menu sticker\"},{\"title\":\"🎨 MAKER\",\"description\":\"199 fitur tersedia\",\"id\":\".menu maker\"},{\"title\":\"🍥 ANIME\",\"description\":\"26 fitur tersedia\",\"id\":\".menu anime\"},{\"title\":\"📥 DOWNLOAD\",\"description\":\"88 fitur tersedia\",\"id\":\".menu download\"},{\"title\":\"🕵️ STALKER\",\"description\":\"14 fitur tersedia\",\"id\":\".menu stalker\"},{\"title\":\"🎮 FUN\",\"description\":\"116 fitur tersedia\",\"id\":\".menu fun\"}]},{\"title\":\"KATEGORI FITUR 3/4\",\"rows\":[{\"title\":\"💌 MENFESS\",\"description\":\"23 fitur tersedia\",\"id\":\".menu menfess\"},{\"title\":\"🛠️ TOOLS\",\"description\":\"160 fitur tersedia\",\"id\":\".menu tools\"},{\"title\":\"🔍 SEARCH\",\"description\":\"87 fitur tersedia\",\"id\":\".menu search\"},{\"title\":\"🏰 CLAN\",\"description\":\"28 fitur tersedia\",\"id\":\".menu clan\"},{\"title\":\"🔄 CONVERT\",\"description\":\"135 fitur tersedia\",\"id\":\".menu convert\"},{\"title\":\"🔮 CEK\",\"description\":\"167 fitur tersedia\",\"id\":\".menu cek\"},{\"title\":\"🎯 GAME\",\"description\":\"31 fitur tersedia\",\"id\":\".menu game\"},{\"title\":\"🧩 TEBAK\",\"description\":\"26 fitur tersedia\",\"id\":\".menu tebak\"},{\"title\":\"♟️ BOARDGAME\",\"description\":\"288 fitur tersedia\",\"id\":\".menu boardgame\"},{\"title\":\"📚 WIKI\",\"description\":\"125 fitur tersedia\",\"id\":\".menu wiki\"}]},{\"title\":\"KATEGORI FITUR 4/4\",\"rows\":[{\"title\":\"🎭 ROLEPLAY\",\"description\":\"133 fitur tersedia\",\"id\":\".menu roleplay\"},{\"title\":\"⚔️ RPG\",\"description\":\"347 fitur tersedia\",\"id\":\".menu rpg\"},{\"title\":\"📊 USER\",\"description\":\"58 fitur tersedia\",\"id\":\".menu user\"},{\"title\":\"👑 OWNER\",\"description\":\"260 fitur tersedia\",\"id\":\".menu owner\"}]}],\"icon\":\"DEFAULT\"}"
+              },
+              {
+                "name": "single_select",
+                "buttonParamsJson": "{\"title\":\"Support\",\"sections\":[{\"title\":\"SUPPORT Kaguya MD\",\"rows\":[{\"title\":\"Contact Owner\",\"description\":\"Chat langsung dengan pengembang\",\"id\":\".owner\"},{\"title\":\"Donasi\",\"description\":\"Dukung pengembangan bot\",\"id\":\".donasi\"}]}],\"icon\":\"REVIEW\"}"
+              },
+              {
+                "name": "cta_url",
+                "buttonParamsJson": "{\"display_text\":\"Buy Panel\",\"url\":\"https://www.devcukurukuk.biz.id/shop-panel\",\"merchant_url\":\"https://www.devcukurukuk.biz.id/shop-panel\"}"
+              }
+            ],
+            "messageParamsJson": "{\"limited_time_offer\":{\"text\":\"$9.99 USD\",\"url\":\"https://wa.me/6288212949095\",\"copy_code\":\"Kaguya MD\"}}"
+          },
+          "contextInfo": {
+            "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "46390394781722@lid",
+            "quotedMessage": {
+              "conversation": ".menu"
+            },
+            "mentionedJid": [
+              "6288212949095@s.whatsapp.net"
+            ],
+            "forwardingScore": 1,
+            "isForwarded": true,
+            "forwardedNewsletterMessageInfo": {
+              "newsletterJid": "120363290012666602@newsletter",
+              "serverMessageId": 143,
+              "newsletterName": "Kaguya MD | YannRzy Ch."
+            }
+          }
+        }
+      },
+      "verifiedBizName": "look forward and never comeback",
+      "id": "3EB0B2A8DC9199D6EDDC7E",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6288231625715@s.whatsapp.net",
+      "participant": "6288231625715@s.whatsapp.net",
+      "mtype": "interactiveMessage",
+      "msg": {
+        "header": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/o1/v/t24/f2/m628/AQMO0TwAHNZNnOIOCQeJ59bq4HMtxg_19KrznzH_HMHLUxseHNtpQqzabXkbb07MTNKTDj1GPUO7tGNxD5VHQTLXC0zEztmTwjRFTRdFPg?ccb=9-4&oh=01_Q5Aa6QHystdSZL27ZFp1ltO20ehaFQQGMKExsqibRMtofOY6ew&oe=6B5D2681&_nc_sid=e6ed6c&mms3=true",
+            "mimetype": "image/jpeg",
+            "fileSha256": "k8FC1JwmXv2cKYsfV3GQY+hWPsi/DXQf10VR/QVg1/I=",
+            "fileLength": "115327",
+            "height": 720,
+            "width": 1280,
+            "mediaKey": "lq1f+CA30COnLOCVx8S+QNUcII4TRnGd/OAIm8OVSsw=",
+            "fileEncSha256": "ZD3z7/iBMOaMaVkMGmUgWMLcnAxS4JiQGTIgWjBC1vI=",
+            "directPath": "/o1/v/t24/f2/m628/AQMO0TwAHNZNnOIOCQeJ59bq4HMtxg_19KrznzH_HMHLUxseHNtpQqzabXkbb07MTNKTDj1GPUO7tGNxD5VHQTLXC0zEztmTwjRFTRdFPg?ccb=9-4&oh=01_Q5Aa6QHystdSZL27ZFp1ltO20ehaFQQGMKExsqibRMtofOY6ew&oe=6B5D2681&_nc_sid=e6ed6c",
+            "mediaKeyTimestamp": "1798675238",
+            "jpegThumbnail": "/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAABgACAwQH/8QAKBAAAgEDAwEIAwAAAAAAAAAAAQIDAAURBBIhMQYTI0FRYZGhM4Gx/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAIDAf/EABkRAAIDAQAAAAAAAAAAAAAAAAABAhEhMf/aAAwDAQACEQMRAD8AUWnR6O1xuu6NZVO1ndhzxnjnge3X1rtkmimJijnjEjDAIYEg444865Zrbo9XumMUZkY53Fdw3Y68ewrWLLANMoAVZ1z3ciJyhOQCBnyzQb12zz+GKe4X3GrZ5ZO+w5Vd2/aeVH6HxSiXVnsvdHhSBm0OozLGgf8AG3Rtvtz0NHmQ2m9CKbUNC0Mm5WAyu4cBiPQj6NIXtUl0viz3KfwAvgoCBuXk4OPkml2i9RjLdQpACscDHPlR/tjPNBZJGhlkjYtjKMQfqqqmIPoLvoAuKgDjuI/5WfZxmN70GSTmXaeeowRj4qqoZSJ//9k="
+          },
+          "hasMediaAttachment": true
+        },
+        "body": {
+          "text": " "
+        },
+        "footer": {
+          "text": "╭ ┈──ׅ─┈─ׅ─┈─ׅ─┈─ׅ─\n│   ---- *⫹ INFO BOT ⫺* ----\n│╭ ┈──ׅ───ׅ──ׅ─┈─ׅ─\n││ *𖢷 ׁ 𖹭₊  Name   :* Kaguya MD\n││ *𖢷 ׁ 𖹭₊  Owner  :* pais\n││ *𖢷 ׁ 𖹭₊  Prefix :* .\n││ *𖢷 ׁ 𖹭₊  Versi  :* 10.0\n││ *𖢷 ׁ 𖹭₊  Mode   :* PUBLIC\n││ *𖢷 ׁ 𖹭₊  Uptime :* 4h 14m 41s\n││ *𖢷 ׁ 𖹭₊  Command:* 2967\n│╰┈─ׅ──ֺ─ֺ──ׅ──ׅ─ֺ─ֺ\n╰┈─ׅ──ֺ─ֺ───ׅ─  ׅ ⏝ׅ︶ ׅ 𝅄\n\n╭ ┈──ׅ─┈─ׅ─┈─ׅ─┈─ׅ─\n│  ---- *⫹ INFO USER ⫺* ----\n│╭ ┈──ׅ─┈─ׅ─┈─ׅ──ׅ─\n││ *𖢷 ׁ 𖹭₊  Name    :* 𒀱\n││ *𖢷 ׁ 𖹭₊  Status   :* Owner\n││ *𖢷 ׁ 𖹭₊  Level    :* 0 (Bronze)\n││ *𖢷 ׁ 𖹭₊  Limit    :* ∞\n││ *𖢷 ׁ 𖹭₊  Exp      :* 0\n│╰┈─ׅ──ֺ─ֺ──ׅ─ֺ─ֺ─ׅ─\n╰┈─ׅ──ֺ─ֺ───ׅ─  ׅ ⏝ׅ︶ ׅ 𝅄\n\n┇╭─•⪨  *`CMD CATEGORY`*\n┇├───────────\n┇│✎ all\n┇│✎ premium (40)\n┇│✎ ai (57)\n┇│✎ gacha-nokos (14)\n┇│✎ reseller-premku (12)\n┇│✎ store (43)\n┇│✎ sewa-bot (12)\n┇│✎ gopay-merchant (9)\n┇│✎ main (28)\n┇│✎ rich (33)\n┇│✎ panel (30)\n┇│✎ channel (26)\n┇│✎ cloud (64)\n┇│✎ group (176)\n┇│✎ jpm (63)\n┇│✎ sticker (51)\n┇│✎ maker (199)\n┇│✎ anime (26)\n┇│✎ download (88)\n┇│✎ stalker (14)\n┇│✎ fun (116)\n┇│✎ menfess (23)\n┇│✎ tools (160)\n┇│✎ search (87)\n┇│✎ clan (28)\n┇│✎ convert (135)\n┇│✎ cek (167)\n┇│✎ game (31)\n┇│✎ tebak (26)\n┇│✎ boardgame (288)\n┇│✎ wiki (125)\n┇│✎ roleplay (133)\n┇│✎ rpg (347)\n┇│✎ user (58)\n┇│✎ owner (260)\n┇╰──────────⌯⌲\n\n› ᴜꜱᴇ  : .ᴍᴇɴᴜ [ᴄᴀᴛᴇɢᴏʀʏ]\n› ᴇx   : .ᴍᴇɴᴜ ᴀʟʟ\n\n❏ ꜱᴄʀɪᴘᴛ *ᴋᴀɢᴜʏᴀ ᴍᴅ* ꜱᴇʟᴀʟᴜ ᴍᴇɴᴅᴀᴘᴀᴛᴋᴀɴ ᴜᴘᴅᴀᴛᴇ ᴛᴇʀʙᴀʀᴜ ᴍᴇʟᴀʟᴜɪ ᴄʜᴀɴɴᴇʟ ᴡʜᴀᴛꜱᴀᴘᴘ:\nhttps://whatsapp.com/channel/0029VabymHd4CrfnqPLPzk3n\n\n❏ ᴡᴇʙꜱɪᴛᴇ ʀᴇꜱᴍɪ ᴅᴇᴠᴇʟᴏᴘᴇʀ:\nhttps://devcukurukuk.biz.id\n\n*INFO WEBSITE PANEL LEGAL*\nhttps://zanspiwptero.shoppanel.my.id\n*KODE PROMO: YANNHEMAT*\n> LEGAL, AMAN, FAST, ANTI COLONG"
+        },
+        "nativeFlowMessage": {
+          "buttons": [
+            {
+              "name": "single_select",
+              "buttonParamsJson": "{\"title\":\"Menu\",\"sections\":[{\"title\":\"MAIN MENU\",\"rows\":[{\"title\":\"All Menu\",\"description\":\"Lihat semua 2967 fitur bot\",\"id\":\".menu all\"},{\"title\":\"Profile\",\"description\":\"Lihat informasi akun kamu\",\"id\":\".profile\"},{\"title\":\"Rules\",\"description\":\"Baca panduan dan aturan bot\",\"id\":\".rules\"},{\"title\":\"Owner Bot\",\"description\":\"Hubungi pengembang bot\",\"id\":\".owner\"}]},{\"title\":\"KATEGORI FITUR 1/4\",\"rows\":[{\"title\":\"💎 PREMIUM\",\"description\":\"40 fitur tersedia\",\"id\":\".menu premium\"},{\"title\":\"🤖 AI\",\"description\":\"57 fitur tersedia\",\"id\":\".menu ai\"},{\"title\":\"🎰 GACHA NOKOS\",\"description\":\"14 fitur tersedia\",\"id\":\".menu gacha-nokos\"},{\"title\":\"🛒 RESELLER PREMKU\",\"description\":\"12 fitur tersedia\",\"id\":\".menu reseller-premku\"},{\"title\":\"🏪 STORE\",\"description\":\"43 fitur tersedia\",\"id\":\".menu store\"},{\"title\":\"🤝 SEWA BOT\",\"description\":\"12 fitur tersedia\",\"id\":\".menu sewa-bot\"},{\"title\":\"💳 GOPAY MERCHANT\",\"description\":\"9 fitur tersedia\",\"id\":\".menu gopay-merchant\"},{\"title\":\"🏠 MAIN\",\"description\":\"28 fitur tersedia\",\"id\":\".menu main\"},{\"title\":\"🕹️ RICH\",\"description\":\"33 fitur tersedia\",\"id\":\".menu rich\"},{\"title\":\"🖥️ PANEL\",\"description\":\"30 fitur tersedia\",\"id\":\".menu panel\"}]},{\"title\":\"KATEGORI FITUR 2/4\",\"rows\":[{\"title\":\"📢 CHANNEL\",\"description\":\"26 fitur tersedia\",\"id\":\".menu channel\"},{\"title\":\"☁️ CLOUD\",\"description\":\"64 fitur tersedia\",\"id\":\".menu cloud\"},{\"title\":\"👥 GROUP\",\"description\":\"176 fitur tersedia\",\"id\":\".menu group\"},{\"title\":\"📨 JPM\",\"description\":\"63 fitur tersedia\",\"id\":\".menu jpm\"},{\"title\":\"🖼️ STICKER\",\"description\":\"51 fitur tersedia\",\"id\":\".menu sticker\"},{\"title\":\"🎨 MAKER\",\"description\":\"199 fitur tersedia\",\"id\":\".menu maker\"},{\"title\":\"🍥 ANIME\",\"description\":\"26 fitur tersedia\",\"id\":\".menu anime\"},{\"title\":\"📥 DOWNLOAD\",\"description\":\"88 fitur tersedia\",\"id\":\".menu download\"},{\"title\":\"🕵️ STALKER\",\"description\":\"14 fitur tersedia\",\"id\":\".menu stalker\"},{\"title\":\"🎮 FUN\",\"description\":\"116 fitur tersedia\",\"id\":\".menu fun\"}]},{\"title\":\"KATEGORI FITUR 3/4\",\"rows\":[{\"title\":\"💌 MENFESS\",\"description\":\"23 fitur tersedia\",\"id\":\".menu menfess\"},{\"title\":\"🛠️ TOOLS\",\"description\":\"160 fitur tersedia\",\"id\":\".menu tools\"},{\"title\":\"🔍 SEARCH\",\"description\":\"87 fitur tersedia\",\"id\":\".menu search\"},{\"title\":\"🏰 CLAN\",\"description\":\"28 fitur tersedia\",\"id\":\".menu clan\"},{\"title\":\"🔄 CONVERT\",\"description\":\"135 fitur tersedia\",\"id\":\".menu convert\"},{\"title\":\"🔮 CEK\",\"description\":\"167 fitur tersedia\",\"id\":\".menu cek\"},{\"title\":\"🎯 GAME\",\"description\":\"31 fitur tersedia\",\"id\":\".menu game\"},{\"title\":\"🧩 TEBAK\",\"description\":\"26 fitur tersedia\",\"id\":\".menu tebak\"},{\"title\":\"♟️ BOARDGAME\",\"description\":\"288 fitur tersedia\",\"id\":\".menu boardgame\"},{\"title\":\"📚 WIKI\",\"description\":\"125 fitur tersedia\",\"id\":\".menu wiki\"}]},{\"title\":\"KATEGORI FITUR 4/4\",\"rows\":[{\"title\":\"🎭 ROLEPLAY\",\"description\":\"133 fitur tersedia\",\"id\":\".menu roleplay\"},{\"title\":\"⚔️ RPG\",\"description\":\"347 fitur tersedia\",\"id\":\".menu rpg\"},{\"title\":\"📊 USER\",\"description\":\"58 fitur tersedia\",\"id\":\".menu user\"},{\"title\":\"👑 OWNER\",\"description\":\"260 fitur tersedia\",\"id\":\".menu owner\"}]}],\"icon\":\"DEFAULT\"}"
+            },
+            {
+              "name": "single_select",
+              "buttonParamsJson": "{\"title\":\"Support\",\"sections\":[{\"title\":\"SUPPORT Kaguya MD\",\"rows\":[{\"title\":\"Contact Owner\",\"description\":\"Chat langsung dengan pengembang\",\"id\":\".owner\"},{\"title\":\"Donasi\",\"description\":\"Dukung pengembangan bot\",\"id\":\".donasi\"}]}],\"icon\":\"REVIEW\"}"
+            },
+            {
+              "name": "cta_url",
+              "buttonParamsJson": "{\"display_text\":\"Buy Panel\",\"url\":\"https://www.devcukurukuk.biz.id/shop-panel\",\"merchant_url\":\"https://www.devcukurukuk.biz.id/shop-panel\"}"
+            }
+          ],
+          "messageParamsJson": "{\"limited_time_offer\":{\"text\":\"$9.99 USD\",\"url\":\"https://wa.me/6288212949095\",\"copy_code\":\"Kaguya MD\"}}"
+        },
+        "contextInfo": {
+          "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+          "participant": "46390394781722@lid",
+          "quotedMessage": {
+            "conversation": ".menu"
+          },
+          "mentionedJid": [
+            "6288212949095@s.whatsapp.net"
+          ],
+          "forwardingScore": 1,
+          "isForwarded": true,
+          "forwardedNewsletterMessageInfo": {
+            "newsletterJid": "120363290012666602@newsletter",
+            "serverMessageId": 143,
+            "newsletterName": "Kaguya MD | YannRzy Ch."
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [
+        "6288212949095@s.whatsapp.net"
+      ],
+      "quoted": {
+        "text": ".menu",
+        "mtype": "conversation",
+        "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+        "chat": "120363427618821749@g.us",
+        "isBaileys": false,
+        "sender": "46390394781722@lid",
+        "fromMe": false,
+        "mentionedJid": [
+          "6288212949095@s.whatsapp.net"
+        ],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": false,
+            "id": "ACDC50917DC8E394ECA8D68257F9B80B"
+          },
+          "message": {
+            "conversation": ".menu"
+          },
+          "participant": "46390394781722@lid"
+        }
+      },
+      "text": ""
+    }
+  ],
+  [
+    "3EB07C1A7905A3A831E42E",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": true,
+        "id": "3EB07C1A7905A3A831E42E"
+      },
+      "message": {
+        "extendedTextMessage": {
+          "text": "Okaeri Tuan! Jangan lama-lama ngilangnya, Furina kesepian tauuu~",
+          "contextInfo": {
+            "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "6288212949095@s.whatsapp.net",
+            "quotedMessage": {
+              "conversation": ".menu"
+            }
+          }
+        }
+      },
+      "messageTimestamp": "1798675238",
+      "status": "PENDING",
+      "participant": "",
+      "userReceipt": [
+        {
+          "userJid": "32354827513929@lid",
+          "receiptTimestamp": "1798675239"
+        },
+        {
+          "userJid": "96521655730404@lid",
+          "readTimestamp": "1798675239"
+        },
+        {
+          "userJid": "46390394781722@lid",
+          "receiptTimestamp": "1798675239",
+          "readTimestamp": "1798675239"
+        },
+        {
+          "userJid": "23648811364542@lid",
+          "receiptTimestamp": "1798675240"
+        },
+        {
+          "userJid": "153249265000591@lid",
+          "receiptTimestamp": "1798675241"
+        }
+      ]
+    }
+  ],
+  [
+    "3EB0F9DA0DE50123821092",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "3EB0F9DA0DE50123821092",
+        "participant": "6285886913123@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675239,
+      "pushName": "but you never look back",
+      "broadcast": false,
+      "message": {
+        "audioMessage": {
+          "url": "https://mmg.whatsapp.net/v/t62.7114-24/991347111_1080513998445707_8610860362530059606_n.enc?ccb=11-4&oh=01_Q5Aa6QHDBWdbz0oTbNAOsmbXb8MzfbKX5M_Te_LbKzaj3Ngq8A&oe=6B5D0B8D&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "audio/mpeg",
+          "fileSha256": "PGjRd7emc4pu2n8aue3dMXA/XlgxHcGNdU+aOMesVow=",
+          "fileLength": "187269",
+          "seconds": 18,
+          "ptt": false,
+          "mediaKey": "oJxP5i8wSv0ynUzS5+Jd9VWM2oVJ1MQqwAybkk8TsJQ=",
+          "fileEncSha256": "tCqHdqeG3btGXkygsln1z9M/jAMIU0qtyVG4KvXVlTU=",
+          "directPath": "/v/t62.7114-24/991347111_1080513998445707_8610860362530059606_n.enc?ccb=11-4&oh=01_Q5Aa6QHDBWdbz0oTbNAOsmbXb8MzfbKX5M_Te_LbKzaj3Ngq8A&oe=6B5D0B8D&_nc_sid=5e03e0",
+          "mediaKeyTimestamp": "1798675239",
+          "contextInfo": {
+            "stanzaId": "AC4704668B53E32C",
+            "participant": "628111500998@s.whatsapp.net",
+            "quotedMessage": {
+              "conversation": "▶ Nero-MD"
+            },
+            "remoteJid": "628111500998@s.whatsapp.net"
+          }
+        },
+        "messageContextInfo": {
+          "messageSecret": "IZZ/aHqpcKcpECumyJjjfr96tp0znK55uDFONNyY/wE="
+        }
+      },
+      "id": "3EB0F9DA0DE50123821092",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6285886913123@s.whatsapp.net",
+      "participant": "6285886913123@s.whatsapp.net",
+      "mtype": "audioMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/v/t62.7114-24/991347111_1080513998445707_8610860362530059606_n.enc?ccb=11-4&oh=01_Q5Aa6QHDBWdbz0oTbNAOsmbXb8MzfbKX5M_Te_LbKzaj3Ngq8A&oe=6B5D0B8D&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "audio/mpeg",
+        "fileSha256": "PGjRd7emc4pu2n8aue3dMXA/XlgxHcGNdU+aOMesVow=",
+        "fileLength": "187269",
+        "seconds": 18,
+        "ptt": false,
+        "mediaKey": "oJxP5i8wSv0ynUzS5+Jd9VWM2oVJ1MQqwAybkk8TsJQ=",
+        "fileEncSha256": "tCqHdqeG3btGXkygsln1z9M/jAMIU0qtyVG4KvXVlTU=",
+        "directPath": "/v/t62.7114-24/991347111_1080513998445707_8610860362530059606_n.enc?ccb=11-4&oh=01_Q5Aa6QHDBWdbz0oTbNAOsmbXb8MzfbKX5M_Te_LbKzaj3Ngq8A&oe=6B5D0B8D&_nc_sid=5e03e0",
+        "mediaKeyTimestamp": "1798675239",
+        "contextInfo": {
+          "stanzaId": "AC4704668B53E32C",
+          "participant": "628111500998@s.whatsapp.net",
+          "quotedMessage": {
+            "conversation": "▶ Nero-MD"
+          },
+          "remoteJid": "628111500998@s.whatsapp.net"
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": {
+        "text": "▶ Nero-MD",
+        "mtype": "conversation",
+        "id": "AC4704668B53E32C",
+        "chat": "628111500998@s.whatsapp.net",
+        "isBaileys": false,
+        "sender": "628111500998@s.whatsapp.net",
+        "fromMe": false,
+        "mentionedJid": [],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "628111500998@s.whatsapp.net",
+            "fromMe": false,
+            "id": "AC4704668B53E32C"
+          },
+          "message": {
+            "conversation": "▶ Nero-MD"
+          },
+          "participant": "628111500998@s.whatsapp.net"
+        }
+      },
+      "text": ""
+    }
+  ],
+  [
+    "3EB08632E2F9F0BC3FE338",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": true,
+        "id": "3EB08632E2F9F0BC3FE338"
+      },
+      "message": {
+        "reactionMessage": {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": false,
+            "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "6288212949095@s.whatsapp.net"
+          },
+          "text": "🌸",
+          "senderTimestampMs": "1798675239573"
+        }
+      },
+      "messageTimestamp": "1798675239",
+      "status": "PENDING",
+      "participant": "",
+      "userReceipt": [
+        {
+          "userJid": "32354827513929@lid",
+          "receiptTimestamp": "1798675240"
+        }
+      ]
+    }
+  ],
+  [
+    "3EB05E307310B1F9F9A8A9",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": false,
+        "id": "3EB05E307310B1F9F9A8A9",
+        "participant": "6288231625715@s.whatsapp.net"
+      },
+      "messageTimestamp": 1798675240,
+      "pushName": "look forward and never comeback",
+      "broadcast": false,
+      "message": {
+        "senderKeyDistributionMessage": {
+          "groupId": "120363427618821749@g.us",
+          "axolotlSenderKeyDistributionMessage": "MwjJgv7eBBAZGiDC0K5LcbrPXyPsPm+GHTaLKd8jqtVaP5wRvSZMv5FzyyIhBS8dUot7YEXyyRE6M+dmrtWfnQtGMsHPvGYjxw2JNaJ0"
+        },
+        "audioMessage": {
+          "url": "https://mmg.whatsapp.net/v/t62.7114-24/843224215_1217169014296535_2696503096101238697_n.enc?ccb=11-4&oh=01_Q5Aa6QGDSINJIKibGtSf6gHrOxOQ7Jh2Fzco88hVkQQcaJMEtw&oe=6B5D0AF3&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "audio/ogg; codecs=opus",
+          "fileSha256": "q9zgmpzBIGLtoQ+ioR5S/aCCLXARys3pxbTGbQkzgoM=",
+          "fileLength": "244385",
+          "seconds": 25,
+          "ptt": true,
+          "mediaKey": "f5eyLoBONnx40ez9Ag7GhS2G3eqp1o0Ks8mv3q+29tY=",
+          "fileEncSha256": "IEu1dIGbY8xZAEr55E0kIejKEp/HbrVyiMSGHo+wnZQ=",
+          "directPath": "/v/t62.7114-24/843224215_1217169014296535_2696503096101238697_n.enc?ccb=11-4&oh=01_Q5Aa6QGDSINJIKibGtSf6gHrOxOQ7Jh2Fzco88hVkQQcaJMEtw&oe=6B5D0AF3&_nc_sid=5e03e0",
+          "mediaKeyTimestamp": "1798675240",
+          "contextInfo": {
+            "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "46390394781722@lid",
+            "quotedMessage": {
+              "conversation": ".menu"
+            }
+          },
+          "waveform": "T2EVLjFERy0WOi04SDkMEWMaXjgoIEAgI0hbLyZDSjBAMiMbCTpAOEUjIhIoOikfXyc5RCoqLkIqOkg6IjY4Eg=="
+        },
+        "messageContextInfo": {
+          "messageSecret": "kp324OiSntAlF1vZa5O6zStJbjhPhQkwMEN7HP3NufQ="
+        }
+      },
+      "id": "3EB05E307310B1F9F9A8A9",
+      "isBaileys": false,
+      "chat": "120363427618821749@g.us",
+      "fromMe": false,
+      "isGroup": true,
+      "sender": "6288231625715@s.whatsapp.net",
+      "participant": "6288231625715@s.whatsapp.net",
+      "mtype": "audioMessage",
+      "msg": {
+        "url": "https://mmg.whatsapp.net/v/t62.7114-24/843224215_1217169014296535_2696503096101238697_n.enc?ccb=11-4&oh=01_Q5Aa6QGDSINJIKibGtSf6gHrOxOQ7Jh2Fzco88hVkQQcaJMEtw&oe=6B5D0AF3&_nc_sid=5e03e0&mms3=true",
+        "mimetype": "audio/ogg; codecs=opus",
+        "fileSha256": "q9zgmpzBIGLtoQ+ioR5S/aCCLXARys3pxbTGbQkzgoM=",
+        "fileLength": "244385",
+        "seconds": 25,
+        "ptt": true,
+        "mediaKey": "f5eyLoBONnx40ez9Ag7GhS2G3eqp1o0Ks8mv3q+29tY=",
+        "fileEncSha256": "IEu1dIGbY8xZAEr55E0kIejKEp/HbrVyiMSGHo+wnZQ=",
+        "directPath": "/v/t62.7114-24/843224215_1217169014296535_2696503096101238697_n.enc?ccb=11-4&oh=01_Q5Aa6QGDSINJIKibGtSf6gHrOxOQ7Jh2Fzco88hVkQQcaJMEtw&oe=6B5D0AF3&_nc_sid=5e03e0",
+        "mediaKeyTimestamp": "1798675240",
+        "contextInfo": {
+          "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+          "participant": "46390394781722@lid",
+          "quotedMessage": {
+            "conversation": ".menu"
+          }
+        },
+        "waveform": "T2EVLjFERy0WOi04SDkMEWMaXjgoIEAgI0hbLyZDSjBAMiMbCTpAOEUjIhIoOikfXyc5RCoqLkIqOkg6IjY4Eg=="
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": {
+        "text": ".menu",
+        "mtype": "conversation",
+        "id": "ACDC50917DC8E394ECA8D68257F9B80B",
+        "chat": "120363427618821749@g.us",
+        "isBaileys": false,
+        "sender": "46390394781722@lid",
+        "fromMe": false,
+        "mentionedJid": [],
+        "fakeObj": {
+          "key": {
+            "remoteJid": "120363427618821749@g.us",
+            "fromMe": false,
+            "id": "ACDC50917DC8E394ECA8D68257F9B80B"
+          },
+          "message": {
+            "conversation": ".menu"
+          },
+          "participant": "46390394781722@lid"
+        }
+      },
+      "text": ""
+    }
+  ],
+  [
+    "3EB0A3FDA5595E6B18FAFF",
+    {
+      "key": {
+        "remoteJid": "120363427618821749@g.us",
+        "fromMe": true,
+        "id": "3EB0A3FDA5595E6B18FAFF"
+      },
+      "message": {
+        "audioMessage": {
+          "url": "https://mmg.whatsapp.net/v/t62.7114-24/983138153_1136655459410249_1871185014545317764_n.enc?ccb=11-4&oh=01_Q5Aa6QGxhhwx1Rpxx_AHQDYMrhIv8YbUr7mdN06UXuH_-Ynwxg&oe=6B5D1344&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "audio/mpeg",
+          "fileSha256": "s+Rr5SQ0tmi3939uNCBh4rtwvFymLThC/pIQmxJNmD8=",
+          "fileLength": "700772",
+          "seconds": 45,
+          "ptt": true,
+          "mediaKey": "ye2Ax0+gTH4V7M1cONu34xAj7zu6vkD4ce0k1U288Js=",
+          "fileEncSha256": "bVeZoFBklYTqsVAQg/Ms0fLQhodCrsVzwGpnsEeFTfU=",
+          "directPath": "/v/t62.7114-24/983138153_1136655459410249_1871185014545317764_n.enc?ccb=11-4&oh=01_Q5Aa6QGxhhwx1Rpxx_AHQDYMrhIv8YbUr7mdN06UXuH_-Ynwxg&oe=6B5D1344&_nc_sid=5e03e0",
+          "mediaKeyTimestamp": "1798675242",
+          "contextInfo": {
+            "stanzaId": "ACDC50917DC8E394ECA8D68257F9B80B",
+            "participant": "6288212949095@s.whatsapp.net",
+            "quotedMessage": {
+              "conversation": ".menu"
+            }
+          }
+        }
+      },
+      "messageTimestamp": "1798675242",
+      "status": "PENDING",
+      "participant": ""
+    }
+  ]
+]
