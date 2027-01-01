@@ -1,18 +1,47 @@
 [
   [
-    "ACE1395A5A047C05E467720E71BD1E09",
-    {
-      "key": {
-        "remoteJid": "120363388739599619@newsletter",
-        "fromMe": false,
+    "0",
+    [
+      "ACE1395A5A047C05E467720E71BD1E09",
+      {
+        "key": {
+          "remoteJid": "120363388739599619@newsletter",
+          "fromMe": false,
+          "id": "ACE1395A5A047C05E467720E71BD1E09",
+          "server_id": "1332"
+        },
+        "messageTimestamp": 1798766564,
+        "broadcast": false,
+        "newsletterServerId": 1332,
+        "message": {
+          "imageMessage": {
+            "url": "https://mmg.whatsapp.net/m1/v/t24/AQNCnl55TGdqss3mDQjDEDNqwcWwXk3pW66CGbOMVXe-GHuz1p-Jq5n6jOPz76CNNuNFtC73X7uP2ZY9cF3HXmQ5DC-0ZcYZeZVlcix4hDya_HLE-oKcXc6JIP6CVIJqxu39hazT-udHKEA?ccb=10-5&oh=01_Q5Aa6gEjhqvgrdSctPDDZ0ZpClRq1ngCH0_A6yU19YrdacqHhQ&oe=6B5E61EA&_nc_sid=5e03e0&mms3=true",
+            "mimetype": "image/jpeg",
+            "caption": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎",
+            "fileSha256": "VNRK5FC3k+4G2+DMHybstwWKc11Wf3/pI1fx+azKuiw=",
+            "fileLength": "72426",
+            "height": 1280,
+            "width": 1046,
+            "directPath": "/m1/v/t24/AQNCnl55TGdqss3mDQjDEDNqwcWwXk3pW66CGbOMVXe-GHuz1p-Jq5n6jOPz76CNNuNFtC73X7uP2ZY9cF3HXmQ5DC-0ZcYZeZVlcix4hDya_HLE-oKcXc6JIP6CVIJqxu39hazT-udHKEA?ccb=10-5&oh=01_Q5Aa6gEjhqvgrdSctPDDZ0ZpClRq1ngCH0_A6yU19YrdacqHhQ&oe=6B5E61EA&_nc_sid=5e03e0",
+            "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAABQECBAMGAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/aAAwDAQACEAMQAAAA9KocJ8pqAsXRj6dO2giZqMDBPzq1+EwmOgOpgAxWxxzHCb1xhlZVo1vaBd0mwLBx58LjXOOAZbvMv6qnYIqoCOQAW1AH/8QALBAAAQMCAwYFBQAAAAAAAAAAAQACAxESEyExBBAUIkFRIDJSU3EVIzNCgf/aAAgBAQABPwA6FOycVUo56qL8bfjwHQp55igQaqlQUzbbGBtui44n9VBtGMSKb3htzqhCNnVuSa1taBuSDIqgWLh4vSmsazyjcdCnE3HNVKBNRmmAWtPgOhToX1KwX9lgvKY61jW1Vw34rLrK5qStxRr0K5+65u6gFc+u90DL7uqMbT0U0zInWiOq4oeyuKHsobZTSJfUnDWJNkDmgjrv2oETlf0KvwjRPJIoFCCImfCdLIJbVc7siA/zMWFH6AiGi77QyQDbQcIVKDReBhjd/8QAIREAAgIABgMBAAAAAAAAAAAAAQIAEQMQEyExURJBUnP/2gAIAQIBAT8AcMzKomhi/M036hBBozF5WeT/AGYGNDc5Ot1coRWs1WXMNCqQHaD8xHSkVqAJMb1t6lnuWezLM//EACERAAEDAgcBAAAAAAAAAAAAAAEAAhEQEhMgISIxQVFS/9oACAEDAQE/AHjbNLm+rlF9vUrEb8BQPKGHLQIOk8UgDpEwVcUDOX//2Q==",
+            "contextInfo": {
+              "pairedMediaType": "NOT_PAIRED_MEDIA",
+              "mediaDomainInfo": {
+                "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+              }
+            },
+            "thumbnailDirectPath": "/m1/v/t24/AQM26oY1dmmNJOsH7SSidBQdBOXEViP8oNGXGXxSARqZ15V1CfNibWbMEbZjIkyv9gpoGW86LuPdqcpQczyP-aeSN43gWhPs-9vr-crtaY1I52WRE83s7MuOH3ehQcirRpbiBovTcUae6ry3opJ5g8cY9BbOCxBtes_pBsYD1Q?ccb=10-5&oh=01_Q5Aa6gEAHaM09sZbiCn07EWFZ1v3lqwUGHv1m_-Eesr7R_sxJQ&oe=6B5E8A7A&_nc_sid=5e03e0",
+            "thumbnailSha256": "eFXK90ztBm2h71XARAMae0dc3iWjn9utkq/VDI/PBZU="
+          }
+        },
         "id": "ACE1395A5A047C05E467720E71BD1E09",
-        "server_id": "1332"
-      },
-      "messageTimestamp": 1798766564,
-      "broadcast": false,
-      "newsletterServerId": 1332,
-      "message": {
-        "imageMessage": {
+        "isBaileys": false,
+        "chat": "120363388739599619@newsletter",
+        "fromMe": false,
+        "isGroup": false,
+        "sender": "120363388739599619@newsletter",
+        "mtype": "imageMessage",
+        "msg": {
           "url": "https://mmg.whatsapp.net/m1/v/t24/AQNCnl55TGdqss3mDQjDEDNqwcWwXk3pW66CGbOMVXe-GHuz1p-Jq5n6jOPz76CNNuNFtC73X7uP2ZY9cF3HXmQ5DC-0ZcYZeZVlcix4hDya_HLE-oKcXc6JIP6CVIJqxu39hazT-udHKEA?ccb=10-5&oh=01_Q5Aa6gEjhqvgrdSctPDDZ0ZpClRq1ngCH0_A6yU19YrdacqHhQ&oe=6B5E61EA&_nc_sid=5e03e0&mms3=true",
           "mimetype": "image/jpeg",
           "caption": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎",
@@ -30,9 +59,48 @@
           },
           "thumbnailDirectPath": "/m1/v/t24/AQM26oY1dmmNJOsH7SSidBQdBOXEViP8oNGXGXxSARqZ15V1CfNibWbMEbZjIkyv9gpoGW86LuPdqcpQczyP-aeSN43gWhPs-9vr-crtaY1I52WRE83s7MuOH3ehQcirRpbiBovTcUae6ry3opJ5g8cY9BbOCxBtes_pBsYD1Q?ccb=10-5&oh=01_Q5Aa6gEAHaM09sZbiCn07EWFZ1v3lqwUGHv1m_-Eesr7R_sxJQ&oe=6B5E8A7A&_nc_sid=5e03e0",
           "thumbnailSha256": "eFXK90ztBm2h71XARAMae0dc3iWjn9utkq/VDI/PBZU="
+        },
+        "body": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎",
+        "mentionedJid": [],
+        "quoted": null,
+        "text": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎"
+      }
+    ]
+  ],
+  [
+    "AC93B252C517713A759BFC69D9C97A30",
+    {
+      "key": {
+        "remoteJid": "120363388739599619@newsletter",
+        "fromMe": false,
+        "id": "AC93B252C517713A759BFC69D9C97A30",
+        "server_id": "1333"
+      },
+      "messageTimestamp": 1798768472,
+      "broadcast": false,
+      "newsletterServerId": 1333,
+      "message": {
+        "imageMessage": {
+          "url": "https://mmg.whatsapp.net/m1/v/t24/AQP1gqzGPUWbsIFP3S-vaKgORXmgG55zfW8aUpD7KDyvkIxbi9u9Q5Q3oZb1doo_gDcnkIYZKUwfsOuBONr9XErKVUkPLm0Ok1HYQrjH10VuqoDeVlDZVkG2jvSQzl1vttJjYTiovduEfa0?ccb=10-5&oh=01_Q5Aa6gFu--uLeGyIP8ymDjGQ6NyiI5ybZZIXEqPCaeRKKOqr9Q&oe=6B5E6E52&_nc_sid=5e03e0&mms3=true",
+          "mimetype": "image/jpeg",
+          "caption": "Lupăkan yang buat ribêt 😲\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nSatu ini pelayănanňya beda 😎",
+          "fileSha256": "lnHXxMHIMNtBEaQdkaiO7UlK1Ilqv9E1FRsUsDb+rqw=",
+          "fileLength": "72003",
+          "height": 1280,
+          "width": 998,
+          "directPath": "/m1/v/t24/AQP1gqzGPUWbsIFP3S-vaKgORXmgG55zfW8aUpD7KDyvkIxbi9u9Q5Q3oZb1doo_gDcnkIYZKUwfsOuBONr9XErKVUkPLm0Ok1HYQrjH10VuqoDeVlDZVkG2jvSQzl1vttJjYTiovduEfa0?ccb=10-5&oh=01_Q5Aa6gFu--uLeGyIP8ymDjGQ6NyiI5ybZZIXEqPCaeRKKOqr9Q&oe=6B5E6E52&_nc_sid=5e03e0",
+          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgANwMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAABQEDBAIGAQEBAQEBAAAAAAAAAAAAAAACAAMBBP/aAAwDAQACEAMQAAAA9Mmcp8+c9ckXRhnfXaQAytYp8eWWZu8i07D1sAqFzDADXZWZlhYr3aK8BqmbY7xZxkGNdmCacComzuAdAOWfsKsAr//EACkQAAEEAAQDCQEAAAAAAAAAAAEAAgMREBIhMQQTFAUgIjJBUVNhcWP/2gAIAQEAAT8Ad5SjucGGpGfvcdsU4EOKBFJuYkGtiuomQnmUbiWAndHZPePEAg4AkqB3j1TLs20Yu8pTtzhEakb3Cnwts0+lyf6hMiYCCX3SM7PdMkD9sDNGXFmbX2UhGcrMFmRNqGq0ODuFjE3N9U6FhskJ08IJqO11EXxLqIviKZxjWbRKHtFssmQtrB3lP4iKJBBu1p9rT7V/q4YE8S0gIvl51eit6q92hFoo00J3NytpgtAOz6tFUog7WwAv/8QAIREAAQMDBAMAAAAAAAAAAAAAAQACEQMQEiEiI1ExQWP/2gAIAQIBAT8AeC5zWoUHA+QsDar6XV6gGhIW3pB2Rsd0SsACeOVj8lUaBjAiQiZjS0m3/8QAHxEAAgIBBAMAAAAAAAAAAAAAAQIAERADEiBhITFR/9oACAEDAQE/ACpYeINJ5tOGYr6g1WJrLGbh8EDWcUJfUvqDj//Z",
+          "contextInfo": {
+            "pairedMediaType": "NOT_PAIRED_MEDIA",
+            "mediaDomainInfo": {
+              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+            }
+          },
+          "thumbnailDirectPath": "/m1/v/t24/AQOw9R1vANmgfowgROAK9BCxubUJfGnS2m1aKMIoLSmC1H649OKy8nfjnWtPrzR-8iWXQVOw9gasmP3RboEyXANHRJSIXDfT3qRQC9BO4jsHUNPeLYY79L29jC3mrXRbR5sEBbLShr6dUv_1eUX9FFxTszM32TM_X2M2TVcapQ?ccb=10-5&oh=01_Q5Aa6gGuFmQCiq9ZL8YtrHBr5R6Q-QQnOMx2m8t3WkS4QNqMtQ&oe=6B5E6B8E&_nc_sid=5e03e0",
+          "thumbnailSha256": "ni1DRqMYq72rPuE7E7zaxR3XVzGOSMOPOY8ET5DtMzU="
         }
       },
-      "id": "ACE1395A5A047C05E467720E71BD1E09",
+      "id": "AC93B252C517713A759BFC69D9C97A30",
       "isBaileys": false,
       "chat": "120363388739599619@newsletter",
       "fromMe": false,
@@ -40,28 +108,155 @@
       "sender": "120363388739599619@newsletter",
       "mtype": "imageMessage",
       "msg": {
-        "url": "https://mmg.whatsapp.net/m1/v/t24/AQNCnl55TGdqss3mDQjDEDNqwcWwXk3pW66CGbOMVXe-GHuz1p-Jq5n6jOPz76CNNuNFtC73X7uP2ZY9cF3HXmQ5DC-0ZcYZeZVlcix4hDya_HLE-oKcXc6JIP6CVIJqxu39hazT-udHKEA?ccb=10-5&oh=01_Q5Aa6gEjhqvgrdSctPDDZ0ZpClRq1ngCH0_A6yU19YrdacqHhQ&oe=6B5E61EA&_nc_sid=5e03e0&mms3=true",
+        "url": "https://mmg.whatsapp.net/m1/v/t24/AQP1gqzGPUWbsIFP3S-vaKgORXmgG55zfW8aUpD7KDyvkIxbi9u9Q5Q3oZb1doo_gDcnkIYZKUwfsOuBONr9XErKVUkPLm0Ok1HYQrjH10VuqoDeVlDZVkG2jvSQzl1vttJjYTiovduEfa0?ccb=10-5&oh=01_Q5Aa6gFu--uLeGyIP8ymDjGQ6NyiI5ybZZIXEqPCaeRKKOqr9Q&oe=6B5E6E52&_nc_sid=5e03e0&mms3=true",
         "mimetype": "image/jpeg",
-        "caption": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎",
-        "fileSha256": "VNRK5FC3k+4G2+DMHybstwWKc11Wf3/pI1fx+azKuiw=",
-        "fileLength": "72426",
+        "caption": "Lupăkan yang buat ribêt 😲\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nSatu ini pelayănanňya beda 😎",
+        "fileSha256": "lnHXxMHIMNtBEaQdkaiO7UlK1Ilqv9E1FRsUsDb+rqw=",
+        "fileLength": "72003",
         "height": 1280,
-        "width": 1046,
-        "directPath": "/m1/v/t24/AQNCnl55TGdqss3mDQjDEDNqwcWwXk3pW66CGbOMVXe-GHuz1p-Jq5n6jOPz76CNNuNFtC73X7uP2ZY9cF3HXmQ5DC-0ZcYZeZVlcix4hDya_HLE-oKcXc6JIP6CVIJqxu39hazT-udHKEA?ccb=10-5&oh=01_Q5Aa6gEjhqvgrdSctPDDZ0ZpClRq1ngCH0_A6yU19YrdacqHhQ&oe=6B5E61EA&_nc_sid=5e03e0",
-        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAOgMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAABQECBAMGAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/aAAwDAQACEAMQAAAA9KocJ8pqAsXRj6dO2giZqMDBPzq1+EwmOgOpgAxWxxzHCb1xhlZVo1vaBd0mwLBx58LjXOOAZbvMv6qnYIqoCOQAW1AH/8QALBAAAQMCAwYFBQAAAAAAAAAAAQACAxESEyExBBAUIkFRIDJSU3EVIzNCgf/aAAgBAQABPwA6FOycVUo56qL8bfjwHQp55igQaqlQUzbbGBtui44n9VBtGMSKb3htzqhCNnVuSa1taBuSDIqgWLh4vSmsazyjcdCnE3HNVKBNRmmAWtPgOhToX1KwX9lgvKY61jW1Vw34rLrK5qStxRr0K5+65u6gFc+u90DL7uqMbT0U0zInWiOq4oeyuKHsobZTSJfUnDWJNkDmgjrv2oETlf0KvwjRPJIoFCCImfCdLIJbVc7siA/zMWFH6AiGi77QyQDbQcIVKDReBhjd/8QAIREAAgIABgMBAAAAAAAAAAAAAQIAEQMQEyExURJBUnP/2gAIAQIBAT8AcMzKomhi/M036hBBozF5WeT/AGYGNDc5Ot1coRWs1WXMNCqQHaD8xHSkVqAJMb1t6lnuWezLM//EACERAAEDAgcBAAAAAAAAAAAAAAEAAhEQEhMgISIxQVFS/9oACAEDAQE/AHjbNLm+rlF9vUrEb8BQPKGHLQIOk8UgDpEwVcUDOX//2Q==",
+        "width": 998,
+        "directPath": "/m1/v/t24/AQP1gqzGPUWbsIFP3S-vaKgORXmgG55zfW8aUpD7KDyvkIxbi9u9Q5Q3oZb1doo_gDcnkIYZKUwfsOuBONr9XErKVUkPLm0Ok1HYQrjH10VuqoDeVlDZVkG2jvSQzl1vttJjYTiovduEfa0?ccb=10-5&oh=01_Q5Aa6gFu--uLeGyIP8ymDjGQ6NyiI5ybZZIXEqPCaeRKKOqr9Q&oe=6B5E6E52&_nc_sid=5e03e0",
+        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgANwMBIgACEQEDEQH/xAAwAAACAwEBAAAAAAAAAAAAAAAABQEDBAIGAQEBAQEBAAAAAAAAAAAAAAACAAMBBP/aAAwDAQACEAMQAAAA9Mmcp8+c9ckXRhnfXaQAytYp8eWWZu8i07D1sAqFzDADXZWZlhYr3aK8BqmbY7xZxkGNdmCacComzuAdAOWfsKsAr//EACkQAAEEAAQDCQEAAAAAAAAAAAEAAgMREBIhMQQTFAUgIjJBUVNhcWP/2gAIAQEAAT8Ad5SjucGGpGfvcdsU4EOKBFJuYkGtiuomQnmUbiWAndHZPePEAg4AkqB3j1TLs20Yu8pTtzhEakb3Cnwts0+lyf6hMiYCCX3SM7PdMkD9sDNGXFmbX2UhGcrMFmRNqGq0ODuFjE3N9U6FhskJ08IJqO11EXxLqIviKZxjWbRKHtFssmQtrB3lP4iKJBBu1p9rT7V/q4YE8S0gIvl51eit6q92hFoo00J3NytpgtAOz6tFUog7WwAv/8QAIREAAQMDBAMAAAAAAAAAAAAAAQACEQMQEiEiI1ExQWP/2gAIAQIBAT8AeC5zWoUHA+QsDar6XV6gGhIW3pB2Rsd0SsACeOVj8lUaBjAiQiZjS0m3/8QAHxEAAgIBBAMAAAAAAAAAAAAAAQIAERADEiBhITFR/9oACAEDAQE/ACpYeINJ5tOGYr6g1WJrLGbh8EDWcUJfUvqDj//Z",
         "contextInfo": {
           "pairedMediaType": "NOT_PAIRED_MEDIA",
           "mediaDomainInfo": {
             "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
           }
         },
-        "thumbnailDirectPath": "/m1/v/t24/AQM26oY1dmmNJOsH7SSidBQdBOXEViP8oNGXGXxSARqZ15V1CfNibWbMEbZjIkyv9gpoGW86LuPdqcpQczyP-aeSN43gWhPs-9vr-crtaY1I52WRE83s7MuOH3ehQcirRpbiBovTcUae6ry3opJ5g8cY9BbOCxBtes_pBsYD1Q?ccb=10-5&oh=01_Q5Aa6gEAHaM09sZbiCn07EWFZ1v3lqwUGHv1m_-Eesr7R_sxJQ&oe=6B5E8A7A&_nc_sid=5e03e0",
-        "thumbnailSha256": "eFXK90ztBm2h71XARAMae0dc3iWjn9utkq/VDI/PBZU="
+        "thumbnailDirectPath": "/m1/v/t24/AQOw9R1vANmgfowgROAK9BCxubUJfGnS2m1aKMIoLSmC1H649OKy8nfjnWtPrzR-8iWXQVOw9gasmP3RboEyXANHRJSIXDfT3qRQC9BO4jsHUNPeLYY79L29jC3mrXRbR5sEBbLShr6dUv_1eUX9FFxTszM32TM_X2M2TVcapQ?ccb=10-5&oh=01_Q5Aa6gGuFmQCiq9ZL8YtrHBr5R6Q-QQnOMx2m8t3WkS4QNqMtQ&oe=6B5E6B8E&_nc_sid=5e03e0",
+        "thumbnailSha256": "ni1DRqMYq72rPuE7E7zaxR3XVzGOSMOPOY8ET5DtMzU="
       },
-      "body": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎",
+      "body": "Lupăkan yang buat ribêt 😲\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nSatu ini pelayănanňya beda 😎",
       "mentionedJid": [],
       "quoted": null,
-      "text": "Naik daun karena suatu fakt0r 💬\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nYang măsuk langsung pahăm 😎"
+      "text": "Lupăkan yang buat ribêt 😲\n\n*Dãftar Di Wēb tērpěrcaya*:\n📌 SULTAN567 - https://jalan.cc/sa44a\n📌 KOI288 - https://jalan.cc/kad9a 🔥\n📌 KODE4D - https://jalan.cc/kl27f\n\nSatu ini pelayănanňya beda 😎"
+    }
+  ],
+  [
+    "ACAA3F7D9F2D06BFBBE8EF07A8331BC8",
+    {
+      "key": {
+        "remoteJid": "120363428355171197@newsletter",
+        "fromMe": false,
+        "id": "ACAA3F7D9F2D06BFBBE8EF07A8331BC8",
+        "server_id": "902"
+      },
+      "messageTimestamp": 1798769168,
+      "broadcast": false,
+      "newsletterServerId": 902,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "real udah ke und",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 884,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "imageMessage": {
+                          "url": "https://mmg.whatsapp.net/m1/v/t24/AQP2Nm1HsfUlSGVLKsOxshcmR4QZmmOJUUIPdSNCUSTHfZY57IIO7GWNVi64ycmnBGRYnHNx19D0Wpt5WsZff3nrzY7TnzM-MoGxhmWrSO0Y4lpi0strLkxFPM2CE9Z8zL29yI1vEhtsD9w?ccb=10-5&oh=01_Q5Aa6QGit6BqO_60CCN603zFwfDB4oV9ijDfJ6RGq-BeFUt8gw&oe=6B5C0578&_nc_sid=5e03e0&mms3=true",
+                          "mimetype": "image/jpeg",
+                          "caption": "tebak hari ini nomor nya bakal ke unband gak, udah pas 1 bulan kesini",
+                          "fileSha256": "7Z0cP3rqS7Xr1RgxpCZSp0g7dTEaeZl4DUe5/ay6NQs=",
+                          "fileLength": "30861",
+                          "height": 1280,
+                          "width": 629,
+                          "directPath": "/m1/v/t24/AQP2Nm1HsfUlSGVLKsOxshcmR4QZmmOJUUIPdSNCUSTHfZY57IIO7GWNVi64ycmnBGRYnHNx19D0Wpt5WsZff3nrzY7TnzM-MoGxhmWrSO0Y4lpi0strLkxFPM2CE9Z8zL29yI1vEhtsD9w?ccb=10-5&oh=01_Q5Aa6QGit6BqO_60CCN603zFwfDB4oV9ijDfJ6RGq-BeFUt8gw&oe=6B5C0578&_nc_sid=5e03e0",
+                          "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAIwMBIgACEQEDEQH/xAAsAAEBAQEBAQAAAAAAAAAAAAAAAgEDBAUBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAAD4M51s557vCAOsdDIuSAKkawAAAAAAAf/EACQQAAEDAgUFAQAAAAAAAAAAAAEAAhEDEgQQITFBICIyQFFh/9oACAEBAAE/AOyBuudEWlu4jooPFKq17hIBWOxLMS8FrcwSDIQdJNykATynOJ3yAGihn6jYPqNseJykq9yuKuJEet//xAAUEQEAAAAAAAAAAAAAAAAAAAAw/9oACAECAQE/AH//xAAUEQEAAAAAAAAAAAAAAAAAAAAw/9oACAEDAQE/AH//2Q==",
+                          "contextInfo": {
+                            "pairedMediaType": "NOT_PAIRED_MEDIA",
+                            "isQuestion": true,
+                            "mediaDomainInfo": {
+                              "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                            }
+                          },
+                          "thumbnailDirectPath": "/m1/v/t24/AQNby_tdjiazWTcG9zAGPohZOtCkid15EYlx6Aa7kg4jaiXuPWwPHfxf610mMk0n23QXmuJZ2fLAv7r0B9DfV5KIhxEA3fEp6IsqSQH1pvg8uPOlGOEzA_UeAURsvwgybxfbvltjPrWZWTaexI502Vd8gVfES887nEWHdD46Fg?ccb=10-5&oh=01_Q5Aa6QGADN4DduuaA7V0beqyvQb0AawfIVyqGXq2kclz2XbUYg&oe=6B5BF9A0&_nc_sid=5e03e0",
+                          "thumbnailSha256": "wXqnuBPc9iLw452qk3r/eDiQW5UCvjvsPPu/BBRKFYg="
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363428355171197@newsletter",
+                        "fromMe": true,
+                        "id": "ACAD42111A101641ACE126853CE2B8B4"
+                      },
+                      "text": "Ngarep apa mass ke buka modal tempo satu bulan😂😂"
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "ACAA3F7D9F2D06BFBBE8EF07A8331BC8",
+      "isBaileys": false,
+      "chat": "120363428355171197@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363428355171197@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "real udah ke und",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 884,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "imageMessage": {
+                        "url": "https://mmg.whatsapp.net/m1/v/t24/AQP2Nm1HsfUlSGVLKsOxshcmR4QZmmOJUUIPdSNCUSTHfZY57IIO7GWNVi64ycmnBGRYnHNx19D0Wpt5WsZff3nrzY7TnzM-MoGxhmWrSO0Y4lpi0strLkxFPM2CE9Z8zL29yI1vEhtsD9w?ccb=10-5&oh=01_Q5Aa6QGit6BqO_60CCN603zFwfDB4oV9ijDfJ6RGq-BeFUt8gw&oe=6B5C0578&_nc_sid=5e03e0&mms3=true",
+                        "mimetype": "image/jpeg",
+                        "caption": "tebak hari ini nomor nya bakal ke unband gak, udah pas 1 bulan kesini",
+                        "fileSha256": "7Z0cP3rqS7Xr1RgxpCZSp0g7dTEaeZl4DUe5/ay6NQs=",
+                        "fileLength": "30861",
+                        "height": 1280,
+                        "width": 629,
+                        "directPath": "/m1/v/t24/AQP2Nm1HsfUlSGVLKsOxshcmR4QZmmOJUUIPdSNCUSTHfZY57IIO7GWNVi64ycmnBGRYnHNx19D0Wpt5WsZff3nrzY7TnzM-MoGxhmWrSO0Y4lpi0strLkxFPM2CE9Z8zL29yI1vEhtsD9w?ccb=10-5&oh=01_Q5Aa6QGit6BqO_60CCN603zFwfDB4oV9ijDfJ6RGq-BeFUt8gw&oe=6B5C0578&_nc_sid=5e03e0",
+                        "jpegThumbnail": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgAIwMBIgACEQEDEQH/xAAsAAEBAQEBAQAAAAAAAAAAAAAAAgEDBAUBAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIQAxAAAAD4M51s557vCAOsdDIuSAKkawAAAAAAAf/EACQQAAEDAgUFAQAAAAAAAAAAAAEAAhEDEgQQITFBICIyQFFh/9oACAEBAAE/AOyBuudEWlu4jooPFKq17hIBWOxLMS8FrcwSDIQdJNykATynOJ3yAGihn6jYPqNseJykq9yuKuJEet//xAAUEQEAAAAAAAAAAAAAAAAAAAAw/9oACAECAQE/AH//xAAUEQEAAAAAAAAAAAAAAAAAAAAw/9oACAEDAQE/AH//2Q==",
+                        "contextInfo": {
+                          "pairedMediaType": "NOT_PAIRED_MEDIA",
+                          "isQuestion": true,
+                          "mediaDomainInfo": {
+                            "mediaKeyDomain": "MEDIA_KEY_DOMAIN_NON_E2EE"
+                          }
+                        },
+                        "thumbnailDirectPath": "/m1/v/t24/AQNby_tdjiazWTcG9zAGPohZOtCkid15EYlx6Aa7kg4jaiXuPWwPHfxf610mMk0n23QXmuJZ2fLAv7r0B9DfV5KIhxEA3fEp6IsqSQH1pvg8uPOlGOEzA_UeAURsvwgybxfbvltjPrWZWTaexI502Vd8gVfES887nEWHdD46Fg?ccb=10-5&oh=01_Q5Aa6QGADN4DduuaA7V0beqyvQb0AawfIVyqGXq2kclz2XbUYg&oe=6B5BF9A0&_nc_sid=5e03e0",
+                        "thumbnailSha256": "wXqnuBPc9iLw452qk3r/eDiQW5UCvjvsPPu/BBRKFYg="
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363428355171197@newsletter",
+                      "fromMe": true,
+                      "id": "ACAD42111A101641ACE126853CE2B8B4"
+                    },
+                    "text": "Ngarep apa mass ke buka modal tempo satu bulan😂😂"
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
     }
   ]
 ]
