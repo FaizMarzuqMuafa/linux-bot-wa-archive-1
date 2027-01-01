@@ -258,5 +258,262 @@
       "quoted": null,
       "text": ""
     }
+  ],
+  [
+    "ACBFDBB0B811E6B8AE24627C39205B69",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "ACBFDBB0B811E6B8AE24627C39205B69",
+        "server_id": "7426"
+      },
+      "messageTimestamp": 1798771194,
+      "broadcast": false,
+      "newsletterServerId": 7426,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "🥳🥳",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7421,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC9665CEEFC22F3A5445475266D855A0"
+                      },
+                      "text": "SELAMAT TAHUN BARU, 2022. Kenapa 2022? Karena kemarin 2021,pas pengucapan selamat oleh wowo"
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "ACBFDBB0B811E6B8AE24627C39205B69",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "🥳🥳",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7421,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC9665CEEFC22F3A5445475266D855A0"
+                    },
+                    "text": "SELAMAT TAHUN BARU, 2022. Kenapa 2022? Karena kemarin 2021,pas pengucapan selamat oleh wowo"
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "ACA0F9623197158FDD910D116AD72903",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "ACA0F9623197158FDD910D116AD72903",
+        "server_id": "7427"
+      },
+      "messageTimestamp": 1798771228,
+      "broadcast": false,
+      "newsletterServerId": 7427,
+      "message": {
+        "questionReplyMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Ga logis, \nKeknya member disini pada hobi ngocok jir. ",
+              "previewType": "NONE",
+              "contextInfo": {
+                "questionReplyQuotedMessage": {
+                  "serverQuestionId": 7421,
+                  "quotedQuestion": {
+                    "questionMessage": {
+                      "message": {
+                        "extendedTextMessage": {
+                          "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                          "previewType": "NONE",
+                          "contextInfo": {
+                            "isQuestion": true
+                          },
+                          "inviteLinkGroupTypeV2": "DEFAULT"
+                        }
+                      }
+                    }
+                  },
+                  "quotedResponse": {
+                    "questionResponseMessage": {
+                      "key": {
+                        "remoteJid": "120363186130999681@newsletter",
+                        "fromMe": true,
+                        "id": "AC9665CEEFC22F3A5445475266D855A0"
+                      },
+                      "text": "bg, gw coli di menit ke 5 setelah tahun baru, entah kenapa, rasanya enak banget, lebih rasanya berbeda, lebih tenang, trus tubuh kita langsung seperti ke refresh gitu.."
+                    }
+                  }
+                }
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "ACA0F9623197158FDD910D116AD72903",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionReplyMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Ga logis, \nKeknya member disini pada hobi ngocok jir. ",
+            "previewType": "NONE",
+            "contextInfo": {
+              "questionReplyQuotedMessage": {
+                "serverQuestionId": 7421,
+                "quotedQuestion": {
+                  "questionMessage": {
+                    "message": {
+                      "extendedTextMessage": {
+                        "text": "Happy New Year,\nApa harapan kalian di 2027 nanti?",
+                        "previewType": "NONE",
+                        "contextInfo": {
+                          "isQuestion": true
+                        },
+                        "inviteLinkGroupTypeV2": "DEFAULT"
+                      }
+                    }
+                  }
+                },
+                "quotedResponse": {
+                  "questionResponseMessage": {
+                    "key": {
+                      "remoteJid": "120363186130999681@newsletter",
+                      "fromMe": true,
+                      "id": "AC9665CEEFC22F3A5445475266D855A0"
+                    },
+                    "text": "bg, gw coli di menit ke 5 setelah tahun baru, entah kenapa, rasanya enak banget, lebih rasanya berbeda, lebih tenang, trus tubuh kita langsung seperti ke refresh gitu.."
+                  }
+                }
+              }
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
+  ],
+  [
+    "ACA27AB290C0108AA737B01F9F853772",
+    {
+      "key": {
+        "remoteJid": "120363186130999681@newsletter",
+        "fromMe": false,
+        "id": "ACA27AB290C0108AA737B01F9F853772",
+        "server_id": "7428"
+      },
+      "messageTimestamp": 1798771380,
+      "broadcast": false,
+      "newsletterServerId": 7428,
+      "message": {
+        "questionMessage": {
+          "message": {
+            "extendedTextMessage": {
+              "text": "Pagi coi, libur ini enaknya ngapain ya ",
+              "previewType": "NONE",
+              "contextInfo": {
+                "isQuestion": true
+              },
+              "inviteLinkGroupTypeV2": "DEFAULT"
+            }
+          }
+        }
+      },
+      "id": "ACA27AB290C0108AA737B01F9F853772",
+      "isBaileys": false,
+      "chat": "120363186130999681@newsletter",
+      "fromMe": false,
+      "isGroup": false,
+      "sender": "120363186130999681@newsletter",
+      "mtype": "questionMessage",
+      "msg": {
+        "message": {
+          "extendedTextMessage": {
+            "text": "Pagi coi, libur ini enaknya ngapain ya ",
+            "previewType": "NONE",
+            "contextInfo": {
+              "isQuestion": true
+            },
+            "inviteLinkGroupTypeV2": "DEFAULT"
+          }
+        }
+      },
+      "body": "",
+      "mentionedJid": [],
+      "quoted": null,
+      "text": ""
+    }
   ]
 ]
